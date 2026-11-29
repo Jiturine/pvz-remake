@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://ff4rncm38dow"]
+
+[ext_resource type="Texture2D" uid="uid://n2v3tmd36xmh" path="res://vanilla/entities/zombies/bobsled_zombie/bobsled/images/Zombie_bobsled1.png" id="1_11cjo"]
+[ext_resource type="Script" uid="uid://75r4y3fng38s" path="res://vanilla/entities/zombies/bobsled_zombie/bobsled/bobsled.gd" id="1_gknn5"]
+[ext_resource type="Texture2D" uid="uid://cul0kl126dcrn" path="res://vanilla/entities/zombies/bobsled_zombie/bobsled/images/Zombie_bobsled_inside.png" id="1_qnb4p"]
+[ext_resource type="Texture2D" uid="uid://ci4guc0na6mxw" path="res://vanilla/entities/zombies/bobsled_zombie/bobsled/images/Zombie_bobsled2.png" id="2_4nmy7"]
+[ext_resource type="Texture2D" uid="uid://dtykq4d2yaadt" path="res://vanilla/entities/zombies/bobsled_zombie/bobsled/images/Zombie_bobsled3.png" id="3_v2700"]
+[ext_resource type="Texture2D" uid="uid://1e4p18i7j2g2" path="res://vanilla/entities/zombies/bobsled_zombie/bobsled/images/Zombie_bobsled4.png" id="4_8u0j2"]
+[ext_resource type="Script" uid="uid://cj86so22qv281" path="res://vanilla/entities/effect_layer.gd" id="6_v2700"]
+[ext_resource type="Shader" uid="uid://bitoyqv4otqyw" path="res://vanilla/entities/effect_layer.gdshader" id="effect_shader"]
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial_1"]
+resource_local_to_scene = true
+shader = ExtResource("effect_shader")
+shader_parameter/blend_multiply = Color(1, 1, 1, 1)
+shader_parameter/blend_add = Color(0, 0, 0, 0)
+shader_parameter/blend_texture_add = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_0 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_1 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_2 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_3 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_4 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_5 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_6 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_7 = Color(0, 0, 0, 0)
+shader_parameter/washed_out_strength = 0.0
+shader_parameter/washed_out_luminosity = 1.8
+shader_parameter/washed_out_saturation = 0.2
+
+[node name="Bobsled" type="Node2D" unique_id=1217080509 node_paths=PackedStringArray("rider_marker_0", "rider_marker_1", "rider_marker_2", "rider_marker_3", "bobsled_outside", "bobsled_inside", "body")]
+script = ExtResource("1_gknn5")
+rider_marker_0 = NodePath("Body/BodyCorrect/RiderMarker0")
+rider_marker_1 = NodePath("Body/BodyCorrect/RiderMarker1")
+rider_marker_2 = NodePath("Body/BodyCorrect/RiderMarker2")
+rider_marker_3 = NodePath("Body/BodyCorrect/RiderMarker3")
+bobsled_outside = NodePath("Body/BodyCorrect/BobsledOutside")
+bobsled_inside = NodePath("Body/BodyCorrect/BobsledInside")
+bobsled_intact = ExtResource("1_11cjo")
+bobsled_broken_1 = ExtResource("2_4nmy7")
+bobsled_broken_2 = ExtResource("3_v2700")
+bobsled_broken_3 = ExtResource("4_8u0j2")
+body = NodePath("Body")
+
+[node name="Body" type="Node2D" parent="." unique_id=982882995]
+script = ExtResource("6_v2700")
+effect_material = SubResource("EffectMaterial_1")
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=329435904]
+position = Vector2(87.32463, -45.79226)
+
+[node name="BobsledInside" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1487887888]
+z_index = -1
+texture = ExtResource("1_qnb4p")
+
+[node name="RiderMarker0" type="Marker2D" parent="Body/BodyCorrect" unique_id=78336113]
+position = Vector2(-32.209106, -8.487534)
+
+[node name="RiderMarker1" type="Marker2D" parent="Body/BodyCorrect" unique_id=552893066]
+position = Vector2(8.928345, -8.487534)
+
+[node name="RiderMarker2" type="Marker2D" parent="Body/BodyCorrect" unique_id=732133859]
+position = Vector2(53.45862, -8.487534)
+
+[node name="RiderMarker3" type="Marker2D" parent="Body/BodyCorrect" unique_id=1505519747]
+position = Vector2(96.29245, -8.487534)
+
+[node name="BobsledOutside" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1218435363]
+z_index = 1
+texture = ExtResource("1_11cjo")

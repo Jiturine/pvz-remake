@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://1w5msqrondfb"]
+
+[ext_resource type="Script" uid="uid://co2qndac3yhpd" path="res://vanilla/entities/plants/flower_pot/flower_pot.gd" id="1_2fo0u"]
+[ext_resource type="Texture2D" uid="uid://chudd248ut4wq" path="res://vanilla/entities/plants/flower_pot/images/Pot_bottom.png" id="1_dtqrt"]
+[ext_resource type="Texture2D" uid="uid://clkems8i7ksdi" path="res://vanilla/entities/plants/flower_pot/images/Pot_shadow.png" id="1_shadow"]
+[ext_resource type="Texture2D" uid="uid://bhv3ejfixnept" path="res://vanilla/entities/plants/flower_pot/images/Pot_stem.png" id="2_6kqss"]
+[ext_resource type="Texture2D" uid="uid://css1aagtaojmy" path="res://vanilla/entities/plants/flower_pot/images/Pot_leaf1.png" id="3_2fo0u"]
+[ext_resource type="Script" uid="uid://cj86so22qv281" path="res://vanilla/entities/effect_layer.gd" id="3_u7npw"]
+[ext_resource type="Texture2D" uid="uid://1etkan65s6gp" path="res://vanilla/entities/plants/flower_pot/images/Pot_leaf2.png" id="4_u7npw"]
+[ext_resource type="Texture2D" uid="uid://4kmnj873geeq" path="res://vanilla/entities/plants/flower_pot/images/Pot_top.png" id="5_patdt"]
+[ext_resource type="Animation" uid="uid://d1fhh01ldicoe" path="res://vanilla/entities/plants/flower_pot/animations/Pot_idle.tres" id="6_jgcso"]
+
+[ext_resource type="Shader" path="res://vanilla/entities/effect_layer.gdshader" id="effect_shader"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_khd7y"]
+_data = {
+&"Idle": ExtResource("6_jgcso")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2fo0u"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_2fo0u"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_u7npw"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_dtqrt"]
+graph_offset = Vector2(-299, 8)
+nodes/output/position = Vector2(380, 160)
+nodes/Idle/node = SubResource("AnimationNodeAnimation_2fo0u")
+nodes/Idle/position = Vector2(-89.090904, 116.36363)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_u7npw")
+nodes/TimeSeek/position = Vector2(60, 120)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_2fo0u")
+nodes/TimeScale/position = Vector2(220, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Idle", &"TimeScale", 0, &"TimeSeek"]
+
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial_1"]
+resource_local_to_scene = true
+shader = ExtResource("effect_shader")
+
+[node name="Pot" type="Node2D" unique_id=577869026 node_paths=PackedStringArray("body", "shadow", "animation_player", "animation_tree")]
+script = ExtResource("1_2fo0u")
+body = NodePath("Body")
+shadow = NodePath("Shadow")
+animation_player = NodePath("AnimationPlayer")
+animation_tree = NodePath("AnimationTree")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1612995284]
+libraries/ = SubResource("AnimationLibrary_khd7y")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=2144052466]
+deterministic = false
+tree_root = SubResource("AnimationNodeBlendTree_dtqrt")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeSeek/seek_request = -1.0
+parameters/TimeScale/scale = 1.0
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=440915961]
+texture = ExtResource("1_shadow")
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=185235804]
+z_index = -2
+position = Vector2(0, 31)
+script = ExtResource("3_u7npw")
+effect_material = SubResource("EffectMaterial_1")
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=463999435]
+position = Vector2(-40.091286, -92.340004)
+
+[node name="Pot_bottom" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1456114612]
+position = Vector2(13.5, 54.047962)
+scale = Vector2(0.8, 0.8528265)
+texture = ExtResource("1_dtqrt")
+centered = false
+
+[node name="Pot_stem" type="Sprite2D" parent="Body/BodyCorrect" unique_id=642726101]
+position = Vector2(24.581633, 9.94796)
+rotation = 0.10394895
+scale = Vector2(0.79929596, 0.79929596)
+texture = ExtResource("2_6kqss")
+centered = false
+
+[node name="Pot_leaf1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=934903705]
+position = Vector2(26.929592, 7.529592)
+rotation = -0.06897957
+scale = Vector2(0.79929596, 0.79929596)
+texture = ExtResource("3_2fo0u")
+centered = false
+
+[node name="Pot_leaf2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1826793839]
+position = Vector2(17.770409, 8.418367)
+rotation = 0.05964284
+scale = Vector2(0.79929596, 0.79929596)
+texture = ExtResource("4_u7npw")
+centered = false
+
+[node name="Pot_top" type="Sprite2D" parent="Body/BodyCorrect" unique_id=665358918]
+position = Vector2(7.2, 12.618367)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("5_patdt")
+centered = false

@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="AdventureLevelDefinition" format=3]
+
+[ext_resource type="Script" path="res://vanilla/level/rules/lawn_battle_rule/lawn_battle_rule_config.gd" id="1_rule"]
+[ext_resource type="Script" path="res://vanilla/level/adventure/adventure_level_definition.gd" id="2_definition"]
+[ext_resource type="Script" path="res://vanilla/level/adventure/levels/adventure_01_02/adventure_01_02.gd" id="3_level"]
+[ext_resource type="Script" path="res://vanilla/level/lawn_battle/lawn_battle_config.gd" id="4_config"]
+[ext_resource type="Script" path="res://vanilla/level/rules/sky_sun_rule/sky_sun_rule_config.gd" id="5_sun"]
+[ext_resource type="Script" path="res://vanilla/level/rules/lawn_mower_rule/lawn_mower_rule_config.gd" id="6_mower"]
+[ext_resource type="Script" path="res://vanilla/level/adventure/plant_card_reward_definition.gd" id="7_reward"]
+
+[ext_resource type="Script" path="res://vanilla/level/rules/rake_rule/rake_rule_config.gd" id="RakeConfig"]
+
+[ext_resource type="Script" path="res://vanilla/level/rules/wave_rule/wave_rule_config.gd" id="WaveConfig"]
+
+[sub_resource type="Resource" id="HouseEntryRule"]
+script = ExtResource("1_rule")
+rule_id = &"vanilla:house_entry"
+
+[sub_resource type="Resource" id="WaveRule"]
+script = ExtResource("WaveConfig")
+wave_num = 6
+flag_waves = Array[int]([5])
+zombie_spawn_types = Array[StringName]([&"normal_zombie"])
+unlock_yeti_achievement = true
+first_wave_countdown = 50.0
+
+[sub_resource type="Resource" id="RakeRule"]
+script = ExtResource("RakeConfig")
+active_rows = Array[int]([1, 2, 3])
+
+[sub_resource type="Resource" id="SkySun"]
+script = ExtResource("5_sun")
+rule_id = &"vanilla:sky_sun"
+
+[sub_resource type="Resource" id="Mowers"]
+script = ExtResource("6_mower")
+rule_id = &"vanilla:lawn_mowers"
+active_rows = Array[int]([1, 2, 3])
+
+[sub_resource type="Resource" id="Battle"]
+script = ExtResource("4_config")
+bgm_name = &"grasswalk"
+location_title = "{player_name}的房子"
+initial_sun = 50
+max_card_slot_num = 2
+rules = Array[ExtResource("1_rule")]([SubResource("HouseEntryRule"), SubResource("WaveRule"), SubResource("RakeRule"), SubResource("SkySun"), SubResource("Mowers")])
+
+[sub_resource type="Resource" id="Reward"]
+script = ExtResource("7_reward")
+reward_id = &"cherry_bomb"
+title = "你得到一株新植物！"
+display_name = "樱桃炸弹"
+drop_entity_id = &"dropped_award_card"
+card_id = &"cherry_bomb"
+description = "炸掉一定区域内的所有僵尸"
+
+[resource]
+script = ExtResource("2_definition")
+id = &"adventure_01_02"
+area = 1
+sub_level = 2
+level_number = 2
+level_script = ExtResource("3_level")
+battle_config = SubResource("Battle")
+reward = SubResource("Reward")

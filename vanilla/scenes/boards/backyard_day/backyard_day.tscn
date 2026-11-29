@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bdcr2whnhpafl"]
+
+[ext_resource type="PackedScene" uid="uid://cuwlgplr1r6oh" path="res://vanilla/scenes/boards/board.tscn" id="1_ja6wr"]
+[ext_resource type="Script" uid="uid://jy8we4g2ogj3" path="res://vanilla/scenes/boards/backyard_day/backyard_day.gd" id="2_22cu4"]
+[ext_resource type="Texture2D" uid="uid://uc0svnv37pe0" path="res://vanilla/scenes/boards/backyard_day/background3.png" id="3_gkgt3"]
+[ext_resource type="PackedScene" uid="uid://cyu7o7ax3wawu" path="res://vanilla/scenes/boards/backyard_day/pool_surface.tscn" id="4_pool"]
+
+[node name="Board" unique_id=1688129102 node_paths=PackedStringArray("plants_node", "zombies_node", "projectiles_node", "drop_items_node", "effects_node", "others_node", "camera") instance=ExtResource("1_ja6wr")]
+script = ExtResource("2_22cu4")
+plants_node = NodePath("Plants")
+zombies_node = NodePath("Zombies")
+projectiles_node = NodePath("Projectiles")
+drop_items_node = NodePath("PickupLayer/DropItems")
+effects_node = NodePath("Effects")
+others_node = NodePath("Others")
+camera = NodePath("Camera2D")
+
+[node name="Background" parent="CanvasLayerBackground" parent_id_path=PackedInt32Array(799900208) index="0" unique_id=412144401]
+texture = ExtResource("3_gkgt3")
+
+[node name="PoolSurface" parent="CanvasLayerBackground" parent_id_path=PackedInt32Array(799900208) index="1" unique_id=1063394656 instance=ExtResource("4_pool")]
+position = Vector2(297.78815, 277.83093)

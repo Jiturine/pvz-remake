@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c3gfhl17gbp30"]
+
+[ext_resource type="Texture2D" uid="uid://dsplpirjemf5r" path="res://vanilla/entities/projectiles/pea/pea.png" id="1"]
+
+[node name="PeaPreview" type="Sprite2D" unique_id=1976153115]
+scale = Vector2(2, 2)
+texture = ExtResource("1")

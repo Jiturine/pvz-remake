@@ -1,0 +1,102 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://vanilla/scenes/adventure_intro_scene/adventure_intro_scene.gd" id="script"]
+[ext_resource type="PackedScene" path="res://vanilla/scenes/boards/backyard_day/backyard_day.tscn" id="board"]
+[ext_resource type="Texture2D" path="res://vanilla/scenes/adventure_intro_scene/images/PvZ_Logo.jpg" id="logo"]
+[ext_resource type="Texture2D" path="res://vanilla/scenes/adventure_intro_scene/images/PvZ_Logo_mask.png" id="mask"]
+[ext_resource type="Shader" path="res://vanilla/scenes/adventure_intro_scene/logo.gdshader" id="shader"]
+[ext_resource type="AudioStream" path="res://vanilla/audio/sfx/hugewave.ogg" id="wave"]
+[ext_resource type="AudioStream" path="res://vanilla/audio/sfx/siren.ogg" id="siren"]
+
+[sub_resource type="ShaderMaterial" id="LogoMaterial"]
+shader = ExtResource("shader")
+shader_parameter/alpha_texture = ExtResource("mask")
+
+[node name="AdventureIntroScene" type="Control" node_paths=PackedStringArray("black_overlay", "fade", "logo_band", "logo", "flash", "wave_sound", "siren_sound")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("script")
+board_scene = ExtResource("board")
+black_overlay = NodePath("Presentation/Black")
+fade = NodePath("Presentation/Fade")
+logo_band = NodePath("Presentation/LogoBand")
+logo = NodePath("Presentation/Logo")
+flash = NodePath("Presentation/Flash")
+wave_sound = NodePath("WaveSound")
+siren_sound = NodePath("SirenSound")
+
+[node name="Presentation" type="CanvasLayer" parent="."]
+layer = 100
+
+[node name="Black" type="ColorRect" parent="Presentation"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="LogoBand" type="ColorRect" parent="Presentation"]
+visible = false
+anchor_right = 1.0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -75.0
+offset_bottom = 75.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.501961)
+
+[node name="Logo" type="Control" parent="Presentation"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -75.0
+offset_right = 400.0
+offset_bottom = 75.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(400, 75)
+mouse_filter = 2
+
+[node name="Image" type="TextureRect" parent="Presentation/Logo"]
+material = SubResource("LogoMaterial")
+layout_mode = 0
+offset_left = 50.0
+offset_top = 17.0
+offset_right = 750.0
+offset_bottom = 133.0
+mouse_filter = 2
+texture = ExtResource("logo")
+
+[node name="Fade" type="ColorRect" parent="Presentation"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="Flash" type="ColorRect" parent="Presentation"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="WaveSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("wave")
+
+[node name="SirenSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("siren")

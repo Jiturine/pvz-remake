@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://vanilla/entities/projectiles/frozen_melon/frozen_melon.gd" id="1"]
+[ext_resource type="Texture2D" path="res://vanilla/entities/projectiles/projectile_shadow.png" id="2"]
+[ext_resource type="Texture2D" path="res://vanilla/entities/plants/winter_melon/images/WinterMelon_projectile.png" id="3"]
+
+[node name="FrozenMelon" type="Node2D" node_paths=PackedStringArray("body", "shadow")]
+script = ExtResource("1")
+shadow = NodePath("Shadow")
+body = NodePath("Body")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+
+[node name="Body" type="CanvasGroup" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="Body"]
+texture = ExtResource("3")

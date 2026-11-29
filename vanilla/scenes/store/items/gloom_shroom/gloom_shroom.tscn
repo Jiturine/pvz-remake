@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://vanilla/entities/plants/gloom_shroom/gloom_shroom_card.tscn" id="1_card"]
+
+[node name="gloom_shroom" type="Node2D"]
+
+[node name="Card" parent="." instance=ExtResource("1_card")]
+process_mode = 4
+show_cost = false
+card_id = &"gloom_shroom"
+card_entity = &"gloom_shroom"
+upgrade_from = &"fume_shroom"
+

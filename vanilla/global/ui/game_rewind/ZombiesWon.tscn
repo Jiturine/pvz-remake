@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://c1tmtvacafs71"]
+
+[ext_resource type="Texture2D" uid="uid://07f5vewq8sig" path="res://vanilla/global/ui/game_rewind/ZombiesWon.png" id="0_fuck"]
+[ext_resource type="Animation" uid="uid://dtbutvvrlrktq" path="res://vanilla/global/ui/game_rewind/animations/zombies_won.tres" id="1_anim"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fuck"]
+_data = {
+&"ZombiesWon": ExtResource("1_anim")
+}
+
+[node name="ZombiesWon" type="Node2D" unique_id=627393235]
+
+[node name="Fullscreen" type="ColorRect" parent="."]
+self_modulate = Color(1, 1, 1, 0.5)
+top_level = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+[node name="ZombiesWon" type="Sprite2D" parent="." unique_id=532319787]
+visible = false
+position = Vector2(129.9, 59.4)
+texture = ExtResource("0_fuck")
+centered = false
+
+[node name="AnimLib" type="AnimationPlayer" parent="." unique_id=887861993]
+libraries/ = SubResource("AnimationLibrary_fuck")

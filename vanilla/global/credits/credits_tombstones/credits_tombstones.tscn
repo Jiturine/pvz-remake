@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cnyq6fi1lu5me"]
+
+[ext_resource type="Animation" uid="uid://dt35t5nrbsj28" path="res://vanilla/global/credits/credits_tombstones/animations/Tombstones.tres" id="1_pfw7k"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fuck"]
+_data = {
+&"Tombstones": ExtResource("1_pfw7k")
+}
+
+[node name="Credits_Tombstones" type="Node2D" unique_id=524160621]
+
+[node name="Attacher__zombie1" type="Sprite2D" parent="." unique_id=2071619469]
+visible = false
+centered = false
+
+[node name="Attacher__zombie2" type="Sprite2D" parent="." unique_id=172938622]
+visible = false
+centered = false
+
+[node name="Attacher__zombie3" type="Sprite2D" parent="." unique_id=1110021714]
+visible = false
+centered = false
+
+[node name="Melon" type="Sprite2D" parent="." unique_id=255554440]
+visible = false
+centered = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1300413631]
+libraries/ = SubResource("AnimationLibrary_fuck")

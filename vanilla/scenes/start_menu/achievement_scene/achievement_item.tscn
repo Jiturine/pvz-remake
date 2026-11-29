@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://dtjurcqcl1dax"]
+
+[ext_resource type="FontFile" uid="uid://c2v6pq5tfmtye" path="res://vanilla/fonts/方正艺黑.TTF" id="1"]
+[ext_resource type="Script" uid="uid://b1axkgcewbqqb" path="res://vanilla/scenes/start_menu/achievement_scene/achievement_item.gd" id="2_k5rud"]
+
+[sub_resource type="Theme" id="Theme_item"]
+default_font = ExtResource("1")
+
+[node name="AchievementItem" type="Control" unique_id=983771796 node_paths=PackedStringArray("icon", "title", "description")]
+custom_minimum_size = Vector2(282, 57)
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+theme = SubResource("Theme_item")
+script = ExtResource("2_k5rud")
+icon = NodePath("Icon")
+title = NodePath("Title")
+description = NodePath("Description")
+
+[node name="Icon" type="TextureRect" parent="." unique_id=1865164742]
+layout_mode = 0
+offset_right = 56.0
+offset_bottom = 56.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="." unique_id=880146694]
+layout_mode = 0
+offset_left = 70.0
+offset_right = 282.0
+offset_bottom = 20.0
+theme_override_colors/font_color = Color(0.08235, 0.68627, 0, 1)
+theme_override_font_sizes/font_size = 15
+
+[node name="Description" type="Label" parent="." unique_id=1102268482]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 20.0
+offset_right = 282.0
+offset_bottom = 57.0
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 3

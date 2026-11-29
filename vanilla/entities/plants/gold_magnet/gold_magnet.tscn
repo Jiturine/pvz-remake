@@ -1,0 +1,242 @@
+[gd_scene format=3 uid="uid://c8siwhhfoovtn"]
+
+[ext_resource type="Texture2D" uid="uid://ddte4se18tq73" path="res://vanilla/entities/plants/gold_magnet/images/GoldMagnet_stem.png" id="1_nw5cr"]
+[ext_resource type="Script" uid="uid://3wkrla388ux5" path="res://vanilla/entities/plants/gold_magnet/gold_magnet.gd" id="1_tnmtm"]
+[ext_resource type="Animation" uid="uid://cth11lu4hlx7u" path="res://vanilla/entities/plants/gold_magnet/animations/GoldMagnet_attract.tres" id="2_1688y"]
+[ext_resource type="Texture2D" uid="uid://x6vkeoyjmwoe" path="res://vanilla/entities/plants/gold_magnet/images/GoldMagnet_leaf5.png" id="2_eo85j"]
+[ext_resource type="Animation" uid="uid://dy3u6j4ag28kg" path="res://vanilla/entities/plants/gold_magnet/animations/GoldMagnet_blink.tres" id="3_84yuf"]
+[ext_resource type="Texture2D" uid="uid://dumfpeyb34yw2" path="res://vanilla/entities/plants/gold_magnet/images/GoldMagnet_leaf1.png" id="3_r0l1r"]
+[ext_resource type="Texture2D" uid="uid://ofl43ky2i7fv" path="res://vanilla/entities/plants/gold_magnet/images/GoldMagnet_leaf4.png" id="4_ca11x"]
+[ext_resource type="Animation" uid="uid://dxl4vofmfu1rm" path="res://vanilla/entities/plants/gold_magnet/animations/GoldMagnet_idle.tres" id="4_fcchn"]
+[ext_resource type="Texture2D" uid="uid://b5r4537r1ct6g" path="res://vanilla/entities/plants/gold_magnet/images/GoldMagnet_head1.png" id="5_cgj8f"]
+[ext_resource type="Texture2D" uid="uid://c018ixqt286sl" path="res://vanilla/entities/plants/gold_magnet/images/GoldMagnet_eyebrow.png" id="6_30vbl"]
+[ext_resource type="Script" uid="uid://cj86so22qv281" path="res://vanilla/entities/effect_layer.gd" id="6_nw5cr"]
+[ext_resource type="Texture2D" uid="uid://db4mp0phnpqcl" path="res://vanilla/entities/plants/gold_magnet/images/GoldMagnet_leaf2.png" id="7_tnmtm"]
+[ext_resource type="Texture2D" uid="uid://2bp2jup21nne" path="res://vanilla/entities/plants/gold_magnet/images/GoldMagnet_leaf3.png" id="8_gawpa"]
+[ext_resource type="Texture2D" uid="uid://cmefnyb4fe8rw" path="res://vanilla/entities/plants/plantshadow.png" id="10_eo85j"]
+[ext_resource type="Texture2D" uid="uid://bcj2he55mvnq2" path="res://vanilla/entities/plants/gold_magnet/images/GoldMagnet_bigspark3.png" id="15_tnmtm"]
+
+[ext_resource type="Shader" path="res://vanilla/entities/effect_layer.gdshader" id="effect_shader"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_eo85j"]
+_data = {
+&"Attract": ExtResource("2_1688y"),
+&"Blink": ExtResource("3_84yuf"),
+&"Idle": ExtResource("4_fcchn")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_kd1ls"]
+animation = &"Attract"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_1688y"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_84yuf"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_fcchn"]
+graph_offset = Vector2(-587.3333, -17.333334)
+nodes/Attract/node = SubResource("AnimationNodeAnimation_kd1ls")
+nodes/Attract/position = Vector2(-226.66667, 106.666664)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_84yuf")
+nodes/TimeSeek/position = Vector2(-66.666664, 106.666664)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_1688y")
+nodes/TimeScale/position = Vector2(93.333336, 106.666664)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Attract", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tnmtm"]
+animation = &"Blink"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_gawpa"]
+sync = true
+mix_mode = 1
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_buy7m"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_k61rg"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8u77l"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_cnsth"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_30yx1"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_j7qfk"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_nw5cr"]
+graph_offset = Vector2(-441.66666, 127.466675)
+nodes/output/position = Vector2(653.3333, 186.66667)
+nodes/Idle/node = SubResource("AnimationNodeAnimation_8u77l")
+nodes/Idle/position = Vector2(-209.31358, 71.30901)
+nodes/IdleTimeSeek/node = SubResource("AnimationNodeTimeSeek_30yx1")
+nodes/IdleTimeSeek/position = Vector2(-53.333332, 66.666664)
+nodes/IdleTimeScale/node = SubResource("AnimationNodeTimeScale_cnsth")
+nodes/IdleTimeScale/position = Vector2(106.666664, 66.666664)
+nodes/BlinkOneShot/node = SubResource("AnimationNodeOneShot_gawpa")
+nodes/BlinkOneShot/position = Vector2(306.66666, 120)
+nodes/Blink/node = SubResource("AnimationNodeAnimation_tnmtm")
+nodes/Blink/position = Vector2(-173.33333, 266.66666)
+nodes/BlinkTimeSeek/node = SubResource("AnimationNodeTimeSeek_k61rg")
+nodes/BlinkTimeSeek/position = Vector2(-26.666666, 266.66666)
+nodes/BlinkTimeScale/node = SubResource("AnimationNodeTimeScale_buy7m")
+nodes/BlinkTimeScale/position = Vector2(133.33333, 266.66666)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_j7qfk")
+nodes/TimeScale/position = Vector2(480, 173.33333)
+node_connections = [&"output", 0, &"TimeScale", &"IdleTimeSeek", 0, &"Idle", &"IdleTimeScale", 0, &"IdleTimeSeek", &"BlinkOneShot", 0, &"IdleTimeScale", &"BlinkOneShot", 1, &"BlinkTimeScale", &"BlinkTimeSeek", 0, &"Blink", &"BlinkTimeScale", 0, &"BlinkTimeSeek", &"TimeScale", 0, &"BlinkOneShot"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_eo85j"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_r0l1r"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Attract"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ca11x"]
+xfade_time = 0.2
+switch_mode = 2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Idle"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_cgj8f"]
+states/Attract/node = SubResource("AnimationNodeBlendTree_fcchn")
+states/Attract/position = Vector2(345.51852, 194.03705)
+states/Idle/node = SubResource("AnimationNodeBlendTree_nw5cr")
+states/Idle/position = Vector2(345.49384, 99.604935)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_eo85j"), "Idle", "Attract", SubResource("AnimationNodeStateMachineTransition_r0l1r"), "Attract", "Idle", SubResource("AnimationNodeStateMachineTransition_ca11x")]
+graph_offset = Vector2(-79, 41)
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_30vbl"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_tnmtm"]
+graph_offset = Vector2(-440, 29.333334)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_30vbl")
+nodes/TimeScale/position = Vector2(133.33333, 120)
+nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_cgj8f")
+nodes/StateMachine/position = Vector2(-120, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"StateMachine"]
+
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial_1"]
+resource_local_to_scene = true
+shader = ExtResource("effect_shader")
+
+[node name="GoldMagnet" type="Node2D" unique_id=1897427720 node_paths=PackedStringArray("body", "shadow", "animation_player", "animation_tree")]
+script = ExtResource("1_tnmtm")
+body = NodePath("Body")
+shadow = NodePath("Shadow")
+animation_player = NodePath("AnimationPlayer")
+animation_tree = NodePath("AnimationTree")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2035499461]
+libraries/ = SubResource("AnimationLibrary_eo85j")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=93182776]
+active = false
+deterministic = false
+tree_root = SubResource("AnimationNodeBlendTree_tnmtm")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeScale/scale = 1.0
+parameters/StateMachine/Attract/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Attract/TimeScale/scale = 1.0
+parameters/StateMachine/Idle/IdleTimeSeek/seek_request = -1.0
+parameters/StateMachine/Idle/IdleTimeScale/scale = 1.0
+parameters/StateMachine/Idle/BlinkOneShot/active = false
+parameters/StateMachine/Idle/BlinkOneShot/internal_active = false
+parameters/StateMachine/Idle/BlinkOneShot/request = 0
+parameters/StateMachine/Idle/BlinkTimeSeek/seek_request = -1.0
+parameters/StateMachine/Idle/BlinkTimeScale/scale = 1.25
+parameters/StateMachine/Idle/TimeScale/scale = 1.0
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1338763628]
+texture = ExtResource("10_eo85j")
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=616483212]
+script = ExtResource("6_nw5cr")
+effect_material = SubResource("EffectMaterial_1")
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=1431522351]
+position = Vector2(-43, -72.22298)
+
+[node name="GoldMagnet_stem" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1749025925]
+position = Vector2(39.5, 54)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("1_nw5cr")
+centered = false
+
+[node name="GoldMagnet_leaf5" type="Sprite2D" parent="Body/BodyCorrect" unique_id=268514996]
+position = Vector2(48.5, 58.1)
+rotation = 0.262
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("2_eo85j")
+centered = false
+
+[node name="GoldMagnet_leaf5_2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1858384805]
+position = Vector2(46.5, 63.6)
+rotation = -2.878
+scale = Vector2(0.371, 0.375)
+skew = 3.293
+texture = ExtResource("2_eo85j")
+centered = false
+
+[node name="GoldMagnet_leaf1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1511521330]
+position = Vector2(20.1, 48.2)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("3_r0l1r")
+centered = false
+
+[node name="GoldMagnet_leaf4" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1127117959]
+position = Vector2(51.8, 41.1)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("4_ca11x")
+centered = false
+
+[node name="Anim_face" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1117481058]
+position = Vector2(-8, -12.4)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("5_cgj8f")
+centered = false
+
+[node name="Anim_face_correct" type="Node2D" parent="Body/BodyCorrect/Anim_face" unique_id=508734432]
+position = Vector2(14.545456, 22.545456)
+scale = Vector2(1.8181818, 1.8181818)
+
+[node name="GoldMagnet_blink" type="Sprite2D" parent="Body/BodyCorrect/Anim_face/Anim_face_correct" unique_id=1242755056]
+visible = false
+self_modulate = Color(0, 0, 0, 1)
+scale = Vector2(1e-05, 1e-05)
+centered = false
+
+[node name="GoldMagnet_eyebrow1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1383302625]
+position = Vector2(29.9, 39)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("6_30vbl")
+centered = false
+
+[node name="GoldMagnet_eyebrow11" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1964505288]
+position = Vector2(48.6, 35.6)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("6_30vbl")
+centered = false
+
+[node name="GoldMagnet_leaf2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1948868431]
+position = Vector2(27.8, 51.5)
+rotation = 0.084
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("7_tnmtm")
+centered = false
+
+[node name="GoldMagnet_leaf3" type="Sprite2D" parent="Body/BodyCorrect" unique_id=326250037]
+position = Vector2(45, 46)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("8_gawpa")
+centered = false
+
+[node name="GoldMagnet_sparks" type="Sprite2D" parent="Body/BodyCorrect" unique_id=2012526104]
+visible = false
+position = Vector2(52.5, 2.6)
+rotation = 0.094
+scale = Vector2(0.552, 0.55)
+skew = -0.094
+texture = ExtResource("15_tnmtm")
+centered = false

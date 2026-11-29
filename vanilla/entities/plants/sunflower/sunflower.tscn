@@ -1,0 +1,405 @@
+[gd_scene format=3 uid="uid://m40ywip2qacw"]
+
+[ext_resource type="Texture2D" uid="uid://cmefnyb4fe8rw" path="res://vanilla/entities/plants/plantshadow.png" id="1_0x7fb"]
+[ext_resource type="Script" uid="uid://bp7hrvru18t3g" path="res://vanilla/entities/plants/sunflower/sunflower.gd" id="1_bqoom"]
+[ext_resource type="Texture2D" uid="uid://jo40wsu6l7i3" path="res://vanilla/entities/plants/sunflower/images/PeaShooter_backleaf.png" id="1_hx04v"]
+[ext_resource type="Texture2D" uid="uid://6oghsa0xdy0o" path="res://vanilla/entities/plants/sunflower/images/PeaShooter_backleaf_lefttip.png" id="2_0x7fb"]
+[ext_resource type="Texture2D" uid="uid://hm63cq7vp2tk" path="res://vanilla/entities/plants/sunflower/images/PeaShooter_backleaf_righttip.png" id="3_bqoom"]
+[ext_resource type="Script" uid="uid://cj86so22qv281" path="res://vanilla/entities/effect_layer.gd" id="3_c0mdi"]
+[ext_resource type="Texture2D" uid="uid://2dpt8obr63o4" path="res://vanilla/entities/plants/sunflower/images/PeaShooter_stalk_bottom.png" id="4_i5nq6"]
+[ext_resource type="Texture2D" uid="uid://nfygi1jbwmbw" path="res://vanilla/entities/plants/sunflower/images/PeaShooter_stalk_top.png" id="5_s5ftc"]
+[ext_resource type="Texture2D" uid="uid://cdu8jtnkxnj8d" path="res://vanilla/entities/plants/sunflower/images/PeaShooter_frontleaf.png" id="6_yybav"]
+[ext_resource type="Texture2D" uid="uid://c23q44jcv5mhy" path="res://vanilla/entities/plants/sunflower/images/PeaShooter_frontleaf_righttip.png" id="7_ufsg7"]
+[ext_resource type="Texture2D" uid="uid://dejwaefiob746" path="res://vanilla/entities/plants/sunflower/images/PeaShooter_frontleaf_lefttip.png" id="8_xp0rr"]
+[ext_resource type="Texture2D" uid="uid://bkq7xo3epg5tt" path="res://vanilla/entities/plants/sunflower/images/SunFlower_leftpetal8.png" id="9_0kg6u"]
+[ext_resource type="Texture2D" uid="uid://ceq4xqfhtysx6" path="res://vanilla/entities/plants/sunflower/images/SunFlower_leftpetal7.png" id="10_7gso3"]
+[ext_resource type="Texture2D" uid="uid://droc5t48sg5i0" path="res://vanilla/entities/plants/sunflower/images/SunFlower_leftpetal6.png" id="11_1sete"]
+[ext_resource type="Texture2D" uid="uid://b2fbhdlygab01" path="res://vanilla/entities/plants/sunflower/images/SunFlower_leftpetal5.png" id="12_iji4s"]
+[ext_resource type="Texture2D" uid="uid://c5b08w2igr63h" path="res://vanilla/entities/plants/sunflower/images/SunFlower_leftpetal4.png" id="13_pj837"]
+[ext_resource type="Texture2D" uid="uid://b47kcocb63oxc" path="res://vanilla/entities/plants/sunflower/images/SunFlower_leftpetal3.png" id="14_loub2"]
+[ext_resource type="Texture2D" uid="uid://chuxs1q4skiu4" path="res://vanilla/entities/plants/sunflower/images/SunFlower_leftpetal2.png" id="15_u3yqn"]
+[ext_resource type="Texture2D" uid="uid://d3l8fn4awtfqh" path="res://vanilla/entities/plants/sunflower/images/SunFlower_leftpetal1.png" id="16_lf44m"]
+[ext_resource type="Texture2D" uid="uid://ccde6dwhvtji6" path="res://vanilla/entities/plants/sunflower/images/SunFlower_bottompetals.png" id="17_y21st"]
+[ext_resource type="Texture2D" uid="uid://xiq8j0nke7lm" path="res://vanilla/entities/plants/sunflower/images/SunFlower_rightpetal9.png" id="18_x5tkk"]
+[ext_resource type="Texture2D" uid="uid://dgi4dbgoe4tkm" path="res://vanilla/entities/plants/sunflower/images/SunFlower_rightpetal8.png" id="19_g1bwl"]
+[ext_resource type="Texture2D" uid="uid://dsunnwetdewbw" path="res://vanilla/entities/plants/sunflower/images/SunFlower_rightpetal7.png" id="20_jpd4n"]
+[ext_resource type="Texture2D" uid="uid://c62vhoywudx05" path="res://vanilla/entities/plants/sunflower/images/SunFlower_rightpetal6.png" id="21_p07t4"]
+[ext_resource type="Texture2D" uid="uid://cm1d8mf8tsabx" path="res://vanilla/entities/plants/sunflower/images/SunFlower_rightpetal5.png" id="22_pr77n"]
+[ext_resource type="Texture2D" uid="uid://cb747skitknyw" path="res://vanilla/entities/plants/sunflower/images/SunFlower_rightpetal4.png" id="23_bf3jn"]
+[ext_resource type="Texture2D" uid="uid://cmq6doo3upijn" path="res://vanilla/entities/plants/sunflower/images/SunFlower_rightpetal3.png" id="24_6gcfn"]
+[ext_resource type="Texture2D" uid="uid://dxn1ea7xm0u2v" path="res://vanilla/entities/plants/sunflower/images/SunFlower_rightpetal2.png" id="25_w584c"]
+[ext_resource type="Texture2D" uid="uid://85wrbx3tx8gr" path="res://vanilla/entities/plants/sunflower/images/SunFlower_rightpetal1.png" id="26_l6twh"]
+[ext_resource type="Texture2D" uid="uid://4hgyicigcf7d" path="res://vanilla/entities/plants/sunflower/images/SunFlower_toppetals.png" id="27_10jen"]
+[ext_resource type="Texture2D" uid="uid://bsk5epey0xkw7" path="res://vanilla/entities/plants/sunflower/images/SunFlower_head.png" id="28_tfxru"]
+[ext_resource type="Animation" uid="uid://b5ekhrvpc0buu" path="res://vanilla/entities/plants/sunflower/animations/SunFlower_idle.tres" id="29_m8vr2"]
+[ext_resource type="Animation" uid="uid://drn5atro4sx2s" path="res://vanilla/entities/plants/sunflower/animations/SunFlower_blink.tres" id="32_uhi5i"]
+[ext_resource type="Texture2D" uid="uid://2xmmhhd68c6b" path="res://vanilla/entities/plants/sunflower/images/SunFlower_blink2.png" id="32_wjqp5"]
+
+[ext_resource type="Shader" path="res://vanilla/entities/effect_layer.gdshader" id="effect_shader"]
+
+[sub_resource type="Animation" id="Animation_c0mdi"]
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:glow_intensity")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.0, 1.77, 1.0]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_on_animation_produce_sun"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ytfxh"]
+_data = {
+&"SunFlower_blink": ExtResource("32_uhi5i"),
+&"SunFlower_idle": ExtResource("29_m8vr2"),
+&"glow": SubResource("Animation_c0mdi")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wjqp5"]
+animation = &"SunFlower_blink"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_prtvq"]
+sync = true
+mix_mode = 1
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_p3vsp"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_k5pjp"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_c0mdi"]
+animation = &"glow"
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_uhi5i"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_i5nq6"]
+animation = &"SunFlower_idle"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_c0mdi"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_c0mdi"]
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_uhi5i"]
+sync = true
+mix_mode = 1
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_s5ftc"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_yybav"]
+graph_offset = Vector2(-492.63574, -170.64615)
+nodes/output/position = Vector2(800, 140)
+nodes/Idle/node = SubResource("AnimationNodeAnimation_i5nq6")
+nodes/Idle/position = Vector2(-420, -180)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_s5ftc")
+nodes/TimeScale/position = Vector2(560, 140)
+nodes/OneShot/node = SubResource("AnimationNodeOneShot_uhi5i")
+nodes/OneShot/position = Vector2(380, 120)
+nodes/Glow/node = SubResource("AnimationNodeAnimation_c0mdi")
+nodes/Glow/position = Vector2(-20, 300)
+nodes/IdleTimeSeek/node = SubResource("AnimationNodeTimeSeek_c0mdi")
+nodes/IdleTimeSeek/position = Vector2(-200, -180)
+nodes/GlowTimeSeek/node = SubResource("AnimationNodeTimeSeek_uhi5i")
+nodes/GlowTimeSeek/position = Vector2(140, 300)
+nodes/IdleTimeScale/node = SubResource("AnimationNodeTimeScale_c0mdi")
+nodes/IdleTimeScale/position = Vector2(-40, -180)
+nodes/Blink/node = SubResource("AnimationNodeAnimation_wjqp5")
+nodes/Blink/position = Vector2(-440, 80)
+nodes/BlinkTimeSeek/node = SubResource("AnimationNodeTimeSeek_k5pjp")
+nodes/BlinkTimeSeek/position = Vector2(-220, 80)
+nodes/BlinkTimeScale/node = SubResource("AnimationNodeTimeScale_p3vsp")
+nodes/BlinkTimeScale/position = Vector2(-40, 60)
+nodes/BlinkOneShot/node = SubResource("AnimationNodeOneShot_prtvq")
+nodes/BlinkOneShot/position = Vector2(200, -80)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"OneShot", &"OneShot", 0, &"BlinkOneShot", &"OneShot", 1, &"GlowTimeSeek", &"IdleTimeSeek", 0, &"Idle", &"GlowTimeSeek", 0, &"Glow", &"IdleTimeScale", 0, &"IdleTimeSeek", &"BlinkTimeSeek", 0, &"Blink", &"BlinkTimeScale", 0, &"BlinkTimeSeek", &"BlinkOneShot", 0, &"IdleTimeScale", &"BlinkOneShot", 1, &"BlinkTimeScale"]
+
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial_1"]
+resource_local_to_scene = true
+shader = ExtResource("effect_shader")
+
+[node name="SunFlower" type="Node2D" unique_id=1240392305 node_paths=PackedStringArray("body", "shadow", "animation_player", "animation_tree", "sun_produce_marker")]
+script = ExtResource("1_bqoom")
+body = NodePath("Body")
+shadow = NodePath("Shadow")
+animation_player = NodePath("AnimationPlayer")
+animation_tree = NodePath("AnimationTree")
+sun_produce_marker = NodePath("Body/BodyCorrect/SunProduceMarker")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1391078030]
+libraries/ = SubResource("AnimationLibrary_ytfxh")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=775855149]
+deterministic = false
+tree_root = SubResource("AnimationNodeBlendTree_yybav")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeScale/scale = 1.0
+parameters/OneShot/active = false
+parameters/OneShot/internal_active = false
+parameters/OneShot/request = 0
+parameters/IdleTimeSeek/seek_request = -1.0
+parameters/GlowTimeSeek/seek_request = -1.0
+parameters/IdleTimeScale/scale = 1.0
+parameters/BlinkTimeSeek/seek_request = -1.0
+parameters/BlinkTimeScale/scale = 1.25
+parameters/BlinkOneShot/active = false
+parameters/BlinkOneShot/internal_active = false
+parameters/BlinkOneShot/request = 0
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1525326659]
+texture = ExtResource("1_0x7fb")
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=339461586]
+script = ExtResource("3_c0mdi")
+effect_material = SubResource("EffectMaterial_1")
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=884076867]
+position = Vector2(-42.0242, -68.241135)
+
+[node name="Backleaf" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1358167763]
+position = Vector2(27.658054, 54.351673)
+scale = Vector2(0.56851673, 0.49109408)
+texture = ExtResource("1_hx04v")
+centered = false
+
+[node name="Backleaf_left_tip" type="Sprite2D" parent="Body/BodyCorrect" unique_id=982476612]
+position = Vector2(24.9, 55.009727)
+rotation = 0.017775118
+scale = Vector2(0.5787751, 0.50077194)
+skew = 0.009
+texture = ExtResource("2_0x7fb")
+centered = false
+
+[node name="Backleaf_right_tip" type="Sprite2D" parent="Body/BodyCorrect" unique_id=479871319]
+position = Vector2(47.383892, 54.251675)
+rotation = 0.011097289
+scale = Vector2(0.6092281, 0.50077194)
+skew = 0.0024194578
+texture = ExtResource("3_bqoom")
+centered = false
+
+[node name="Stalk_bottom" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1243913745]
+position = Vector2(36.867783, 51.148327)
+rotation = 0.08793939
+scale = Vector2(0.5574195, 0.6358421)
+skew = -0.030130781
+texture = ExtResource("4_i5nq6")
+centered = false
+
+[node name="Stalk_top" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1948261422]
+position = Vector2(32.20973, 39.877193)
+rotation = 0.079842106
+scale = Vector2(0.557, 0.74229825)
+skew = -0.031033492
+texture = ExtResource("5_s5ftc")
+centered = false
+
+[node name="Frontleaf" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1264500866]
+position = Vector2(22.6, 53.432217)
+scale = Vector2(0.56325835, 0.58787245)
+texture = ExtResource("6_yybav")
+centered = false
+
+[node name="Frontleaf_right_tip" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1310963940]
+position = Vector2(55.916107, 55.116108)
+rotation = -0.0619059
+scale = Vector2(0.6251643, 0.5937113)
+texture = ExtResource("7_ufsg7")
+centered = false
+
+[node name="Frontleaf_left_tip" type="Sprite2D" parent="Body/BodyCorrect" unique_id=279983039]
+position = Vector2(19.441946, 60.474163)
+rotation = 0.05780861
+scale = Vector2(0.59855026, 0.5937113)
+texture = ExtResource("8_xp0rr")
+centered = false
+
+[node name="SunFlower_leftpetal8" type="Sprite2D" parent="Body/BodyCorrect" unique_id=138555671]
+position = Vector2(24.335566, 44.270817)
+rotation = 0.011936204
+scale = Vector2(0.8106778, 0.82496333)
+skew = -0.011936204
+texture = ExtResource("9_0kg6u")
+centered = false
+
+[node name="SunFlower_leftpetal7" type="Sprite2D" parent="Body/BodyCorrect" unique_id=975708414]
+position = Vector2(16.035566, 40.135246)
+rotation = -0.06841308
+scale = Vector2(1.0175805, 1.0162551)
+skew = 0.06841308
+texture = ExtResource("10_7gso3")
+centered = false
+
+[node name="SunFlower_leftpetal6" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1023668805]
+position = Vector2(10.751675, 36.035248)
+rotation = -0.06841308
+scale = Vector2(0.8135806, 0.812772)
+skew = 0.06841308
+texture = ExtResource("11_1sete")
+centered = false
+
+[node name="SunFlower_leftpetal5" type="Sprite2D" parent="Body/BodyCorrect" unique_id=712167792]
+position = Vector2(7.3936205, 31.277193)
+rotation = -0.23671132
+scale = Vector2(0.83451676, 0.8)
+skew = 0.23671132
+texture = ExtResource("12_iji4s")
+centered = false
+
+[node name="SunFlower_leftpetal4" type="Sprite2D" parent="Body/BodyCorrect" unique_id=993389039]
+position = Vector2(9.8355665, 23.177193)
+rotation = -0.2448724
+scale = Vector2(0.8359362, 0.8)
+skew = 0.2448724
+texture = ExtResource("13_pj837")
+centered = false
+
+[node name="SunFlower_leftpetal3" type="Sprite2D" parent="Body/BodyCorrect" unique_id=29574311]
+position = Vector2(14.193621, 16.883574)
+rotation = -0.14025518
+scale = Vector2(0.81841946, 0.8)
+skew = 0.14025518
+texture = ExtResource("14_loub2")
+centered = false
+
+[node name="SunFlower_leftpetal2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1075797074]
+position = Vector2(21.39362, 10.183573)
+rotation = -0.005480066
+scale = Vector2(1.0136778, 1)
+skew = 0.005480066
+texture = ExtResource("15_u3yqn")
+centered = false
+
+[node name="SunFlower_leftpetal1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1899330548]
+position = Vector2(27.735567, 8.367464)
+rotation = 0.011936204
+scale = Vector2(0.8106778, 0.8)
+skew = -0.011936204
+texture = ExtResource("16_lf44m")
+centered = false
+
+[node name="SunFlower_bottompetals" type="Sprite2D" parent="Body/BodyCorrect" unique_id=700419651]
+position = Vector2(32.651676, 45.29665)
+rotation = 0.011936204
+scale = Vector2(0.8106778, 0.84876555)
+skew = -0.011936204
+texture = ExtResource("17_y21st")
+centered = false
+
+[node name="SunFlower_rightpetal9" type="Sprite2D" parent="Body/BodyCorrect" unique_id=2014457152]
+position = Vector2(45.677513, 44.654705)
+rotation = 0.011936204
+scale = Vector2(0.8106778, 0.82496333)
+skew = -0.011936204
+texture = ExtResource("18_x5tkk")
+centered = false
+
+[node name="SunFlower_rightpetal8" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1930644262]
+position = Vector2(50.319458, 42.054703)
+rotation = 0.081476875
+scale = Vector2(0.81458056, 0.82496333)
+skew = -0.081476875
+texture = ExtResource("19_g1bwl")
+centered = false
+
+[node name="SunFlower_rightpetal7" type="Sprite2D" parent="Body/BodyCorrect" unique_id=2099569092]
+position = Vector2(54.07751, 38.270817)
+rotation = 0.16367464
+scale = Vector2(0.822, 0.812772)
+skew = -0.16367464
+texture = ExtResource("20_jpd4n")
+centered = false
+
+[node name="SunFlower_rightpetal6" type="Sprite2D" parent="Body/BodyCorrect" unique_id=119943213]
+position = Vector2(59.0614, 33.71914)
+rotation = 0.23367783
+scale = Vector2(0.8336778, 0.8)
+skew = -0.23367783
+texture = ExtResource("21_p07t4")
+centered = false
+
+[node name="SunFlower_rightpetal5" type="Sprite2D" parent="Body/BodyCorrect" unique_id=58685120]
+position = Vector2(60.719456, 27.335247)
+rotation = 0.29158372
+scale = Vector2(0.8477751, 0.8)
+skew = -0.29158372
+texture = ExtResource("22_pr77n")
+centered = false
+
+[node name="SunFlower_rightpetal4" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1540507139]
+position = Vector2(58.68724, 19.377193)
+rotation = 0.14148007
+scale = Vector2(1.024, 1)
+skew = -0.14148007
+texture = ExtResource("23_bf3jn")
+centered = false
+
+[node name="SunFlower_rightpetal3" type="Sprite2D" parent="Body/BodyCorrect" unique_id=462190347]
+position = Vector2(54.50335, 16.051355)
+rotation = 0.076252
+scale = Vector2(1.0175805, 1)
+skew = -0.076252
+texture = ExtResource("24_6gcfn")
+centered = false
+
+[node name="SunFlower_rightpetal2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1627375070]
+position = Vector2(50.019455, 11.70941)
+rotation = 0.057218507
+scale = Vector2(0.8135806, 0.8)
+skew = -0.057218507
+texture = ExtResource("25_w584c")
+centered = false
+
+[node name="SunFlower_rightpetal1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=163624371]
+position = Vector2(44.77751, 8.983573)
+rotation = 0.011936204
+scale = Vector2(0.8106778, 0.8)
+skew = -0.011936204
+texture = ExtResource("26_l6twh")
+centered = false
+
+[node name="SunFlower_toppetals" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1265137320]
+position = Vector2(33.919456, 8.20941)
+rotation = 0.009614035
+scale = Vector2(0.80893624, 0.8)
+skew = -0.009614035
+texture = ExtResource("27_10jen")
+centered = false
+
+[node name="SunFlower_head" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1582781209]
+position = Vector2(16.961403, 14.451356)
+scale = Vector2(0.8, 0.7831643)
+texture = ExtResource("28_tfxru")
+centered = false
+
+[node name="SunFlower_head_correct" type="Node2D" parent="Body/BodyCorrect/SunFlower_head" unique_id=1164762123]
+position = Vector2(-17.875, -28.651688)
+scale = Vector2(1.2499999, 1.4044943)
+
+[node name="Anim_blink" type="Sprite2D" parent="Body/BodyCorrect/SunFlower_head/SunFlower_head_correct" unique_id=1453118529]
+visible = false
+position = Vector2(27.1, 25.1)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("32_wjqp5")
+centered = false
+
+[node name="SunProduceMarker" type="Marker2D" parent="Body/BodyCorrect" unique_id=432797040]
+unique_name_in_owner = true
+position = Vector2(41.680195, 33.670357)

@@ -1,0 +1,331 @@
+[gd_scene format=3 uid="uid://dkp7nylyuygrg"]
+
+[ext_resource type="Script" uid="uid://b2hc3hj3vprlx" path="res://vanilla/entities/plants/doom_shroom/doom/doom.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dr0rjqpmirxom" path="res://vanilla/entities/plants/doom_shroom/doom/DoomShroom_Explosion_Stem.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://dmlauei5yad8o" path="res://vanilla/entities/plants/doom_shroom/doom/DoomShroom_Explosion_Base.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://47evd6sdjlb8" path="res://vanilla/entities/plants/doom_shroom/doom/DoomShroom_Explosion_Top.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://cst32bnifvjya" path="res://vanilla/entities/plants/doom_shroom/doom/Doom.png" id="5"]
+
+[sub_resource type="Curve" id="A90"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.9, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="AT90"]
+curve = SubResource("A90")
+
+[sub_resource type="Curve" id="StemScale"]
+_data = [Vector2(0, 1), -0.2173913, -0.2173913, 0, 0, Vector2(1, 0.7826087), -0.2173913, -0.2173913, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="StemHeight"]
+_data = [Vector2(0, 0.6), 0.2695652, 0.2695652, 0, 0, Vector2(1, 0.7826087), 0.09565217, 0.09565217, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="StemDepth"]
+_data = [Vector2(0, 1), 0.0, 0.0, 1, 1, Vector2(1, 1), 0.0, 0.0, 1, 1]
+point_count = 2
+
+[sub_resource type="CurveXYZTexture" id="StemScaleT"]
+curve_x = SubResource("StemScale")
+curve_y = SubResource("StemHeight")
+curve_z = SubResource("StemDepth")
+
+[sub_resource type="ParticleProcessMaterial" id="StemPM"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+spread = 0.0
+initial_velocity_min = 13.3333
+initial_velocity_max = 13.3333
+gravity = Vector3(0, 0, 0)
+scale_min = 1.15
+scale_max = 1.15
+scale_curve = SubResource("StemScaleT")
+alpha_curve = SubResource("AT90")
+
+[sub_resource type="CanvasItemMaterial" id="BaseCanvas"]
+particles_animation = true
+particles_anim_h_frames = 3
+particles_anim_v_frames = 1
+particles_anim_loop = true
+
+[sub_resource type="ParticleProcessMaterial" id="BasePM"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+gravity = Vector3(0, 0, 0)
+alpha_curve = SubResource("AT90")
+anim_speed_min = 7.5
+anim_speed_max = 7.5
+
+[sub_resource type="Gradient" id="Bright"]
+colors = PackedColorArray(0.7, 0.7, 0.7, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="BrightT"]
+gradient = SubResource("Bright")
+
+[sub_resource type="ParticleProcessMaterial" id="UnderPM"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(70, 5, 0)
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, -1, 0)
+spread = 0.0
+initial_velocity_min = 86.6667
+initial_velocity_max = 86.6667
+angular_velocity_min = 200.0
+angular_velocity_max = 300.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.3
+scale_max = 0.4
+color_initial_ramp = SubResource("BrightT")
+alpha_curve = SubResource("AT90")
+
+[sub_resource type="Gradient" id="Dim"]
+colors = PackedColorArray(0.3, 0.3, 0.3, 1, 0.6, 0.6, 0.6, 1)
+
+[sub_resource type="GradientTexture1D" id="DimT"]
+gradient = SubResource("Dim")
+
+[sub_resource type="ParticleProcessMaterial" id="LeftPM"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 20.0
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, -1, 0)
+spread = 0.0
+initial_velocity_min = 40.0
+initial_velocity_max = 40.0
+angular_velocity_min = 200.0
+angular_velocity_max = 300.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.5
+scale_max = 0.6
+color_initial_ramp = SubResource("DimT")
+alpha_curve = SubResource("AT90")
+
+[sub_resource type="ParticleProcessMaterial" id="RightPM"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 30.0
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, -1, 0)
+spread = 0.0
+initial_velocity_min = 40.0
+initial_velocity_max = 40.0
+angular_velocity_min = -300.0
+angular_velocity_max = -200.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.5
+scale_max = 0.6
+color_initial_ramp = SubResource("DimT")
+alpha_curve = SubResource("AT90")
+
+[sub_resource type="ParticleProcessMaterial" id="CenterLPM"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 30.0
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, -1, 0)
+spread = 0.0
+initial_velocity_min = 40.0
+initial_velocity_max = 40.0
+angular_velocity_min = 200.0
+angular_velocity_max = 300.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.6
+scale_max = 0.7
+color_initial_ramp = SubResource("DimT")
+alpha_curve = SubResource("AT90")
+
+[sub_resource type="ParticleProcessMaterial" id="CenterRPM"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 20.0
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, -1, 0)
+spread = 0.0
+initial_velocity_min = 40.0
+initial_velocity_max = 40.0
+angular_velocity_min = -300.0
+angular_velocity_max = -200.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.6
+scale_max = 0.7
+color_initial_ramp = SubResource("DimT")
+alpha_curve = SubResource("AT90")
+
+[sub_resource type="ParticleProcessMaterial" id="TopPM"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 10.0
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, -1, 0)
+spread = 0.0
+initial_velocity_min = 40.0
+initial_velocity_max = 40.0
+angular_velocity_min = 100.0
+angular_velocity_max = 200.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.6
+scale_max = 0.8
+color_initial_ramp = SubResource("DimT")
+alpha_curve = SubResource("AT90")
+
+[sub_resource type="ParticleProcessMaterial" id="MiddlePM"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 10.0
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, -1, 0)
+spread = 0.0
+initial_velocity_min = 40.0
+initial_velocity_max = 40.0
+angular_velocity_min = -200.0
+angular_velocity_max = -100.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.6
+scale_max = 0.8
+color_initial_ramp = SubResource("DimT")
+alpha_curve = SubResource("AT90")
+
+[sub_resource type="Curve" id="A80"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.8, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="AT80"]
+curve = SubResource("A80")
+
+[sub_resource type="ParticleProcessMaterial" id="WordPM"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+gravity = Vector3(0, 0, 0)
+alpha_curve = SubResource("AT80")
+
+[node name="Doom" type="Node2D" unique_id=705173605]
+z_index = 2001
+z_as_relative = false
+script = ExtResource("1")
+
+[node name="DoomStem" type="GPUParticles2D" parent="." unique_id=495911753]
+position = Vector2(0, -40)
+emitting = false
+amount = 1
+texture = ExtResource("2")
+lifetime = 1.5
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 100
+process_material = SubResource("StemPM")
+
+[node name="DoomBase" type="GPUParticles2D" parent="." unique_id=170445604]
+material = SubResource("BaseCanvas")
+position = Vector2(-4, 10)
+emitting = false
+amount = 1
+texture = ExtResource("3")
+lifetime = 1.5
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 100
+process_material = SubResource("BasePM")
+
+[node name="UnderCap" type="GPUParticles2D" parent="." unique_id=1553660179]
+position = Vector2(0, -55)
+emitting = false
+texture = ExtResource("4")
+lifetime = 1.5
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 100
+process_material = SubResource("UnderPM")
+
+[node name="Left" type="GPUParticles2D" parent="." unique_id=1350026795]
+position = Vector2(-90, -120)
+emitting = false
+amount = 2
+texture = ExtResource("4")
+lifetime = 1.5
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 100
+process_material = SubResource("LeftPM")
+
+[node name="Right" type="GPUParticles2D" parent="." unique_id=94713501]
+position = Vector2(90, -120)
+emitting = false
+amount = 2
+texture = ExtResource("4")
+lifetime = 1.5
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 100
+process_material = SubResource("RightPM")
+
+[node name="CenterLeft" type="GPUParticles2D" parent="." unique_id=1825177473]
+position = Vector2(-40, -140)
+emitting = false
+amount = 2
+texture = ExtResource("4")
+lifetime = 1.5
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 100
+process_material = SubResource("CenterLPM")
+
+[node name="CenterRight" type="GPUParticles2D" parent="." unique_id=1519147182]
+position = Vector2(40, -140)
+emitting = false
+amount = 2
+texture = ExtResource("4")
+lifetime = 1.5
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 100
+process_material = SubResource("CenterRPM")
+
+[node name="TopCenter" type="GPUParticles2D" parent="." unique_id=691760302]
+position = Vector2(0, -160)
+emitting = false
+amount = 2
+texture = ExtResource("4")
+lifetime = 1.5
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 100
+process_material = SubResource("TopPM")
+
+[node name="MiddleCenter" type="GPUParticles2D" parent="." unique_id=1588867999]
+position = Vector2(0, -100)
+emitting = false
+amount = 1
+texture = ExtResource("4")
+lifetime = 1.5
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 100
+process_material = SubResource("MiddlePM")
+
+[node name="DoomWord" type="GPUParticles2D" parent="." unique_id=923707716]
+position = Vector2(0, -20)
+emitting = false
+amount = 1
+texture = ExtResource("5")
+lifetime = 1.5
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 100
+process_material = SubResource("WordPM")

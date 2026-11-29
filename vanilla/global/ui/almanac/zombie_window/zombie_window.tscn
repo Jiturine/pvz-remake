@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://defwhop5dy0lm"]
+
+[ext_resource type="Texture2D" uid="uid://cwmvyn7yj3ppp" path="res://vanilla/global/ui/almanac/zombie_window/Almanac_ZombieWindow2.png" id="1_dxq1j"]
+[ext_resource type="Texture2D" uid="uid://dsh4fiej7ima4" path="res://vanilla/global/ui/almanac/zombie_window/Almanac_ZombieWindow.png" id="2_xotq1"]
+[ext_resource type="Script" uid="uid://bvi8gh8kkjd0k" path="res://vanilla/global/ui/almanac/zombie_window/zombie_window.gd" id="3_script"]
+
+[node name="ZombieWindow" type="Control" unique_id=1803010110 node_paths=PackedStringArray("window_border", "window_inner_border", "button")]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_script")
+window_border = NodePath("WindowBorder")
+window_inner_border = NodePath("WindowInnerBorder")
+button = NodePath("Button")
+
+[node name="WindowBorder" type="TextureRect" parent="." unique_id=1337762487]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_dxq1j")
+
+[node name="WindowInnerBorder" type="TextureRect" parent="." unique_id=1647229279]
+clip_children = 2
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_xotq1")
+
+[node name="Button" type="Button" parent="." unique_id=1235540916]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+flat = true

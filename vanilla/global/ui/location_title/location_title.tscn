@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dmm8h85v3evhn"]
+
+[ext_resource type="Script" uid="uid://d3xt25nyqt6yk" path="res://vanilla/global/ui/location_title/location_title.gd" id="1_script"]
+[ext_resource type="FontFile" uid="uid://c2v6pq5tfmtye" path="res://vanilla/fonts/方正艺黑.TTF" id="2_font"]
+
+[node name="LocationTitle" type="CanvasLayer" unique_id=491253845 node_paths=PackedStringArray("label")]
+layer = 20
+script = ExtResource("1_script")
+label = NodePath("Label")
+
+[node name="Label" type="Label" parent="." unique_id=263960962]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 515.0
+offset_bottom = -25.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,192 @@
+[gd_scene format=3 uid="uid://buoive3knd87f"]
+
+[ext_resource type="Texture2D" uid="uid://yjnj56hepmnt" path="res://vanilla/entities/plants/potato_mine/potato_mine_explosion/PotatoMine_mashed.png" id="1_ugdp6"]
+[ext_resource type="Script" uid="uid://5enq8n55l1l2" path="res://vanilla/entities/plants/potato_mine/potato_mine_explosion/potato_mine_explosion.gd" id="1_w0i3g"]
+[ext_resource type="Texture2D" uid="uid://cupfgebxufd78" path="res://vanilla/entities/plants/potato_mine/potato_mine_explosion/PotatoMine_particles.png" id="3_xn6cg"]
+[ext_resource type="Texture2D" uid="uid://d1x4bfk5scdjr" path="res://vanilla/entities/plants/potato_mine/potato_mine_explosion/ExplosionSpudow.png" id="4_da0ys"]
+[ext_resource type="Texture2D" uid="uid://dh7vcfuppuj0w" path="res://vanilla/entities/plants/potato_mine/potato_mine_explosion/PotatoMineFlash.png" id="5_76tx6"]
+
+[sub_resource type="Curve" id="Curve_76tx6"]
+_data = [Vector2(0, 0.49777126), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_1av14"]
+curve = SubResource("Curve_76tx6")
+
+[sub_resource type="Curve" id="Curve_o4475"]
+_data = [Vector2(0, 0.7392274), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_4y6k2"]
+curve = SubResource("Curve_o4475")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_md6xg"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+gravity = Vector3(0, 0, 0)
+scale_min = 10.0
+scale_max = 10.0
+scale_curve = SubResource("CurveTexture_4y6k2")
+color = Color(1, 1, 0.5019608, 1)
+alpha_curve = SubResource("CurveTexture_1av14")
+
+[sub_resource type="Curve" id="Curve_xte27"]
+_data = [Vector2(0.94964033, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_denve"]
+curve = SubResource("Curve_xte27")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_y4c7y"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+gravity = Vector3(0, 0, 0)
+scale_min = 0.9
+scale_max = 0.9
+alpha_curve = SubResource("CurveTexture_denve")
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_da0ys"]
+particles_animation = true
+particles_anim_h_frames = 6
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_xn6cg"]
+_data = [Vector2(0.94666666, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_da0ys"]
+curve = SubResource("Curve_xn6cg")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_76tx6"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 25.0
+angle_min = -179.99998
+angle_max = 180.00002
+direction = Vector3(0, -1, 0)
+spread = 180.0
+initial_velocity_min = 30.0
+initial_velocity_max = 50.0
+gravity = Vector3(0, 0, 0)
+damping_min = 50.000004
+damping_max = 100.00001
+scale_max = 1.3
+alpha_curve = SubResource("CurveTexture_da0ys")
+anim_offset_max = 1.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_76tx6"]
+particles_animation = true
+particles_anim_h_frames = 6
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_1av14"]
+_data = [Vector2(0.90000004, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_o4475"]
+curve = SubResource("Curve_1av14")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_4y6k2"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 25.0
+angle_min = -179.99998
+angle_max = 180.00002
+direction = Vector3(0, -1, 0)
+spread = 70.0
+initial_velocity_min = 300.0
+initial_velocity_max = 500.0
+gravity = Vector3(0, 500, 0)
+damping_min = 10.0
+damping_max = 10.0
+scale_max = 1.3
+alpha_curve = SubResource("CurveTexture_o4475")
+anim_offset_max = 1.0
+
+[sub_resource type="Curve" id="Curve_oy11x"]
+_data = [Vector2(0.90287775, 0.9034176), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_mek37"]
+curve = SubResource("Curve_oy11x")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_de4a3"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+gravity = Vector3(0, 0, 0)
+alpha_curve = SubResource("CurveTexture_mek37")
+
+[node name="PotatoMineExplosion" type="Node2D" unique_id=9925286 node_paths=PackedStringArray("mashed", "low_parts", "high_parts", "word", "flash")]
+z_index = 2001
+z_as_relative = false
+script = ExtResource("1_w0i3g")
+mashed = NodePath("Mashed")
+low_parts = NodePath("LowParts")
+high_parts = NodePath("HighParts")
+word = NodePath("Word")
+flash = NodePath("Flash")
+
+[node name="Flash" type="GPUParticles2D" parent="." unique_id=1681543063]
+emitting = false
+amount = 1
+texture = ExtResource("5_76tx6")
+lifetime = 0.4
+one_shot = true
+use_fixed_seed = true
+seed = 1652535228
+draw_order = 0
+process_material = SubResource("ParticleProcessMaterial_md6xg")
+
+[node name="Mashed" type="GPUParticles2D" parent="." unique_id=1227024351]
+emitting = false
+amount = 1
+texture = ExtResource("1_ugdp6")
+lifetime = 2.0
+one_shot = true
+use_fixed_seed = true
+seed = 3944839906
+draw_order = 0
+process_material = SubResource("ParticleProcessMaterial_y4c7y")
+
+[node name="LowParts" type="GPUParticles2D" parent="." unique_id=155676291]
+material = SubResource("CanvasItemMaterial_da0ys")
+position = Vector2(0, -20)
+emitting = false
+amount = 10
+texture = ExtResource("3_xn6cg")
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+use_fixed_seed = true
+seed = 3267229754
+draw_order = 0
+process_material = SubResource("ParticleProcessMaterial_76tx6")
+
+[node name="HighParts" type="GPUParticles2D" parent="." unique_id=1396858310]
+material = SubResource("CanvasItemMaterial_76tx6")
+emitting = false
+amount = 30
+texture = ExtResource("3_xn6cg")
+lifetime = 0.75
+one_shot = true
+explosiveness = 1.0
+use_fixed_seed = true
+seed = 1888905236
+draw_order = 0
+process_material = SubResource("ParticleProcessMaterial_4y6k2")
+
+[node name="Word" type="GPUParticles2D" parent="." unique_id=2131824931]
+position = Vector2(0, -30)
+emitting = false
+amount = 1
+texture = ExtResource("4_da0ys")
+lifetime = 0.7
+one_shot = true
+use_fixed_seed = true
+seed = 1227681391
+draw_order = 0
+process_material = SubResource("ParticleProcessMaterial_de4a3")

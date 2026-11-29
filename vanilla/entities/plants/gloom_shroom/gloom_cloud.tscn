@@ -1,0 +1,247 @@
+[gd_scene format=3 uid="uid://du2vm6r1k3kka"]
+
+[ext_resource type="Script" uid="uid://djxpddw7njc1k" path="res://vanilla/entities/plants/gloom_shroom/gloom_cloud.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dtur3a312875n" path="res://vanilla/entities/plants/fume_shroom/fume_cloud/PuffShroom_puff1.png" id="2"]
+
+[sub_resource type="Gradient" id="Gradient_fade"]
+offsets = PackedFloat32Array(0, 0.8, 1)
+colors = PackedColorArray(1, 1, 1, 0.81, 1, 1, 1, 0.81, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_fade"]
+gradient = SubResource("Gradient_fade")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_0"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 6.0
+lifetime_randomness = 0.33333334
+direction = Vector3(0.99227786, -0.12403473, 0)
+spread = 35.0
+initial_velocity_min = 400.0
+initial_velocity_max = 400.0
+linear_accel_min = -1600.0
+linear_accel_max = -1600.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.7
+scale_max = 1.1
+color_ramp = SubResource("GradientTexture1D_fade")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 6.0
+lifetime_randomness = 0.33333334
+direction = Vector3(0, 1, 0)
+spread = 35.0
+initial_velocity_min = 400.0
+initial_velocity_max = 400.0
+linear_accel_min = -1600.0
+linear_accel_max = -1600.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.7
+scale_max = 1.1
+color_ramp = SubResource("GradientTexture1D_fade")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 6.0
+lifetime_randomness = 0.33333334
+direction = Vector3(0, -1, 0)
+spread = 35.0
+initial_velocity_min = 400.0
+initial_velocity_max = 400.0
+linear_accel_min = -1600.0
+linear_accel_max = -1600.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.7
+scale_max = 1.1
+color_ramp = SubResource("GradientTexture1D_fade")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_3"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 6.0
+lifetime_randomness = 0.33333334
+direction = Vector3(-0.99227786, -0.12403473, 0)
+spread = 35.0
+initial_velocity_min = 400.0
+initial_velocity_max = 400.0
+linear_accel_min = -1600.0
+linear_accel_max = -1600.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.7
+scale_max = 1.1
+color_ramp = SubResource("GradientTexture1D_fade")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_4"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 6.0
+lifetime_randomness = 0.33333334
+direction = Vector3(0.8547875, 0.5189781, 0)
+spread = 35.0
+initial_velocity_min = 400.0
+initial_velocity_max = 400.0
+linear_accel_min = -1600.0
+linear_accel_max = -1600.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.7
+scale_max = 1.1
+color_ramp = SubResource("GradientTexture1D_fade")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_5"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 6.0
+lifetime_randomness = 0.33333334
+direction = Vector3(-0.8547875, 0.5189781, 0)
+spread = 35.0
+initial_velocity_min = 400.0
+initial_velocity_max = 400.0
+linear_accel_min = -1600.0
+linear_accel_max = -1600.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.7
+scale_max = 1.1
+color_ramp = SubResource("GradientTexture1D_fade")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_6"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 6.0
+lifetime_randomness = 0.33333334
+direction = Vector3(0.70710677, -0.70710677, 0)
+spread = 35.0
+initial_velocity_min = 400.0
+initial_velocity_max = 400.0
+linear_accel_min = -1600.0
+linear_accel_max = -1600.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.7
+scale_max = 1.1
+color_ramp = SubResource("GradientTexture1D_fade")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_7"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 6.0
+lifetime_randomness = 0.33333334
+direction = Vector3(-0.70710677, -0.70710677, 0)
+spread = 35.0
+initial_velocity_min = 400.0
+initial_velocity_max = 400.0
+linear_accel_min = -1600.0
+linear_accel_max = -1600.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.7
+scale_max = 1.1
+color_ramp = SubResource("GradientTexture1D_fade")
+
+[node name="GloomCloud" type="Node2D" unique_id=1623887697]
+z_index = 10
+script = ExtResource("1")
+
+[node name="Gloom_0" type="GPUParticles2D" parent="." unique_id=214469129]
+position = Vector2(40, -5)
+emitting = false
+amount = 5
+texture = ExtResource("2")
+lifetime = 0.3
+one_shot = true
+explosiveness = 0.8
+use_fixed_seed = true
+seed = 2238324757
+process_material = SubResource("ParticleProcessMaterial_0")
+
+[node name="Gloom_1" type="GPUParticles2D" parent="." unique_id=1740887652]
+position = Vector2(0, 28)
+emitting = false
+amount = 5
+texture = ExtResource("2")
+lifetime = 0.3
+one_shot = true
+explosiveness = 0.8
+use_fixed_seed = true
+seed = 3063012347
+process_material = SubResource("ParticleProcessMaterial_1")
+
+[node name="Gloom_2" type="GPUParticles2D" parent="." unique_id=350238275]
+position = Vector2(0, -48)
+emitting = false
+amount = 5
+texture = ExtResource("2")
+lifetime = 0.3
+one_shot = true
+explosiveness = 0.8
+use_fixed_seed = true
+seed = 639663898
+process_material = SubResource("ParticleProcessMaterial_2")
+
+[node name="Gloom_3" type="GPUParticles2D" parent="." unique_id=1558117638]
+position = Vector2(-40, -5)
+emitting = false
+amount = 5
+texture = ExtResource("2")
+lifetime = 0.3
+one_shot = true
+explosiveness = 0.8
+use_fixed_seed = true
+seed = 2852927892
+process_material = SubResource("ParticleProcessMaterial_3")
+
+[node name="Gloom_4" type="GPUParticles2D" parent="." unique_id=1994461867]
+position = Vector2(28, 17)
+emitting = false
+amount = 5
+texture = ExtResource("2")
+lifetime = 0.3
+one_shot = true
+explosiveness = 0.8
+use_fixed_seed = true
+seed = 1367202055
+process_material = SubResource("ParticleProcessMaterial_4")
+
+[node name="Gloom_5" type="GPUParticles2D" parent="." unique_id=1436001307]
+position = Vector2(-28, 17)
+emitting = false
+amount = 5
+texture = ExtResource("2")
+lifetime = 0.3
+one_shot = true
+explosiveness = 0.8
+use_fixed_seed = true
+seed = 569250559
+process_material = SubResource("ParticleProcessMaterial_5")
+
+[node name="Gloom_6" type="GPUParticles2D" parent="." unique_id=959553623]
+position = Vector2(34, -34)
+emitting = false
+amount = 5
+texture = ExtResource("2")
+lifetime = 0.3
+one_shot = true
+explosiveness = 0.8
+use_fixed_seed = true
+seed = 525784884
+process_material = SubResource("ParticleProcessMaterial_6")
+
+[node name="Gloom_7" type="GPUParticles2D" parent="." unique_id=1792080896]
+position = Vector2(-34, -34)
+emitting = false
+amount = 5
+texture = ExtResource("2")
+lifetime = 0.3
+one_shot = true
+explosiveness = 0.8
+use_fixed_seed = true
+seed = 11649705
+process_material = SubResource("ParticleProcessMaterial_7")

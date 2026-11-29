@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://dw4io5uuos2wr"]
+
+[ext_resource type="Script" uid="uid://pr2oneja6lt6" path="res://vanilla/scenes/help_scene/help_scene.gd" id="1_1q3ow"]
+[ext_resource type="Texture2D" uid="uid://fydgwiro8nrt" path="res://vanilla/scenes/help_scene/ZombieNote.png" id="1_l7ui6"]
+[ext_resource type="Texture2D" uid="uid://dw78fk1hqlni5" path="res://vanilla/scenes/help_scene/ZombieNoteHelp.png" id="2_gsh7j"]
+[ext_resource type="Theme" uid="uid://dr5qfi1cnlvbm" path="res://vanilla/scenes/help_scene/note_button_theme.tres" id="4_mgp10"]
+[ext_resource type="Texture2D" uid="uid://3tk8e03lhtr0" path="res://vanilla/scenes/boards/frontyard_day/background.png" id="5_background"]
+
+[node name="HelpScene" type="Node2D" unique_id=1296397335 node_paths=PackedStringArray("back_button", "fade_overlay")]
+script = ExtResource("1_1q3ow")
+back_button = NodePath("Button")
+fade_overlay = NodePath("Fade/Overlay")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=2118847872]
+position = Vector2(-818.074, -300)
+scale = Vector2(2, 2)
+texture = ExtResource("5_background")
+centered = false
+
+[node name="ZombieNoteBackground" type="Sprite2D" parent="." unique_id=1094314546]
+position = Vector2(213, 80)
+texture = ExtResource("1_l7ui6")
+centered = false
+
+[node name="ZombieNoteText" type="Sprite2D" parent="ZombieNoteBackground" unique_id=919022857]
+position = Vector2(51, 52)
+texture = ExtResource("2_gsh7j")
+centered = false
+
+[node name="Button" type="Button" parent="." unique_id=1542562688]
+offset_left = 457.0
+offset_top = 500.0
+offset_right = 613.0
+offset_bottom = 542.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_default_cursor_shape = 2
+theme = ExtResource("4_mgp10")
+theme_override_font_sizes/font_size = 20
+text = "主菜单"
+
+[node name="Fade" type="CanvasLayer" parent="." unique_id=962845654]
+
+[node name="Overlay" type="ColorRect" parent="Fade" unique_id=63561131]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[connection signal="pressed" from="Button" to="." method="_back"]

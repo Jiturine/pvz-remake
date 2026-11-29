@@ -1,0 +1,16 @@
+[remap]
+
+importer="bitmap"
+type="BitMap"
+uid="uid://bltd6w0si45x"
+path="res://.godot/imported/Store_PrevButton_mask.png-6ec9c80ef1b7417970fd23e353ff222f.res"
+
+[deps]
+
+source_file="res://vanilla/scenes/store/Store_PrevButton_mask.png"
+dest_files=["res://.godot/imported/Store_PrevButton_mask.png-6ec9c80ef1b7417970fd23e353ff222f.res"]
+
+[params]
+
+create_from=1
+threshold=0.5

@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://47au34aqgwr0"]
+
+[ext_resource type="Script" uid="uid://xbuc32fgai88" path="res://vanilla/global/ui/garden_switch/garden_switch.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://bnt27lvvf02ix" path="res://vanilla/global/ui/garden_switch/Zen_NextGarden.png" id="2"]
+[ext_resource type="Script" uid="uid://c0qtofykr6mus" path="res://vanilla/global/ui/animated_button.gd" id="3"]
+[ext_resource type="PackedScene" path="res://vanilla/global/ui/hover_tooltip/hover_tooltip.tscn" id="4_tooltip"]
+
+[node name="GardenSwitch" type="CanvasLayer" unique_id=170687716 node_paths=PackedStringArray("button", "hover_tooltip")]
+script = ExtResource("1")
+button = NodePath("Button")
+hover_tooltip = NodePath("Button/Tooltip")
+
+[node name="Button" type="TextureButton" parent="." unique_id=1541877013]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -234.0
+offset_right = -174.0
+offset_bottom = 60.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("2")
+texture_pressed = ExtResource("2")
+texture_hover = ExtResource("2")
+script = ExtResource("3")
+
+[node name="Tooltip" parent="Button" instance=ExtResource("4_tooltip")]
+visible = false
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+text = "造访另一个花园"
+
+[connection signal="button_down" from="Button" to="Button" method="_on_button_down"]
+[connection signal="button_up" from="Button" to="Button" method="_on_button_up"]
+[connection signal="pressed" from="Button" to="." method="_on_pressed"]

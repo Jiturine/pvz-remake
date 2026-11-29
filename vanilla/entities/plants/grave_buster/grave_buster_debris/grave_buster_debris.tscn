@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://du6mibghxd1pw"]
+
+[ext_resource type="Texture2D" uid="uid://wlm5q8mwg07k" path="res://vanilla/entities/plants/grave_buster/grave_buster_debris/RockSmall.png" id="1_ualpc"]
+[ext_resource type="Script" uid="uid://im6qhgxa00s2" path="res://vanilla/entities/plants/grave_buster/grave_buster_debris/grave_buster_debris.gd" id="2_script"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ualpc"]
+particles_animation = true
+particles_anim_h_frames = 8
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_debris_alpha"]
+offsets = PackedFloat32Array(0, 0.7, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_debris_alpha"]
+gradient = SubResource("Gradient_debris_alpha")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_debris"]
+resource_local_to_scene = true
+lifetime_randomness = 0.2
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(25, 4, 0)
+angle_max = 360.0
+direction = Vector3(0, -1, 0)
+spread = 40.0
+initial_velocity_min = 100.0
+initial_velocity_max = 200.0
+angular_velocity_min = -720.0
+angular_velocity_max = 720.0
+gravity = Vector3(0, 500, 0)
+damping_min = 220.0
+damping_max = 220.0
+scale_min = 0.3
+scale_max = 0.8
+color_ramp = SubResource("GradientTexture1D_debris_alpha")
+anim_offset_max = 1.0
+
+[node name="GraveBusterDebris" type="Node2D" unique_id=1287109646 node_paths=PackedStringArray("particles")]
+z_as_relative = false
+script = ExtResource("2_script")
+particles = NodePath("GPUParticles2D")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=898879830]
+material = SubResource("CanvasItemMaterial_ualpc")
+emitting = false
+amount = 10
+texture = ExtResource("1_ualpc")
+lifetime = 0.5
+fixed_fps = 100
+fract_delta = false
+visibility_rect = Rect2(-80, -100, 160, 180)
+process_material = SubResource("ParticleProcessMaterial_debris")

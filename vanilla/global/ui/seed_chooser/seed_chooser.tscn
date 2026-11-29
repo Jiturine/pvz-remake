@@ -1,0 +1,248 @@
+[gd_scene format=3 uid="uid://cr4xeyaokfsxb"]
+
+[ext_resource type="Script" uid="uid://dqpe756aqd4w5" path="res://vanilla/global/ui/seed_chooser/seed_chooser.gd" id="1_ffo7t"]
+[ext_resource type="Texture2D" uid="uid://cigubc1veapm0" path="res://vanilla/global/ui/seed_chooser/SeedChooser_Background.png" id="2_7bagm"]
+[ext_resource type="Theme" uid="uid://cui3map45lk7y" path="res://vanilla/global/ui/themes/plant_theme/plant_theme.tres" id="2_y3xfi"]
+[ext_resource type="Texture2D" uid="uid://7nvxsbrrm1id" path="res://vanilla/global/ui/seed_chooser/SeedChooser_ImitaterAddOn.png" id="5_ffo7t"]
+[ext_resource type="Texture2D" uid="uid://c3rydircy52p1" path="res://vanilla/global/ui/themes/SeedChooser_Button2.png" id="6_lxu71"]
+[ext_resource type="Texture2D" uid="uid://n6en24372o55" path="res://vanilla/global/ui/seed_bank/SeedPacketSilhouette.png" id="6_y3xfi"]
+[ext_resource type="Texture2D" uid="uid://yucjidk6vo3g" path="res://vanilla/global/ui/themes/SeedChooser_Button2_Glow.png" id="7_ljipa"]
+[ext_resource type="Script" uid="uid://c0qtofykr6mus" path="res://vanilla/global/ui/animated_button.gd" id="8_lxu71"]
+[ext_resource type="PackedScene" path="res://vanilla/level/lawn_battle/zombie_preview_interaction.tscn" id="PreviewInteraction"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ja2pe"]
+texture = ExtResource("6_lxu71")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bi02t"]
+texture = ExtResource("7_ljipa")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_arny5"]
+texture = ExtResource("7_ljipa")
+
+[sub_resource type="Animation" id="Animation_7bagm"]
+resource_name = "enter"
+length = 0.5
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Background:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(142.23102, -0.25, 0, 0.25, 0, 142.23102, -0.083333336, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Background:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(600.61365, -0.25, 0, 0.25, 0, 87, -0.083333336, 85.60228, 0, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+
+[sub_resource type="Animation" id="Animation_lxu71"]
+length = 0.5
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Background:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(2, 0),
+"points": PackedFloat32Array(142.23102, 0, 0, 0.083333336, 0, 142.23102, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Background:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(2, 0),
+"points": PackedFloat32Array(87, 0, 0, 0.083333336, 85.60228, 600.61365, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_y3xfi"]
+_data = {
+&"enter": SubResource("Animation_7bagm"),
+&"leave": SubResource("Animation_lxu71")
+}
+
+[node name="SeedChooser" type="CanvasLayer" unique_id=310888558 node_paths=PackedStringArray("grid_container", "original_card_slot", "imitater_add_on", "imitater_card_slot", "animation_player", "lawn_view_button", "preview_interaction")]
+script = ExtResource("1_ffo7t")
+grid_container = NodePath("Background/GridContainer")
+original_card_slot = NodePath("Background/GridContainer/CardSlot")
+imitater_add_on = NodePath("Background/ImitaterAddOn")
+imitater_card_slot = NodePath("Background/ImitaterAddOn/CardSlot")
+animation_player = NodePath("AnimationPlayer")
+lawn_view_button = NodePath("Background/LawnViewButton/Button")
+preview_interaction = NodePath("ZombiePreviewInteraction")
+
+[node name="Background" type="TextureRect" parent="." unique_id=490747149]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -390.76898
+offset_top = 0.61364746
+offset_right = 74.23108
+offset_bottom = 513.61426
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("2_7bagm")
+
+[node name="TopLabel" type="Label" parent="Background" unique_id=1007742959]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -48.00003
+offset_top = 4.665039
+offset_right = 47.99997
+offset_bottom = 27.483215
+grow_horizontal = 2
+theme = ExtResource("2_y3xfi")
+text = "选择你的植物"
+theme_override_colors/font_color = Color(0.8352941, 0.6235294, 0.16862746, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.65)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ConfirmButton" type="Control" parent="Background" unique_id=294877260]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -78.0
+offset_top = -55.563354
+offset_right = 78.0
+offset_bottom = -13.5633545
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Button" type="Button" parent="Background/ConfirmButton" unique_id=1422335170]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_y3xfi")
+text = "一起摇滚吧！"
+theme_override_colors/font_color = Color(0.8352941, 0.6235294, 0.16862746, 1)
+theme_override_colors/font_hover_color = Color(0.8352941, 0.6235294, 0.16862746, 1)
+theme_override_colors/font_pressed_color = Color(0.8352941, 0.6235294, 0.16862746, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.8352941, 0.6235294, 0.16862746, 1)
+theme_override_colors/font_focus_color = Color(0.8352941, 0.6235294, 0.16862746, 1)
+theme_override_colors/font_disabled_color = Color(0.20964244, 0.15649366, 0.042322185, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.65)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+
+[node name="GridContainer" type="GridContainer" parent="Background" unique_id=2067785222]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -208.79156
+offset_top = -216.87512
+offset_right = 209.31555
+offset_bottom = 196.17346
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 1
+theme_override_constants/v_separation = 1
+columns = 8
+
+[node name="CardSlot" type="TextureRect" parent="Background/GridContainer" unique_id=68817192]
+custom_minimum_size = Vector2(50, 70)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture = ExtResource("6_y3xfi")
+
+[node name="ImitaterAddOn" type="TextureRect" parent="Background" unique_id=1795415343]
+visible = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -5.548401
+offset_top = -106.70117
+offset_right = 60.4516
+offset_bottom = -13.701172
+grow_horizontal = 0
+grow_vertical = 0
+texture = ExtResource("5_ffo7t")
+
+[node name="CardSlot" type="TextureRect" parent="Background/ImitaterAddOn" unique_id=1164278220]
+custom_minimum_size = Vector2(50, 70)
+layout_mode = 0
+offset_left = 5.1207275
+offset_top = 11.574585
+offset_right = 55.120728
+offset_bottom = 81.574585
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture = ExtResource("6_y3xfi")
+
+[node name="LawnViewButton" type="Control" parent="Background" unique_id=127620740]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -444.7302
+offset_top = -45.50171
+offset_right = -444.7302
+offset_bottom = -45.50171
+grow_horizontal = 0
+grow_vertical = 0
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_y3xfi")
+
+[node name="Button" type="Button" parent="Background/LawnViewButton" unique_id=36033811]
+visible = false
+layout_mode = 0
+offset_left = -1.333313
+offset_top = 6.0
+offset_right = 94.61072
+offset_bottom = 30.0
+theme_override_colors/font_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_focus_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_pressed_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_hover_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_ja2pe")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_bi02t")
+theme_override_styles/hover = SubResource("StyleBoxTexture_arny5")
+text = "查看草坪"
+script = ExtResource("8_lxu71")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1353864774]
+libraries/ = SubResource("AnimationLibrary_y3xfi")
+
+[node name="ZombiePreviewInteraction" parent="." node_paths=PackedStringArray("left_boundary") instance=ExtResource("PreviewInteraction")]
+left_boundary = NodePath("../Background")
+
+[connection signal="pressed" from="Background/ConfirmButton/Button" to="." method="_on_confirm_button_pressed"]
+[connection signal="pressed" from="Background/LawnViewButton/Button" to="." method="_on_lawn_view_button_pressed"]

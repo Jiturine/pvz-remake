@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dq07381ggpgf"]
+
+[ext_resource type="Script" uid="uid://xscruqimdsgw" path="res://vanilla/status/butter/butter_status_visual.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://cuxcg1aik2u5h" path="res://vanilla/status/butter/Cornpult_butter_splat.png" id="2_texture"]
+
+[node name="ButterStatusVisual" type="Node2D" unique_id=1664244617]
+z_index = 2
+script = ExtResource("1_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1262749565]
+position = Vector2(-0.23939514, -13.166557)
+texture = ExtResource("2_texture")

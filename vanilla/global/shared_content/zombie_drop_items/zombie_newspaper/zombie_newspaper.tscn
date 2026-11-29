@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://be126bxsj5lps"]
+
+[ext_resource type="Script" uid="uid://dnxnr4lcr7tr3" path="res://vanilla/entities/zombies/zombie_drop_item.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://e8akqm662un3" path="res://vanilla/entities/zombies/newspaper_zombie/images/Zombie_paper_paper3.png" id="2"]
+
+[ext_resource type="Script" path="res://vanilla/entities/effect_layer.gd" id="DropEffectScript"]
+[ext_resource type="Shader" path="res://vanilla/entities/effect_layer.gdshader" id="DropEffectShader"]
+
+[sub_resource type="ShaderMaterial" id="DropEffectMaterial"]
+resource_local_to_scene = true
+shader = ExtResource("DropEffectShader")
+
+[node name="ZombieNewspaper" type="Node2D" unique_id=1114694226 node_paths=PackedStringArray("effect_layer")]
+effect_layer = NodePath("EffectLayer")
+script = ExtResource("1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1195686974]
+position = Vector2(-2.8, -0.165)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("2")
+
+[node name="EffectLayer" type="Node2D" parent="." node_paths=PackedStringArray("visual_root")]
+script = ExtResource("DropEffectScript")
+visual_root = NodePath("..")
+effect_material = SubResource("DropEffectMaterial")

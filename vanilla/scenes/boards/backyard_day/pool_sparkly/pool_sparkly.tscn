@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://cbastmiwabkmm"]
+
+[ext_resource type="Texture2D" uid="uid://c6sajx0d3lct6" path="res://vanilla/scenes/boards/backyard_day/pool_sparkly/PoolSparkly.png" id="1_ba3xj"]
+[ext_resource type="Shader" uid="uid://dogwsc6sys7lh" path="res://vanilla/scenes/boards/backyard_day/pool_sparkly/pool_sparkly.gdshader" id="2_sparkly"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dense"]
+shader = ExtResource("2_sparkly")
+shader_parameter/emission_x = Vector2(0, 290)
+shader_parameter/skew_x = -0.3
+shader_parameter/concentrate_x = true
+shader_parameter/drift_x = 10.0
+shader_parameter/scale_shoulder = 0.1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sparse"]
+shader = ExtResource("2_sparkly")
+shader_parameter/emission_x = Vector2(-330, 260)
+shader_parameter/skew_x = 0.0
+shader_parameter/concentrate_x = false
+shader_parameter/drift_x = 5.0
+shader_parameter/scale_shoulder = 0.2
+
+[node name="PoolSparkly" type="Node2D" unique_id=1643630691]
+
+[node name="DenseRight" type="GPUParticles2D" parent="." unique_id=1648277807]
+amount = 120
+texture = ExtResource("1_ba3xj")
+lifetime = 0.8
+fixed_fps = 100
+visibility_rect = Rect2(-70, -20, 385, 175)
+local_coords = true
+process_material = SubResource("ShaderMaterial_dense")
+
+[node name="SparseWholePool" type="GPUParticles2D" parent="." unique_id=54641999]
+amount = 12
+texture = ExtResource("1_ba3xj")
+lifetime = 0.6
+fixed_fps = 100
+visibility_rect = Rect2(-360, -20, 645, 175)
+local_coords = true
+process_material = SubResource("ShaderMaterial_sparse")

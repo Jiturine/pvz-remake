@@ -1,0 +1,243 @@
+[gd_scene format=3 uid="uid://c5gxho07h7nlf"]
+
+[ext_resource type="Script" uid="uid://dxm2vfl5t4qve" path="res://vanilla/global/ui/options_menu_in_game/options_menu_in_game.gd" id="1_7jcdk"]
+[ext_resource type="Theme" uid="uid://bwywp40p7klfr" path="res://vanilla/global/ui/themes/zombie_theme/zombie_theme.tres" id="2_4k3gp"]
+[ext_resource type="Texture2D" uid="uid://dslujv5s82ke8" path="res://vanilla/global/ui/options_menu_in_game/images/option_dialog.png" id="2_ahh2a"]
+[ext_resource type="Script" uid="uid://braw8f6ralfr6" path="res://vanilla/global/ui/options_menu/options_menu_button.gd" id="9_f5odg"]
+[ext_resource type="Texture2D" uid="uid://pwwvswrjgnfi" path="res://vanilla/global/ui/options_menu_in_game/images/btn_dialog_back.png" id="10_meoa0"]
+[ext_resource type="BitMap" uid="uid://b0l0id8uk7lmm" path="res://vanilla/global/ui/options_menu_in_game/images/btn_dialog_back_mask.png" id="11_s553j"]
+[ext_resource type="FontFile" uid="uid://cu6jlyq16yocb" path="res://vanilla/fonts/方正少儿.TTF" id="12_p83yl"]
+
+[node name="OptionsMenuInGame" type="CanvasLayer" unique_id=2058918115 node_paths=PackedStringArray("board", "music_volume", "sfx_volume", "fullscreen", "settings_button")]
+process_mode = 3
+layer = 50
+script = ExtResource("1_7jcdk")
+board = NodePath("TextureRect")
+music_volume = NodePath("TextureRect/Options/MusicVolume/HSlider")
+sfx_volume = NodePath("TextureRect/Options/SfxVolume/HSlider")
+fullscreen = NodePath("TextureRect/Options/FullScreen/CheckBox")
+settings_button = NodePath("TextureRect/Options/Settings/Button")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=743547588]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -206.0
+offset_top = -241.5
+offset_right = 206.0
+offset_bottom = 241.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+theme = ExtResource("2_4k3gp")
+texture = ExtResource("2_ahh2a")
+
+[node name="Options" type="VBoxContainer" parent="TextureRect" unique_id=619774526]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -104.83972
+offset_top = 120.0
+offset_right = 104.76672
+offset_bottom = 370.0
+grow_horizontal = 2
+
+[node name="MusicVolume" type="HBoxContainer" parent="TextureRect/Options" unique_id=2076851478]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TextureRect/Options/MusicVolume" unique_id=269569460]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.41960785, 0.42745098, 0.5686275, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+text = "音乐"
+
+[node name="HSlider" type="HSlider" parent="TextureRect/Options/MusicVolume" unique_id=1661934192]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.01
+value = 0.5
+
+[node name="SfxVolume" type="HBoxContainer" parent="TextureRect/Options" unique_id=368088831]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TextureRect/Options/SfxVolume" unique_id=1647200502]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.41960785, 0.42745098, 0.5686275, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+text = "音效"
+
+[node name="HSlider" type="HSlider" parent="TextureRect/Options/SfxVolume" unique_id=1304229788]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.01
+value = 0.5
+
+[node name="FullScreen" type="HBoxContainer" parent="TextureRect/Options" unique_id=1027309749]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TextureRect/Options/FullScreen" unique_id=74153833]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.41960785, 0.42745098, 0.5686275, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+text = "全屏"
+
+[node name="CheckBox" type="CheckBox" parent="TextureRect/Options/FullScreen" unique_id=1279891379]
+layout_mode = 2
+size_flags_horizontal = 10
+mouse_default_cursor_shape = 2
+
+[node name="Settings" type="Control" parent="TextureRect/Options" unique_id=765357112]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="Button" type="Button" parent="TextureRect/Options/Settings" unique_id=919784358 node_paths=PackedStringArray("text_label")]
+layout_mode = 0
+offset_right = 209.0
+offset_bottom = 45.0
+mouse_default_cursor_shape = 2
+script = ExtResource("9_f5odg")
+text_label = NodePath("Label")
+
+[node name="Label" type="Label" parent="TextureRect/Options/Settings/Button" unique_id=1155640402]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0.76862746, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 2
+text = "设置"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Restart" type="Control" parent="TextureRect/Options" unique_id=1841449728]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="Button" type="Button" parent="TextureRect/Options/Restart" unique_id=1682249586 node_paths=PackedStringArray("text_label")]
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 0
+offset_right = 209.0
+offset_bottom = 45.0
+mouse_default_cursor_shape = 2
+script = ExtResource("9_f5odg")
+text_label = NodePath("Label")
+
+[node name="Label" type="Label" parent="TextureRect/Options/Restart/Button" unique_id=1495416253]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0.76862746, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 2
+text = "重新开始"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BackToMainMenu" type="Control" parent="TextureRect/Options" unique_id=457646399]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="Button" type="Button" parent="TextureRect/Options/BackToMainMenu" unique_id=577661112 node_paths=PackedStringArray("text_label")]
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 0
+offset_right = 209.0
+offset_bottom = 45.0
+mouse_default_cursor_shape = 2
+script = ExtResource("9_f5odg")
+text_label = NodePath("Label")
+
+[node name="Label" type="Label" parent="TextureRect/Options/BackToMainMenu/Button" unique_id=1386405405]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0.76862746, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 2
+text = "主菜单"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ConfirmButton" type="TextureButton" parent="TextureRect" unique_id=1186469625 node_paths=PackedStringArray("text_label")]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -178.49738
+offset_top = -102.25397
+offset_right = 181.50262
+offset_bottom = -2.2539673
+grow_horizontal = 2
+grow_vertical = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("10_meoa0")
+texture_pressed = ExtResource("10_meoa0")
+texture_hover = ExtResource("10_meoa0")
+texture_click_mask = ExtResource("11_s553j")
+script = ExtResource("9_f5odg")
+text_label = NodePath("Label")
+
+[node name="Label" type="Label" parent="TextureRect/ConfirmButton" unique_id=339774319]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0.76862746, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("12_p83yl")
+theme_override_font_sizes/font_size = 32
+text = "返回游戏"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="gui_input" from="TextureRect" to="." method="_on_board_gui_input"]
+[connection signal="value_changed" from="TextureRect/Options/MusicVolume/HSlider" to="." method="_on_music_volume_value_changed"]
+[connection signal="value_changed" from="TextureRect/Options/SfxVolume/HSlider" to="." method="_on_sfx_volume_value_changed"]
+[connection signal="toggled" from="TextureRect/Options/FullScreen/CheckBox" to="." method="_on_fullscreen_toggled"]
+[connection signal="button_down" from="TextureRect/Options/Settings/Button" to="TextureRect/Options/Settings/Button" method="_on_button_down"]
+[connection signal="button_up" from="TextureRect/Options/Settings/Button" to="TextureRect/Options/Settings/Button" method="_on_button_up"]
+[connection signal="pressed" from="TextureRect/Options/Settings/Button" to="." method="_on_settings_button_pressed"]
+[connection signal="button_down" from="TextureRect/Options/Restart/Button" to="TextureRect/Options/Restart/Button" method="_on_button_down"]
+[connection signal="button_up" from="TextureRect/Options/Restart/Button" to="TextureRect/Options/Restart/Button" method="_on_button_up"]
+[connection signal="pressed" from="TextureRect/Options/Restart/Button" to="." method="_on_restart_button_pressed"]
+[connection signal="button_down" from="TextureRect/Options/BackToMainMenu/Button" to="TextureRect/Options/BackToMainMenu/Button" method="_on_button_down"]
+[connection signal="button_up" from="TextureRect/Options/BackToMainMenu/Button" to="TextureRect/Options/BackToMainMenu/Button" method="_on_button_up"]
+[connection signal="pressed" from="TextureRect/Options/BackToMainMenu/Button" to="." method="_on_main_menu_button_pressed"]
+[connection signal="button_down" from="TextureRect/ConfirmButton" to="TextureRect/ConfirmButton" method="_on_button_down"]
+[connection signal="button_up" from="TextureRect/ConfirmButton" to="TextureRect/ConfirmButton" method="_on_button_up"]
+[connection signal="pressed" from="TextureRect/ConfirmButton" to="." method="_on_confirm_button_pressed"]

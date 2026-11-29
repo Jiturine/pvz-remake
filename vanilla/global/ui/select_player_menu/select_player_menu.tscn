@@ -1,0 +1,240 @@
+[gd_scene format=3 uid="uid://gbi1q6cktuil"]
+
+[ext_resource type="Script" uid="uid://mg7yp51us6l1" path="res://vanilla/global/ui/select_player_menu/select_player_menu.gd" id="1_0k8k3"]
+[ext_resource type="Texture2D" uid="uid://ccuhnwyfykf8x" path="res://vanilla/global/ui/dialog/dialog_background.png" id="1_46bai"]
+[ext_resource type="Texture2D" uid="uid://c2m56xw2mx2gq" path="res://vanilla/global/ui/dialog/dialog_header.png" id="2_0k8k3"]
+[ext_resource type="PackedScene" uid="uid://dd8iq8i1hcev7" path="res://vanilla/global/ui/select_player_menu/player_name_label.tscn" id="2_ppkeh"]
+[ext_resource type="Texture2D" uid="uid://n7iyel81qrs3" path="res://vanilla/global/ui/shared/button_BG.png" id="3_ppkeh"]
+[ext_resource type="BitMap" uid="uid://cq8h82l82mpq2" path="res://vanilla/global/ui/shared/button_BG_mask.png" id="4_lfsq1"]
+[ext_resource type="Script" uid="uid://c0qtofykr6mus" path="res://vanilla/global/ui/animated_button.gd" id="5_niwn3"]
+[ext_resource type="FontFile" uid="uid://c2v6pq5tfmtye" path="res://vanilla/fonts/方正艺黑.TTF" id="6_imc50"]
+[ext_resource type="FontFile" uid="uid://cu6jlyq16yocb" path="res://vanilla/fonts/方正少儿.TTF" id="7_01mf2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_46bai"]
+bg_color = Color(0.09019608, 0.09411765, 0.13725491, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.0627451, 0.06666667, 0.09411765, 1)
+
+[node name="SelectPlayerMenu" type="CanvasLayer" unique_id=948368405 node_paths=PackedStringArray("dialog_background", "rename_button", "delete_button", "confirm_button", "cancel_button", "player_name_label_container")]
+script = ExtResource("1_0k8k3")
+dialog_background = NodePath("DialogBackground")
+rename_button = NodePath("DialogBackground/Control/RenameButtonBase/RenameButton")
+delete_button = NodePath("DialogBackground/Control/DeleteButtonBase/DeleteButton")
+confirm_button = NodePath("DialogBackground/Control/ConfirmButtonBase/ConfirmButton")
+cancel_button = NodePath("DialogBackground/Control/CancelButtonBase/CancelButton")
+player_name_label_container = NodePath("DialogBackground/VBoxContainer/DialogContent/PlayerNameLabelContainer")
+player_name_label_scene = ExtResource("2_ppkeh")
+
+[node name="InputBlocker" type="Control" parent="." unique_id=1507477230]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DialogBackground" type="NinePatchRect" parent="." unique_id=1156801001]
+custom_minimum_size = Vector2(320, 265)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -272.3318
+offset_top = -162.55258
+offset_right = 272.3318
+offset_bottom = 232.95251
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+texture = ExtResource("1_46bai")
+patch_margin_left = 107
+patch_margin_top = 97
+patch_margin_right = 117
+patch_margin_bottom = 114
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[node name="DialogHeader" type="TextureRect" parent="DialogBackground" unique_id=485224687]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -99.23535
+offset_top = -45.564217
+offset_right = 87.76465
+offset_bottom = 18.435783
+grow_horizontal = 2
+texture = ExtResource("2_0k8k3")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DialogBackground" unique_id=220621333]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -178.43498
+offset_top = -158.2444
+offset_right = 164.86377
+offset_bottom = 73.45708
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DialogTitle" type="Label" parent="DialogBackground/VBoxContainer" unique_id=282534373]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.87058824, 0.7254902, 0.38431373, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.39215687)
+theme_override_fonts/font = ExtResource("7_01mf2")
+theme_override_font_sizes/font_size = 24
+text = "你叫啥？"
+horizontal_alignment = 1
+
+[node name="DialogContent" type="PanelContainer" parent="DialogBackground/VBoxContainer" unique_id=694550603]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_46bai")
+
+[node name="PlayerNameLabelContainer" type="VBoxContainer" parent="DialogBackground/VBoxContainer/DialogContent" unique_id=686710898]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Control" type="HBoxContainer" parent="DialogBackground" unique_id=330132182]
+custom_minimum_size = Vector2(120, 50)
+layout_mode = 0
+offset_left = 20.462372
+offset_top = 306.294
+offset_right = 512.4624
+offset_bottom = 356.294
+
+[node name="RenameButtonBase" type="Control" parent="DialogBackground/Control" unique_id=938453556]
+custom_minimum_size = Vector2(120, 50)
+layout_mode = 2
+
+[node name="RenameButton" type="TextureButton" parent="DialogBackground/Control/RenameButtonBase" unique_id=72029193]
+layout_mode = 0
+offset_right = 120.0
+offset_bottom = 50.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("3_ppkeh")
+texture_pressed = ExtResource("3_ppkeh")
+texture_hover = ExtResource("3_ppkeh")
+texture_click_mask = ExtResource("4_lfsq1")
+script = ExtResource("5_niwn3")
+
+[node name="ButtonText" type="Label" parent="DialogBackground/Control/RenameButtonBase/RenameButton" unique_id=1199995852]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0.8392157, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.3764706)
+theme_override_fonts/font = ExtResource("6_imc50")
+text = "重命名"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DeleteButtonBase" type="Control" parent="DialogBackground/Control" unique_id=29410203]
+custom_minimum_size = Vector2(120, 50)
+layout_mode = 2
+
+[node name="DeleteButton" type="TextureButton" parent="DialogBackground/Control/DeleteButtonBase" unique_id=1500220238]
+layout_mode = 0
+offset_right = 120.0
+offset_bottom = 50.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("3_ppkeh")
+texture_pressed = ExtResource("3_ppkeh")
+texture_hover = ExtResource("3_ppkeh")
+texture_click_mask = ExtResource("4_lfsq1")
+script = ExtResource("5_niwn3")
+
+[node name="ButtonText" type="Label" parent="DialogBackground/Control/DeleteButtonBase/DeleteButton" unique_id=1606792532]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0.8392157, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.3764706)
+theme_override_fonts/font = ExtResource("6_imc50")
+text = "删除"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CancelButtonBase" type="Control" parent="DialogBackground/Control" unique_id=642191473]
+custom_minimum_size = Vector2(120, 50)
+layout_mode = 2
+
+[node name="CancelButton" type="TextureButton" parent="DialogBackground/Control/CancelButtonBase" unique_id=1424649150]
+layout_mode = 0
+offset_right = 120.0
+offset_bottom = 50.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("3_ppkeh")
+texture_pressed = ExtResource("3_ppkeh")
+texture_hover = ExtResource("3_ppkeh")
+texture_click_mask = ExtResource("4_lfsq1")
+script = ExtResource("5_niwn3")
+
+[node name="ButtonText" type="Label" parent="DialogBackground/Control/CancelButtonBase/CancelButton" unique_id=1344825078]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0.8392157, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.3764706)
+theme_override_fonts/font = ExtResource("6_imc50")
+text = "取消"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ConfirmButtonBase" type="Control" parent="DialogBackground/Control" unique_id=2032979126]
+custom_minimum_size = Vector2(120, 50)
+layout_mode = 2
+
+[node name="ConfirmButton" type="TextureButton" parent="DialogBackground/Control/ConfirmButtonBase" unique_id=759238648]
+layout_mode = 0
+offset_right = 120.0
+offset_bottom = 50.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("3_ppkeh")
+texture_pressed = ExtResource("3_ppkeh")
+texture_hover = ExtResource("3_ppkeh")
+texture_click_mask = ExtResource("4_lfsq1")
+script = ExtResource("5_niwn3")
+
+[node name="ButtonText" type="Label" parent="DialogBackground/Control/ConfirmButtonBase/ConfirmButton" unique_id=1371814165]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0.8392157, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.3764706)
+theme_override_fonts/font = ExtResource("6_imc50")
+text = "确定"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="button_down" from="DialogBackground/Control/RenameButtonBase/RenameButton" to="DialogBackground/Control/RenameButtonBase/RenameButton" method="_on_button_down"]
+[connection signal="button_up" from="DialogBackground/Control/RenameButtonBase/RenameButton" to="DialogBackground/Control/RenameButtonBase/RenameButton" method="_on_button_up"]
+[connection signal="pressed" from="DialogBackground/Control/RenameButtonBase/RenameButton" to="." method="_on_rename_button_pressed"]
+[connection signal="button_down" from="DialogBackground/Control/DeleteButtonBase/DeleteButton" to="DialogBackground/Control/DeleteButtonBase/DeleteButton" method="_on_button_down"]
+[connection signal="button_up" from="DialogBackground/Control/DeleteButtonBase/DeleteButton" to="DialogBackground/Control/DeleteButtonBase/DeleteButton" method="_on_button_up"]
+[connection signal="pressed" from="DialogBackground/Control/DeleteButtonBase/DeleteButton" to="." method="_on_delete_button_pressed"]
+[connection signal="button_down" from="DialogBackground/Control/CancelButtonBase/CancelButton" to="DialogBackground/Control/CancelButtonBase/CancelButton" method="_on_button_down"]
+[connection signal="button_up" from="DialogBackground/Control/CancelButtonBase/CancelButton" to="DialogBackground/Control/CancelButtonBase/CancelButton" method="_on_button_up"]
+[connection signal="pressed" from="DialogBackground/Control/CancelButtonBase/CancelButton" to="." method="_on_cancel_button_pressed"]
+[connection signal="button_down" from="DialogBackground/Control/ConfirmButtonBase/ConfirmButton" to="DialogBackground/Control/ConfirmButtonBase/ConfirmButton" method="_on_button_down"]
+[connection signal="button_up" from="DialogBackground/Control/ConfirmButtonBase/ConfirmButton" to="DialogBackground/Control/ConfirmButtonBase/ConfirmButton" method="_on_button_up"]
+[connection signal="pressed" from="DialogBackground/Control/ConfirmButtonBase/ConfirmButton" to="." method="_on_confirm_button_pressed"]

@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://cy4xbb07i7i0n"]
+
+[ext_resource type="PackedScene" uid="uid://cuwlgplr1r6oh" path="res://vanilla/scenes/boards/board.tscn" id="1_xhjdr"]
+[ext_resource type="Script" uid="uid://cikcm32vb5q1i" path="res://vanilla/scenes/boards/frontyard_day/frontyard_day.gd" id="2_field"]
+[ext_resource type="Texture2D" uid="uid://b73wgec1frf72" path="res://vanilla/scenes/boards/frontyard_day/backgroundunsodded.png" id="3_cg2bp"]
+[ext_resource type="Texture2D" uid="uid://blaq4d3sklqdy" path="res://vanilla/scenes/boards/frontyard_day/sod1row.png" id="3_ybhr1"]
+[ext_resource type="Texture2D" uid="uid://q10pkqnalfo4" path="res://vanilla/scenes/boards/frontyard_day/sod3row.png" id="4_s5omo"]
+[ext_resource type="Texture2D" uid="uid://3tk8e03lhtr0" path="res://vanilla/scenes/boards/frontyard_day/background.png" id="4_xbbmb"]
+[ext_resource type="PackedScene" uid="uid://dqvb2p6ueidle" path="res://vanilla/scenes/boards/frontyard_day/sod_roll/sod_roll.tscn" id="7_xbbmb"]
+[ext_resource type="PackedScene" path="res://vanilla/scenes/boards/frontyard_day/sod_roll_particles/sod_roll_particles.tscn" id="8_sod_particles"]
+
+[node name="Board" unique_id=1688129102 node_paths=PackedStringArray("background", "sod_1_row", "sod_3_row", "full_sod_reveal", "sod_rolls", "plants_node", "zombies_node", "projectiles_node", "drop_items_node", "effects_node", "others_node", "camera") instance=ExtResource("1_xhjdr")]
+script = ExtResource("2_field")
+background = NodePath("CanvasLayerBackground/Background")
+unsodded_background_texture = ExtResource("3_cg2bp")
+sodded_background_texture = ExtResource("4_xbbmb")
+sod_1_row = NodePath("CanvasLayerBackground/Sod1Row")
+sod_3_row = NodePath("CanvasLayerBackground/Sod3Row")
+full_sod_reveal = NodePath("CanvasLayerBackground/FullSodReveal")
+sod_rolls = [NodePath("CanvasLayerBackground/SodRollRow1"), NodePath("CanvasLayerBackground/SodRollRow2"), NodePath("CanvasLayerBackground/SodRollRow3"), NodePath("CanvasLayerBackground/SodRollRow4"), NodePath("CanvasLayerBackground/SodRollRow5")]
+sod_roll_particles_scene = ExtResource("8_sod_particles")
+plants_node = NodePath("Plants")
+zombies_node = NodePath("Zombies")
+projectiles_node = NodePath("Projectiles")
+drop_items_node = NodePath("PickupLayer/DropItems")
+effects_node = NodePath("Effects")
+others_node = NodePath("Others")
+camera = NodePath("Camera2D")
+crater_surface = null
+
+[node name="Sod1Row" type="Sprite2D" parent="CanvasLayerBackground" parent_id_path=PackedInt32Array(799900208) index="1" unique_id=752331377]
+position = Vector2(667.8571, 328.25668)
+texture = ExtResource("3_ybhr1")
+
+[node name="Sod3Row" type="Sprite2D" parent="CanvasLayerBackground" parent_id_path=PackedInt32Array(799900208) index="2" unique_id=1701590057]
+position = Vector2(664.4303, 326.6953)
+texture = ExtResource("4_s5omo")
+
+[node name="FullSodReveal" type="Sprite2D" parent="CanvasLayerBackground" parent_id_path=PackedInt32Array(799900208) index="3"]
+visible = false
+texture = ExtResource("4_xbbmb")
+centered = false
+region_enabled = true
+
+[node name="SodRollRow1" parent="CanvasLayerBackground" parent_id_path=PackedInt32Array(799900208) index="4" unique_id=885302672 instance=ExtResource("7_xbbmb")]
+visible = false
+position = Vector2(296.64172, 183.5188)
+
+[node name="SodRollRow2" parent="CanvasLayerBackground" parent_id_path=PackedInt32Array(799900208) index="5" unique_id=1677190201 instance=ExtResource("7_xbbmb")]
+visible = false
+position = Vector2(296.64172, 281.57773)
+
+[node name="SodRollRow3" parent="CanvasLayerBackground" parent_id_path=PackedInt32Array(799900208) index="6" unique_id=1050552934 instance=ExtResource("7_xbbmb")]
+visible = false
+position = Vector2(296.64172, 377.15518)
+
+[node name="SodRollRow4" parent="CanvasLayerBackground" parent_id_path=PackedInt32Array(799900208) index="7" unique_id=1711217463 instance=ExtResource("7_xbbmb")]
+visible = false
+position = Vector2(296.64172, 494.40262)
+
+[node name="SodRollRow5" parent="CanvasLayerBackground" parent_id_path=PackedInt32Array(799900208) index="8" unique_id=944058986 instance=ExtResource("7_xbbmb")]
+visible = false
+position = Vector2(296.64172, 577.1415)

@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dout84cehgxsf"]
+
+[ext_resource type="Script" path="res://vanilla/global/shared_content/dropped_card/dropped_card.gd" id="script"]
+
+[node name="DroppedCard" type="Node2D" node_paths=PackedStringArray("card_root")]
+z_index = 90
+script = ExtResource("script")
+card_root = NodePath("CardRoot")
+
+[node name="CardRoot" type="Node2D" parent="."]
+position = Vector2(-25, -35)

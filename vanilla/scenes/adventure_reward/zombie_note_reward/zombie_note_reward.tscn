@@ -1,0 +1,140 @@
+[gd_scene format=3 uid="uid://n877jlbg148l"]
+
+[ext_resource type="Script" uid="uid://bf3b26ccnavq1" path="res://vanilla/scenes/adventure_reward/zombie_note_reward/zombie_note_reward.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://3tk8e03lhtr0" path="res://vanilla/scenes/boards/frontyard_day/background.png" id="2_background"]
+[ext_resource type="FontFile" uid="uid://cu6jlyq16yocb" path="res://vanilla/fonts/方正少儿.TTF" id="3_5i58x"]
+[ext_resource type="Texture2D" uid="uid://ceamevlgm38j1" path="res://vanilla/scenes/adventure_reward/zombie_note_reward/ZombieNote.png" id="3_63cp6"]
+[ext_resource type="Theme" uid="uid://dr5qfi1cnlvbm" path="res://vanilla/scenes/help_scene/note_button_theme.tres" id="3_theme"]
+[ext_resource type="Texture2D" uid="uid://c3rydircy52p1" path="res://vanilla/global/ui/themes/SeedChooser_Button2.png" id="5_fi2bi"]
+[ext_resource type="FontFile" uid="uid://c2v6pq5tfmtye" path="res://vanilla/fonts/方正艺黑.TTF" id="6_fi2bi"]
+[ext_resource type="Texture2D" uid="uid://yucjidk6vo3g" path="res://vanilla/global/ui/themes/SeedChooser_Button2_Glow.png" id="6_fu18k"]
+[ext_resource type="Script" uid="uid://c0qtofykr6mus" path="res://vanilla/global/ui/animated_button.gd" id="7_fu18k"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_037yr"]
+texture = ExtResource("5_fi2bi")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7vv15"]
+texture = ExtResource("6_fu18k")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ago3v"]
+texture = ExtResource("6_fu18k")
+
+[node name="ZombieNoteReward" type="Control" unique_id=1488195851 node_paths=PackedStringArray("background", "title_label", "note_image", "note_overlay", "fade_overlay", "continue_button", "menu_button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+background = NodePath("Background")
+title_label = NodePath("Title")
+note_image = NodePath("NoteImage")
+note_overlay = NodePath("NoteOverlay")
+fade_overlay = NodePath("FadeOverlay")
+continue_button = NodePath("Continue")
+menu_button = NodePath("MenuButton/Button")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1273278469]
+layout_mode = 0
+offset_left = -818.0742
+offset_top = -300.0
+offset_right = 1981.9258
+offset_bottom = 900.0
+texture = ExtResource("2_background")
+expand_mode = 1
+
+[node name="Title" type="Label" parent="." unique_id=1705391792]
+layout_mode = 0
+offset_top = 36.0
+offset_right = 1066.0
+offset_bottom = 76.0
+theme_override_colors/font_color = Color(1, 0.784314, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.65)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("3_5i58x")
+theme_override_font_sizes/font_size = 32
+text = "你发现了张便签："
+horizontal_alignment = 1
+
+[node name="MenuButton" type="Control" parent="." unique_id=1050280240]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -114.0
+offset_top = 4.0
+offset_right = -3.0
+offset_bottom = 44.0
+grow_horizontal = 0
+mouse_default_cursor_shape = 2
+
+[node name="Button" type="Button" parent="MenuButton" unique_id=1318158646]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -0.8333359
+offset_bottom = -12.833336
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_focus_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_pressed_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_hover_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_fonts/font = ExtResource("6_fi2bi")
+theme_override_styles/normal = SubResource("StyleBoxTexture_037yr")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_7vv15")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ago3v")
+text = "主菜单"
+script = ExtResource("7_fu18k")
+
+[node name="NoteImage" type="TextureRect" parent="." unique_id=846578058]
+layout_mode = 0
+offset_left = 213.0
+offset_top = 80.0
+offset_right = 867.0
+offset_bottom = 507.0
+texture = ExtResource("3_63cp6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NoteOverlay" type="TextureRect" parent="." unique_id=700734001]
+layout_mode = 0
+offset_left = 131.0
+offset_top = 132.0
+offset_right = 668.0
+offset_bottom = 476.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Continue" type="Button" parent="." unique_id=1675939915]
+layout_mode = 0
+offset_left = 457.0
+offset_top = 500.0
+offset_right = 613.0
+offset_bottom = 542.0
+mouse_default_cursor_shape = 2
+theme = ExtResource("3_theme")
+theme_override_font_sizes/font_size = 20
+text = "下一关"
+
+[node name="FadeOverlay" type="ColorRect" parent="." unique_id=977771286]
+visible = false
+z_index = 4096
+z_as_relative = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[connection signal="pressed" from="MenuButton/Button" to="." method="_on_menu_button_pressed" flags=6]
+[connection signal="pressed" from="Continue" to="." method="_on_continue_button_pressed" flags=6]

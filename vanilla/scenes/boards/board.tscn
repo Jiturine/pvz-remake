@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://cuwlgplr1r6oh"]
+
+[ext_resource type="Texture2D" uid="uid://3tk8e03lhtr0" path="res://vanilla/scenes/boards/frontyard_day/background.png" id="1_i7tdk"]
+[ext_resource type="Script" uid="uid://8ohylafi7hly" path="res://vanilla/global/camera/main_game_camera.gd" id="2_1lmnx"]
+[ext_resource type="Shader" path="res://vanilla/global/camera/screen_flash.gdshader" id="3_screen_effect"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_screen_effect"]
+shader = ExtResource("3_screen_effect")
+shader_parameter/effect_color = Color(1, 1, 1, 1)
+shader_parameter/effect_strength = 0.0
+
+[node name="Board" type="Node2D" unique_id=1688129102]
+
+[node name="CanvasLayerBackground" type="CanvasLayer" parent="." unique_id=799900208]
+layer = -10
+follow_viewport_enabled = true
+
+[node name="Background" type="Sprite2D" parent="CanvasLayerBackground" unique_id=412144401]
+position = Vector2(-89.27783, 0)
+texture = ExtResource("1_i7tdk")
+centered = false
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1743698021 node_paths=PackedStringArray("flash_overlay")]
+anchor_mode = 0
+script = ExtResource("2_1lmnx")
+flash_overlay = NodePath("../ScreenPostProcess/ScreenEffect")
+
+[node name="Plants" type="Node2D" parent="." unique_id=475253282]
+y_sort_enabled = true
+
+[node name="Zombies" type="Node2D" parent="." unique_id=164570999]
+z_index = 1
+y_sort_enabled = true
+
+[node name="Projectiles" type="Node2D" parent="." unique_id=246678118]
+z_index = 2
+y_sort_enabled = true
+
+[node name="PickupLayer" type="CanvasLayer" parent="."]
+layer = 10
+follow_viewport_enabled = true
+
+[node name="DropItems" type="Node2D" parent="PickupLayer" unique_id=2012513875]
+z_index = 1000
+z_as_relative = false
+y_sort_enabled = true
+
+[node name="Effects" type="Node2D" parent="." unique_id=1337235363]
+z_index = 5
+
+[node name="Others" type="Node2D" parent="." unique_id=624832727]
+z_index = 2
+
+[node name="ScreenPostProcess" type="CanvasLayer" parent="."]
+layer = 100
+
+[node name="ScreenEffect" type="ColorRect" parent="ScreenPostProcess"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+material = SubResource("ShaderMaterial_screen_effect")

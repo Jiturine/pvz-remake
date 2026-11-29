@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dg01xf7shydqc"]
+
+[ext_resource type="Texture2D" uid="uid://u286m47pm3kq" path="res://vanilla/entities/zombies/bungee_zombie/bungee_cord/BungeeCord.png" id="1_chw4v"]
+[ext_resource type="Script" uid="uid://cd2fuqfjq7e2r" path="res://vanilla/entities/zombies/bungee_zombie/bungee_cord/bungee_cord.gd" id="1_yhyn5"]
+
+[node name="BungeeCord" type="Node2D" unique_id=662286032 node_paths=PackedStringArray("cord")]
+script = ExtResource("1_yhyn5")
+cord = NodePath("Cord")
+
+[node name="Cord" type="TextureRect" parent="." unique_id=561902080]
+offset_left = -3.7757416
+offset_top = -64.03873
+offset_right = 4.2242584
+offset_bottom = -0.038726807
+mouse_filter = 2
+texture = ExtResource("1_chw4v")
+expand_mode = 1
+stretch_mode = 1

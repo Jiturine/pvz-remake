@@ -1,0 +1,203 @@
+[gd_scene format=3 uid="uid://urss18v1rdbw"]
+
+[ext_resource type="Texture2D" uid="uid://ctvapy3seybia" path="res://vanilla/entities/plants/blover/images/Blover_dirt_back.png" id="0_fuck"]
+[ext_resource type="Animation" uid="uid://cynh6cvc34jyi" path="res://vanilla/entities/plants/blover/animations/Blover_idle.tres" id="1_anim"]
+[ext_resource type="Texture2D" uid="uid://b1qk1lnh1y2o3" path="res://vanilla/entities/plants/blover/images/Blover_stem2.png" id="1_fuck"]
+[ext_resource type="Animation" uid="uid://c1nww06pjfvq6" path="res://vanilla/entities/plants/blover/animations/Blover_loop.tres" id="2_anim"]
+[ext_resource type="Texture2D" uid="uid://bcngujgd7pvgu" path="res://vanilla/entities/plants/blover/images/Blover_stem1.png" id="2_fuck"]
+[ext_resource type="Animation" uid="uid://dotltg6bvc0kt" path="res://vanilla/entities/plants/blover/animations/Blover_blow.tres" id="3_anim"]
+[ext_resource type="Texture2D" uid="uid://cgou0ou46rrec" path="res://vanilla/entities/plants/blover/images/Blover_dirt_front.png" id="3_fuck"]
+[ext_resource type="Texture2D" uid="uid://cammhp5kvk22a" path="res://vanilla/entities/plants/blover/images/Blover_petal.png" id="4_fuck"]
+[ext_resource type="Script" uid="uid://bd56n7iw1w6bn" path="res://vanilla/entities/plants/blover/blover.gd" id="10_script"]
+[ext_resource type="Script" uid="uid://cj86so22qv281" path="res://vanilla/entities/effect_layer.gd" id="11_effect"]
+[ext_resource type="Texture2D" uid="uid://cmefnyb4fe8rw" path="res://vanilla/entities/plants/plantshadow.png" id="12_shadow"]
+[ext_resource type="Texture2D" uid="uid://ff87concy242" path="res://vanilla/entities/plants/blover/images/Blover_head2.png" id="12_xnfvv"]
+
+[ext_resource type="Shader" path="res://vanilla/entities/effect_layer.gdshader" id="effect_shader"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_b71ke"]
+_data = {
+&"Blow": ExtResource("3_anim"),
+&"Idle": ExtResource("1_anim"),
+&"Loop": ExtResource("2_anim")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_b71ke"]
+animation = &"Blow"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_mccrc"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_7voog"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_b71ke"]
+graph_offset = Vector2(-431, 60)
+nodes/output/position = Vector2(340, 140)
+nodes/Blow/node = SubResource("AnimationNodeAnimation_b71ke")
+nodes/Blow/position = Vector2(-140, 120)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_7voog")
+nodes/TimeSeek/position = Vector2(20, 120)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_mccrc")
+nodes/TimeScale/position = Vector2(180, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Blow", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dvfog"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_b71ke"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_mccrc"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_dvfog"]
+graph_offset = Vector2(-383, 20)
+nodes/output/position = Vector2(400, 160)
+nodes/Idle/node = SubResource("AnimationNodeAnimation_dvfog")
+nodes/Idle/position = Vector2(-100, 120)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_mccrc")
+nodes/TimeSeek/position = Vector2(60, 120)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_b71ke")
+nodes/TimeScale/position = Vector2(220, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Idle", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_mccrc"]
+animation = &"Loop"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_7voog"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_xnfvv"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_mccrc"]
+graph_offset = Vector2(-412, 54)
+nodes/output/position = Vector2(360, 160)
+nodes/Loop/node = SubResource("AnimationNodeAnimation_mccrc")
+nodes/Loop/position = Vector2(-100, 120)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_xnfvv")
+nodes/TimeSeek/position = Vector2(40, 120)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_7voog")
+nodes/TimeScale/position = Vector2(200, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Loop", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_dvfog"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_b71ke"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Blow"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_mccrc"]
+switch_mode = 2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Loop"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_oannb"]
+states/Blow/node = SubResource("AnimationNodeBlendTree_b71ke")
+states/Blow/position = Vector2(488, 100)
+states/Idle/node = SubResource("AnimationNodeBlendTree_dvfog")
+states/Idle/position = Vector2(353, 100)
+states/Loop/node = SubResource("AnimationNodeBlendTree_mccrc")
+states/Loop/position = Vector2(625, 100)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_dvfog"), "Idle", "Blow", SubResource("AnimationNodeStateMachineTransition_b71ke"), "Blow", "Loop", SubResource("AnimationNodeStateMachineTransition_mccrc")]
+graph_offset = Vector2(-262, -81)
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_g6vbt"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_pa252"]
+graph_offset = Vector2(-658.12085, 34.712738)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_g6vbt")
+nodes/TimeScale/position = Vector2(140, 140)
+nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_oannb")
+nodes/StateMachine/position = Vector2(-120, 140)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"StateMachine"]
+
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial_1"]
+resource_local_to_scene = true
+shader = ExtResource("effect_shader")
+
+[node name="Blover" type="Node2D" unique_id=1589078247 node_paths=PackedStringArray("body", "shadow", "animation_player", "animation_tree")]
+script = ExtResource("10_script")
+body = NodePath("Body")
+shadow = NodePath("Shadow")
+animation_player = NodePath("AnimationPlayer")
+animation_tree = NodePath("AnimationTree")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1610588550]
+libraries/ = SubResource("AnimationLibrary_b71ke")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1560955281]
+tree_root = SubResource("AnimationNodeBlendTree_pa252")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeScale/scale = 1.0
+parameters/StateMachine/Blow/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Blow/TimeScale/scale = 1.0
+parameters/StateMachine/Idle/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Idle/TimeScale/scale = 1.0
+parameters/StateMachine/Loop/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Loop/TimeScale/scale = 1.0
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=37143701]
+texture = ExtResource("12_shadow")
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=901624651]
+script = ExtResource("11_effect")
+effect_material = SubResource("EffectMaterial_1")
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=1073743772]
+position = Vector2(-42.196236, -68.88262)
+
+[node name="Blover_dirt_back" type="Sprite2D" parent="Body/BodyCorrect" unique_id=780126390]
+position = Vector2(38.6, 65.3)
+scale = Vector2(0.8, 0.818)
+skew = 0.211
+texture = ExtResource("0_fuck")
+centered = false
+
+[node name="Blover_stem2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1360113158]
+position = Vector2(43.6, 44.8)
+rotation = 0.59
+scale = Vector2(0.798, 1.005)
+texture = ExtResource("1_fuck")
+centered = false
+
+[node name="Blover_stem1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=198548010]
+position = Vector2(50.1, 27.6)
+rotation = 0.305
+scale = Vector2(0.805, 1.189)
+skew = 0.147
+texture = ExtResource("2_fuck")
+centered = false
+
+[node name="Blover_dirt_front" type="Sprite2D" parent="Body/BodyCorrect" unique_id=893561380]
+position = Vector2(37, 67.6)
+scale = Vector2(0.8, 0.818)
+skew = 0.211
+texture = ExtResource("3_fuck")
+centered = false
+
+[node name="Blover_petals" type="Sprite2D" parent="Body/BodyCorrect" unique_id=963897213]
+position = Vector2(32.8, -29.1)
+rotation = 6.283
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("4_fuck")
+centered = false
+
+[node name="Blover_petals2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1849865619]
+position = Vector2(14.8, 75.3)
+rotation = 4.189
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("4_fuck")
+centered = false
+
+[node name="Blover_petals3" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1959612950]
+position = Vector2(116, 35.1)
+rotation = 8.378
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("4_fuck")
+centered = false
+
+[node name="Blover_head" type="Sprite2D" parent="Body/BodyCorrect" unique_id=266564223]
+position = Vector2(37, 7.3)
+scale = Vector2(0.959, 0.959)
+texture = ExtResource("12_xnfvv")
+centered = false

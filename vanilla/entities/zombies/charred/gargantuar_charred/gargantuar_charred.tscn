@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://cqnlitf5d0nhy"]
+
+[ext_resource type="Script" uid="uid://cxylrorr65nde" path="res://vanilla/entities/zombies/charred/gargantuar_charred/gargantuar_charred.gd" id="1_6orku"]
+[ext_resource type="Texture2D" uid="uid://c6nuqvhs0xvuj" path="res://vanilla/entities/zombies/charred/gargantuar_charred/images/Zombie_charred_gargantuar_arm.png" id="2_6orku"]
+[ext_resource type="Script" uid="uid://cj86so22qv281" path="res://vanilla/entities/effect_layer.gd" id="3_3oje5"]
+[ext_resource type="Texture2D" uid="uid://cw5fshk3ji31s" path="res://vanilla/entities/zombies/charred/gargantuar_charred/images/Zombie_charred_gargantuar_imphead.png" id="3_n05o5"]
+[ext_resource type="Texture2D" uid="uid://ckd3m4dksv6gk" path="res://vanilla/entities/zombies/charred/gargantuar_charred/images/Zombie_charred_gargantuar_head.png" id="4_3oje5"]
+[ext_resource type="Texture2D" uid="uid://dhu3h1qpmxwjn" path="res://vanilla/entities/zombies/charred/gargantuar_charred/images/Zombie_charred_gargantuar1.png" id="4_i46np"]
+[ext_resource type="Animation" uid="uid://b3k8hcmk74wnw" path="res://vanilla/entities/zombies/charred/gargantuar_charred/animations/charred.tres" id="5_i46np"]
+[ext_resource type="Texture2D" uid="uid://ccq61mi2enseu" path="res://vanilla/entities/zombies/charred/gargantuar_charred/images/Zombie_charred_gargantuar_blink1.png" id="7_n05o5"]
+
+[ext_resource type="Shader" path="res://vanilla/entities/effect_layer.gdshader" id="EffectShader"]
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial"]
+resource_local_to_scene = true
+shader = ExtResource("EffectShader")
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3oje5"]
+animation = &"Charred"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_i46np"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_qtvjh"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_6orku"]
+graph_offset = Vector2(-571.5394, 127.50815)
+nodes/Charred/node = SubResource("AnimationNodeAnimation_3oje5")
+nodes/Charred/position = Vector2(-200, 140)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_qtvjh")
+nodes/TimeSeek/position = Vector2(-40, 140)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_i46np")
+nodes/TimeScale/position = Vector2(120, 140)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Charred", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fuck"]
+_data = {
+&"Charred": ExtResource("5_i46np")
+}
+
+[node name="Zombie_charred_gargantuar" type="Node2D" unique_id=317659461 node_paths=PackedStringArray("animation_tree")]
+script = ExtResource("1_6orku")
+animation_tree = NodePath("AnimationTree")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1794545220]
+deterministic = false
+tree_root = SubResource("AnimationNodeBlendTree_6orku")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeSeek/seek_request = -1.0
+parameters/TimeScale/scale = 1.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2014300752]
+libraries/ = SubResource("AnimationLibrary_fuck")
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=512981163]
+script = ExtResource("3_3oje5")
+effect_material = SubResource("EffectMaterial")
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=1223043643]
+position = Vector2(-52.05287, -125.272736)
+
+[node name="Body" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1050490774]
+position = Vector2(0.1, -34.3)
+texture = ExtResource("4_i46np")
+centered = false
+
+[node name="Arm" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1183266154]
+position = Vector2(-23.2, 21.9)
+texture = ExtResource("2_6orku")
+centered = false
+
+[node name="Pile1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=424998358]
+visible = false
+centered = false
+
+[node name="Pile2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=750541423]
+visible = false
+centered = false
+
+[node name="Tail" type="Sprite2D" parent="Body/BodyCorrect" unique_id=535651076]
+visible = false
+centered = false
+
+[node name="Imphead" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1755706790]
+position = Vector2(67.4, -54.9)
+texture = ExtResource("3_n05o5")
+centered = false
+
+[node name="Head" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1776763672]
+position = Vector2(-32.3, -37.9)
+texture = ExtResource("4_3oje5")
+centered = false
+
+[node name="Blink" type="Sprite2D" parent="Body/BodyCorrect" unique_id=744643250]
+position = Vector2(-32.3, -11.9)
+texture = ExtResource("7_n05o5")
+centered = false
+
+[node name="Impblink" type="Sprite2D" parent="Body/BodyCorrect" unique_id=848183186]
+visible = false
+centered = false

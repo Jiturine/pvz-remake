@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://dmu4yrlg4ooqd"]
+
+[ext_resource type="Animation" uid="uid://qthb0flg1j5p" path="res://vanilla/global/credits/credits_throat/animations/Throat.tres" id="1_eukib"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fuck"]
+_data = {
+&"Throat": ExtResource("1_eukib")
+}
+
+[node name="Credits_Throat" type="Node2D" unique_id=1363119456]
+
+[node name="Throat" type="Sprite2D" parent="." unique_id=1625971749]
+visible = false
+centered = false
+
+[node name="Plate" type="Sprite2D" parent="." unique_id=1728080403]
+visible = false
+centered = false
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=57361535]
+visible = false
+centered = false
+
+[node name="BigBrain4" type="Sprite2D" parent="." unique_id=952541935]
+visible = false
+centered = false
+
+[node name="BigBrain3" type="Sprite2D" parent="." unique_id=1218835808]
+visible = false
+centered = false
+
+[node name="BigBrain2" type="Sprite2D" parent="." unique_id=886086530]
+visible = false
+centered = false
+
+[node name="BigBrain" type="Sprite2D" parent="." unique_id=1970886526]
+visible = false
+centered = false
+
+[node name="Heart" type="Sprite2D" parent="." unique_id=1683698233]
+visible = false
+centered = false
+
+[node name="Heart_happy" type="Sprite2D" parent="." unique_id=1080062911]
+visible = false
+centered = false
+
+[node name="Jaw" type="Sprite2D" parent="." unique_id=1396849162]
+visible = false
+centered = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=681086377]
+libraries/ = SubResource("AnimationLibrary_fuck")

@@ -1,0 +1,3 @@
+class_name ModeUnlockPresentMovementComponent extends DroppedAwardMovementComponent
+## 模式解锁礼盒的移动组件
+

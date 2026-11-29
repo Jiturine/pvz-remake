@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c1altfqo52yuy"]
+
+[ext_resource type="Script" uid="uid://c75rkwhf8s7oq" path="res://vanilla/entities/projectiles/cabbage/cabbage.gd" id="1_5htyt"]
+[ext_resource type="Texture2D" uid="uid://bqe3e3pywio0r" path="res://vanilla/entities/projectiles/cabbage/Cabbagepult_cabbage.png" id="1_q7rvj"]
+[ext_resource type="Texture2D" uid="uid://cqhntajnouumx" path="res://vanilla/entities/projectiles/projectile_shadow.png" id="2_eb7cb"]
+
+[node name="Cabbage" type="Node2D" unique_id=2041528021 node_paths=PackedStringArray("body", "shadow")]
+script = ExtResource("1_5htyt")
+body = NodePath("Body")
+shadow = NodePath("Shadow")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1320925387]
+texture = ExtResource("2_eb7cb")
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=1463254075]
+
+[node name="Cabbage" type="Sprite2D" parent="Body" unique_id=1013401900]
+texture = ExtResource("1_q7rvj")

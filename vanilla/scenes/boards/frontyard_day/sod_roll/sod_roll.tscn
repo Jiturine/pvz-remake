@@ -1,0 +1,205 @@
+[gd_scene format=3 uid="uid://dqvb2p6ueidle"]
+
+[ext_resource type="Texture2D" uid="uid://doq0ntfdgtwno" path="res://vanilla/scenes/boards/frontyard_day/sod_roll/SodRoll.png" id="0_fuck"]
+[ext_resource type="Script" uid="uid://crkp5avvslk3t" path="res://vanilla/scenes/boards/frontyard_day/sod_roll/sod_roll.gd" id="1_ei5lu"]
+[ext_resource type="Texture2D" uid="uid://b2rpky8bf0dbm" path="res://vanilla/scenes/boards/frontyard_day/sod_roll/SodRollCap.png" id="1_fuck"]
+
+[sub_resource type="Animation" id="Animation_fuck"]
+length = 1.958333
+step = 0.041667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Correct/SodRoll:visible")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.958333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [true, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Correct/SodRoll:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.041667, 0.083333, 0.125, 0.166667, 0.208333, 0.25, 0.291667, 0.333333, 0.375, 0.416667, 0.458333, 0.5, 0.541667, 0.583333, 0.625, 0.666667, 0.708333, 0.75, 0.791667, 0.833333, 0.875, 0.916667, 0.958333, 1, 1.041667, 1.083333, 1.125, 1.166667, 1.208333, 1.25, 1.291667, 1.333333, 1.375, 1.416667, 1.458333, 1.5, 1.541667, 1.583333, 1.625, 1.666667, 1.708333, 1.75, 1.791667, 1.833333, 1.875, 1.916667, 1.958333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(10.3, 244), Vector2(26.5, 244.4), Vector2(42.6, 244.9), Vector2(58.8, 245.3), Vector2(75, 245.7), Vector2(91.1, 246.1), Vector2(107.3, 246.6), Vector2(123.4, 247), Vector2(139.6, 247.4), Vector2(155.7, 247.8), Vector2(171.9, 248.3), Vector2(188.1, 248.7), Vector2(204.2, 249.1), Vector2(220.4, 249.5), Vector2(236.5, 250), Vector2(252.7, 250.4), Vector2(268.8, 250.8), Vector2(285, 251.2), Vector2(301.2, 251.6), Vector2(317.3, 252.1), Vector2(333.5, 252.5), Vector2(349.6, 252.9), Vector2(365.8, 253.3), Vector2(382, 253.8), Vector2(398.1, 254.2), Vector2(414.3, 254.6), Vector2(430.4, 255), Vector2(446.6, 255.5), Vector2(462.7, 255.9), Vector2(478.9, 256.3), Vector2(495, 256.7), Vector2(511.2, 257.2), Vector2(527.4, 257.6), Vector2(543.5, 258), Vector2(559.6, 258.4), Vector2(575.8, 258.8), Vector2(592, 259.3), Vector2(608.1, 259.7), Vector2(624.3, 260.1), Vector2(640.5, 260.5), Vector2(656.6, 261), Vector2(672.8, 261.4), Vector2(688.9, 261.8), Vector2(705.1, 262.2), Vector2(721.3, 262.7), Vector2(737.4, 263.1), Vector2(753.6, 263.5), Vector2(769.7, 263.9)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Correct/SodRoll:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.041667, 0.083333, 0.125, 0.166667, 0.208333, 0.25, 0.291667, 0.333333, 0.375, 0.416667, 0.458333, 0.5, 0.541667, 0.583333, 0.625, 0.666667, 0.708333, 0.75, 0.791667, 0.833333, 0.875, 0.916667, 0.958333, 1, 1.041667, 1.083333, 1.125, 1.166667, 1.208333, 1.25, 1.291667, 1.333333, 1.375, 1.416667, 1.458333, 1.5, 1.541667, 1.583333, 1.625, 1.666667, 1.708333, 1.75, 1.791667, 1.833333, 1.875, 1.916667, 1.958333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Correct/SodRoll:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.041667, 0.083333, 0.125, 0.166667, 0.208333, 0.25, 0.291667, 0.333333, 0.375, 0.416667, 0.458333, 0.5, 0.541667, 0.583333, 0.625, 0.666667, 0.708333, 0.75, 0.791667, 0.833333, 0.875, 0.916667, 0.958333, 1, 1.041667, 1.083333, 1.125, 1.166667, 1.208333, 1.25, 1.291667, 1.333333, 1.375, 1.416667, 1.458333, 1.5, 1.541667, 1.583333, 1.625, 1.666667, 1.708333, 1.75, 1.791667, 1.833333, 1.875, 1.916667, 1.958333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.8, 0.8), Vector2(0.788, 0.8), Vector2(0.775, 0.8), Vector2(0.763, 0.8), Vector2(0.75, 0.8), Vector2(0.738, 0.8), Vector2(0.725, 0.8), Vector2(0.713, 0.8), Vector2(0.7, 0.8), Vector2(0.688, 0.8), Vector2(0.675, 0.8), Vector2(0.663, 0.8), Vector2(0.65, 0.8), Vector2(0.638, 0.8), Vector2(0.625, 0.8), Vector2(0.613, 0.8), Vector2(0.6, 0.8), Vector2(0.588, 0.8), Vector2(0.575, 0.8), Vector2(0.563, 0.8), Vector2(0.55, 0.8), Vector2(0.538, 0.8), Vector2(0.525, 0.8), Vector2(0.513, 0.8), Vector2(0.5, 0.8), Vector2(0.488, 0.8), Vector2(0.475, 0.8), Vector2(0.463, 0.8), Vector2(0.45, 0.8), Vector2(0.438, 0.8), Vector2(0.425, 0.8), Vector2(0.413, 0.8), Vector2(0.4, 0.8), Vector2(0.388, 0.8), Vector2(0.375, 0.8), Vector2(0.363, 0.8), Vector2(0.35, 0.8), Vector2(0.338, 0.8), Vector2(0.325, 0.8), Vector2(0.313, 0.8), Vector2(0.3, 0.8), Vector2(0.288, 0.8), Vector2(0.275, 0.8), Vector2(0.263, 0.8), Vector2(0.25, 0.8), Vector2(0.238, 0.8), Vector2(0.225, 0.8), Vector2(0.213, 0.8)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Correct/SodRoll:skew")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.041667, 0.083333, 0.125, 0.166667, 0.208333, 0.25, 0.291667, 0.333333, 0.375, 0.416667, 0.458333, 0.5, 0.541667, 0.583333, 0.625, 0.666667, 0.708333, 0.75, 0.791667, 0.833333, 0.875, 0.916667, 0.958333, 1, 1.041667, 1.083333, 1.125, 1.166667, 1.208333, 1.25, 1.291667, 1.333333, 1.375, 1.416667, 1.458333, 1.5, 1.541667, 1.583333, 1.625, 1.666667, 1.708333, 1.75, 1.791667, 1.833333, 1.875, 1.916667, 1.958333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Correct/SodRoll:texture")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1.958333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [ExtResource("0_fuck"), ExtResource("0_fuck")]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Correct/SodRoll:self_modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.041667, 0.083333, 0.125, 0.166667, 0.208333, 0.25, 0.291667, 0.333333, 0.375, 0.416667, 0.458333, 0.5, 0.541667, 0.583333, 0.625, 0.666667, 0.708333, 0.75, 0.791667, 0.833333, 0.875, 0.916667, 0.958333, 1, 1.041667, 1.083333, 1.125, 1.166667, 1.208333, 1.25, 1.291667, 1.333333, 1.375, 1.416667, 1.458333, 1.5, 1.541667, 1.583333, 1.625, 1.666667, 1.708333, 1.75, 1.791667, 1.833333, 1.875, 1.916667, 1.958333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Correct/SodRollCap:visible")
+tracks/7/interp = 0
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 1.958333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [true, true]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Correct/SodRollCap:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.041667, 0.083333, 0.125, 0.166667, 0.208333, 0.25, 0.291667, 0.333333, 0.375, 0.416667, 0.458333, 0.5, 0.541667, 0.583333, 0.625, 0.666667, 0.708333, 0.75, 0.791667, 0.833333, 0.875, 0.916667, 0.958333, 1, 1.041667, 1.083333, 1.125, 1.166667, 1.208333, 1.25, 1.291667, 1.333333, 1.375, 1.416667, 1.458333, 1.5, 1.541667, 1.583333, 1.625, 1.666667, 1.708333, 1.75, 1.791667, 1.833333, 1.875, 1.916667, 1.958333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(7.3, 326.7), Vector2(30, 322.2), Vector2(54.7, 319), Vector2(81.5, 317.8), Vector2(109.2, 320), Vector2(136.7, 326.5), Vector2(161.8, 337.5), Vector2(182.5, 352.4), Vector2(196.8, 368.8), Vector2(203.5, 383.6), Vector2(203.7, 392.6), Vector2(201, 392.7), Vector2(200.9, 382.6), Vector2(209.2, 364.7), Vector2(229.8, 345.4), Vector2(261.7, 333), Vector2(298.8, 333.7), Vector2(330.7, 348.5), Vector2(348.5, 370.9), Vector2(350.4, 388.6), Vector2(343.8, 391.1), Vector2(342.8, 376.6), Vector2(358.9, 354.4), Vector2(392.1, 340.6), Vector2(430, 345.7), Vector2(455.3, 366.5), Vector2(460.5, 386.7), Vector2(454.3, 389.8), Vector2(455.6, 373.7), Vector2(477.3, 353.2), Vector2(513.5, 347.8), Vector2(544.7, 362.1), Vector2(556.6, 382.7), Vector2(553.7, 389.8), Vector2(554.6, 377.8), Vector2(573.8, 359.7), Vector2(606.8, 354.2), Vector2(635.7, 366.1), Vector2(648.2, 383.1), Vector2(648.6, 388.8), Vector2(652.8, 379.3), Vector2(671, 365.3), Vector2(699.5, 360.6), Vector2(725.8, 368.4), Vector2(741.4, 380.9), Vector2(748, 387.7), Vector2(753.9, 384.9), Vector2(766.4, 376.5)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Correct/SodRollCap:rotation")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.041667, 0.083333, 0.125, 0.166667, 0.208333, 0.25, 0.291667, 0.333333, 0.375, 0.416667, 0.458333, 0.5, 0.541667, 0.583333, 0.625, 0.666667, 0.708333, 0.75, 0.791667, 0.833333, 0.875, 0.916667, 0.958333, 1, 1.041667, 1.083333, 1.125, 1.166667, 1.208333, 1.25, 1.291667, 1.333333, 1.375, 1.416667, 1.458333, 1.5, 1.541667, 1.583333, 1.625, 1.666667, 1.708333, 1.75, 1.791667, 1.833333, 1.875, 1.916667, 1.958333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.209, 0.456, 0.738, 1.054, 1.405, 1.785, 2.204, 2.656, 3.142, 3.658, 4.21, 4.787, 5.4, 6.046, 6.716, 7.421, 8.151, 8.913, 9.695, 10.51, 11.346, 12.212, 13.095, 14.006, 14.933, 15.879, 16.846, 17.83, 18.83, 19.843, 20.862, 21.899, 22.941, 23.986, 25.04, 26.091, 27.142, 28.191, 29.233, 30.261, 31.285, 32.287, 33.271, 34.238, 35.174, 36.085, 36.956]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Correct/SodRollCap:scale")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.041667, 0.083333, 0.125, 0.166667, 0.208333, 0.25, 0.291667, 0.333333, 0.375, 0.416667, 0.458333, 0.5, 0.541667, 0.583333, 0.625, 0.666667, 0.708333, 0.75, 0.791667, 0.833333, 0.875, 0.916667, 0.958333, 1, 1.041667, 1.083333, 1.125, 1.166667, 1.208333, 1.25, 1.291667, 1.333333, 1.375, 1.416667, 1.458333, 1.5, 1.541667, 1.583333, 1.625, 1.666667, 1.708333, 1.75, 1.791667, 1.833333, 1.875, 1.916667, 1.958333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.8, 0.8), Vector2(0.787, 0.787), Vector2(0.774, 0.774), Vector2(0.761, 0.761), Vector2(0.749, 0.749), Vector2(0.737, 0.737), Vector2(0.724, 0.724), Vector2(0.711, 0.711), Vector2(0.699, 0.699), Vector2(0.687, 0.687), Vector2(0.674, 0.674), Vector2(0.662, 0.662), Vector2(0.65, 0.65), Vector2(0.636, 0.636), Vector2(0.624, 0.624), Vector2(0.612, 0.612), Vector2(0.599, 0.599), Vector2(0.587, 0.587), Vector2(0.574, 0.574), Vector2(0.562, 0.562), Vector2(0.549, 0.549), Vector2(0.537, 0.537), Vector2(0.524, 0.524), Vector2(0.512, 0.512), Vector2(0.5, 0.5), Vector2(0.487, 0.487), Vector2(0.475, 0.475), Vector2(0.462, 0.462), Vector2(0.449, 0.449), Vector2(0.437, 0.437), Vector2(0.424, 0.424), Vector2(0.412, 0.412), Vector2(0.4, 0.4), Vector2(0.387, 0.387), Vector2(0.374, 0.374), Vector2(0.362, 0.362), Vector2(0.349, 0.349), Vector2(0.337, 0.337), Vector2(0.325, 0.325), Vector2(0.312, 0.312), Vector2(0.3, 0.3), Vector2(0.287, 0.287), Vector2(0.274, 0.274), Vector2(0.262, 0.262), Vector2(0.25, 0.25), Vector2(0.237, 0.237), Vector2(0.225, 0.225), Vector2(0.212, 0.212)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Correct/SodRollCap:skew")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 0.041667, 0.083333, 0.125, 0.166667, 0.208333, 0.25, 0.291667, 0.333333, 0.375, 0.416667, 0.458333, 0.5, 0.541667, 0.583333, 0.625, 0.666667, 0.708333, 0.75, 0.791667, 0.833333, 0.875, 0.916667, 0.958333, 1, 1.041667, 1.083333, 1.125, 1.166667, 1.208333, 1.25, 1.291667, 1.333333, 1.375, 1.416667, 1.458333, 1.5, 1.541667, 1.583333, 1.625, 1.666667, 1.708333, 1.75, 1.791667, 1.833333, 1.875, 1.916667, 1.958333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Correct/SodRollCap:texture")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 1.958333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [ExtResource("1_fuck"), ExtResource("1_fuck")]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Correct/SodRollCap:self_modulate")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 0.041667, 0.083333, 0.125, 0.166667, 0.208333, 0.25, 0.291667, 0.333333, 0.375, 0.416667, 0.458333, 0.5, 0.541667, 0.583333, 0.625, 0.666667, 0.708333, 0.75, 0.791667, 0.833333, 0.875, 0.916667, 0.958333, 1, 1.041667, 1.083333, 1.125, 1.166667, 1.208333, 1.25, 1.291667, 1.333333, 1.375, 1.416667, 1.458333, 1.5, 1.541667, 1.583333, 1.625, 1.666667, 1.708333, 1.75, 1.791667, 1.833333, 1.875, 1.916667, 1.958333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fuck"]
+_data = {
+&"Roll": SubResource("Animation_fuck")
+}
+
+[node name="SodRoll" type="Node2D" unique_id=885302672 node_paths=PackedStringArray("animation_player")]
+script = ExtResource("1_ei5lu")
+animation_player = NodePath("AnimationPlayer")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=908056022]
+libraries/ = SubResource("AnimationLibrary_fuck")
+
+[node name="Correct" type="Node2D" parent="." unique_id=1809984041]
+position = Vector2(-37.294662, -380.84344)
+
+[node name="SodRoll" type="Sprite2D" parent="Correct" unique_id=403085784]
+position = Vector2(769.7, 263.9)
+scale = Vector2(0.213, 0.8)
+texture = ExtResource("0_fuck")
+centered = false
+
+[node name="SodRollCap" type="Sprite2D" parent="Correct" unique_id=398442719]
+position = Vector2(766.4, 376.5)
+rotation = 36.956
+scale = Vector2(0.212, 0.212)
+texture = ExtResource("1_fuck")
+centered = false

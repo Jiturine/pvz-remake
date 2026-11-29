@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://vanilla/global/shared_content/taco/taco.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://vanilla/global/shared_content/taco/Taco.png" id="2_taco"]
+[ext_resource type="Texture2D" path="res://vanilla/global/shared_content/dropped_shovel/AwardPickupGlow.png" id="3_glow"]
+[ext_resource type="Texture2D" path="res://vanilla/global/shared_content/dropped_shovel/DownArrow.png" id="4_arrow"]
+
+[node name="Taco" type="Node2D" node_paths=PackedStringArray("button", "pickup_glow", "pickup_arrow")]
+z_index = 90
+script = ExtResource("1_script")
+button = NodePath("Button")
+pickup_glow = NodePath("PickupGlow")
+pickup_arrow = NodePath("PickupArrow")
+
+[node name="PickupGlow" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("3_glow")
+
+[node name="Taco" type="Sprite2D" parent="."]
+texture = ExtResource("2_taco")
+
+[node name="PickupArrow" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, -58)
+texture = ExtResource("4_arrow")
+
+[node name="Button" type="Button" parent="."]
+offset_left = -45.0
+offset_top = -45.0
+offset_right = 45.0
+offset_bottom = 45.0
+mouse_default_cursor_shape = 2
+flat = true

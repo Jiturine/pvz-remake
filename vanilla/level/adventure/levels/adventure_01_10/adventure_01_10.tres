@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="AdventureLevelDefinition" format=3]
+
+[ext_resource type="Script" path="res://vanilla/level/rules/lawn_battle_rule/lawn_battle_rule_config.gd" id="1_rule"]
+[ext_resource type="Script" path="res://vanilla/level/adventure/adventure_level_definition.gd" id="2_definition"]
+[ext_resource type="Script" path="res://vanilla/level/adventure/levels/adventure_01_10/adventure_01_10.gd" id="3_level"]
+[ext_resource type="Script" path="res://vanilla/level/lawn_battle/lawn_battle_config.gd" id="4_config"]
+[ext_resource type="Script" path="res://vanilla/level/rules/lawn_mower_rule/lawn_mower_rule_config.gd" id="5_mower"]
+[ext_resource type="Script" path="res://vanilla/level/adventure/plant_card_reward_definition.gd" id="6_reward"]
+
+[ext_resource type="Script" path="res://vanilla/level/rules/rake_rule/rake_rule_config.gd" id="RakeConfig"]
+
+[ext_resource type="Script" path="res://vanilla/level/rules/wave_rule/wave_rule_config.gd" id="WaveConfig"]
+
+[sub_resource type="Resource" id="HouseEntryRule"]
+script = ExtResource("1_rule")
+rule_id = &"vanilla:house_entry"
+
+[sub_resource type="Resource" id="WaveRule"]
+script = ExtResource("WaveConfig")
+first_wave_countdown = 1.0
+wave_num = 20
+flag_waves = Array[int]([9, 19])
+zombie_spawn_types = Array[StringName]([&"normal_zombie", &"conehead_zombie", &"pole_vaulting_zombie", &"buckethead_zombie"])
+zombie_spawn_rate = 3
+unlock_yeti_achievement = true
+
+[sub_resource type="Resource" id="RakeRule"]
+script = ExtResource("RakeConfig")
+
+[sub_resource type="Resource" id="Mowers"]
+script = ExtResource("5_mower")
+rule_id = &"vanilla:lawn_mowers"
+
+[sub_resource type="Resource" id="Battle"]
+script = ExtResource("4_config")
+bgm_name = &"ultimate_battle"
+location_title = "{player_name}的房子"
+apply_purchased_card_slots = false
+max_card_slot_num = 10
+card_supply = 1
+rules = Array[ExtResource("1_rule")]([SubResource("HouseEntryRule"), SubResource("WaveRule"), SubResource("RakeRule"), SubResource("Mowers")])
+
+[sub_resource type="Resource" id="Reward"]
+script = ExtResource("6_reward")
+reward_id = &"puff_shroom"
+title = "你得到一株新植物！"
+display_name = "小喷菇"
+drop_entity_id = &"dropped_award_card"
+card_id = &"puff_shroom"
+description = "向敌人发射短程孢子"
+
+[resource]
+script = ExtResource("2_definition")
+id = &"adventure_01_10"
+area = 1
+sub_level = 10
+level_number = 10
+level_script = ExtResource("3_level")
+battle_config = SubResource("Battle")
+reward = SubResource("Reward")

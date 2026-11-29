@@ -1,0 +1,147 @@
+[gd_scene format=3 uid="uid://bg7je0u5l3pud"]
+
+[ext_resource type="Script" uid="uid://d070hvaslsn8" path="res://vanilla/global/shared_content/roof_cleaner/roof_cleaner.gd" id="1_3tbv2"]
+[ext_resource type="Texture2D" uid="uid://beq74hjxku8xc" path="res://vanilla/global/shared_content/roof_cleaner/images/RoofCleaner_wheel.png" id="1_igqau"]
+[ext_resource type="Script" uid="uid://cj86so22qv281" path="res://vanilla/entities/effect_layer.gd" id="2_3tbv2"]
+[ext_resource type="Texture2D" uid="uid://vr5dl7payuhw" path="res://vanilla/global/shared_content/roof_cleaner/images/RoofCleaner_body1.png" id="2_hnng2"]
+[ext_resource type="Texture2D" uid="uid://df1f1tgkg3jir" path="res://vanilla/global/shared_content/roof_cleaner/images/RoofCleaner_body2.png" id="4_8mdqi"]
+[ext_resource type="Texture2D" uid="uid://46du43n0l7hf" path="res://vanilla/global/shared_content/roof_cleaner/images/RoofCleaner_body3.png" id="5_d6eyo"]
+[ext_resource type="Texture2D" uid="uid://cruba44qaqsvc" path="res://vanilla/global/shared_content/roof_cleaner/images/RoofCleaner_body4.png" id="6_dc374"]
+[ext_resource type="Texture2D" uid="uid://b8sr54fcs5sck" path="res://vanilla/global/shared_content/roof_cleaner/images/RoofCleaner_brush1.png" id="7_d6eyo"]
+[ext_resource type="Texture2D" uid="uid://m0btue64w5xa" path="res://vanilla/global/shared_content/roof_cleaner/images/RoofCleaner_hubcap.png" id="7_q5mlj"]
+[ext_resource type="Animation" uid="uid://dv4a1p0ejayfq" path="res://vanilla/global/shared_content/roof_cleaner/animations/Run.tres" id="8_hyaed"]
+[ext_resource type="Shader" uid="uid://bitoyqv4otqyw" path="res://vanilla/entities/effect_layer.gdshader" id="effect_shader"]
+[ext_resource type="Texture2D" uid="uid://cmefnyb4fe8rw" path="res://vanilla/entities/plants/plantshadow.png" id="shadow"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8mdqi"]
+animation = &"Run"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_d6eyo"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_dc374"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_q5mlj"]
+graph_offset = Vector2(-414.66666, -0.6666667)
+nodes/Run/node = SubResource("AnimationNodeAnimation_8mdqi")
+nodes/Run/position = Vector2(-173.33333, 120)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_dc374")
+nodes/TimeSeek/position = Vector2(-26.666666, 120)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_d6eyo")
+nodes/TimeScale/position = Vector2(133.33333, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Run", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fuck"]
+_data = {
+&"Run": ExtResource("8_hyaed")
+}
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial_1"]
+resource_local_to_scene = true
+shader = ExtResource("effect_shader")
+shader_parameter/blend_multiply = Color(1, 1, 1, 1)
+shader_parameter/blend_add = Color(0, 0, 0, 0)
+shader_parameter/blend_texture_add = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_0 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_1 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_2 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_3 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_4 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_5 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_6 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_7 = Color(0, 0, 0, 0)
+shader_parameter/washed_out_strength = 0.0
+shader_parameter/washed_out_luminosity = 1.8
+shader_parameter/washed_out_saturation = 0.2
+
+[node name="RoofCleaner" type="Node2D" unique_id=1787244992 node_paths=PackedStringArray("animation_tree")]
+script = ExtResource("1_3tbv2")
+animation_tree = NodePath("AnimationTree")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1459519794]
+active = false
+tree_root = SubResource("AnimationNodeBlendTree_q5mlj")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeSeek/seek_request = -1.0
+parameters/TimeScale/scale = 5.833333333333333
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=728551670]
+libraries/ = SubResource("AnimationLibrary_fuck")
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=363466548]
+script = ExtResource("2_3tbv2")
+effect_material = SubResource("EffectMaterial_1")
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=1189724370]
+position = Vector2(-35.293922, -65.87401)
+
+[node name="RoofCleaner_backwheel1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1793357080]
+position = Vector2(10.6, 30)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_igqau")
+centered = false
+
+[node name="RoofCleaner_backwheel2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1976151889]
+position = Vector2(61.5, 30)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_igqau")
+centered = false
+
+[node name="RoofCleaner_body1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1424538588]
+position = Vector2(12.1, 30)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("2_hnng2")
+centered = false
+
+[node name="RoofCleaner_brushes" type="Sprite2D" parent="Body/BodyCorrect" unique_id=2021437503]
+position = Vector2(11.8, 29.8)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("7_d6eyo")
+centered = false
+
+[node name="RoofCleaner_body2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=256987476]
+position = Vector2(9.1, 28)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("4_8mdqi")
+centered = false
+
+[node name="RoofCleaner_body3" type="Sprite2D" parent="Body/BodyCorrect" unique_id=2088146464]
+position = Vector2(32.9, 33.1)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("5_d6eyo")
+centered = false
+
+[node name="RoofCleaner_body4" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1146658274]
+position = Vector2(45.9, 29.6)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("6_dc374")
+centered = false
+
+[node name="RoofCleaner_outerwheel1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1070616284]
+position = Vector2(54, 64.5)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_igqau")
+centered = false
+
+[node name="RoofCleaner_hubcap1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1287830718]
+position = Vector2(54.4, 64.3)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("7_q5mlj")
+centered = false
+
+[node name="RoofCleaner_outerwheel2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1979772294]
+position = Vector2(4.1, 65.3)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_igqau")
+centered = false
+
+[node name="RoofCleaner_hubcap2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1464672290]
+position = Vector2(4.2, 65.1)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("7_q5mlj")
+centered = false
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1041645183]
+z_index = -1
+scale = Vector2(1, 1.2)
+texture = ExtResource("shadow")

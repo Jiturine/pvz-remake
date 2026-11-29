@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://nyc8yqhck8wd"]
+
+[ext_resource type="Script" path="res://vanilla/global/shared_content/planting_pool_particle/planting_pool_particle.gd" id="1_1gh1u"]
+[ext_resource type="Texture2D" uid="uid://da654xj3p3nyu" path="res://vanilla/global/shared_content/planting_pool_particle/waterparticle.png" id="2_378wf"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_yk6ot"]
+particles_animation = true
+particles_anim_h_frames = 6
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_yk6ot"]
+_data = [Vector2(0.8466667, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_i4clo"]
+curve = SubResource("Curve_yk6ot")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_yk6ot"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 5.0
+angle_min = 1.0728835e-05
+angle_max = 1.0728835e-05
+direction = Vector3(0, -1, 0)
+spread = 70.0
+initial_velocity_min = 200.0
+initial_velocity_max = 300.0
+gravity = Vector3(0, 800, 0)
+damping_min = 4.0
+damping_max = 4.0
+scale_min = 0.7
+alpha_curve = SubResource("CurveTexture_i4clo")
+anim_offset_max = 1.0
+
+[node name="PlantingPoolParticle" type="Node2D" unique_id=1640869209 node_paths=PackedStringArray("splat_bits_particles")]
+script = ExtResource("1_1gh1u")
+splat_bits_particles = NodePath("PlantingPoolParticle")
+
+[node name="PlantingPoolParticle" type="GPUParticles2D" parent="." unique_id=1035947565]
+material = SubResource("CanvasItemMaterial_yk6ot")
+amount = 16
+texture = ExtResource("2_378wf")
+lifetime = 0.4
+one_shot = true
+fixed_fps = 100
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_yk6ot")

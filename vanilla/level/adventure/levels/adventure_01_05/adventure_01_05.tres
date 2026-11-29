@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="AdventureLevelDefinition" format=3 uid="uid://dlhu1w80jn4hq"]
+
+[ext_resource type="Script" uid="uid://ifufflu851sl" path="res://vanilla/level/adventure/adventure_level_definition.gd" id="1_definition"]
+[ext_resource type="Script" uid="uid://cgfm6vlbtti7j" path="res://vanilla/level/rules/lawn_battle_rule/lawn_battle_rule_config.gd" id="1_ve4us"]
+[ext_resource type="Script" uid="uid://hj531xipmybw" path="res://vanilla/level/adventure/levels/adventure_01_05/adventure_01_05.gd" id="2_level"]
+[ext_resource type="Script" uid="uid://cgh7qtk8xqbn1" path="res://vanilla/level/lawn_battle/lawn_battle_config.gd" id="3_config"]
+[ext_resource type="Script" uid="uid://rvv8ll8g0sbp" path="res://vanilla/level/rules/wave_rule/zombie_spawn_definition.gd" id="3_e20br"]
+[ext_resource type="Resource" uid="uid://vf8gth3t1ska" path="res://vanilla/level/rules/wave_rule/classic_wave_spawns.tres" id="4_a2xfv"]
+[ext_resource type="Script" uid="uid://ks1xw64bmfah" path="res://vanilla/level/adventure/plant_card_reward_definition.gd" id="4_reward"]
+[ext_resource type="Script" uid="uid://cbvkrstfccr0m" path="res://vanilla/level/rules/rake_rule/rake_rule_config.gd" id="RakeConfig"]
+[ext_resource type="Script" uid="uid://boaqaortm4guy" path="res://vanilla/level/rules/wave_rule/wave_rule_config.gd" id="WaveConfig"]
+
+[ext_resource type="Script" path="res://vanilla/level/rules/lawn_mower_rule/lawn_mower_rule_config.gd" id="MowerConfig"]
+
+[sub_resource type="Resource" id="HouseEntryRule"]
+script = ExtResource("1_ve4us")
+rule_id = &"vanilla:house_entry"
+
+[sub_resource type="Resource" id="WaveRule"]
+script = ExtResource("WaveConfig")
+wave_num = 8
+flag_waves = Array[int]([7])
+zombie_spawn_types = Array[StringName]([&"normal_zombie", &"conehead_zombie"])
+zombie_spawn_rate = 4
+first_wave_countdown = 2.0
+unlock_yeti_achievement = true
+
+[sub_resource type="Resource" id="RakeRule"]
+script = ExtResource("RakeConfig")
+
+[sub_resource type="Resource" id="MowerRule"]
+script = ExtResource("MowerConfig")
+
+[sub_resource type="Resource" id="Battle"]
+script = ExtResource("3_config")
+card_supply = 1
+apply_purchased_card_slots = false
+max_card_slot_num = 10
+bgm_name = &"loonboon"
+rules = Array[ExtResource("1_ve4us")]([SubResource("HouseEntryRule"), SubResource("WaveRule"), SubResource("MowerRule"), SubResource("RakeRule")])
+
+[sub_resource type="Resource" id="Reward"]
+script = ExtResource("4_reward")
+card_id = &"potato_mine"
+reward_id = &"potato_mine"
+drop_entity_id = &"dropped_award_card"
+title = "你得到一株新植物！"
+display_name = "土豆雷"
+description = "敌人接触后爆炸, 但需要时间安放"
+
+[resource]
+script = ExtResource("1_definition")
+level_number = 5
+sub_level = 5
+reward = SubResource("Reward")
+battle_config = SubResource("Battle")
+id = &"adventure_01_05"
+level_script = ExtResource("2_level")

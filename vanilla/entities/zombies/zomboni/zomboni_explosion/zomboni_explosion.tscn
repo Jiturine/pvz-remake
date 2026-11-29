@@ -1,0 +1,169 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://vanilla/entities/zombies/zomboni/zomboni_explosion/zomboni_explosion.gd" id="1"]
+[ext_resource type="Texture2D" path="res://vanilla/entities/zombies/zomboni/zomboni_explosion/ExplosionCloud.png" id="2"]
+[ext_resource type="Texture2D" path="res://vanilla/entities/zombies/zomboni/zomboni_explosion/Zomboss_particles.png" id="3"]
+[ext_resource type="Texture2D" path="res://vanilla/entities/zombies/zomboni/zomboni_explosion/Zombie_zamboni_1_damage1.png" id="4"]
+[ext_resource type="Texture2D" path="res://vanilla/entities/zombies/zomboni/zomboni_explosion/Zombie_zamboni_wheel.png" id="5"]
+[ext_resource type="Texture2D" path="res://vanilla/entities/zombies/zomboni/zomboni_explosion/Zombie_zamboni_brush.png" id="6"]
+
+[sub_resource type="ParticleProcessMaterial" id="CloudMaterial"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 35.0
+direction = Vector3(0, -1, 0)
+spread = 180.0
+initial_velocity_min = 50.0
+initial_velocity_max = 250.0
+damping_min = 120.0
+damping_max = 180.0
+scale_min = 0.5
+scale_max = 0.8
+angular_velocity_min = -200.0
+angular_velocity_max = 200.0
+gravity = Vector3(0, 0, 0)
+
+[sub_resource type="ParticleProcessMaterial" id="BigCloudMaterial"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 40.0
+direction = Vector3(0, -1, 0)
+spread = 180.0
+initial_velocity_min = 50.0
+initial_velocity_max = 120.0
+damping_min = 80.0
+damping_max = 140.0
+scale_min = 1.2
+scale_max = 1.6
+angular_velocity_min = -200.0
+angular_velocity_max = 200.0
+gravity = Vector3(0, 0, 0)
+
+[sub_resource type="CanvasItemMaterial" id="PartsAtlas"]
+particles_animation = true
+particles_anim_h_frames = 5
+particles_anim_v_frames = 1
+
+[sub_resource type="ParticleProcessMaterial" id="PartsMaterial"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(35, 15, 1)
+direction = Vector3(0.25881905, -0.96592583, 0)
+spread = 35.0
+initial_velocity_min = 300.0
+initial_velocity_max = 400.0
+gravity = Vector3(0, 650, 0)
+scale_min = 0.4
+scale_max = 0.6
+angular_velocity_min = -720.0
+angular_velocity_max = 720.0
+anim_offset_max = 1.0
+
+[sub_resource type="ParticleProcessMaterial" id="WheelMaterial"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(35, 15, 1)
+direction = Vector3(0.25881905, -0.96592583, 0)
+spread = 35.0
+initial_velocity_min = 400.0
+initial_velocity_max = 400.0
+gravity = Vector3(0, 650, 0)
+scale_min = 0.8
+scale_max = 0.8
+angular_velocity_min = -720.0
+angular_velocity_max = 720.0
+
+[sub_resource type="ParticleProcessMaterial" id="HoodMaterial"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+direction = Vector3(0.34202014, -0.93969262, 0)
+spread = 10.0
+initial_velocity_min = 300.0
+initial_velocity_max = 300.0
+gravity = Vector3(0, 550, 0)
+scale_min = 0.8
+scale_max = 0.8
+angular_velocity_min = -720.0
+angular_velocity_max = 720.0
+
+[sub_resource type="ParticleProcessMaterial" id="BrushMaterial"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+direction = Vector3(0.25881905, -0.96592583, 0)
+spread = 35.0
+initial_velocity_min = 400.0
+initial_velocity_max = 400.0
+gravity = Vector3(0, 650, 0)
+scale_min = 0.8
+scale_max = 0.8
+angular_velocity_min = -720.0
+angular_velocity_max = 720.0
+
+[node name="ZomboniExplosion" type="Node2D" node_paths=PackedStringArray("clouds", "parts", "wheels", "hood", "brush")]
+z_index = 2001
+z_as_relative = false
+script = ExtResource("1")
+clouds = [NodePath("SmallClouds"), NodePath("BigClouds")]
+parts = NodePath("Parts")
+wheels = NodePath("Wheels")
+hood = NodePath("Hood")
+brush = NodePath("Brush")
+
+[node name="SmallClouds" type="GPUParticles2D" parent="."]
+emitting = false
+amount = 14
+texture = ExtResource("2")
+lifetime = 0.6
+one_shot = true
+explosiveness = 0.9
+process_material = SubResource("CloudMaterial")
+
+[node name="BigClouds" type="GPUParticles2D" parent="."]
+emitting = false
+amount = 14
+texture = ExtResource("2")
+lifetime = 0.6
+one_shot = true
+explosiveness = 0.9
+process_material = SubResource("BigCloudMaterial")
+
+[node name="Parts" type="GPUParticles2D" parent="."]
+material = SubResource("PartsAtlas")
+emitting = false
+amount = 6
+texture = ExtResource("3")
+lifetime = 0.8
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("PartsMaterial")
+
+[node name="Wheels" type="GPUParticles2D" parent="."]
+emitting = false
+amount = 2
+texture = ExtResource("5")
+lifetime = 0.8
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("WheelMaterial")
+
+[node name="Hood" type="GPUParticles2D" parent="."]
+emitting = false
+amount = 1
+texture = ExtResource("4")
+lifetime = 0.8
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("HoodMaterial")
+
+[node name="Brush" type="GPUParticles2D" parent="."]
+emitting = false
+amount = 1
+texture = ExtResource("6")
+lifetime = 0.8
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("BrushMaterial")

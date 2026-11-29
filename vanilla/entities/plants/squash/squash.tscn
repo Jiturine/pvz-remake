@@ -1,0 +1,261 @@
+[gd_scene format=3 uid="uid://dwegl74q4klye"]
+
+[ext_resource type="Animation" uid="uid://dbn4avhhxbwgw" path="res://vanilla/entities/plants/squash/animations/Squash_blink.tres" id="1_ltwlh"]
+[ext_resource type="Script" uid="uid://7m7l6x345ri4" path="res://vanilla/entities/plants/squash/squash.gd" id="1_yqqsi"]
+[ext_resource type="Animation" uid="uid://cg2yqr6e7tiui" path="res://vanilla/entities/plants/squash/animations/Squash_idle.tres" id="2_yqqsi"]
+[ext_resource type="Animation" uid="uid://ds7luqyeavj88" path="res://vanilla/entities/plants/squash/animations/Squash_jumpdown.tres" id="3_kea1v"]
+[ext_resource type="Animation" uid="uid://bcs4quxvwb0m4" path="res://vanilla/entities/plants/squash/animations/Squash_jumpup.tres" id="4_i47wj"]
+[ext_resource type="Animation" uid="uid://ccgqxt2ac14op" path="res://vanilla/entities/plants/squash/animations/Squash_lookleft.tres" id="5_vxba6"]
+[ext_resource type="Animation" uid="uid://dj11xhkj0tpmf" path="res://vanilla/entities/plants/squash/animations/Squash_lookright.tres" id="6_rivk4"]
+[ext_resource type="Texture2D" uid="uid://cmefnyb4fe8rw" path="res://vanilla/entities/plants/plantshadow.png" id="7_nphsg"]
+[ext_resource type="Texture2D" uid="uid://dvcu1bremt1j3" path="res://vanilla/entities/plants/squash/images/Squash_stem.png" id="8_oocmn"]
+[ext_resource type="Texture2D" uid="uid://yyuthas7tqxa" path="res://vanilla/entities/plants/squash/images/Squash_body.png" id="9_13i8k"]
+[ext_resource type="Script" uid="uid://cj86so22qv281" path="res://vanilla/entities/effect_layer.gd" id="9_kea1v"]
+[ext_resource type="Texture2D" uid="uid://cfunfi1pc7t1p" path="res://vanilla/entities/plants/squash/images/Squash_eyes.png" id="10_di1lc"]
+[ext_resource type="Texture2D" uid="uid://bmp0xpfb3scv4" path="res://vanilla/entities/plants/squash/images/Squash_eyebrows.png" id="11_3dnaj"]
+
+[ext_resource type="Shader" path="res://vanilla/entities/effect_layer.gdshader" id="effect_shader"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_mkrx0"]
+_data = {
+&"Blink": ExtResource("1_ltwlh"),
+&"Idle": ExtResource("2_yqqsi"),
+&"JumpDown": ExtResource("3_kea1v"),
+&"JumpUp": ExtResource("4_i47wj"),
+&"LookLeft": ExtResource("5_vxba6"),
+&"LookRight": ExtResource("6_rivk4")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_nwfm3"]
+animation = &"Blink"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_djroc"]
+sync = true
+mix_mode = 1
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_ltwlh"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_yqqsi"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qw3uv"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_kea1v"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_i47wj"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_nwfm3"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_qw3uv"]
+graph_offset = Vector2(-747.907, 16.221924)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_nwfm3")
+nodes/TimeScale/position = Vector2(140, 100)
+nodes/Idle/node = SubResource("AnimationNodeAnimation_qw3uv")
+nodes/Idle/position = Vector2(-540, -20)
+nodes/IdleTimeSeek/node = SubResource("AnimationNodeTimeSeek_i47wj")
+nodes/IdleTimeSeek/position = Vector2(-380, -20)
+nodes/IdleTimeScale/node = SubResource("AnimationNodeTimeScale_kea1v")
+nodes/IdleTimeScale/position = Vector2(-220, -20)
+nodes/BlinkOneShot/node = SubResource("AnimationNodeOneShot_djroc")
+nodes/BlinkOneShot/position = Vector2(-20.90909, 46.363636)
+nodes/Blink/node = SubResource("AnimationNodeAnimation_nwfm3")
+nodes/Blink/position = Vector2(-540, 180)
+nodes/BlinkTimeSeek/node = SubResource("AnimationNodeTimeSeek_yqqsi")
+nodes/BlinkTimeSeek/position = Vector2(-380, 180)
+nodes/BlinkTimeScale/node = SubResource("AnimationNodeTimeScale_ltwlh")
+nodes/BlinkTimeScale/position = Vector2(-220, 180)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"BlinkOneShot", &"IdleTimeSeek", 0, &"Idle", &"IdleTimeScale", 0, &"IdleTimeSeek", &"BlinkOneShot", 0, &"IdleTimeScale", &"BlinkOneShot", 1, &"BlinkTimeScale", &"BlinkTimeSeek", 0, &"Blink", &"BlinkTimeScale", 0, &"BlinkTimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_yqqsi"]
+animation = &"JumpDown"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_rivk4"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_nphsg"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_ltwlh"]
+graph_offset = Vector2(-334, 47)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_rivk4")
+nodes/TimeScale/position = Vector2(160, 120)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_nphsg")
+nodes/TimeSeek/position = Vector2(0, 120)
+nodes/JumpDown/node = SubResource("AnimationNodeAnimation_yqqsi")
+nodes/JumpDown/position = Vector2(-180, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"TimeSeek", &"TimeSeek", 0, &"JumpDown"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ltwlh"]
+animation = &"JumpUp"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_vxba6"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_rivk4"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_1kit1"]
+graph_offset = Vector2(-453, 27)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_vxba6")
+nodes/TimeScale/position = Vector2(140, 120)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_rivk4")
+nodes/TimeSeek/position = Vector2(-20, 120)
+nodes/JumpUp/node = SubResource("AnimationNodeAnimation_ltwlh")
+nodes/JumpUp/position = Vector2(-180, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"TimeSeek", &"TimeSeek", 0, &"JumpUp"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_djroc"]
+animation = &"LookLeft"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_yqqsi"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_kea1v"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_nwfm3"]
+graph_offset = Vector2(-329.81097, 44.0699)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_kea1v")
+nodes/TimeSeek/position = Vector2(0, 120)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_yqqsi")
+nodes/TimeScale/position = Vector2(160, 120)
+nodes/LookLeft/node = SubResource("AnimationNodeAnimation_djroc")
+nodes/LookLeft/position = Vector2(-160, 140)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"LookLeft", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1kit1"]
+animation = &"LookRight"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_i47wj"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_vxba6"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_djroc"]
+graph_offset = Vector2(-312, 18)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_i47wj")
+nodes/TimeScale/position = Vector2(160, 120)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_vxba6")
+nodes/TimeSeek/position = Vector2(0, 120)
+nodes/LookRight/node = SubResource("AnimationNodeAnimation_1kit1")
+nodes/LookRight/position = Vector2(-160, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"TimeSeek", &"TimeSeek", 0, &"LookRight"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_nwfm3"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_1kit1"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.LookLeft"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ltwlh"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.LookRight"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_yqqsi"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.JumpUp"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_kea1v"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.JumpUp"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_i47wj"]
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.JumpDown"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_djroc"]
+states/End/position = Vector2(1076, 100)
+states/Idle/node = SubResource("AnimationNodeBlendTree_qw3uv")
+states/Idle/position = Vector2(350, 100)
+states/JumpDown/node = SubResource("AnimationNodeBlendTree_ltwlh")
+states/JumpDown/position = Vector2(815, 100)
+states/JumpUp/node = SubResource("AnimationNodeBlendTree_1kit1")
+states/JumpUp/position = Vector2(641, 100)
+states/LookLeft/node = SubResource("AnimationNodeBlendTree_nwfm3")
+states/LookLeft/position = Vector2(496, 52)
+states/LookRight/node = SubResource("AnimationNodeBlendTree_djroc")
+states/LookRight/position = Vector2(496, 163)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_nwfm3"), "Idle", "LookLeft", SubResource("AnimationNodeStateMachineTransition_1kit1"), "Idle", "LookRight", SubResource("AnimationNodeStateMachineTransition_ltwlh"), "LookLeft", "JumpUp", SubResource("AnimationNodeStateMachineTransition_yqqsi"), "LookRight", "JumpUp", SubResource("AnimationNodeStateMachineTransition_kea1v"), "JumpUp", "JumpDown", SubResource("AnimationNodeStateMachineTransition_i47wj")]
+graph_offset = Vector2(34, -37)
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_1kit1"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_12ae1"]
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_1kit1")
+nodes/TimeScale/position = Vector2(140, 120)
+nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_djroc")
+nodes/StateMachine/position = Vector2(-100, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"StateMachine"]
+
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial_1"]
+resource_local_to_scene = true
+shader = ExtResource("effect_shader")
+
+[node name="Squash" type="Node2D" unique_id=235267039 node_paths=PackedStringArray("body", "shadow", "animation_player", "animation_tree")]
+script = ExtResource("1_yqqsi")
+body = NodePath("Body")
+shadow = NodePath("Shadow")
+animation_player = NodePath("AnimationPlayer")
+animation_tree = NodePath("AnimationTree")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=901117816]
+libraries/ = SubResource("AnimationLibrary_mkrx0")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1690313402]
+deterministic = false
+tree_root = SubResource("AnimationNodeBlendTree_12ae1")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeScale/scale = 1.0
+parameters/StateMachine/Idle/TimeScale/scale = 1.0
+parameters/StateMachine/Idle/IdleTimeSeek/seek_request = -1.0
+parameters/StateMachine/Idle/IdleTimeScale/scale = 1.0
+parameters/StateMachine/Idle/BlinkOneShot/active = false
+parameters/StateMachine/Idle/BlinkOneShot/internal_active = false
+parameters/StateMachine/Idle/BlinkOneShot/request = 0
+parameters/StateMachine/Idle/BlinkTimeSeek/seek_request = -1.0
+parameters/StateMachine/Idle/BlinkTimeScale/scale = 1.25
+parameters/StateMachine/JumpDown/TimeScale/scale = 5.0
+parameters/StateMachine/JumpDown/TimeSeek/seek_request = -1.0
+parameters/StateMachine/JumpUp/TimeScale/scale = 2.0
+parameters/StateMachine/JumpUp/TimeSeek/seek_request = -1.0
+parameters/StateMachine/LookLeft/TimeSeek/seek_request = -1.0
+parameters/StateMachine/LookLeft/TimeScale/scale = 2.0
+parameters/StateMachine/LookRight/TimeScale/scale = 2.0
+parameters/StateMachine/LookRight/TimeSeek/seek_request = -1.0
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=193310006]
+texture = ExtResource("7_nphsg")
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=1747224694]
+script = ExtResource("9_kea1v")
+effect_material = SubResource("EffectMaterial_1")
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=932543813]
+position = Vector2(-40.43994, -70.06083)
+
+[node name="Squash_stem" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1995366673]
+position = Vector2(34.220142, -3.4843118)
+rotation = 0.06161134
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("8_oocmn")
+centered = false
+
+[node name="Squash_body" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1470267585]
+position = Vector2(7.1320853, 3.615688)
+scale = Vector2(0.7903583, 0.8158431)
+texture = ExtResource("9_13i8k")
+centered = false
+
+[node name="Anim_face" type="Sprite2D" parent="Body/BodyCorrect" unique_id=42843477]
+position = Vector2(33.44403, 29.13583)
+scale = Vector2(0.7923583, 0.80620146)
+texture = ExtResource("10_di1lc")
+centered = false
+
+[node name="EyeAttachment" type="Node2D" parent="Body/BodyCorrect" unique_id=459156825]
+position = Vector2(25.688057, 17.891802)
+scale = Vector2(0.7923583, 0.80620146)
+
+[node name="Anim_eye" type="Sprite2D" parent="Body/BodyCorrect/EyeAttachment" unique_id=193213430]
+texture = ExtResource("11_3dnaj")
+centered = false

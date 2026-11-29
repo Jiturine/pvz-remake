@@ -1,0 +1,239 @@
+[gd_scene format=3 uid="uid://cvq71w04fwwhh"]
+
+[ext_resource type="Script" uid="uid://bgl8sd5w6m7vt" path="res://vanilla/entities/plants/wallnut/wallnut.gd" id="1_4dapa"]
+[ext_resource type="Animation" uid="uid://b3158jkbpsgqv" path="res://vanilla/entities/plants/wallnut/animations/Wallnut_face.tres" id="2_m17c2"]
+[ext_resource type="Texture2D" uid="uid://21u21oll2ukl" path="res://vanilla/entities/plants/wallnut/images/Wallnut_cracked1.png" id="2_wwmei"]
+[ext_resource type="Animation" uid="uid://rdwxvnnth10i" path="res://vanilla/entities/plants/wallnut/animations/Wallnut_idle.tres" id="3_m77w4"]
+[ext_resource type="Texture2D" uid="uid://bmdj1hmli1tkc" path="res://vanilla/entities/plants/wallnut/images/Wallnut_cracked2.png" id="3_q6t08"]
+[ext_resource type="Animation" uid="uid://b20pukl32261f" path="res://vanilla/entities/plants/wallnut/animations/Wallnut_blink_thrice.tres" id="4_jboq5"]
+[ext_resource type="Texture2D" uid="uid://cmefnyb4fe8rw" path="res://vanilla/entities/plants/plantshadow.png" id="4_wwmei"]
+[ext_resource type="Animation" uid="uid://3hqa2761r0wl" path="res://vanilla/entities/plants/wallnut/animations/Wallnut_blink_twice.tres" id="5_7c3i3"]
+[ext_resource type="Animation" uid="uid://qg1kqp14oddi" path="res://vanilla/entities/plants/wallnut/animations/Wallnut_blink_twitch.tres" id="6_e31h6"]
+[ext_resource type="Script" uid="uid://cj86so22qv281" path="res://vanilla/entities/effect_layer.gd" id="10_8xsf8"]
+[ext_resource type="Texture2D" uid="uid://n2oxyj24rnm6" path="res://vanilla/entities/plants/wallnut/images/Wallnut_body.png" id="11_4d27b"]
+
+[ext_resource type="Shader" path="res://vanilla/entities/effect_layer.gdshader" id="effect_shader"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_cfu6r"]
+animation = &"Roll"
+advance_on_start = true
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_wqx4p"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_ap30t"]
+graph_offset = Vector2(-421.3544, 52.073303)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_wqx4p")
+nodes/TimeSeek/position = Vector2(140, 120)
+nodes/Face/node = SubResource("AnimationNodeAnimation_cfu6r")
+nodes/Face/position = Vector2(-40, 120)
+node_connections = [&"output", 0, &"TimeSeek", &"TimeSeek", 0, &"Face"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4d27b"]
+animation = &"Wallnut_blink_thrice"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_4d27b"]
+sync = true
+mix_mode = 1
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_4d27b"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_4d27b"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8xsf8"]
+animation = &"Wallnut_blink_twice"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_8xsf8"]
+sync = true
+mix_mode = 1
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_v5e0v"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_0kes2"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0kes2"]
+animation = &"Wallnut_blink_twitch"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_0kes2"]
+sync = true
+mix_mode = 1
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_8xsf8"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_8xsf8"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wqx4p"]
+animation = &"Wallnut_idle"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_4dapa"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_0kes2"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_ap30t"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_4ujjv"]
+graph_offset = Vector2(-420.96436, 241.4884)
+nodes/output/position = Vector2(1220, 640)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_ap30t")
+nodes/TimeSeek/position = Vector2(-280, 100)
+nodes/Idle/node = SubResource("AnimationNodeAnimation_wqx4p")
+nodes/Idle/position = Vector2(-520, 100)
+nodes/IdleTimeScale/node = SubResource("AnimationNodeTimeScale_4dapa")
+nodes/IdleTimeScale/position = Vector2(-60, 100)
+nodes/BlinkTwitchOneShot/node = SubResource("AnimationNodeOneShot_0kes2")
+nodes/BlinkTwitchOneShot/position = Vector2(160, 200)
+nodes/BlinkTwitch/node = SubResource("AnimationNodeAnimation_0kes2")
+nodes/BlinkTwitch/position = Vector2(-560, 300)
+nodes/BlinkTwitchTimeSeek/node = SubResource("AnimationNodeTimeSeek_8xsf8")
+nodes/BlinkTwitchTimeSeek/position = Vector2(-300, 300)
+nodes/BlinkTwice/node = SubResource("AnimationNodeAnimation_8xsf8")
+nodes/BlinkTwice/position = Vector2(-220, 520)
+nodes/BlinkTwiceTimeSeek/node = SubResource("AnimationNodeTimeSeek_0kes2")
+nodes/BlinkTwiceTimeSeek/position = Vector2(20, 520)
+nodes/BlinkTwiceOneShot/node = SubResource("AnimationNodeOneShot_8xsf8")
+nodes/BlinkTwiceOneShot/position = Vector2(480, 360)
+nodes/BlinkThrice/node = SubResource("AnimationNodeAnimation_4d27b")
+nodes/BlinkThrice/position = Vector2(-140, 720)
+nodes/BlinkThriceTimeSeek/node = SubResource("AnimationNodeTimeSeek_4d27b")
+nodes/BlinkThriceTimeSeek/position = Vector2(100, 720)
+nodes/BlinkThriceOneShot/node = SubResource("AnimationNodeOneShot_4d27b")
+nodes/BlinkThriceOneShot/position = Vector2(760, 600)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_0kes2")
+nodes/TimeScale/position = Vector2(1020, 620)
+nodes/BlinkTwitchTimeScale/node = SubResource("AnimationNodeTimeScale_8xsf8")
+nodes/BlinkTwitchTimeScale/position = Vector2(-80, 300)
+nodes/BlinkTwiceTimeScale/node = SubResource("AnimationNodeTimeScale_v5e0v")
+nodes/BlinkTwiceTimeScale/position = Vector2(220, 520)
+nodes/BlinkThriceTimeScale/node = SubResource("AnimationNodeTimeScale_4d27b")
+nodes/BlinkThriceTimeScale/position = Vector2(360, 720)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Idle", &"IdleTimeScale", 0, &"TimeSeek", &"BlinkTwitchOneShot", 0, &"IdleTimeScale", &"BlinkTwitchOneShot", 1, &"BlinkTwitchTimeScale", &"BlinkTwitchTimeSeek", 0, &"BlinkTwitch", &"BlinkTwiceTimeSeek", 0, &"BlinkTwice", &"BlinkTwiceOneShot", 0, &"BlinkTwitchOneShot", &"BlinkTwiceOneShot", 1, &"BlinkTwiceTimeScale", &"BlinkThriceTimeSeek", 0, &"BlinkThrice", &"BlinkThriceOneShot", 0, &"BlinkTwiceOneShot", &"BlinkThriceOneShot", 1, &"BlinkThriceTimeScale", &"TimeScale", 0, &"BlinkThriceOneShot", &"BlinkTwitchTimeScale", 0, &"BlinkTwitchTimeSeek", &"BlinkTwiceTimeScale", 0, &"BlinkTwiceTimeSeek", &"BlinkThriceTimeScale", 0, &"BlinkThriceTimeSeek"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_je6ky"]
+advance_mode = 2
+advance_expression = "is_idle == true"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4ujjv"]
+advance_mode = 2
+advance_expression = "is_idle == false"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_86heu"]
+states/End/position = Vector2(636, 100)
+states/Face/node = SubResource("AnimationNodeBlendTree_ap30t")
+states/Face/position = Vector2(365, 158)
+states/Idle/node = SubResource("AnimationNodeBlendTree_4ujjv")
+states/Idle/position = Vector2(365, 42)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_je6ky"), "Start", "Face", SubResource("AnimationNodeStateMachineTransition_4ujjv")]
+graph_offset = Vector2(-163, -111)
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_cfu6r"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_cfu6r"]
+graph_offset = Vector2(-403.86136, 38.37964)
+nodes/output/position = Vector2(320, 160)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_cfu6r")
+nodes/TimeScale/position = Vector2(140, 140)
+nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_86heu")
+nodes/StateMachine/position = Vector2(-100, 140)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"StateMachine"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_iu3fn"]
+_data = {
+&"Roll": ExtResource("2_m17c2"),
+&"Wallnut_blink_thrice": ExtResource("4_jboq5"),
+&"Wallnut_blink_twice": ExtResource("5_7c3i3"),
+&"Wallnut_blink_twitch": ExtResource("6_e31h6"),
+&"Wallnut_idle": ExtResource("3_m77w4")
+}
+
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial_1"]
+resource_local_to_scene = true
+shader = ExtResource("effect_shader")
+
+[node name="Wallnut" type="Node2D" unique_id=1130010021 node_paths=PackedStringArray("face_sprite", "eat_large_particle_position", "ground_node", "body", "shadow", "animation_player", "animation_tree")]
+script = ExtResource("1_4dapa")
+cracked_1_texture = ExtResource("2_wwmei")
+cracked_2_texture = ExtResource("3_q6t08")
+face_sprite = NodePath("Body/BodyCorrect/Anim_face")
+eat_large_particle_position = NodePath("Body/BodyCorrect/Anim_face/EatLargeParticlePos")
+ground_node = NodePath("Body/BodyCorrect/_ground")
+body = NodePath("Body")
+shadow = NodePath("Shadow")
+animation_player = NodePath("AnimationPlayer")
+animation_tree = NodePath("AnimationTree")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1048770045]
+callback_mode_method = 1
+tree_root = SubResource("AnimationNodeBlendTree_cfu6r")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeScale/scale = 1.0
+parameters/StateMachine/Face/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Idle/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Idle/IdleTimeScale/scale = 1.0
+parameters/StateMachine/Idle/BlinkTwitchOneShot/active = false
+parameters/StateMachine/Idle/BlinkTwitchOneShot/internal_active = false
+parameters/StateMachine/Idle/BlinkTwitchOneShot/request = 0
+parameters/StateMachine/Idle/BlinkTwitchTimeSeek/seek_request = -1.0
+parameters/StateMachine/Idle/BlinkTwiceTimeSeek/seek_request = -1.0
+parameters/StateMachine/Idle/BlinkTwiceOneShot/active = false
+parameters/StateMachine/Idle/BlinkTwiceOneShot/internal_active = false
+parameters/StateMachine/Idle/BlinkTwiceOneShot/request = 0
+parameters/StateMachine/Idle/BlinkThriceTimeSeek/seek_request = -1.0
+parameters/StateMachine/Idle/BlinkThriceOneShot/active = false
+parameters/StateMachine/Idle/BlinkThriceOneShot/internal_active = false
+parameters/StateMachine/Idle/BlinkThriceOneShot/request = 0
+parameters/StateMachine/Idle/TimeScale/scale = 1.0
+parameters/StateMachine/Idle/BlinkTwitchTimeScale/scale = 1.25
+parameters/StateMachine/Idle/BlinkTwiceTimeScale/scale = 1.25
+parameters/StateMachine/Idle/BlinkThriceTimeScale/scale = 1.25
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1505185558]
+libraries/ = SubResource("AnimationLibrary_iu3fn")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=722226523]
+texture = ExtResource("4_wwmei")
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=1476986291]
+script = ExtResource("10_8xsf8")
+effect_material = SubResource("EffectMaterial_1")
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=102007842]
+position = Vector2(-43, -66.71054)
+
+[node name="_ground" type="Sprite2D" parent="Body/BodyCorrect" unique_id=580324123]
+unique_name_in_owner = true
+centered = false
+
+[node name="Anim_face" type="Sprite2D" parent="Body/BodyCorrect" unique_id=433303219]
+unique_name_in_owner = true
+self_modulate = Color(0, 0, 0, 1)
+scale = Vector2(1e-05, 1e-05)
+texture = ExtResource("11_4d27b")
+centered = false
+
+[node name="EatLargeParticlePos" type="Marker2D" parent="Body/BodyCorrect/Anim_face" unique_id=1694260227]
+unique_name_in_owner = true
+position = Vector2(51.046658, 28.345066)
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="BlinkBaseInverse" type="Node2D" parent="Body/BodyCorrect/Anim_face" unique_id=885652065]
+position = Vector2(-9.857147, -5.0069504)
+scale = Vector2(1.4285716, 1.3908207)
+
+[node name="Anim_blink_twitch" type="Sprite2D" parent="Body/BodyCorrect/Anim_face/BlinkBaseInverse" unique_id=513201296]
+visible = false
+self_modulate = Color(0, 0, 0, 1)
+scale = Vector2(1e-05, 1e-05)
+centered = false
+
+[node name="Anim_blink_twice" type="Sprite2D" parent="Body/BodyCorrect/Anim_face/BlinkBaseInverse" unique_id=417577174]
+visible = false
+self_modulate = Color(0, 0, 0, 1)
+scale = Vector2(1e-05, 1e-05)
+centered = false
+
+[node name="Anim_blink_thrice" type="Sprite2D" parent="Body/BodyCorrect/Anim_face/BlinkBaseInverse" unique_id=1880048374]
+visible = false
+self_modulate = Color(0, 0, 0, 1)
+scale = Vector2(1e-05, 1e-05)
+centered = false

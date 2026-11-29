@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://tx2h0agna241"]
+
+[ext_resource type="Texture2D" uid="uid://dxw5yaa77va0w" path="res://vanilla/global/shared_content/coin_gold/images/CoinGlow.png" id="1_0r77g"]
+[ext_resource type="Script" uid="uid://c33w4kjyqaql2" path="res://vanilla/global/shared_content/coin_gold/coin_gold.gd" id="1_4pjvq"]
+[ext_resource type="Texture2D" uid="uid://bl7o6adgfpnom" path="res://vanilla/global/shared_content/coin_gold/images/coin_black_gold.png" id="2_4pjvq"]
+[ext_resource type="Texture2D" uid="uid://irfahfmco8rx" path="res://vanilla/global/shared_content/coin_gold/images/coin_gold_dollar.png" id="3_yed2o"]
+[ext_resource type="Texture2D" uid="uid://c4uveqsgsvyxb" path="res://vanilla/global/shared_content/coin_gold/images/coin_shading.png" id="4_75uvc"]
+[ext_resource type="Animation" uid="uid://dk6pm1wf4qk05" path="res://vanilla/global/shared_content/coin_gold/animations/coin_gold.tres" id="5_p3x1f"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fuck"]
+_data = {
+&"rotate": ExtResource("5_p3x1f")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4pjvq"]
+animation = &"rotate"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_yed2o"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_75uvc"]
+graph_offset = Vector2(-457, 32)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_yed2o")
+nodes/TimeScale/position = Vector2(140, 120)
+nodes/Rotate/node = SubResource("AnimationNodeAnimation_4pjvq")
+nodes/Rotate/position = Vector2(-60, 140)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Rotate"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4pjvq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yed2o"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_75uvc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_p3x1f"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_a31c3"]
+
+[node name="Coin_gold" type="Node2D" unique_id=111397925]
+script = ExtResource("1_4pjvq")
+coin_value = 50
+animation_tree = NodePath("AnimationTree")
+collect_button = NodePath("Button")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=872457821]
+libraries/ = SubResource("AnimationLibrary_fuck")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1908387238]
+tree_root = SubResource("AnimationNodeBlendTree_75uvc")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeScale/scale = 1.0
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=1572728520]
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=1252236971]
+position = Vector2(-22.795536, -22.684288)
+
+[node name="Glow" type="Sprite2D" parent="Body/BodyCorrect" unique_id=415325864]
+position = Vector2(-22.371107, -26.6)
+scale = Vector2(1.0740383, 1.181)
+texture = ExtResource("1_0r77g")
+centered = false
+
+[node name="Black" type="Sprite2D" parent="Body/BodyCorrect" unique_id=380587271]
+position = Vector2(4.452123, -3.7)
+scale = Vector2(0.8762989, 1.3201233)
+texture = ExtResource("2_4pjvq")
+centered = false
+
+[node name="Face" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1431344825]
+position = Vector2(8.728892, 0.1)
+scale = Vector2(0.6151998, 1)
+texture = ExtResource("3_yed2o")
+centered = false
+
+[node name="Shading" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1169685996]
+self_modulate = Color(1, 1, 1, 0.28014153)
+position = Vector2(38.221813, -3.7)
+rotation = 3.142
+scale = Vector2(0.7219817, 1.3208767)
+skew = -3.142
+texture = ExtResource("4_75uvc")
+centered = false
+
+[node name="Button" type="Button" parent="." unique_id=413908561]
+offset_left = -30.0
+offset_top = -30.0
+offset_right = 30.0
+offset_bottom = 30.0
+mouse_default_cursor_shape = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_4pjvq")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_yed2o")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_75uvc")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_p3x1f")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_a31c3")
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

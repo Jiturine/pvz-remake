@@ -1,0 +1,71 @@
+[gd_resource type="Resource" script_class="AdventureLevelDefinition" format=3 uid="uid://pvo18vhowbdu"]
+
+[ext_resource type="Script" uid="uid://cgfm6vlbtti7j" path="res://vanilla/level/rules/lawn_battle_rule/lawn_battle_rule_config.gd" id="1_rule"]
+[ext_resource type="Script" uid="uid://ifufflu851sl" path="res://vanilla/level/adventure/adventure_level_definition.gd" id="2_definition"]
+[ext_resource type="Script" uid="uid://du04j8ntd2nym" path="res://vanilla/level/adventure/levels/adventure_02_08/adventure_02_08.gd" id="3_level"]
+[ext_resource type="Script" uid="uid://rvv8ll8g0sbp" path="res://vanilla/level/rules/wave_rule/zombie_spawn_definition.gd" id="3_sujey"]
+[ext_resource type="Script" uid="uid://cgh7qtk8xqbn1" path="res://vanilla/level/lawn_battle/lawn_battle_config.gd" id="4_config"]
+[ext_resource type="Resource" uid="uid://vf8gth3t1ska" path="res://vanilla/level/rules/wave_rule/classic_wave_spawns.tres" id="4_mf4p3"]
+[ext_resource type="Script" uid="uid://3yt01vea8jfw" path="res://vanilla/level/rules/grave_rule/grave_rule_config.gd" id="5_graves"]
+[ext_resource type="Script" uid="uid://dnf0eguttyklh" path="res://vanilla/level/rules/lawn_mower_rule/lawn_mower_rule_config.gd" id="6_mower"]
+[ext_resource type="Script" uid="uid://ks1xw64bmfah" path="res://vanilla/level/adventure/plant_card_reward_definition.gd" id="7_reward"]
+[ext_resource type="Script" uid="uid://dv8h6olghk6pe" path="res://vanilla/level/rules/zombie_loot_rule/zombie_loot_rule_config.gd" id="LootConfig"]
+[ext_resource type="Script" uid="uid://cbvkrstfccr0m" path="res://vanilla/level/rules/rake_rule/rake_rule_config.gd" id="RakeConfig"]
+[ext_resource type="Script" uid="uid://boaqaortm4guy" path="res://vanilla/level/rules/wave_rule/wave_rule_config.gd" id="WaveConfig"]
+
+[sub_resource type="Resource" id="HouseEntryRule"]
+script = ExtResource("1_rule")
+rule_id = &"vanilla:house_entry"
+
+[sub_resource type="Resource" id="WaveRule"]
+script = ExtResource("WaveConfig")
+wave_num = 10
+flag_waves = Array[int]([9])
+zombie_spawn_types = Array[StringName]([&"normal_zombie", &"conehead_zombie", &"dancing_zombie"])
+introduced_zombie_type = &"dancing_zombie"
+unlock_yeti_achievement = true
+
+[sub_resource type="Resource" id="RakeRule"]
+script = ExtResource("RakeConfig")
+
+[sub_resource type="Resource" id="ZombieLoot"]
+script = ExtResource("LootConfig")
+plant_pool = Array[StringName]([&"puff_shroom", &"sun_shroom", &"fume_shroom", &"grave_buster", &"hypno_shroom", &"scaredy_shroom", &"ice_shroom", &"doom_shroom"])
+rule_id = &"vanilla:zombie_loot"
+
+[sub_resource type="Resource" id="Graves"]
+script = ExtResource("5_graves")
+initial_graves_by_column = PackedInt32Array(0, 0, 0, 0, 1, 2, 2, 3, 3)
+rule_id = &"vanilla:graves"
+
+[sub_resource type="Resource" id="Mowers"]
+script = ExtResource("6_mower")
+rule_id = &"vanilla:lawn_mowers"
+
+[sub_resource type="Resource" id="Battle"]
+script = ExtResource("4_config")
+initial_sun = 50
+max_card_slot_num = 6
+field_name = &"frontyard_night"
+bgm_name = &"moongrains"
+mushrooms_sleep = false
+rules = Array[ExtResource("1_rule")]([SubResource("HouseEntryRule"), SubResource("WaveRule"), SubResource("RakeRule"), SubResource("ZombieLoot"), SubResource("Graves"), SubResource("Mowers")])
+
+[sub_resource type="Resource" id="Reward"]
+script = ExtResource("7_reward")
+card_id = &"doom_shroom"
+reward_id = &"doom_shroom"
+drop_entity_id = &"dropped_award_card"
+title = "你得到一株新植物！"
+display_name = "毁灭菇"
+description = "造成大规模的伤害, 但会在原地留下一个坑, 坑中无法种植物"
+
+[resource]
+script = ExtResource("2_definition")
+level_number = 18
+area = 2
+sub_level = 8
+reward = SubResource("Reward")
+battle_config = SubResource("Battle")
+id = &"adventure_02_08"
+level_script = ExtResource("3_level")

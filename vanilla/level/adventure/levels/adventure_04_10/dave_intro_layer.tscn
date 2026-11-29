@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[node name="DaveIntroLayer" type="CanvasLayer"]
+layer = 0
+follow_viewport_enabled = true
+
+[node name="BodyLighting" type="CanvasModulate" parent="."]
+color = Color(0.2509804, 0.2509804, 0.2509804, 1)

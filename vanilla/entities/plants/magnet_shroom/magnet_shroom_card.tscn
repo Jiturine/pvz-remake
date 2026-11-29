@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://b13pwfh044xl1"]
+
+[ext_resource type="PackedScene" path="res://vanilla/cards/normal_card.tscn" id="1_yyljm"]
+[ext_resource type="Texture2D" path="res://vanilla/entities/plants/magnet_shroom/card_portrait.png" id="2_tnmk3"]
+
+[node name="Card" unique_id=54760021 instance=ExtResource("1_yyljm") node_paths=PackedStringArray("portrait")]
+portrait = NodePath("Background/Entity")
+
+[node name="Entity" type="TextureRect" parent="Background" index="2" unique_id=1610917020]
+layout_mode = 0
+offset_left = -5
+offset_top = 3
+offset_right = 55
+offset_bottom = 63
+mouse_filter = 2
+texture = ExtResource("2_tnmk3")
+expand_mode = 1

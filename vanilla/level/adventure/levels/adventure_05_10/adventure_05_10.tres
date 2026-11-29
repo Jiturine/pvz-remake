@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="AdventureLevelDefinition" format=3 uid="uid://b3ojfcew6i5sx"]
+
+[ext_resource type="Script" uid="uid://ifufflu851sl" path="res://vanilla/level/adventure/adventure_level_definition.gd" id="1"]
+[ext_resource type="Script" uid="uid://c0rsp4ydp4rs6" path="res://vanilla/level/adventure/levels/adventure_05_10/adventure_05_10.gd" id="2"]
+[ext_resource type="Script" uid="uid://cgh7qtk8xqbn1" path="res://vanilla/level/lawn_battle/lawn_battle_config.gd" id="3"]
+[ext_resource type="Script" uid="uid://dhxc4lkphmpvu" path="res://vanilla/level/adventure/item_reward_definition.gd" id="4"]
+[ext_resource type="Script" uid="uid://dnf0eguttyklh" path="res://vanilla/level/rules/lawn_mower_rule/lawn_mower_rule_config.gd" id="5"]
+[ext_resource type="Script" uid="uid://cgfm6vlbtti7j" path="res://vanilla/level/rules/lawn_battle_rule/lawn_battle_rule_config.gd" id="6"]
+[ext_resource type="Texture2D" uid="uid://w8fk2cxvtr3g" path="res://vanilla/global/shared_content/dropped_trophy/Sunflower_trophy.png" id="7"]
+[ext_resource type="Script" uid="uid://dv8h6olghk6pe" path="res://vanilla/level/rules/zombie_loot_rule/zombie_loot_rule_config.gd" id="LootConfig"]
+
+[sub_resource type="Resource" id="HouseEntryRule"]
+script = ExtResource("6")
+rule_id = &"vanilla:house_entry"
+
+[sub_resource type="Resource" id="ZombieLoot"]
+script = ExtResource("LootConfig")
+plant_pool = Array[StringName]([&"peashooter", &"sunflower", &"cherry_bomb", &"wallnut", &"repeater", &"potato_mine", &"snow_pea", &"chomper", &"puff_shroom", &"sun_shroom", &"fume_shroom", &"grave_buster", &"hypno_shroom", &"scaredy_shroom", &"ice_shroom", &"doom_shroom", &"lilypad", &"squash", &"threepeater", &"tangle_kelp", &"jalapeno", &"spikeweed", &"torchwood", &"tallnut", &"sea_shroom", &"plantern", &"cactus", &"blover", &"split_pea", &"starfruit", &"pumpkin", &"magnet_shroom", &"cabbage_pult", &"kernel_pult", &"coffee_bean", &"garlic", &"umbrella_leaf", &"melon_pult"])
+rule_id = &"vanilla:zombie_loot"
+
+[sub_resource type="Resource" id="Mowers"]
+script = ExtResource("5")
+rule_id = &"vanilla:lawn_mowers"
+
+[sub_resource type="Resource" id="Battle"]
+script = ExtResource("3")
+card_supply = 1
+apply_purchased_card_slots = false
+field_name = &"roof_night"
+location_title = "{player_name}的屋顶"
+bgm_name = &"brainiac_maniac"
+mushrooms_sleep = false
+rules = Array[ExtResource("6")]([SubResource("HouseEntryRule"), SubResource("ZombieLoot"), SubResource("Mowers")])
+
+[sub_resource type="AtlasTexture" id="SilverTrophy"]
+atlas = ExtResource("7")
+region = Rect2(0, 0, 157, 269)
+
+[sub_resource type="Resource" id="Reward"]
+script = ExtResource("4")
+detail_texture = SubResource("SilverTrophy")
+detail_scale = Vector2(0.7, 0.7)
+reward_id = &"silver_sunflower_trophy"
+drop_entity_id = &"dropped_sunflower_trophy"
+title = "你已经打败了僵尸之王"
+display_name = "银向日葵奖杯"
+description = "恭喜你！你在僵尸的攻势下维持住了最稳固的防御！你的草坪安全了……但只是暂时的！"
+
+[resource]
+script = ExtResource("1")
+level_number = 50
+area = 5
+sub_level = 10
+reward = SubResource("Reward")
+battle_config = SubResource("Battle")
+id = &"adventure_05_10"
+level_script = ExtResource("2")

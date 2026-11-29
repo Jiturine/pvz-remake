@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="AdventureLevelDefinition" format=3 uid="uid://clyllotl226pr"]
+
+[ext_resource type="Script" uid="uid://cgfm6vlbtti7j" path="res://vanilla/level/rules/lawn_battle_rule/lawn_battle_rule_config.gd" id="1_ac8mk"]
+[ext_resource type="Script" uid="uid://ifufflu851sl" path="res://vanilla/level/adventure/adventure_level_definition.gd" id="1_definition"]
+[ext_resource type="Script" uid="uid://oq4fuqxbnwdq" path="res://vanilla/level/adventure/levels/adventure_02_05/adventure_02_05.gd" id="2_level"]
+[ext_resource type="Script" uid="uid://cgh7qtk8xqbn1" path="res://vanilla/level/lawn_battle/lawn_battle_config.gd" id="3_config"]
+[ext_resource type="Script" uid="uid://ks1xw64bmfah" path="res://vanilla/level/adventure/plant_card_reward_definition.gd" id="4_reward"]
+[ext_resource type="Script" uid="uid://dv8h6olghk6pe" path="res://vanilla/level/rules/zombie_loot_rule/zombie_loot_rule_config.gd" id="LootConfig"]
+[ext_resource type="Script" path="res://vanilla/level/rules/lawn_mower_rule/lawn_mower_rule_config.gd" id="MowerConfig"]
+
+[sub_resource type="Resource" id="HouseEntryRule"]
+script = ExtResource("1_ac8mk")
+rule_id = &"vanilla:house_entry"
+
+[sub_resource type="Resource" id="ZombieLoot"]
+script = ExtResource("LootConfig")
+plant_pool = Array[StringName]([&"puff_shroom", &"sun_shroom", &"fume_shroom", &"grave_buster", &"hypno_shroom", &"scaredy_shroom", &"ice_shroom", &"doom_shroom"])
+rule_id = &"vanilla:whack_zombie_loot"
+
+[sub_resource type="Resource" id="Mowers"]
+script = ExtResource("MowerConfig")
+
+[sub_resource type="Resource" id="Battle"]
+script = ExtResource("3_config")
+max_card_slot_num = 3
+field_name = &"frontyard_night"
+bgm_name = &"loonboon"
+mushrooms_sleep = false
+rules = Array[ExtResource("1_ac8mk")]([SubResource("HouseEntryRule"), SubResource("ZombieLoot"), SubResource("Mowers")])
+
+[sub_resource type="Resource" id="Reward"]
+script = ExtResource("4_reward")
+card_id = &"hypno_shroom"
+reward_id = &"hypno_shroom"
+drop_entity_id = &"dropped_award_card"
+title = "你得到一株新植物！"
+display_name = "魅惑菇"
+description = "让一只僵尸为你作战"
+
+[resource]
+script = ExtResource("1_definition")
+level_number = 15
+area = 2
+sub_level = 5
+reward = SubResource("Reward")
+battle_config = SubResource("Battle")
+id = &"adventure_02_05"
+level_script = ExtResource("2_level")

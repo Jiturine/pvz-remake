@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://bb4y2ienpo6q0"]
+
+[ext_resource type="Texture2D" uid="uid://bkf7g1h5wx4nt" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom_clouds/images/SelectorScreen_Cloud1.png" id="1_fv0yq"]
+[ext_resource type="Script" uid="uid://dvgihwxrktef1" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom_clouds/tree_of_wisdom_clouds.gd" id="1_yspxc"]
+[ext_resource type="Animation" uid="uid://csqcvvktrw12m" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom_clouds/animations/TreeOfWisdomClouds.tres" id="7_clouds_animation"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fuck"]
+_data = {
+&"Play": ExtResource("7_clouds_animation")
+}
+
+[node name="TreeOfWisdomClouds" type="Node2D" unique_id=1143189439 node_paths=PackedStringArray("animation_player")]
+script = ExtResource("1_yspxc")
+animation_player = NodePath("AnimationPlayer")
+
+[node name="Cloud6" type="Sprite2D" parent="." unique_id=9731735]
+position = Vector2(975, -164.3)
+rotation = 0.951
+scale = Vector2(1.254, 1.254)
+texture = ExtResource("1_fv0yq")
+centered = false
+
+[node name="Cloud5" type="Sprite2D" parent="." unique_id=1148185857]
+visible = false
+centered = false
+
+[node name="Cloud4" type="Sprite2D" parent="." unique_id=842184515]
+visible = false
+centered = false
+
+[node name="Cloud3" type="Sprite2D" parent="." unique_id=723159464]
+visible = false
+centered = false
+
+[node name="Cloud2" type="Sprite2D" parent="." unique_id=107140345]
+visible = false
+centered = false
+
+[node name="Cloud1" type="Sprite2D" parent="." unique_id=150993797]
+visible = false
+centered = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1420266118]
+libraries/ = SubResource("AnimationLibrary_fuck")

@@ -1,0 +1,154 @@
+[gd_scene format=3 uid="uid://do1i1ekis01ll"]
+
+[ext_resource type="Script" uid="uid://jk12x53niske" path="res://vanilla/entities/plants/garlic/garlic.gd" id="1_nhbnd"]
+[ext_resource type="Texture2D" uid="uid://78ow63hpgwma" path="res://vanilla/entities/plants/garlic/images/Garlic_stem1.png" id="1_u0e31"]
+[ext_resource type="Texture2D" uid="uid://chw0hssv8qdwo" path="res://vanilla/entities/plants/garlic/images/Garlic_stem2.png" id="2_heuf1"]
+[ext_resource type="Texture2D" uid="uid://ltbqnt21yfch" path="res://vanilla/entities/plants/garlic/images/Garlic_body2.png" id="2_x7iub"]
+[ext_resource type="Texture2D" uid="uid://gldfc8eiouui" path="res://vanilla/entities/plants/garlic/images/Garlic_stem3.png" id="3_nhbnd"]
+[ext_resource type="Texture2D" uid="uid://dras84fepwi3b" path="res://vanilla/entities/plants/garlic/images/Garlic_body3.png" id="3_r8jvx"]
+[ext_resource type="Texture2D" uid="uid://dvqctjljl7dtx" path="res://vanilla/entities/plants/garlic/images/Garlic_body1.png" id="4_tnq0m"]
+[ext_resource type="Texture2D" uid="uid://cmefnyb4fe8rw" path="res://vanilla/entities/plants/plantshadow.png" id="6_q1u8c"]
+[ext_resource type="Animation" uid="uid://d26udkaf4gfwc" path="res://vanilla/entities/plants/garlic/animations/Garlic_blink.tres" id="6_r8jvx"]
+[ext_resource type="Animation" uid="uid://cx7pcmqyxw2fi" path="res://vanilla/entities/plants/garlic/animations/Garlic_idle.tres" id="7_q1u8c"]
+[ext_resource type="Script" uid="uid://cj86so22qv281" path="res://vanilla/entities/effect_layer.gd" id="8_heuf1"]
+[ext_resource type="Texture2D" uid="uid://52mrwx1fllwc" path="res://vanilla/entities/plants/garlic/images/Garlic_stink2.png" id="12_r8jvx"]
+
+[ext_resource type="Shader" path="res://vanilla/entities/effect_layer.gdshader" id="effect_shader"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_heuf1"]
+animation = &"Blink"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_heuf1"]
+sync = true
+mix_mode = 1
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_heuf1"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_nhbnd"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_nhbnd"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_tnq0m"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_x7iub"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_u0e31"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_u0e31"]
+graph_offset = Vector2(-100, 0)
+nodes/output/position = Vector2(600, 160)
+nodes/Idle/node = SubResource("AnimationNodeAnimation_nhbnd")
+nodes/Idle/position = Vector2(-320, 60)
+nodes/IdleTimeSeek/node = SubResource("AnimationNodeTimeSeek_x7iub")
+nodes/IdleTimeSeek/position = Vector2(-160, 60)
+nodes/IdleTimeScale/node = SubResource("AnimationNodeTimeScale_tnq0m")
+nodes/IdleTimeScale/position = Vector2(20, 60)
+nodes/Blink/node = SubResource("AnimationNodeAnimation_heuf1")
+nodes/Blink/position = Vector2(-320, 260)
+nodes/BlinkTimeSeek/node = SubResource("AnimationNodeTimeSeek_nhbnd")
+nodes/BlinkTimeSeek/position = Vector2(-160, 260)
+nodes/BlinkTimeScale/node = SubResource("AnimationNodeTimeScale_heuf1")
+nodes/BlinkTimeScale/position = Vector2(40, 260)
+nodes/BlinkOneShot/node = SubResource("AnimationNodeOneShot_heuf1")
+nodes/BlinkOneShot/position = Vector2(220, 140)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_u0e31")
+nodes/TimeScale/position = Vector2(420, 140)
+node_connections = [&"output", 0, &"TimeScale", &"IdleTimeSeek", 0, &"Idle", &"IdleTimeScale", 0, &"IdleTimeSeek", &"BlinkTimeSeek", 0, &"Blink", &"BlinkTimeScale", 0, &"BlinkTimeSeek", &"BlinkOneShot", 0, &"IdleTimeScale", &"BlinkOneShot", 1, &"BlinkTimeScale", &"TimeScale", 0, &"BlinkOneShot"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_upl1f"]
+_data = {
+&"Blink": ExtResource("6_r8jvx"),
+&"Idle": ExtResource("7_q1u8c")
+}
+
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial_1"]
+resource_local_to_scene = true
+shader = ExtResource("effect_shader")
+
+[node name="Garlic" type="Node2D" unique_id=439089684 node_paths=PackedStringArray("face_sprite", "stems", "body", "shadow", "animation_player", "animation_tree")]
+script = ExtResource("1_nhbnd")
+cracked_1_texture = ExtResource("2_x7iub")
+cracked_2_texture = ExtResource("3_r8jvx")
+face_sprite = NodePath("Body/BodyCorrect/Anim_face")
+stems = NodePath("Body/BodyCorrect/Stems")
+body = NodePath("Body")
+shadow = NodePath("Shadow")
+animation_player = NodePath("AnimationPlayer")
+animation_tree = NodePath("AnimationTree")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=510313084]
+deterministic = false
+tree_root = SubResource("AnimationNodeBlendTree_u0e31")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/IdleTimeSeek/seek_request = -1.0
+parameters/IdleTimeScale/scale = 1.0
+parameters/BlinkTimeSeek/seek_request = -1.0
+parameters/BlinkTimeScale/scale = 1.25
+parameters/BlinkOneShot/active = false
+parameters/BlinkOneShot/internal_active = false
+parameters/BlinkOneShot/request = 0
+parameters/TimeScale/scale = 1.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=158090027]
+libraries/ = SubResource("AnimationLibrary_upl1f")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1879166457]
+texture = ExtResource("6_q1u8c")
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=509264553]
+script = ExtResource("8_heuf1")
+effect_material = SubResource("EffectMaterial_1")
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=1556813229]
+position = Vector2(-41.178604, -67.427895)
+
+[node name="Stems" type="Node2D" parent="Body/BodyCorrect" unique_id=892626920]
+
+[node name="Garlic_stem1" type="Sprite2D" parent="Body/BodyCorrect/Stems" unique_id=1391801787]
+position = Vector2(31.173252, 25.870363)
+rotation = -0.12827958
+scale = Vector2(0.99004096, 0.8423952)
+skew = 0.12827958
+texture = ExtResource("1_u0e31")
+centered = false
+
+[node name="Garlic_stem2" type="Sprite2D" parent="Body/BodyCorrect/Stems" unique_id=1419152370]
+position = Vector2(38.336628, 21.043615)
+rotation = 0.13737836
+scale = Vector2(0.99067473, 0.8423952)
+skew = -0.13737836
+texture = ExtResource("2_heuf1")
+centered = false
+
+[node name="Garlic_stem3" type="Sprite2D" parent="Body/BodyCorrect/Stems" unique_id=953653814]
+position = Vector2(40.8, 26.40699)
+rotation = 0.07240726
+scale = Vector2(0.984041, 0.8423952)
+skew = -0.07240726
+texture = ExtResource("3_nhbnd")
+centered = false
+
+[node name="Anim_face" type="Sprite2D" parent="Body/BodyCorrect" unique_id=929771209]
+position = Vector2(11.483131, 24.470362)
+scale = Vector2(0.9814073, 0.8258602)
+texture = ExtResource("4_tnq0m")
+centered = false
+
+[node name="Anim_face_correct" type="Node2D" parent="Body/BodyCorrect/Anim_face" unique_id=1486532548]
+position = Vector2(-15.555557, -22.333336)
+scale = Vector2(1.1111112, 1.1111112)
+
+[node name="Garlic_blink" type="Sprite2D" parent="Body/BodyCorrect/Anim_face/Anim_face_correct" unique_id=522035936]
+visible = false
+self_modulate = Color(0, 0, 0, 1)
+scale = Vector2(1e-05, 1e-05)
+centered = false
+
+[node name="Garlic_stink" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1650321696]
+position = Vector2(34.1, -26.631315)
+scale = Vector2(0.903, 0.901)
+texture = ExtResource("12_r8jvx")
+centered = false

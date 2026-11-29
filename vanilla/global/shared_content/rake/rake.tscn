@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://c720sy4hy34rp"]
+
+[ext_resource type="Texture2D" uid="uid://cvraxuennrqqh" path="res://vanilla/global/shared_content/rake/images/rake_handle.png" id="1_2rs4l"]
+[ext_resource type="Script" uid="uid://b2c5kdj2swcmf" path="res://vanilla/global/shared_content/rake/rake.gd" id="1_q8cxx"]
+[ext_resource type="Texture2D" uid="uid://t2evotju0aau" path="res://vanilla/global/shared_content/rake/images/rake1.png" id="2_q8cxx"]
+[ext_resource type="Animation" uid="uid://1841vfic1c2w" path="res://vanilla/global/shared_content/rake/animations/Trigger.tres" id="3_mspkp"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fuck"]
+_data = {
+&"Trigger": ExtResource("3_mspkp")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="TriggerAnimation"]
+animation = &"Trigger"
+
+[sub_resource type="AnimationNodeTimeScale" id="TriggerSpeed"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="TriggerSeek"]
+
+[sub_resource type="AnimationNodeBlendTree" id="TriggerTree"]
+nodes/Animation/node = SubResource("TriggerAnimation")
+nodes/Animation/position = Vector2(0, 0)
+nodes/TimeScale/node = SubResource("TriggerSpeed")
+nodes/TimeScale/position = Vector2(0, 0)
+nodes/TimeSeek/node = SubResource("TriggerSeek")
+nodes/TimeSeek/position = Vector2(0, 0)
+node_connections = [&"output", 0, &"TimeSeek", &"TimeScale", 0, &"Animation", &"TimeSeek", 0, &"TimeScale"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="StartTrigger"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="StateMachine"]
+states/Start/position = Vector2(-148.66667, 0.8888874)
+states/Trigger/node = SubResource("TriggerTree")
+states/Trigger/position = Vector2(0, 0)
+transitions = ["Start", "Trigger", SubResource("StartTrigger")]
+graph_offset = Vector2(-340, -125)
+
+[sub_resource type="AnimationNodeBlendTree" id="RootTree"]
+nodes/output/position = Vector2(293.33334, 53.333332)
+nodes/StateMachine/node = SubResource("StateMachine")
+nodes/StateMachine/position = Vector2(0, 0)
+node_connections = [&"output", 0, &"StateMachine"]
+
+[node name="Rake" type="Node2D" unique_id=840440158 node_paths=PackedStringArray("animation_tree", "body")]
+z_as_relative = false
+script = ExtResource("1_q8cxx")
+animation_tree = NodePath("AnimationTree")
+body = NodePath("Body")
+
+[node name="Body" type="Node2D" parent="." unique_id=90929237]
+position = Vector2(-20, -83)
+
+[node name="Layer 1" type="Sprite2D" parent="Body" unique_id=1460494950]
+position = Vector2(-45.3, 75.5)
+rotation = -1.571
+texture = ExtResource("1_2rs4l")
+centered = false
+
+[node name="Layer 2" type="Sprite2D" parent="Body" unique_id=1681514995]
+position = Vector2(30.2, 53)
+texture = ExtResource("2_q8cxx")
+centered = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=943104831]
+root_node = NodePath("../Body")
+libraries/ = SubResource("AnimationLibrary_fuck")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=2060524907]
+active = false
+deterministic = false
+root_node = NodePath("../Body")
+callback_mode_process = 0
+callback_mode_method = 1
+tree_root = SubResource("RootTree")
+anim_player = NodePath("../AnimationPlayer")
+parameters/StateMachine/Trigger/TimeScale/scale = 1.0
+parameters/StateMachine/Trigger/TimeSeek/seek_request = -1.0

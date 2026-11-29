@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://bp55dch3i8da2"]
+
+[ext_resource type="Script" uid="uid://8gbw7j10too" path="res://vanilla/entities/plants/ice_shroom/ice_trap/ice_trap.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://lg3dpoaebluk" path="res://vanilla/entities/plants/ice_shroom/ice_trap/SnowFlakes.png" id="1_texture"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_snow"]
+particles_animation = true
+particles_anim_h_frames = 3
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_snow_alpha"]
+offsets = PackedFloat32Array(0, 0.8, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.6, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_snow_alpha"]
+gradient = SubResource("Gradient_snow_alpha")
+
+[sub_resource type="Curve" id="Curve_snow_scale"]
+_data = [Vector2(0, 0.315789), 0.0, 0.0, 1, 1, Vector2(0.1, 1), 0.0, 0.0, 1, 1, Vector2(0.7, 1), 0.0, 0.0, 1, 1, Vector2(1, 0), 0.0, 0.0, 1, 1]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_snow_scale"]
+curve = SubResource("Curve_snow_scale")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_snow"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 0.0
+emission_ring_radius = 200.0
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
+angle_max = 360.0
+spread = 0.0
+angular_velocity_min = -600.0
+angular_velocity_max = 600.0
+radial_velocity_min = 200.0
+radial_velocity_max = 200.0
+gravity = Vector3(0, 500, 0)
+scale_min = 0.4
+scale_max = 1.5
+scale_curve = SubResource("CurveTexture_snow_scale")
+color_ramp = SubResource("GradientTexture1D_snow_alpha")
+anim_offset_max = 1.0
+
+[node name="IceTrap" type="Node2D" unique_id=1371980626 node_paths=PackedStringArray("snowflakes")]
+z_index = 2001
+z_as_relative = false
+script = ExtResource("1_script")
+snowflakes = NodePath("SnowFlakes")
+
+[node name="SnowFlakes" type="GPUParticles2D" parent="." unique_id=932382361]
+material = SubResource("CanvasItemMaterial_snow")
+emitting = false
+amount = 40
+texture = ExtResource("1_texture")
+lifetime = 0.4
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 100
+visibility_rect = Rect2(-340, -340, 680, 680)
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_snow")

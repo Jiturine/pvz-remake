@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://biqovplhdfhcg"]
+
+[ext_resource type="Script" uid="uid://q7bm1vap20od" path="res://vanilla/global/shared_content/dropped_shovel/dropped_shovel.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://csxvolo6bc7yu" path="res://vanilla/global/shared_content/dropped_shovel/Shovel.png" id="2_shovel"]
+[ext_resource type="Texture2D" uid="uid://ge3wio4jnqnl" path="res://vanilla/global/shared_content/dropped_shovel/AwardPickupGlow.png" id="3_glow"]
+[ext_resource type="Texture2D" uid="uid://cvhyqjuw028i4" path="res://vanilla/global/shared_content/dropped_shovel/DownArrow.png" id="4_arrow"]
+
+[node name="DroppedShovel" type="Node2D" unique_id=2055911082 node_paths=PackedStringArray("button", "pickup_glow", "pickup_arrow")]
+z_index = 90
+script = ExtResource("1_script")
+button = NodePath("Button")
+pickup_glow = NodePath("PickupGlow")
+pickup_arrow = NodePath("PickupArrow")
+
+[node name="PickupGlow" type="Sprite2D" parent="." unique_id=1650109435]
+visible = false
+position = Vector2(0, 16)
+texture = ExtResource("3_glow")
+
+[node name="Shovel" type="Sprite2D" parent="." unique_id=1892862288]
+texture = ExtResource("2_shovel")
+
+[node name="PickupArrow" type="Sprite2D" parent="." unique_id=1112242243]
+visible = false
+position = Vector2(0, -58)
+texture = ExtResource("4_arrow")
+
+[node name="Button" type="Button" parent="." unique_id=1866661839]
+offset_left = -46.0
+offset_top = -46.0
+offset_right = 46.0
+offset_bottom = 46.0
+mouse_default_cursor_shape = 2
+flat = true

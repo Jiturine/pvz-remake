@@ -1,0 +1,153 @@
+[gd_scene format=3 uid="uid://b02f76ejrad31"]
+
+[ext_resource type="Script" path="res://vanilla/scenes/credits_note_scene/credits_note_scene.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://s1hml07geqro" path="res://vanilla/scenes/boards/background6.png" id="2_background"]
+[ext_resource type="Texture2D" uid="uid://dncu2jsbhfjiw" path="res://vanilla/scenes/credits_note_scene/ZombieNote.png" id="3_paper"]
+[ext_resource type="Texture2D" uid="uid://c768pjt2cjb5" path="res://vanilla/scenes/credits_note_scene/Credits_ZombieNote.png" id="4_note"]
+[ext_resource type="Texture2D" uid="uid://dsqcr52s82hme" path="res://vanilla/scenes/credits_note_scene/Credits_PlayButton.png" id="5_play"]
+[ext_resource type="FontFile" uid="uid://c2v6pq5tfmtye" path="res://vanilla/fonts/方正艺黑.TTF" id="6_font"]
+[ext_resource type="Texture2D" uid="uid://c3rydircy52p1" path="res://vanilla/global/ui/themes/SeedChooser_Button2.png" id="7_menu"]
+[ext_resource type="Texture2D" uid="uid://yucjidk6vo3g" path="res://vanilla/global/ui/themes/SeedChooser_Button2_Glow.png" id="8_menu_hover"]
+
+[sub_resource type="StyleBoxEmpty" id="PlayStyle"]
+content_margin_left = 66.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="MenuNormal"]
+texture = ExtResource("7_menu")
+
+[sub_resource type="StyleBoxTexture" id="MenuHover"]
+texture = ExtResource("8_menu_hover")
+
+[node name="CreditsNoteScene" type="Control" unique_id=611930153 node_paths=PackedStringArray("fade_overlay")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+fade_overlay = NodePath("FadeOverlay")
+
+[node name="Stage" type="Control" parent="." unique_id=165659915]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -300.0
+offset_right = 400.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="Stage" unique_id=905198550]
+modulate = Color(0.49019608, 0.78431374, 1, 1)
+layout_mode = 0
+offset_left = -900.0
+offset_top = -400.0
+offset_right = 1900.0
+offset_bottom = 800.0
+mouse_filter = 2
+texture = ExtResource("2_background")
+expand_mode = 1
+
+[node name="BottomShade" type="ColorRect" parent="Stage" unique_id=2141263360]
+layout_mode = 0
+offset_left = -900.0
+offset_top = 525.0
+offset_right = 1900.0
+offset_bottom = 600.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.2509804)
+
+[node name="Paper" type="TextureRect" parent="Stage" unique_id=1424945347]
+layout_mode = 0
+offset_left = 75.0
+offset_top = 60.0
+offset_right = 729.0
+offset_bottom = 487.0
+mouse_filter = 2
+texture = ExtResource("3_paper")
+
+[node name="Note" type="TextureRect" parent="Stage" unique_id=2137603243]
+layout_mode = 0
+offset_left = 149.0
+offset_top = 103.0
+offset_right = 624.0
+offset_bottom = 428.0
+mouse_filter = 2
+texture = ExtResource("4_note")
+expand_mode = 1
+
+[node name="PlayButton" type="Button" parent="Stage" unique_id=961869201]
+layout_mode = 0
+offset_left = 325.0
+offset_top = 525.0
+offset_right = 515.0
+offset_bottom = 598.0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.8352941, 0.62352943, 0.16862746, 1)
+theme_override_colors/font_hover_color = Color(0.8352941, 0.62352943, 0.16862746, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.8352941, 0.62352943, 0.16862746, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("PlayStyle")
+theme_override_styles/pressed = SubResource("PlayStyle")
+theme_override_styles/hover = SubResource("PlayStyle")
+theme_override_styles/focus = SubResource("PlayStyle")
+text = "播放制作名单"
+
+[node name="Icon" type="TextureRect" parent="Stage/PlayButton" unique_id=797681062]
+layout_mode = 0
+offset_left = -2.0
+offset_top = 8.0
+offset_right = 66.0
+offset_bottom = 68.0
+mouse_filter = 2
+texture = ExtResource("5_play")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MenuButton" type="Button" parent="." unique_id=1293556109]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -123.0
+offset_top = 16.0
+offset_right = -12.0
+offset_bottom = 42.0
+grow_horizontal = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_focus_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_pressed_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_hover_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_styles/normal = SubResource("MenuNormal")
+theme_override_styles/pressed = SubResource("MenuHover")
+theme_override_styles/hover = SubResource("MenuHover")
+text = "主菜单"
+
+[node name="FadeOverlay" type="ColorRect" parent="." unique_id=353735807]
+visible = false
+z_index = 4096
+z_as_relative = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[connection signal="pressed" from="Stage/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="MenuButton" to="." method="_on_menu_button_pressed"]

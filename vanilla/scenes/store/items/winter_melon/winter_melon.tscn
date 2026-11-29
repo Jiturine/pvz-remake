@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://vanilla/entities/plants/winter_melon/winter_melon_card.tscn" id="1_card"]
+
+[node name="winter_melon" type="Node2D"]
+
+[node name="Card" parent="." instance=ExtResource("1_card")]
+process_mode = 4
+show_cost = false
+card_id = &"winter_melon"
+card_entity = &"winter_melon"
+upgrade_from = &"melon_pult"
+

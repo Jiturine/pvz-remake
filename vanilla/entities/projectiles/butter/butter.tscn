@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://u7n6urkiatdj"]
+
+[ext_resource type="Script" uid="uid://bby8we3jgdrbh" path="res://vanilla/entities/projectiles/butter/butter.gd" id="1_52pki"]
+[ext_resource type="Texture2D" uid="uid://cqhntajnouumx" path="res://vanilla/entities/projectiles/projectile_shadow.png" id="1_r721x"]
+[ext_resource type="Texture2D" uid="uid://c6gsxc7u4mgeb" path="res://vanilla/entities/projectiles/butter/Cornpult_butter.png" id="2_ie60d"]
+
+[node name="Butter" type="Node2D" unique_id=965128696 node_paths=PackedStringArray("body", "shadow")]
+script = ExtResource("1_52pki")
+body = NodePath("Body")
+shadow = NodePath("Shadow")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1456309695]
+texture = ExtResource("1_r721x")
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=1350775678]
+
+[node name="Sprite2D" type="Sprite2D" parent="Body" unique_id=1226529682]
+texture = ExtResource("2_ie60d")

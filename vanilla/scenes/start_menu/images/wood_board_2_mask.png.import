@@ -1,0 +1,16 @@
+[remap]
+
+importer="bitmap"
+type="BitMap"
+uid="uid://cug4p0tc8dj6q"
+path="res://.godot/imported/wood_board_2_mask.png-4cd31403c35467ece70b4de7a833c23d.res"
+
+[deps]
+
+source_file="res://vanilla/scenes/start_menu/images/wood_board_2_mask.png"
+dest_files=["res://.godot/imported/wood_board_2_mask.png-4cd31403c35467ece70b4de7a833c23d.res"]
+
+[params]
+
+create_from=1
+threshold=0.5

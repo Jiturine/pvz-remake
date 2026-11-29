@@ -1,0 +1,436 @@
+[gd_scene format=3 uid="uid://c568f76cv4336"]
+
+[ext_resource type="Texture2D" uid="uid://k8y8x4uo4w4v" path="res://vanilla/entities/plants/cactus/images/Cactus_flower.png" id="0_fuck"]
+[ext_resource type="Animation" uid="uid://c064d88e6vh4f" path="res://vanilla/entities/plants/cactus/animations/Cactus_blink.tres" id="1_anim"]
+[ext_resource type="Texture2D" uid="uid://dy64dv3arlgmj" path="res://vanilla/entities/plants/cactus/images/Cactus_flower_top.png" id="1_fuck"]
+[ext_resource type="Script" uid="uid://qb66o3pf6ift" path="res://vanilla/entities/plants/cactus/cactus.gd" id="1_q1ofb"]
+[ext_resource type="Animation" uid="uid://f1pj5uq7eafq" path="res://vanilla/entities/plants/cactus/animations/Cactus_idle.tres" id="2_anim"]
+[ext_resource type="Texture2D" uid="uid://b81m51t8rby7" path="res://vanilla/entities/plants/cactus/images/Cactus_arm2_2.png" id="2_fuck"]
+[ext_resource type="Texture2D" uid="uid://cmefnyb4fe8rw" path="res://vanilla/entities/plants/plantshadow.png" id="2_j84kv"]
+[ext_resource type="Animation" uid="uid://jms5xkgtpctp" path="res://vanilla/entities/plants/cactus/animations/Cactus_shooting.tres" id="3_anim"]
+[ext_resource type="Animation" uid="uid://cc0wg0w4ppyl5" path="res://vanilla/entities/plants/cactus/animations/Cactus_rise.tres" id="4_anim"]
+[ext_resource type="Animation" uid="uid://d1te45qb53fm1" path="res://vanilla/entities/plants/cactus/animations/Cactus_idlehigh.tres" id="5_anim"]
+[ext_resource type="Texture2D" uid="uid://f3xrq54caj1t" path="res://vanilla/entities/plants/cactus/images/Cactus_arm2_1.png" id="5_fuck"]
+[ext_resource type="Animation" uid="uid://ds37n7i2un6ki" path="res://vanilla/entities/plants/cactus/animations/Cactus_shootinghigh.tres" id="6_anim"]
+[ext_resource type="Animation" uid="uid://doko4imm5nl58" path="res://vanilla/entities/plants/cactus/animations/Cactus_lower.tres" id="7_anim"]
+[ext_resource type="Texture2D" uid="uid://dya0e6w7oc84" path="res://vanilla/entities/plants/cactus/images/Cactus_body1.png" id="8_fuck"]
+[ext_resource type="Texture2D" uid="uid://dmg7lolc4gakw" path="res://vanilla/entities/plants/cactus/images/Cactus_arm1_2.png" id="9_fuck"]
+[ext_resource type="Texture2D" uid="uid://dk1u5qwdj4qvt" path="res://vanilla/entities/plants/cactus/images/Cactus_arm1_1.png" id="10_fuck"]
+[ext_resource type="Texture2D" uid="uid://dsuyr15b710i" path="res://vanilla/entities/plants/cactus/images/Cactus_mouth.png" id="11_fuck"]
+[ext_resource type="Texture2D" uid="uid://5llq4m26t38e" path="res://vanilla/entities/plants/cactus/images/Cactus_lips.png" id="12_fuck"]
+[ext_resource type="Texture2D" uid="uid://kjk88edt2ga1" path="res://vanilla/entities/plants/cactus/images/Cactus_body3.png" id="14_8pkoj"]
+[ext_resource type="Texture2D" uid="uid://ylin7f7dxmnl" path="res://vanilla/entities/plants/cactus/images/Cactus_body2.png" id="15_gy1s8"]
+[ext_resource type="Texture2D" uid="uid://5sim26d1pmfa" path="res://vanilla/entities/plants/cactus/images/Cactus_body_overlay2.png" id="17_f2sc2"]
+[ext_resource type="Script" uid="uid://cj86so22qv281" path="res://vanilla/entities/effect_layer.gd" id="20_ka7xs"]
+
+[ext_resource type="Shader" path="res://vanilla/entities/effect_layer.gdshader" id="effect_shader"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_q1ofb"]
+animation = &"Blink"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_8pkoj"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_gy1s8"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ka7xs"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_f2sc2"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_xw3yf"]
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_48bly"]
+sync = true
+mix_mode = 1
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_q1ofb"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_qvf1t"]
+graph_offset = Vector2(-582.7273, 105.272705)
+nodes/output/position = Vector2(640, 200)
+nodes/Idle/node = SubResource("AnimationNodeAnimation_ka7xs")
+nodes/Idle/position = Vector2(-200, 80)
+nodes/IdleTimeSeek/node = SubResource("AnimationNodeTimeSeek_xw3yf")
+nodes/IdleTimeSeek/position = Vector2(-40, 80)
+nodes/IdleTimeScale/node = SubResource("AnimationNodeTimeScale_f2sc2")
+nodes/IdleTimeScale/position = Vector2(120, 80)
+nodes/OneShot/node = SubResource("AnimationNodeOneShot_48bly")
+nodes/OneShot/position = Vector2(320, 160)
+nodes/Blink/node = SubResource("AnimationNodeAnimation_q1ofb")
+nodes/Blink/position = Vector2(-200, 300)
+nodes/BlinkTimeSeek/node = SubResource("AnimationNodeTimeSeek_gy1s8")
+nodes/BlinkTimeSeek/position = Vector2(-40, 300)
+nodes/BlinkTimeScale/node = SubResource("AnimationNodeTimeScale_8pkoj")
+nodes/BlinkTimeScale/position = Vector2(140, 300)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_q1ofb")
+nodes/TimeScale/position = Vector2(480, 180)
+node_connections = [&"output", 0, &"TimeScale", &"IdleTimeSeek", 0, &"Idle", &"IdleTimeScale", 0, &"IdleTimeSeek", &"OneShot", 0, &"IdleTimeScale", &"OneShot", 1, &"BlinkTimeScale", &"BlinkTimeSeek", 0, &"Blink", &"BlinkTimeScale", 0, &"BlinkTimeSeek", &"TimeScale", 0, &"OneShot"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_f2sc2"]
+animation = &"Blink"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_vfptw"]
+sync = true
+mix_mode = 1
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_1qxex"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_vfptw"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gy1s8"]
+animation = &"IdleHigh"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_48bly"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_1qxex"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_vfptw"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_gy1s8"]
+graph_offset = Vector2(-519.81824, 25.090897)
+nodes/output/position = Vector2(780, 220)
+nodes/IdleHigh/node = SubResource("AnimationNodeAnimation_gy1s8")
+nodes/IdleHigh/position = Vector2(-140, 60)
+nodes/IdleHighTimeSeek/node = SubResource("AnimationNodeTimeSeek_1qxex")
+nodes/IdleHighTimeSeek/position = Vector2(20, 60)
+nodes/IdleHighTimeScale/node = SubResource("AnimationNodeTimeScale_48bly")
+nodes/IdleHighTimeScale/position = Vector2(220, 60)
+nodes/BlinkOneShot/node = SubResource("AnimationNodeOneShot_vfptw")
+nodes/BlinkOneShot/position = Vector2(460, 160)
+nodes/Blink/node = SubResource("AnimationNodeAnimation_f2sc2")
+nodes/Blink/position = Vector2(-60, 280)
+nodes/BlinkTimeSeek/node = SubResource("AnimationNodeTimeSeek_vfptw")
+nodes/BlinkTimeSeek/position = Vector2(100, 280)
+nodes/BlinkTimeScale/node = SubResource("AnimationNodeTimeScale_1qxex")
+nodes/BlinkTimeScale/position = Vector2(260, 280)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_vfptw")
+nodes/TimeScale/position = Vector2(620, 180)
+node_connections = [&"output", 0, &"TimeScale", &"IdleHighTimeSeek", 0, &"IdleHigh", &"IdleHighTimeScale", 0, &"IdleHighTimeSeek", &"BlinkOneShot", 0, &"IdleHighTimeScale", &"BlinkOneShot", 1, &"BlinkTimeScale", &"BlinkTimeSeek", 0, &"Blink", &"BlinkTimeScale", 0, &"BlinkTimeSeek", &"TimeScale", 0, &"BlinkOneShot"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_48bly"]
+animation = &"Lower"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_3e6j4"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_babs2"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_8pkoj"]
+graph_offset = Vector2(-389, 29)
+nodes/output/position = Vector2(340, 160)
+nodes/Lower/node = SubResource("AnimationNodeAnimation_48bly")
+nodes/Lower/position = Vector2(-140, 120)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_babs2")
+nodes/TimeSeek/position = Vector2(20, 120)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_3e6j4")
+nodes/TimeScale/position = Vector2(180, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Lower", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xw3yf"]
+animation = &"Rise"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_weiyf"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_3e6j4"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_q1ofb"]
+graph_offset = Vector2(-382, 36)
+nodes/output/position = Vector2(380, 140)
+nodes/Rise/node = SubResource("AnimationNodeAnimation_xw3yf")
+nodes/Rise/position = Vector2(-100, 100)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_3e6j4")
+nodes/TimeSeek/position = Vector2(60, 120)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_weiyf")
+nodes/TimeScale/position = Vector2(220, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Rise", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qvf1t"]
+animation = &"Shooting"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_gy1s8"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_f2sc2"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_asmp1"]
+graph_offset = Vector2(-923, 27)
+nodes/output/position = Vector2(360, 160)
+nodes/Shooting/node = SubResource("AnimationNodeAnimation_qvf1t")
+nodes/Shooting/position = Vector2(-100, 120)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_f2sc2")
+nodes/TimeSeek/position = Vector2(60, 120)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_gy1s8")
+nodes/TimeScale/position = Vector2(220, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Shooting", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8pkoj"]
+animation = &"ShootingHigh"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_xw3yf"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_q1ofb"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_f2sc2"]
+graph_offset = Vector2(-411, 19)
+nodes/output/position = Vector2(460, 160)
+nodes/ShootingHigh/node = SubResource("AnimationNodeAnimation_8pkoj")
+nodes/ShootingHigh/position = Vector2(-20, 120)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_q1ofb")
+nodes/TimeSeek/position = Vector2(160, 120)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_xw3yf")
+nodes/TimeScale/position = Vector2(300, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"ShootingHigh", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_tgej0"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qvf1t"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Shooting"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_asmp1"]
+xfade_time = 0.2
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ka7xs"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Rise"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_q1ofb"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.IdleHigh"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8pkoj"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Lower"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_gy1s8"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Idle"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_f2sc2"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.ShootingHigh"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_xw3yf"]
+xfade_time = 0.2
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_qvf1t"]
+states/Idle/node = SubResource("AnimationNodeBlendTree_qvf1t")
+states/Idle/position = Vector2(335, 100)
+states/IdleHigh/node = SubResource("AnimationNodeBlendTree_gy1s8")
+states/IdleHigh/position = Vector2(666, 100)
+states/Lower/node = SubResource("AnimationNodeBlendTree_8pkoj")
+states/Lower/position = Vector2(502, 153)
+states/Rise/node = SubResource("AnimationNodeBlendTree_q1ofb")
+states/Rise/position = Vector2(502, 57)
+states/Shooting/node = SubResource("AnimationNodeBlendTree_asmp1")
+states/Shooting/position = Vector2(335, 213)
+states/ShootingHigh/node = SubResource("AnimationNodeBlendTree_f2sc2")
+states/ShootingHigh/position = Vector2(666, 213)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_tgej0"), "Idle", "Shooting", SubResource("AnimationNodeStateMachineTransition_qvf1t"), "Shooting", "Idle", SubResource("AnimationNodeStateMachineTransition_asmp1"), "Idle", "Rise", SubResource("AnimationNodeStateMachineTransition_ka7xs"), "Rise", "IdleHigh", SubResource("AnimationNodeStateMachineTransition_q1ofb"), "IdleHigh", "Lower", SubResource("AnimationNodeStateMachineTransition_8pkoj"), "Lower", "Idle", SubResource("AnimationNodeStateMachineTransition_gy1s8"), "IdleHigh", "ShootingHigh", SubResource("AnimationNodeStateMachineTransition_f2sc2"), "ShootingHigh", "IdleHigh", SubResource("AnimationNodeStateMachineTransition_xw3yf")]
+graph_offset = Vector2(-199, -62)
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_asmp1"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_ka7xs"]
+graph_offset = Vector2(-80, 37)
+nodes/output/position = Vector2(320, 140)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_asmp1")
+nodes/TimeScale/position = Vector2(160, 120)
+nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_qvf1t")
+nodes/StateMachine/position = Vector2(-80, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"StateMachine"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qvf1t"]
+_data = {
+&"Blink": ExtResource("1_anim"),
+&"Idle": ExtResource("2_anim"),
+&"IdleHigh": ExtResource("5_anim"),
+&"Lower": ExtResource("7_anim"),
+&"Rise": ExtResource("4_anim"),
+&"Shooting": ExtResource("3_anim"),
+&"ShootingHigh": ExtResource("6_anim")
+}
+
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial_1"]
+resource_local_to_scene = true
+shader = ExtResource("effect_shader")
+
+[node name="Cactus" type="Node2D" unique_id=1809208204 node_paths=PackedStringArray("body", "shadow", "animation_player", "animation_tree", "projectile_marker")]
+script = ExtResource("1_q1ofb")
+body = NodePath("Body")
+shadow = NodePath("Shadow")
+animation_player = NodePath("AnimationPlayer")
+animation_tree = NodePath("AnimationTree")
+projectile_marker = NodePath("Body/BodyCorrect/Cactus_lips/ProjectileMarker")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1158932523]
+active = false
+deterministic = false
+tree_root = SubResource("AnimationNodeBlendTree_ka7xs")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeScale/scale = 1.0
+parameters/StateMachine/Idle/IdleTimeSeek/seek_request = -1.0
+parameters/StateMachine/Idle/IdleTimeScale/scale = 1.0
+parameters/StateMachine/Idle/OneShot/active = false
+parameters/StateMachine/Idle/OneShot/internal_active = false
+parameters/StateMachine/Idle/OneShot/request = 0
+parameters/StateMachine/Idle/BlinkTimeSeek/seek_request = -1.0
+parameters/StateMachine/Idle/BlinkTimeScale/scale = 1.25
+parameters/StateMachine/Idle/TimeScale/scale = 1.0
+parameters/StateMachine/IdleHigh/IdleHighTimeSeek/seek_request = -1.0
+parameters/StateMachine/IdleHigh/IdleHighTimeScale/scale = 1.0
+parameters/StateMachine/IdleHigh/BlinkOneShot/active = false
+parameters/StateMachine/IdleHigh/BlinkOneShot/internal_active = false
+parameters/StateMachine/IdleHigh/BlinkOneShot/request = 0
+parameters/StateMachine/IdleHigh/BlinkTimeSeek/seek_request = -1.0
+parameters/StateMachine/IdleHigh/BlinkTimeScale/scale = 1.0
+parameters/StateMachine/IdleHigh/TimeScale/scale = 1.0
+parameters/StateMachine/Lower/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Lower/TimeScale/scale = 1.0
+parameters/StateMachine/Rise/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Rise/TimeScale/scale = 1.0
+parameters/StateMachine/Shooting/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Shooting/TimeScale/scale = 2.9166666666666665
+parameters/StateMachine/ShootingHigh/TimeSeek/seek_request = -1.0
+parameters/StateMachine/ShootingHigh/TimeScale/scale = 2.9166666666666665
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=953754943]
+libraries/ = SubResource("AnimationLibrary_qvf1t")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=861955458]
+texture = ExtResource("2_j84kv")
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=1091720357]
+script = ExtResource("20_ka7xs")
+effect_material = SubResource("EffectMaterial_1")
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=1060501111]
+position = Vector2(-36.618324, -67.00233)
+
+[node name="Cactus_flower" type="Sprite2D" parent="Body/BodyCorrect" unique_id=948177676]
+position = Vector2(67.0921, -73.468)
+rotation = 0.1076802
+scale = Vector2(0.8, 0.81888)
+skew = 0.21404068
+texture = ExtResource("0_fuck")
+centered = false
+
+[node name="Cactus_floer_top" type="Sprite2D" parent="Body/BodyCorrect" unique_id=574573101]
+position = Vector2(95.820145, -77.176)
+rotation = 0.42348126
+scale = Vector2(0.79872006, 0.79932)
+skew = -0.0019598317
+texture = ExtResource("1_fuck")
+centered = false
+
+[node name="Cactus_floer_top2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1434825032]
+position = Vector2(89.17214, -75.08401)
+rotation = 0.42348126
+scale = Vector2(0.49884003, 0.49923998)
+skew = -0.0019598317
+texture = ExtResource("1_fuck")
+centered = false
+
+[node name="Cactus_floer_top3" type="Sprite2D" parent="Body/BodyCorrect" unique_id=496439403]
+position = Vector2(91.80014, -79.21601)
+rotation = 0.42348126
+scale = Vector2(0.54884005, 0.54924)
+skew = -0.0019598317
+texture = ExtResource("1_fuck")
+centered = false
+
+[node name="Cactus_arm2_2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=2129546446]
+position = Vector2(84.98005, -27.208)
+scale = Vector2(0.7962803, 0.8)
+texture = ExtResource("2_fuck")
+centered = false
+
+[node name="Cactus_body3" type="Sprite2D" parent="Body/BodyCorrect" unique_id=212615861]
+position = Vector2(32.684036, 13.491992)
+scale = Vector2(0.8, 1.3107604)
+skew = 0.3403206
+texture = ExtResource("14_8pkoj")
+centered = false
+
+[node name="Cactus_body2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=786497270]
+position = Vector2(40.232048, -7.8319974)
+scale = Vector2(0.8, 1.0176802)
+skew = 0.33744055
+texture = ExtResource("15_gy1s8")
+centered = false
+
+[node name="Cactus_arm2_1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=632220213]
+position = Vector2(94.05608, -41.952003)
+rotation = 0.42112103
+scale = Vector2(0.80292, 0.799)
+skew = -0.097000174
+texture = ExtResource("5_fuck")
+centered = false
+
+[node name="Body_overlay" type="Sprite2D" parent="Body/BodyCorrect" unique_id=221569062]
+position = Vector2(22.90001, 58.696)
+scale = Vector2(0.796, 1.1375202)
+skew = 0.35088062
+texture = ExtResource("17_f2sc2")
+centered = false
+
+[node name="Anim_face" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1822353559]
+position = Vector2(59.804085, -64.23599)
+scale = Vector2(0.8, 0.8554001)
+skew = 0.3577206
+texture = ExtResource("8_fuck")
+centered = false
+
+[node name="Anim_face_correct" type="Node2D" parent="Body/BodyCorrect/Anim_face" unique_id=2070794773]
+position = Vector2(-11.874996, -9.375)
+scale = Vector2(1.2499999, 1.2499999)
+
+[node name="Cactus_blink" type="Sprite2D" parent="Body/BodyCorrect/Anim_face/Anim_face_correct" unique_id=1680637737]
+visible = false
+self_modulate = Color(0, 0, 0, 1)
+position = Vector2(41.46801, 17.960003)
+rotation = 0.0005599515
+scale = Vector2(1e-05, 1e-05)
+centered = false
+
+[node name="Cactus_arm1_2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=401992352]
+position = Vector2(44.47207, -30.688002)
+rotation = 0.022440048
+scale = Vector2(0.54715955, 0.8)
+texture = ExtResource("9_fuck")
+centered = false
+
+[node name="Cactus_arm1_1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=30061969]
+position = Vector2(46.62411, -57.012005)
+rotation = 0.39108104
+scale = Vector2(0.799, 0.799)
+texture = ExtResource("10_fuck")
+centered = false
+
+[node name="Cactus_mouth" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1554286983]
+position = Vector2(90.380066, -46.3)
+scale = Vector2(4.5605626, 0.74375993)
+skew = -0.0008399279
+texture = ExtResource("11_fuck")
+centered = false
+
+[node name="Cactus_lips" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1740122243]
+position = Vector2(102.84009, -50.432)
+scale = Vector2(0.635, 0.6823998)
+skew = -0.0008399279
+texture = ExtResource("12_fuck")
+centered = false
+
+[node name="ProjectileMarker" type="Marker2D" parent="Body/BodyCorrect/Cactus_lips" unique_id=316719662]
+position = Vector2(6.8822837, 14.467832)

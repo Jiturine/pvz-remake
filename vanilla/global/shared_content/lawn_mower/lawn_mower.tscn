@@ -1,0 +1,140 @@
+[gd_scene format=3 uid="uid://ck8ty4x1guaa2"]
+
+[ext_resource type="Script" uid="uid://tqiy2fxpbqjo" path="res://vanilla/global/shared_content/lawn_mower/lawn_mower.gd" id="1_4j5md"]
+[ext_resource type="Texture2D" uid="uid://csutm5do7sby4" path="res://vanilla/global/shared_content/lawn_mower/images/LawnMower_wheelpiece.png" id="1_p2m5v"]
+[ext_resource type="Texture2D" uid="uid://bvilwwg3e73rq" path="res://vanilla/global/shared_content/lawn_mower/images/LawnMower_wheel2.png" id="2_4j5md"]
+[ext_resource type="Texture2D" uid="uid://b2306ysr2v6m8" path="res://vanilla/global/shared_content/lawn_mower/images/LawnMower_wheelshine.png" id="3_r2sq6"]
+[ext_resource type="Texture2D" uid="uid://cskea86tw80km" path="res://vanilla/global/shared_content/lawn_mower/images/LawnMower_body.png" id="4_rpxhn"]
+[ext_resource type="Texture2D" uid="uid://blb4kugl561rm" path="res://vanilla/global/shared_content/lawn_mower/images/LawnMower_pull.png" id="5_gh5jm"]
+[ext_resource type="Texture2D" uid="uid://qjepn1m5lw5s" path="res://vanilla/global/shared_content/lawn_mower/images/LawnMower_engine.png" id="6_1ohyb"]
+[ext_resource type="Texture2D" uid="uid://pmdtdd8s8io7" path="res://vanilla/global/shared_content/lawn_mower/images/LawnMower_wheel1.png" id="7_w4li8"]
+[ext_resource type="Texture2D" uid="uid://by2np7snyyiwe" path="res://vanilla/global/shared_content/lawn_mower/images/LawnMower_exhaust.png" id="8_bcgs2"]
+[ext_resource type="Animation" uid="uid://c5h4a8bjxgi5w" path="res://vanilla/global/shared_content/lawn_mower/animations/LawnMower_normal.tres" id="9_n0ih8"]
+[ext_resource type="Animation" uid="uid://cteinl8xdfiqx" path="res://vanilla/global/shared_content/lawn_mower/animations/LawnMower_tricked.tres" id="10_k6hfo"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_eqni3"]
+_data = {
+&"LawnMower_normal": ExtResource("9_n0ih8"),
+&"LawnMower_tricked": ExtResource("10_k6hfo")
+}
+
+[node name="LawnMower" type="Node2D" unique_id=674063167]
+script = ExtResource("1_4j5md")
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=1575783344]
+scale = Vector2(0.85, 0.85)
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=806257901]
+position = Vector2(-47.074844, -47.900055)
+
+[node name="Anim_normal" type="Sprite2D" parent="Body/BodyCorrect" unique_id=498324834]
+centered = false
+
+[node name="Anim_tricked" type="Sprite2D" parent="Body/BodyCorrect" unique_id=981277399]
+visible = false
+centered = false
+
+[node name="Lawnmower_backwheelpiece1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=998734037]
+position = Vector2(25.8, 26.1)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_p2m5v")
+centered = false
+
+[node name="Lawnmower_backwheel1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=39545465]
+position = Vector2(25.5, 29)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("2_4j5md")
+centered = false
+
+[node name="Lawnmower_backwheelshine1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1282009219]
+position = Vector2(25, 28.4)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("3_r2sq6")
+centered = false
+
+[node name="Lawnmower_backwheelpiece2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1060772375]
+position = Vector2(59, 26.2)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_p2m5v")
+centered = false
+
+[node name="Lawnmower_backwheel2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=894381996]
+position = Vector2(58.6, 29.2)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("2_4j5md")
+centered = false
+
+[node name="Lawnmower_backwheelshine2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=723340986]
+position = Vector2(58.5, 28.6)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("3_r2sq6")
+centered = false
+
+[node name="LawnMower_dice" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1691578279]
+visible = false
+centered = false
+
+[node name="LawnMower_body" type="Sprite2D" parent="Body/BodyCorrect" unique_id=520226346]
+position = Vector2(-2.2, 2.6)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("4_rpxhn")
+centered = false
+
+[node name="LawnMower_pull" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1040496279]
+position = Vector2(7.6, 40.5)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("5_gh5jm")
+centered = false
+
+[node name="LawnMower_engine" type="Sprite2D" parent="Body/BodyCorrect" unique_id=471987893]
+position = Vector2(38, 26.2)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("6_1ohyb")
+centered = false
+
+[node name="Lawnmower_frontwheelpiece1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1322206054]
+position = Vector2(19.7, 45.6)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_p2m5v")
+centered = false
+
+[node name="Lawnmower_frontwheel1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=192934102]
+position = Vector2(19.4, 49)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("7_w4li8")
+centered = false
+
+[node name="Lawnmower_wheelshine1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1713466468]
+position = Vector2(18.2, 48.8)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("3_r2sq6")
+centered = false
+
+[node name="Lawnmower_frontwheelpiece2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=521405224]
+position = Vector2(54.5, 47)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_p2m5v")
+centered = false
+
+[node name="Lawnmower_frontwheel2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=703434255]
+position = Vector2(54.1, 49.6)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("2_4j5md")
+centered = false
+
+[node name="Lawnmower_wheelshine2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1577531183]
+position = Vector2(53.1, 49.4)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("3_r2sq6")
+centered = false
+
+[node name="Lawnmower_exhaust" type="Sprite2D" parent="Body/BodyCorrect" unique_id=624872216]
+position = Vector2(38.7, 46.7)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("8_bcgs2")
+centered = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=976293210]
+libraries/ = SubResource("AnimationLibrary_eqni3")
+
+

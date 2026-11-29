@@ -1,0 +1,132 @@
+[gd_scene format=3 uid="uid://c4whgs4m80xbb"]
+
+[ext_resource type="Script" uid="uid://cststw5165hks" path="res://vanilla/global/ui/dialog/dialog.gd" id="1_did0a"]
+[ext_resource type="Texture2D" uid="uid://ccuhnwyfykf8x" path="res://vanilla/global/ui/dialog/dialog_background.png" id="1_wrj3s"]
+[ext_resource type="Texture2D" uid="uid://c2m56xw2mx2gq" path="res://vanilla/global/ui/dialog/dialog_header.png" id="2_xlhhc"]
+[ext_resource type="Texture2D" uid="uid://n7iyel81qrs3" path="res://vanilla/global/ui/shared/button_BG.png" id="4_j415l"]
+[ext_resource type="BitMap" uid="uid://cq8h82l82mpq2" path="res://vanilla/global/ui/shared/button_BG_mask.png" id="5_ylcii"]
+[ext_resource type="FontFile" uid="uid://c2v6pq5tfmtye" path="res://vanilla/fonts/方正艺黑.TTF" id="6_j415l"]
+[ext_resource type="FontFile" uid="uid://cu6jlyq16yocb" path="res://vanilla/fonts/方正少儿.TTF" id="6_sga1l"]
+[ext_resource type="Script" uid="uid://c0qtofykr6mus" path="res://vanilla/global/ui/animated_button.gd" id="6_ylcii"]
+
+[node name="Dialog" type="CanvasLayer" unique_id=918592270 node_paths=PackedStringArray("title", "content", "button_container", "button_template", "background")]
+process_mode = 3
+layer = 60
+script = ExtResource("1_did0a")
+title = NodePath("DialogBackground/VBoxContainer/DialogTitle")
+content = NodePath("DialogBackground/VBoxContainer/DialogContent")
+button_container = NodePath("DialogBackground/ButtonContainer")
+button_template = NodePath("DialogBackground/ButtonContainer/Control")
+background = NodePath("DialogBackground")
+
+[node name="DialogBackground" type="NinePatchRect" parent="." unique_id=27690255]
+custom_minimum_size = Vector2(320, 265)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -132.5
+offset_right = 160.0
+offset_bottom = 132.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+texture = ExtResource("1_wrj3s")
+patch_margin_left = 107
+patch_margin_top = 97
+patch_margin_right = 117
+patch_margin_bottom = 114
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[node name="DialogHeader" type="TextureRect" parent="DialogBackground" unique_id=1820189730]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -99.23535
+offset_top = -45.564217
+offset_right = 87.76465
+offset_bottom = 18.435783
+grow_horizontal = 2
+texture = ExtResource("2_xlhhc")
+
+[node name="ButtonContainer" type="HBoxContainer" parent="DialogBackground" unique_id=634968446]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -65.08923
+offset_top = -85.2001
+offset_right = 54.910767
+offset_bottom = -35.200104
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Control" type="Control" parent="DialogBackground/ButtonContainer" unique_id=597738030]
+custom_minimum_size = Vector2(120, 50)
+layout_mode = 2
+
+[node name="Button" type="TextureButton" parent="DialogBackground/ButtonContainer/Control" unique_id=2065894147]
+layout_mode = 0
+offset_right = 120.0
+offset_bottom = 50.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("4_j415l")
+texture_pressed = ExtResource("4_j415l")
+texture_hover = ExtResource("4_j415l")
+texture_click_mask = ExtResource("5_ylcii")
+script = ExtResource("6_ylcii")
+
+[node name="ButtonText" type="Label" parent="DialogBackground/ButtonContainer/Control/Button" unique_id=1583133979]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0.8392157, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.3764706)
+theme_override_fonts/font = ExtResource("6_j415l")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DialogBackground" unique_id=924384868]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = 36.0
+offset_right = -46.0
+offset_bottom = -109.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DialogTitle" type="Label" parent="DialogBackground/VBoxContainer" unique_id=94511935]
+custom_minimum_size = Vector2(242, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.87058824, 0.7254902, 0.38431373, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.39215687)
+theme_override_fonts/font = ExtResource("6_sga1l")
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="DialogContent" type="Label" parent="DialogBackground/VBoxContainer" unique_id=315043084]
+custom_minimum_size = Vector2(242, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.87058824, 0.7254902, 0.38431373, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.39215687)
+theme_override_fonts/font = ExtResource("6_sga1l")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[connection signal="button_down" from="DialogBackground/ButtonContainer/Control/Button" to="DialogBackground/ButtonContainer/Control/Button" method="_on_button_down"]
+[connection signal="button_up" from="DialogBackground/ButtonContainer/Control/Button" to="DialogBackground/ButtonContainer/Control/Button" method="_on_button_up"]

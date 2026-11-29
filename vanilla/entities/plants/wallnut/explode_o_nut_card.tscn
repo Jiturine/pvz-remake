@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://vanilla/entities/plants/wallnut/wallnut_card.tscn" id="1_wallnut"]
+
+[node name="Card" instance=ExtResource("1_wallnut") node_paths=PackedStringArray("portrait")]
+portrait = NodePath("Background/Entity")
+
+[node name="Entity" parent="Background" index="2"]
+modulate = Color(1, 0.2509804, 0.2509804, 1)

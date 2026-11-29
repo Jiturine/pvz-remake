@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://d0awvruojt8wm"]
+
+[ext_resource type="Script" uid="uid://csyktobce7e5n" path="res://vanilla/entities/zombies/charred/imp_charred/imp_charred.gd" id="1_74vij"]
+[ext_resource type="Animation" uid="uid://brtwk3ablbdln" path="res://vanilla/entities/zombies/charred/imp_charred/animations/imp_charred.tres" id="1_xfmye"]
+[ext_resource type="Texture2D" uid="uid://3iccs4l5cx6l" path="res://vanilla/entities/zombies/charred/imp_charred/images/Zombie_charred_impbody1.png" id="3_lxck8"]
+[ext_resource type="Texture2D" uid="uid://cg2o3s7capdhc" path="res://vanilla/entities/zombies/charred/imp_charred/images/Zombie_charred_imphead.png" id="9_fuck"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fuck"]
+_data = {
+&"Charred": ExtResource("1_xfmye")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lxck8"]
+animation = &"Charred"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_rebrc"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_ymmv7"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_xfmye"]
+graph_offset = Vector2(-583, 11)
+nodes/output/position = Vector2(260, 140)
+nodes/Charred/node = SubResource("AnimationNodeAnimation_lxck8")
+nodes/Charred/position = Vector2(-300, 100)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_ymmv7")
+nodes/TimeSeek/position = Vector2(-140, 100)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_rebrc")
+nodes/TimeScale/position = Vector2(40, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Charred", &"TimeScale", 0, &"TimeSeek"]
+
+[node name="Zombie_charred_imp" type="Node2D" unique_id=1654031028 node_paths=PackedStringArray("animation_tree")]
+script = ExtResource("1_74vij")
+animation_tree = NodePath("AnimationTree")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=303859047]
+libraries/ = SubResource("AnimationLibrary_fuck")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1887734366]
+deterministic = false
+tree_root = SubResource("AnimationNodeBlendTree_xfmye")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeSeek/seek_request = -1.0
+parameters/TimeScale/scale = 1.0
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=311378259]
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=219331825]
+position = Vector2(-53.518005, -122.72034)
+
+[node name="Pile1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=187196399]
+visible = false
+centered = false
+
+[node name="Pile2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1436526327]
+visible = false
+centered = false
+
+[node name="Pile11" type="Sprite2D" parent="Body/BodyCorrect" unique_id=2034300499]
+visible = false
+centered = false
+
+[node name="Pile21" type="Sprite2D" parent="Body/BodyCorrect" unique_id=2052624896]
+visible = false
+centered = false
+
+[node name="Pile12" type="Sprite2D" parent="Body/BodyCorrect" unique_id=903370085]
+visible = false
+centered = false
+
+[node name="Pile22" type="Sprite2D" parent="Body/BodyCorrect" unique_id=590955764]
+visible = false
+centered = false
+
+[node name="Tail" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1593972398]
+visible = false
+centered = false
+
+[node name="Body" type="Sprite2D" parent="Body/BodyCorrect" unique_id=501348099]
+position = Vector2(28, 66.2)
+texture = ExtResource("3_lxck8")
+centered = false
+
+[node name="Head" type="Sprite2D" parent="Body/BodyCorrect" unique_id=243994980]
+position = Vector2(26.3, 47.6)
+texture = ExtResource("9_fuck")
+centered = false
+
+[node name="Blink" type="Sprite2D" parent="Body/BodyCorrect" unique_id=707603289]
+visible = false
+centered = false

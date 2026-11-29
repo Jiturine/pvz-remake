@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://dx48s1rrgv3pg"]
+
+[ext_resource type="Script" uid="uid://b4qtnnj2113vj" path="res://vanilla/scenes/greenhouse/greenhouse.gd" id="1_xq5k7"]
+[ext_resource type="Texture2D" uid="uid://cl80ys32bfwed" path="res://vanilla/scenes/greenhouse/Background_Greenhouse.png" id="1_ypvgn"]
+[ext_resource type="PackedScene" uid="uid://c63bclxwgnspf" path="res://vanilla/zen_garden/garden_slot.tscn" id="garden_slot"]
+
+[node name="Greenhouse" type="Node2D" unique_id=224147970 node_paths=PackedStringArray("slots")]
+script = ExtResource("1_xq5k7")
+slots = NodePath("Slots")
+scene_id = &"vanilla:greenhouse"
+slot_ids = Array[StringName]([&"slot_01_01", &"slot_01_02", &"slot_01_03", &"slot_01_04", &"slot_01_05", &"slot_01_06", &"slot_01_07", &"slot_01_08", &"slot_02_01", &"slot_02_02", &"slot_02_03", &"slot_02_04", &"slot_02_05", &"slot_02_06", &"slot_02_07", &"slot_02_08", &"slot_03_01", &"slot_03_02", &"slot_03_03", &"slot_03_04", &"slot_03_05", &"slot_03_06", &"slot_03_07", &"slot_03_08", &"slot_04_01", &"slot_04_02", &"slot_04_03", &"slot_04_04", &"slot_04_05", &"slot_04_06", &"slot_04_07", &"slot_04_08"])
+tutorial_slot_ids = Array[StringName]([&"slot_02_03", &"slot_02_04", &"slot_02_05", &"slot_02_06", &"slot_02_07", &"slot_02_08", &"slot_03_03", &"slot_03_04", &"slot_03_05", &"slot_03_06", &"slot_03_07", &"slot_03_08", &"slot_04_03", &"slot_04_04", &"slot_04_05", &"slot_04_06", &"slot_04_07", &"slot_04_08"])
+garden_slot_scene = ExtResource("garden_slot")
+
+[node name="CanvasLayerBackground" type="CanvasLayer" parent="." unique_id=1280513351]
+layer = -1
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayerBackground" unique_id=475277981]
+texture = ExtResource("1_ypvgn")
+centered = false
+
+[node name="Slots" type="Node2D" parent="." unique_id=1765772055]
+
+[node name="Slot_01_01" parent="Slots" unique_id=538081735 instance=ExtResource("garden_slot")]
+position = Vector2(242.98712, 165.99297)
+slot_id = &"slot_01_01"
+
+[node name="Slot_01_02" parent="Slots" unique_id=659913302 instance=ExtResource("garden_slot")]
+position = Vector2(328, 165.99297)
+slot_id = &"slot_01_02"
+
+[node name="Slot_01_03" parent="Slots" unique_id=2051651510 instance=ExtResource("garden_slot")]
+position = Vector2(412, 165.99297)
+slot_id = &"slot_01_03"
+
+[node name="Slot_01_04" parent="Slots" unique_id=1937417438 instance=ExtResource("garden_slot")]
+position = Vector2(495, 165.99297)
+slot_id = &"slot_01_04"
+
+[node name="Slot_01_05" parent="Slots" unique_id=1112436268 instance=ExtResource("garden_slot")]
+position = Vector2(578, 165.99297)
+slot_id = &"slot_01_05"
+
+[node name="Slot_01_06" parent="Slots" unique_id=1792210098 instance=ExtResource("garden_slot")]
+position = Vector2(659, 165.99297)
+slot_id = &"slot_01_06"
+
+[node name="Slot_01_07" parent="Slots" unique_id=803126439 instance=ExtResource("garden_slot")]
+position = Vector2(742, 165.99297)
+slot_id = &"slot_01_07"
+
+[node name="Slot_01_08" parent="Slots" unique_id=886847799 instance=ExtResource("garden_slot")]
+position = Vector2(824, 165.99297)
+slot_id = &"slot_01_08"
+
+[node name="Slot_02_01" parent="Slots" unique_id=1998701219 instance=ExtResource("garden_slot")]
+position = Vector2(237, 260)
+slot_id = &"slot_02_01"
+
+[node name="Slot_02_02" parent="Slots" unique_id=1497207742 instance=ExtResource("garden_slot")]
+position = Vector2(320, 260)
+slot_id = &"slot_02_02"
+
+[node name="Slot_02_03" parent="Slots" unique_id=1834352600 instance=ExtResource("garden_slot")]
+position = Vector2(406, 260)
+slot_id = &"slot_02_03"
+
+[node name="Slot_02_04" parent="Slots" unique_id=1389357694 instance=ExtResource("garden_slot")]
+position = Vector2(490, 260)
+slot_id = &"slot_02_04"
+
+[node name="Slot_02_05" parent="Slots" unique_id=760645755 instance=ExtResource("garden_slot")]
+position = Vector2(584, 260)
+slot_id = &"slot_02_05"
+
+[node name="Slot_02_06" parent="Slots" unique_id=733250545 instance=ExtResource("garden_slot")]
+position = Vector2(668, 260)
+slot_id = &"slot_02_06"
+
+[node name="Slot_02_07" parent="Slots" unique_id=1481044484 instance=ExtResource("garden_slot")]
+position = Vector2(753, 260)
+slot_id = &"slot_02_07"
+
+[node name="Slot_02_08" parent="Slots" unique_id=450140647 instance=ExtResource("garden_slot")]
+position = Vector2(838, 260)
+slot_id = &"slot_02_08"
+
+[node name="Slot_03_01" parent="Slots" unique_id=1578749026 instance=ExtResource("garden_slot")]
+position = Vector2(213, 354)
+slot_id = &"slot_03_01"
+
+[node name="Slot_03_02" parent="Slots" unique_id=708306969 instance=ExtResource("garden_slot")]
+position = Vector2(304, 354)
+slot_id = &"slot_03_02"
+
+[node name="Slot_03_03" parent="Slots" unique_id=1045439639 instance=ExtResource("garden_slot")]
+position = Vector2(394, 354)
+slot_id = &"slot_03_03"
+
+[node name="Slot_03_04" parent="Slots" unique_id=1651169392 instance=ExtResource("garden_slot")]
+position = Vector2(484, 354)
+slot_id = &"slot_03_04"
+
+[node name="Slot_03_05" parent="Slots" unique_id=1752924598 instance=ExtResource("garden_slot")]
+position = Vector2(586, 354)
+slot_id = &"slot_03_05"
+
+[node name="Slot_03_06" parent="Slots" unique_id=1258949314 instance=ExtResource("garden_slot")]
+position = Vector2(676, 354)
+slot_id = &"slot_03_06"
+
+[node name="Slot_03_07" parent="Slots" unique_id=1546655693 instance=ExtResource("garden_slot")]
+position = Vector2(766, 354)
+slot_id = &"slot_03_07"
+
+[node name="Slot_03_08" parent="Slots" unique_id=1354573771 instance=ExtResource("garden_slot")]
+position = Vector2(858, 354)
+slot_id = &"slot_03_08"
+
+[node name="Slot_04_01" parent="Slots" unique_id=980408444 instance=ExtResource("garden_slot")]
+position = Vector2(205, 460)
+slot_id = &"slot_04_01"
+
+[node name="Slot_04_02" parent="Slots" unique_id=1011319398 instance=ExtResource("garden_slot")]
+position = Vector2(297, 460)
+slot_id = &"slot_04_02"
+
+[node name="Slot_04_03" parent="Slots" unique_id=1129082505 instance=ExtResource("garden_slot")]
+position = Vector2(390, 460)
+slot_id = &"slot_04_03"
+
+[node name="Slot_04_04" parent="Slots" unique_id=681707479 instance=ExtResource("garden_slot")]
+position = Vector2(483, 460)
+slot_id = &"slot_04_04"
+
+[node name="Slot_04_05" parent="Slots" unique_id=1270659414 instance=ExtResource("garden_slot")]
+position = Vector2(594, 460)
+slot_id = &"slot_04_05"
+
+[node name="Slot_04_06" parent="Slots" unique_id=798491023 instance=ExtResource("garden_slot")]
+position = Vector2(685, 460)
+slot_id = &"slot_04_06"
+
+[node name="Slot_04_07" parent="Slots" unique_id=1769438888 instance=ExtResource("garden_slot")]
+position = Vector2(778, 460)
+slot_id = &"slot_04_07"
+
+[node name="Slot_04_08" parent="Slots" unique_id=456011724 instance=ExtResource("garden_slot")]
+position = Vector2(869, 460)
+slot_id = &"slot_04_08"

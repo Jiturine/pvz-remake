@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://dersvbgf7r4iq"]
+
+[ext_resource type="Script" uid="uid://did0vj85mmw12" path="res://vanilla/entities/plants/tangle_kelp/tangle_kelp_grab/tangle_kelp_grab.gd" id="2_script"]
+[ext_resource type="Animation" uid="uid://co0yrt760mw2y" path="res://vanilla/entities/plants/tangle_kelp/animations/Tanglekelp_grab.tres" id="2_xs856"]
+[ext_resource type="Script" uid="uid://cj86so22qv281" path="res://vanilla/entities/effect_layer.gd" id="3_3ppd4"]
+[ext_resource type="Texture2D" uid="uid://ccx3yjskx0x1q" path="res://vanilla/entities/plants/tangle_kelp/images/Tanglekelp_grab_back4.png" id="4_xs856"]
+[ext_resource type="Texture2D" uid="uid://b4rkvxqqwtv6t" path="res://vanilla/entities/plants/tangle_kelp/images/Tanglekelp_grab_front5.png" id="5_3ppd4"]
+[ext_resource type="Shader" uid="uid://bitoyqv4otqyw" path="res://vanilla/entities/effect_layer.gdshader" id="effect_shader"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_83bho"]
+_data = {
+&"Grab": ExtResource("2_xs856")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_s1vah"]
+animation = &"Grab"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_gajgx"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_trvjk"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_kybhd"]
+graph_offset = Vector2(-438.1886, 13.315633)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_gajgx")
+nodes/TimeScale/position = Vector2(140, 120)
+nodes/Grab/node = SubResource("AnimationNodeAnimation_s1vah")
+nodes/Grab/position = Vector2(-200, 120)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_trvjk")
+nodes/TimeSeek/position = Vector2(-33.818195, 120.363625)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"TimeSeek", &"TimeSeek", 0, &"Grab"]
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial_1"]
+resource_local_to_scene = true
+shader = ExtResource("effect_shader")
+shader_parameter/blend_multiply = Color(1, 1, 1, 1)
+shader_parameter/blend_add = Color(0, 0, 0, 0)
+shader_parameter/blend_texture_add = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_0 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_1 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_2 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_3 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_4 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_5 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_6 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_7 = Color(0, 0, 0, 0)
+shader_parameter/washed_out_strength = 0.0
+shader_parameter/washed_out_luminosity = 1.8
+shader_parameter/washed_out_saturation = 0.2
+
+[node name="TangleKelpGrab" type="Node2D" unique_id=791264409 node_paths=PackedStringArray("animation_player", "animation_tree", "body")]
+script = ExtResource("2_script")
+animation_player = NodePath("AnimationPlayer")
+animation_tree = NodePath("AnimationTree")
+body = NodePath("Body")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=782173086]
+libraries/ = SubResource("AnimationLibrary_83bho")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=592256521]
+deterministic = false
+tree_root = SubResource("AnimationNodeBlendTree_kybhd")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeScale/scale = 2.0
+parameters/TimeSeek/seek_request = -1.0
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=604873968]
+script = ExtResource("3_3ppd4")
+effect_material = SubResource("EffectMaterial_1")
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=1524572287]
+position = Vector2(-85.91669, -85.491844)
+
+[node name="Layer 29" type="Sprite2D" parent="Body/BodyCorrect" unique_id=859737209]
+visible = false
+position = Vector2(55.2, 16.1)
+scale = Vector2(0.975, 0.975)
+texture = ExtResource("4_xs856")
+centered = false
+
+[node name="Layer 32" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1055602010]
+position = Vector2(56.4, 15.4)
+texture = ExtResource("5_3ppd4")
+centered = false

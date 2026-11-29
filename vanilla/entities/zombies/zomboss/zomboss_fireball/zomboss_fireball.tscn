@@ -1,0 +1,185 @@
+[gd_scene format=3 uid="uid://bhw5la34vjqex"]
+
+[ext_resource type="Texture2D" uid="uid://ccb4f24cge55i" path="res://vanilla/entities/zombies/zomboss/zomboss_fireball/images/Zombie_boss_icefire_shadow.png" id="0_fuck"]
+[ext_resource type="Animation" uid="uid://d3sq5unawygm3" path="res://vanilla/entities/zombies/zomboss/zomboss_fireball/animations/Zombie_boss_fireball_form.tres" id="1_anim"]
+[ext_resource type="Texture2D" uid="uid://bxwxvp55n3xtw" path="res://vanilla/entities/zombies/zomboss/zomboss_fireball/images/Zombie_boss_fireball.png" id="1_fuck"]
+[ext_resource type="Script" uid="uid://c0oeaj6bot7wc" path="res://vanilla/entities/zombies/zomboss/zomboss_fireball/zomboss_fireball.gd" id="1_h2kdp"]
+[ext_resource type="Animation" uid="uid://comygtr3td56o" path="res://vanilla/entities/zombies/zomboss/zomboss_fireball/animations/Zombie_boss_fireball_role.tres" id="2_anim"]
+[ext_resource type="Texture2D" uid="uid://btq720huwlkul" path="res://vanilla/entities/zombies/zomboss/zomboss_fireball/images/Zombie_boss_fireball_chunks.png" id="2_fuck"]
+[ext_resource type="Texture2D" uid="uid://dco45erui435q" path="res://vanilla/entities/zombies/zomboss/zomboss_fireball/images/Zombie_boss_fireball_multiply.png" id="3_fuck"]
+[ext_resource type="Texture2D" uid="uid://dopd6ogvf3xl1" path="res://vanilla/entities/zombies/zomboss/zomboss_fireball/images/Zombie_boss_fireball_additive.png" id="4_fuck"]
+[ext_resource type="Script" uid="uid://cj86so22qv281" path="res://vanilla/entities/effect_layer.gd" id="4_otayx"]
+[ext_resource type="Texture2D" uid="uid://d04hvsvj36hhu" path="res://vanilla/entities/zombies/zomboss/zomboss_fireball/images/Zombie_boss_fireball_superglow.png" id="5_fuck"]
+[ext_resource type="Shader" uid="uid://bitoyqv4otqyw" path="res://vanilla/entities/effect_layer.gdshader" id="effect_shader"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0th0n"]
+_data = {
+&"Form": ExtResource("1_anim"),
+&"Roll": ExtResource("2_anim")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0th0n"]
+animation = &"Form"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_0th0n"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_tjqy2"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_tjqy2"]
+graph_offset = Vector2(-429, 31)
+nodes/Form/node = SubResource("AnimationNodeAnimation_0th0n")
+nodes/Form/position = Vector2(-140, 120)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_tjqy2")
+nodes/TimeSeek/position = Vector2(0, 120)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_0th0n")
+nodes/TimeScale/position = Vector2(140, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Form", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tjqy2"]
+animation = &"Roll"
+advance_on_start = true
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_d4m4f"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_u5ynp"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_2bn2q"]
+graph_offset = Vector2(-631.57764, 55.123947)
+nodes/Roll/node = SubResource("AnimationNodeAnimation_tjqy2")
+nodes/Roll/position = Vector2(-260, 140)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_u5ynp")
+nodes/TimeSeek/position = Vector2(-100, 140)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_d4m4f")
+nodes/TimeScale/position = Vector2(60, 140)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Roll", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_d4m4f"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_83o4f"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_u5ynp"]
+states/Form/node = SubResource("AnimationNodeBlendTree_tjqy2")
+states/Form/position = Vector2(336, 100)
+states/Roll/node = SubResource("AnimationNodeBlendTree_2bn2q")
+states/Roll/position = Vector2(484, 100)
+transitions = ["Start", "Form", SubResource("AnimationNodeStateMachineTransition_d4m4f"), "Form", "Roll", SubResource("AnimationNodeStateMachineTransition_83o4f")]
+graph_offset = Vector2(-343, -107)
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_2bn2q"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_0th0n"]
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_2bn2q")
+nodes/TimeScale/position = Vector2(140, 120)
+nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_u5ynp")
+nodes/StateMachine/position = Vector2(-100, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"StateMachine"]
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial_1"]
+resource_local_to_scene = true
+shader = ExtResource("effect_shader")
+shader_parameter/blend_multiply = Color(1, 1, 1, 1)
+shader_parameter/blend_add = Color(0, 0, 0, 0)
+shader_parameter/blend_texture_add = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_0 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_1 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_2 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_3 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_4 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_5 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_6 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_7 = Color(0, 0, 0, 0)
+shader_parameter/washed_out_strength = 0.0
+shader_parameter/washed_out_luminosity = 1.8
+shader_parameter/washed_out_saturation = 0.2
+
+[node name="Zombie_boss_fireball" type="Node2D" unique_id=1600015552 node_paths=PackedStringArray("animation_tree", "animation_player", "ground_node", "destroy_effect_marker", "trail_marker", "body")]
+script = ExtResource("1_h2kdp")
+type = 0
+animation_tree = NodePath("AnimationTree")
+animation_player = NodePath("AnimationPlayer")
+ground_node = NodePath("Body/BodyCorrect/_ground")
+destroy_effect_marker = NodePath("Body/BodyCorrect/DestroyEffectMarker")
+trail_marker = NodePath("Body/BodyCorrect/TrailMarker")
+body = NodePath("Body")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1543816020]
+libraries/ = SubResource("AnimationLibrary_0th0n")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=905554494]
+deterministic = false
+callback_mode_method = 1
+tree_root = SubResource("AnimationNodeBlendTree_0th0n")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeScale/scale = 1.0
+parameters/StateMachine/Form/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Form/TimeScale/scale = 1.3333333333
+parameters/StateMachine/Roll/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Roll/TimeScale/scale = 0.1666666667
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=270643938]
+script = ExtResource("4_otayx")
+effect_material = SubResource("EffectMaterial_1")
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=1584843477]
+position = Vector2(-100.492584, -186.7627)
+
+[node name="Anim_form" type="Sprite2D" parent="Body/BodyCorrect" unique_id=191670246]
+visible = false
+centered = false
+
+[node name="Anim_role" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1315197671]
+centered = false
+
+[node name="_ground" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1230539942]
+position = Vector2(518.8361, 51)
+scale = Vector2(2, 2)
+centered = false
+
+[node name="Layer 47" type="Sprite2D" parent="Body/BodyCorrect" unique_id=828694367]
+self_modulate = Color(1, 1, 1, 0.25)
+position = Vector2(32.8, 150.2)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("0_fuck")
+centered = false
+
+[node name="Fireball" type="Sprite2D" parent="Body/BodyCorrect" unique_id=2071592087]
+position = Vector2(48.03945, 207.49957)
+rotation = -8.185535
+scale = Vector2(0.999, 0.999)
+texture = ExtResource("1_fuck")
+centered = false
+
+[node name="Fireball_chunks" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1151764198]
+position = Vector2(217.21939, 81.01804)
+rotation = -4.0925045
+scale = Vector2(0.9984912, 0.9984912)
+texture = ExtResource("2_fuck")
+centered = false
+
+[node name="Multiply" type="Sprite2D" parent="Body/BodyCorrect" unique_id=717156428]
+position = Vector2(24.7, 30.5)
+scale = Vector2(0.91, 0.91)
+texture = ExtResource("3_fuck")
+centered = false
+
+[node name="Additive" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1380397244]
+position = Vector2(18, 19.4)
+scale = Vector2(0.959, 0.964)
+texture = ExtResource("4_fuck")
+centered = false
+
+[node name="Superglow" type="Sprite2D" parent="Body/BodyCorrect" unique_id=175083582]
+position = Vector2(-50.405716, -52.942287)
+scale = Vector2(1.0422312, 1.0667907)
+texture = ExtResource("5_fuck")
+centered = false
+
+[node name="DestroyEffectMarker" type="Marker2D" parent="Body/BodyCorrect" unique_id=742891012]
+position = Vector2(80, 40)
+
+[node name="TrailMarker" type="Marker2D" parent="Body/BodyCorrect" unique_id=835185362]
+position = Vector2(100, 180)

@@ -1,0 +1,120 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://vanilla/global/shared_content/whack_zombie_rise/whack_zombie_rise.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://vanilla/global/shared_content/whack_zombie_rise/dirtsmall.png" id="2_small"]
+[ext_resource type="Texture2D" path="res://vanilla/global/shared_content/whack_zombie_rise/dirtbig.png" id="3_big"]
+
+[sub_resource type="AtlasTexture" id="SmallAtlas"]
+atlas = ExtResource("2_small")
+region = Rect2(0, 40, 320, 40)
+
+[sub_resource type="AtlasTexture" id="BigAtlas"]
+atlas = ExtResource("3_big")
+region = Rect2(0, 80, 320, 80)
+
+[sub_resource type="CanvasItemMaterial" id="SmallCanvas"]
+particles_animation = true
+particles_anim_h_frames = 8
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="SmallAlpha"]
+_data = [Vector2(0.7, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="SmallAlphaTexture"]
+curve = SubResource("SmallAlpha")
+
+[sub_resource type="ParticleProcessMaterial" id="SmallProcess"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+particle_flag_damping_as_friction = true
+emission_shape = 3
+emission_box_extents = Vector3(25, 15, 1)
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, -1, 0)
+spread = 60.0
+initial_velocity_min = 100.0
+initial_velocity_max = 200.0
+gravity = Vector3(0, 500, 0)
+damping_min = 2.0
+damping_max = 2.0
+scale_min = 0.7
+scale_max = 0.9
+alpha_curve = SubResource("SmallAlphaTexture")
+anim_offset_max = 1.0
+
+[sub_resource type="CanvasItemMaterial" id="BigCanvas"]
+particles_animation = true
+particles_anim_h_frames = 4
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="BigAlpha"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.94, 1), 0.0, -16.6667, 0, 0, Vector2(1, 0), -16.6667, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="BigAlphaTexture"]
+curve = SubResource("BigAlpha")
+
+[sub_resource type="Curve" id="BigScale"]
+_data = [Vector2(0, 0), 0.0, 10.0, 0, 0, Vector2(0.1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="BigScaleTexture"]
+curve = SubResource("BigScale")
+
+[sub_resource type="Curve" id="BigVelocityLimit"]
+max_value = 40.0
+_data = [Vector2(0, 40), 0.0, 0.0, 1, 1, Vector2(0.49, 40), 0.0, 0.0, 1, 1, Vector2(0.5, 0), 0.0, 0.0, 1, 1, Vector2(1, 0), 0.0, 0.0, 1, 1]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="BigVelocityLimitTexture"]
+curve = SubResource("BigVelocityLimit")
+
+[sub_resource type="ParticleProcessMaterial" id="BigProcess"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(5, 3, 1)
+direction = Vector3(0, 1, 0)
+spread = 70.0
+initial_velocity_min = 40.0
+initial_velocity_max = 40.0
+velocity_limit_curve = SubResource("BigVelocityLimitTexture")
+scale_min = 0.7
+scale_max = 0.9
+scale_curve = SubResource("BigScaleTexture")
+alpha_curve = SubResource("BigAlphaTexture")
+anim_offset_max = 1.0
+gravity = Vector3(0, 0, 0)
+
+[node name="WhackZombieRise" type="Node2D" node_paths=PackedStringArray("dirt_splash", "dirt_clumps")]
+script = ExtResource("1_script")
+dirt_splash = NodePath("DirtSplash")
+dirt_clumps = NodePath("DirtClumps")
+
+[node name="DirtSplash" type="GPUParticles2D" parent="."]
+material = SubResource("SmallCanvas")
+position = Vector2(0, -15)
+emitting = false
+amount = 50
+texture = SubResource("SmallAtlas")
+lifetime = 0.4
+randomness = 0.25
+fixed_fps = 100
+fract_delta = false
+process_material = SubResource("SmallProcess")
+
+[node name="DirtClumps" type="GPUParticles2D" parent="."]
+material = SubResource("BigCanvas")
+position = Vector2(10, -15)
+emitting = false
+amount = 6
+texture = SubResource("BigAtlas")
+lifetime = 1.0
+explosiveness = 1.0
+fixed_fps = 100
+fract_delta = false
+process_material = SubResource("BigProcess")

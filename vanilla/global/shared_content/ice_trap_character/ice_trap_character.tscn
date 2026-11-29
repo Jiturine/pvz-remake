@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://d1l0q5qow2dqc"]
+
+[ext_resource type="Texture2D" uid="uid://bc30626go1at0" path="res://vanilla/global/shared_content/ice_trap_character/icetrap2.png" id="1_h0m4l"]
+[ext_resource type="Texture2D" uid="uid://gl2ci2mhog3w" path="res://vanilla/global/shared_content/ice_trap_character/icetrap.png" id="2_6c2rw"]
+[ext_resource type="Script" path="res://vanilla/global/shared_content/ice_trap_character/ice_trap_character.gd" id="Script"]
+
+[node name="IceTrapCharacter" type="Node2D" unique_id=1717649861]
+script = ExtResource("Script")
+
+[node name="BackIce" type="Sprite2D" parent="." unique_id=2085357796]
+z_index = -1
+texture = ExtResource("1_h0m4l")
+
+[node name="FrontIce" type="Sprite2D" parent="." unique_id=990217734]
+z_index = 1
+texture = ExtResource("2_6c2rw")

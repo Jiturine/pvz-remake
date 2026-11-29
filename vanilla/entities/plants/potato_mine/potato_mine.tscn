@@ -1,0 +1,270 @@
+[gd_scene format=3 uid="uid://cykl8ku8j3o1d"]
+
+[ext_resource type="Animation" uid="uid://cyiayd74bgw26" path="res://vanilla/entities/plants/potato_mine/animations/PotatoMine_armed.tres" id="1_anim"]
+[ext_resource type="Texture2D" uid="uid://chyupk36kfvu1" path="res://vanilla/entities/plants/potato_mine/images/PotatoMine_rock4.png" id="1_fuck"]
+[ext_resource type="Script" uid="uid://knst537odkcr" path="res://vanilla/entities/plants/potato_mine/potato_mine.gd" id="1_script"]
+[ext_resource type="Animation" uid="uid://bty511j5tggyx" path="res://vanilla/entities/plants/potato_mine/animations/PotatoMine_rise.tres" id="2_anim"]
+[ext_resource type="Texture2D" uid="uid://bthk731w0pf4k" path="res://vanilla/entities/plants/potato_mine/images/PotatoMine_rock2.png" id="2_fuck"]
+[ext_resource type="Animation" uid="uid://cdckjd5f8k38w" path="res://vanilla/entities/plants/potato_mine/animations/PotatoMine_blink.tres" id="3_6eeqe"]
+[ext_resource type="Animation" uid="uid://cmh8mmslxq7fg" path="res://vanilla/entities/plants/potato_mine/animations/PotatoMine_idle.tres" id="3_anim"]
+[ext_resource type="Texture2D" uid="uid://bowswr6q0txxd" path="res://vanilla/entities/plants/potato_mine/images/PotatoMine_stem.png" id="4_fuck"]
+[ext_resource type="Script" uid="uid://cj86so22qv281" path="res://vanilla/entities/effect_layer.gd" id="6_g55jd"]
+[ext_resource type="Texture2D" uid="uid://cwmaaxweemxsv" path="res://vanilla/entities/plants/potato_mine/images/PotatoMine_rock3.png" id="8_fuck"]
+[ext_resource type="Texture2D" uid="uid://cmefnyb4fe8rw" path="res://vanilla/entities/plants/plantshadow.png" id="9_0hq46"]
+[ext_resource type="Animation" uid="uid://bnaxln3vuqfat" path="res://vanilla/entities/plants/potato_mine/animations/PotatoMine_glow.tres" id="9_anim"]
+[ext_resource type="Texture2D" uid="uid://bjjw43nts7mfg" path="res://vanilla/entities/plants/potato_mine/images/PotatoMine_rock1.png" id="9_fuck"]
+[ext_resource type="Texture2D" uid="uid://dgivwbco4m5v5" path="res://vanilla/entities/plants/potato_mine/images/PotatoMine_rock6.png" id="10_fuck"]
+[ext_resource type="Texture2D" uid="uid://dkx6iho5gb7nb" path="res://vanilla/entities/plants/potato_mine/images/PotatoMine_rock5.png" id="11_fuck"]
+[ext_resource type="Texture2D" uid="uid://dg67mpxobv68w" path="res://vanilla/entities/plants/potato_mine/images/PotatoMine_light1.png" id="12_fuck"]
+[ext_resource type="Texture2D" uid="uid://smlgc7k3myix" path="res://vanilla/entities/plants/potato_mine/images/PotatoMine_light2.png" id="13_fuck"]
+
+[ext_resource type="Shader" path="res://vanilla/entities/effect_layer.gdshader" id="effect_shader"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tor7o"]
+animation = &"Armed"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_jxb7x"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0hq46"]
+animation = &"Blink"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_0hq46"]
+sync = true
+mix_mode = 1
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_qpjsw"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_gsdey"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ailyq"]
+animation = &"Glow"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_tor7o"]
+sync = true
+mix_mode = 1
+fadein_time = 0.2
+fadeout_time = 0.2
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_g55jd"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_ailyq"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_ailyq"]
+graph_offset = Vector2(-1002.4575, -176.2245)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_g55jd")
+nodes/TimeScale/position = Vector2(80, 140)
+nodes/OneShot/node = SubResource("AnimationNodeOneShot_tor7o")
+nodes/OneShot/position = Vector2(-120, 140)
+nodes/Armed/node = SubResource("AnimationNodeAnimation_tor7o")
+nodes/Armed/position = Vector2(-880, -120)
+nodes/Glow/node = SubResource("AnimationNodeAnimation_ailyq")
+nodes/Glow/position = Vector2(-420, 300)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_ailyq")
+nodes/TimeSeek/position = Vector2(-720, -120)
+nodes/ArmedTimeScale/node = SubResource("AnimationNodeTimeScale_jxb7x")
+nodes/ArmedTimeScale/position = Vector2(-560, -120)
+nodes/Blink/node = SubResource("AnimationNodeAnimation_0hq46")
+nodes/Blink/position = Vector2(-940, 120)
+nodes/BlinkTimeSeek/node = SubResource("AnimationNodeTimeSeek_gsdey")
+nodes/BlinkTimeSeek/position = Vector2(-760, 120)
+nodes/BlinkTimeScale/node = SubResource("AnimationNodeTimeScale_qpjsw")
+nodes/BlinkTimeScale/position = Vector2(-580, 120)
+nodes/BlinkOneShot/node = SubResource("AnimationNodeOneShot_0hq46")
+nodes/BlinkOneShot/position = Vector2(-340, -20)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"OneShot", &"OneShot", 0, &"BlinkOneShot", &"OneShot", 1, &"Glow", &"TimeSeek", 0, &"Armed", &"ArmedTimeScale", 0, &"TimeSeek", &"BlinkTimeSeek", 0, &"Blink", &"BlinkTimeScale", 0, &"BlinkTimeSeek", &"BlinkOneShot", 0, &"ArmedTimeScale", &"BlinkOneShot", 1, &"BlinkTimeScale"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5at16"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ms5bf"]
+animation = &"Rise"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_ailyq"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_tor7o"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_5at16"]
+graph_offset = Vector2(-370, -2)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_ailyq")
+nodes/TimeScale/position = Vector2(140, 140)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_tor7o")
+nodes/TimeSeek/position = Vector2(-4.1322327, 138.84302)
+nodes/Rise/node = SubResource("AnimationNodeAnimation_ms5bf")
+nodes/Rise/position = Vector2(-192.56203, 160.33063)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"TimeSeek", &"TimeSeek", 0, &"Rise"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ms5bf"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ailyq"]
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.RISE"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_tor7o"]
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.ARMED"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_ailyq"]
+states/Armed/node = SubResource("AnimationNodeBlendTree_ailyq")
+states/Armed/position = Vector2(654, 105)
+states/NotReady/node = SubResource("AnimationNodeAnimation_5at16")
+states/NotReady/position = Vector2(355, 105)
+states/Rise/node = SubResource("AnimationNodeBlendTree_5at16")
+states/Rise/position = Vector2(503, 105)
+transitions = ["Start", "NotReady", SubResource("AnimationNodeStateMachineTransition_ms5bf"), "NotReady", "Rise", SubResource("AnimationNodeStateMachineTransition_ailyq"), "Rise", "Armed", SubResource("AnimationNodeStateMachineTransition_tor7o")]
+graph_offset = Vector2(-70, -48)
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_tor7o"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_mhtor"]
+graph_offset = Vector2(-100, 7)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_tor7o")
+nodes/TimeScale/position = Vector2(140, 120)
+nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_ailyq")
+nodes/StateMachine/position = Vector2(-100, 140)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"StateMachine"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qpjsw"]
+_data = {
+&"Armed": ExtResource("1_anim"),
+&"Blink": ExtResource("3_6eeqe"),
+&"Glow": ExtResource("9_anim"),
+&"Idle": ExtResource("3_anim"),
+&"Rise": ExtResource("2_anim")
+}
+
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial_1"]
+resource_local_to_scene = true
+shader = ExtResource("effect_shader")
+
+[node name="PotatoMine" type="Node2D" unique_id=900179023 node_paths=PackedStringArray("body", "shadow", "animation_player", "animation_tree")]
+script = ExtResource("1_script")
+body = NodePath("Body")
+shadow = NodePath("Shadow")
+animation_player = NodePath("AnimationPlayer")
+animation_tree = NodePath("AnimationTree")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=652948723]
+deterministic = false
+tree_root = SubResource("AnimationNodeBlendTree_mhtor")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeScale/scale = 1.0
+parameters/StateMachine/Armed/TimeScale/scale = 1.0
+parameters/StateMachine/Armed/OneShot/active = false
+parameters/StateMachine/Armed/OneShot/internal_active = false
+parameters/StateMachine/Armed/OneShot/request = 0
+parameters/StateMachine/Armed/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Armed/ArmedTimeScale/scale = 1.0
+parameters/StateMachine/Armed/BlinkTimeSeek/seek_request = -1.0
+parameters/StateMachine/Armed/BlinkTimeScale/scale = 1.25
+parameters/StateMachine/Armed/BlinkOneShot/active = false
+parameters/StateMachine/Armed/BlinkOneShot/internal_active = false
+parameters/StateMachine/Armed/BlinkOneShot/request = 0
+parameters/StateMachine/Rise/TimeScale/scale = 1.5
+parameters/StateMachine/Rise/TimeSeek/seek_request = -1.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1416367960]
+libraries/ = SubResource("AnimationLibrary_qpjsw")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=414749508]
+texture = ExtResource("9_0hq46")
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=1937058563]
+script = ExtResource("6_g55jd")
+effect_material = SubResource("EffectMaterial_1")
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=1809593561]
+position = Vector2(-31.68106, -54.611694)
+scale = Vector2(0.8, 0.8)
+
+[node name="PotatoMine_rock4" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1001249770]
+position = Vector2(38.6, 62.6)
+scale = Vector2(0.59, 0.59)
+texture = ExtResource("1_fuck")
+centered = false
+
+[node name="PotatoMine_rock2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1787383074]
+position = Vector2(23.9, 61.8)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("2_fuck")
+centered = false
+
+[node name="Anim_face" type="Sprite2D" parent="Body/BodyCorrect" unique_id=2011890534]
+visible = false
+centered = false
+
+[node name="Anim_face_correct" type="Node2D" parent="Body/BodyCorrect/Anim_face" unique_id=272578693]
+position = Vector2(2.3750038, -34.625008)
+scale = Vector2(1.25, 1.25)
+
+[node name="Anim_eye" type="Sprite2D" parent="Body/BodyCorrect/Anim_face/Anim_face_correct" unique_id=1642457692]
+visible = false
+centered = false
+
+[node name="PotatoMine_blink" type="Sprite2D" parent="Body/BodyCorrect/Anim_face/Anim_face_correct" unique_id=396165837]
+visible = false
+centered = false
+
+[node name="PotatoMine_stem" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1665700574]
+position = Vector2(20.3, 57)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("4_fuck")
+centered = false
+
+[node name="PotatoMine_rock41" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1291022594]
+visible = false
+centered = false
+
+[node name="PotatoMine_rock3b" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1883929709]
+visible = false
+centered = false
+
+[node name="PotatoMine_rock1b" type="Sprite2D" parent="Body/BodyCorrect" unique_id=282309843]
+visible = false
+centered = false
+
+[node name="PotatoMine_rock6b" type="Sprite2D" parent="Body/BodyCorrect" unique_id=2094236569]
+visible = false
+centered = false
+
+[node name="PotatoMine_rock5b" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1377064720]
+visible = false
+centered = false
+
+[node name="Anim_light" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1138955171]
+position = Vector2(28.2, 40.5)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("12_fuck")
+centered = false
+
+[node name="Anim_glow" type="Sprite2D" parent="Body/BodyCorrect/Anim_light" unique_id=980202090]
+visible = false
+position = Vector2(-8.814533, -9.886478)
+texture = ExtResource("13_fuck")
+centered = false
+
+[node name="PotatoMine_rock6" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1855109671]
+position = Vector2(14.7, 66.1)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("10_fuck")
+centered = false
+
+[node name="PotatoMine_rock1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=904512184]
+position = Vector2(26.8, 68.5)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("9_fuck")
+centered = false
+
+[node name="PotatoMine_rock3" type="Sprite2D" parent="Body/BodyCorrect" unique_id=70932454]
+position = Vector2(42.5, 64.5)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("8_fuck")
+centered = false
+
+[node name="PotatoMine_rock5" type="Sprite2D" parent="Body/BodyCorrect" unique_id=117077608]
+position = Vector2(31.1, 69.1)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("11_fuck")
+centered = false

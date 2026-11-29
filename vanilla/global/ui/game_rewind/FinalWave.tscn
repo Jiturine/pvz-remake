@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://b5sfvc8fxsctb"]
+
+[ext_resource type="Texture2D" uid="uid://de3fxmwen3ivf" path="res://vanilla/global/ui/game_rewind/Finalwave.png" id="0_fuck"]
+[ext_resource type="Animation" uid="uid://b656yqje6pno4" path="res://vanilla/global/ui/game_rewind/animations/final_wave.tres" id="1_fwmua"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fuck"]
+_data = {
+&"ALL_ANIMS": ExtResource("1_fwmua")
+}
+
+[node name="FinalWave" type="Node2D" unique_id=1702544501]
+
+[node name="AnimLib" type="AnimationPlayer" parent="." unique_id=409045305]
+libraries/ = SubResource("AnimationLibrary_fuck")
+
+[node name="FinalWave" type="Sprite2D" parent="." unique_id=661735396]
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(-302.7, 144)
+scale = Vector2(3.905, 3.905)
+texture = ExtResource("0_fuck")
+centered = false

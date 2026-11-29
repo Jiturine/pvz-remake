@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://dia4lp8g543fq"]
+
+[ext_resource type="Script" uid="uid://ddoir836b0ttl" path="res://vanilla/entities/projectiles/frozen_melon/frozen_melon_impact/frozen_melon_impact.gd" id="1_25aqn"]
+[ext_resource type="Texture2D" uid="uid://dlcxsq4nv5ndm" path="res://vanilla/entities/projectiles/frozen_melon/frozen_melon_impact/FrozenMelon_particles.png" id="1_kaskv"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_6cdko"]
+particles_animation = true
+particles_anim_h_frames = 9
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_fjcwg"]
+_data = [Vector2(0.80333334, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_axrdc"]
+curve = SubResource("Curve_fjcwg")
+
+[sub_resource type="Curve" id="Curve_bv56x"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.5953992), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_soiyq"]
+curve = SubResource("Curve_bv56x")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_emykn"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 17.5
+angle_min = -300.0
+angle_max = 300.0
+angle_curve = SubResource("CurveTexture_soiyq")
+direction = Vector3(0, -1, 0)
+spread = 180.0
+initial_velocity_min = 100.0
+initial_velocity_max = 200.0
+gravity = Vector3(0, 500, 0)
+damping_min = 5.0
+damping_max = 5.0
+alpha_curve = SubResource("CurveTexture_axrdc")
+anim_offset_max = 1.0
+turbulence_influence_min = 0.0
+turbulence_influence_max = 0.15400001
+
+[node name="FrozenMelonImpact" type="Node2D" unique_id=677246218 node_paths=PackedStringArray("splat_bits_particles")]
+z_index = 2000
+z_as_relative = false
+script = ExtResource("1_25aqn")
+splat_bits_particles = NodePath("FrozenMelonImpact")
+
+[node name="FrozenMelonImpact" type="GPUParticles2D" parent="." unique_id=528851835]
+material = SubResource("CanvasItemMaterial_6cdko")
+emitting = false
+amount = 15
+texture = ExtResource("1_kaskv")
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+use_fixed_seed = true
+seed = 4293540145
+draw_order = 0
+process_material = SubResource("ParticleProcessMaterial_emykn")

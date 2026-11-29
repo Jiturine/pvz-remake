@@ -1,0 +1,31 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://vanilla/global/ui/almanac/zombie_window/zombie_window.tscn" id="1"]
+[ext_resource type="Texture2D" path="res://vanilla/entities/zombies/newspaper_zombie/window_portrait.png" id="2"]
+
+[node name="ZombieWindow" instance=ExtResource("1")]
+custom_minimum_size = Vector2(76, 76)
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_right = 76.0
+offset_bottom = 76.0
+
+[node name="WindowBorder" parent="." index="0"]
+z_index = 2
+mouse_filter = 2
+
+[node name="WindowInnerBorder" parent="." index="1"]
+clip_children = 0
+mouse_filter = 2
+
+[node name="Button" parent="." index="2"]
+z_index = 3
+
+[node name="Portrait" type="TextureRect" parent="." index="3"]
+z_index = 1
+layout_mode = 0
+offset_right = 76.0
+offset_bottom = 76.0
+mouse_filter = 2
+texture = ExtResource("2")

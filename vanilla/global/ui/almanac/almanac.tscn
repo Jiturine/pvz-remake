@@ -1,0 +1,848 @@
+[gd_scene format=3 uid="uid://brlrxkdkvj4vj"]
+
+[ext_resource type="Texture2D" uid="uid://b624alflmti2i" path="res://vanilla/global/ui/almanac/images/Almanac_IndexBack.png" id="1_8aliv"]
+[ext_resource type="Script" uid="uid://c8u110rfxfbv3" path="res://vanilla/global/ui/almanac/almanac.gd" id="1_husgb"]
+[ext_resource type="Theme" uid="uid://cui3map45lk7y" path="res://vanilla/global/ui/themes/plant_theme/plant_theme.tres" id="2_jvqwy"]
+[ext_resource type="FontFile" uid="uid://cu6jlyq16yocb" path="res://vanilla/fonts/方正少儿.TTF" id="2_xk01w"]
+[ext_resource type="Script" uid="uid://c0qtofykr6mus" path="res://vanilla/global/ui/animated_button.gd" id="3_3x3ru"]
+[ext_resource type="Theme" uid="uid://bwywp40p7klfr" path="res://vanilla/global/ui/themes/zombie_theme/zombie_theme.tres" id="5_56rk7"]
+[ext_resource type="Texture2D" uid="uid://dhuqce2um446t" path="res://vanilla/global/ui/almanac/images/Almanac_PlantBack.png" id="7_t0qej"]
+[ext_resource type="Texture2D" uid="uid://cr1ghuluy7sg4" path="res://vanilla/global/ui/almanac/images/Almanac_PlantCard.png" id="8_84t27"]
+[ext_resource type="Texture2D" uid="uid://xpn1v1ug2v3p" path="res://vanilla/global/ui/almanac/images/Almanac_IndexButton.png" id="10_srvyh"]
+[ext_resource type="Texture2D" uid="uid://cv2t6u401hft7" path="res://vanilla/global/ui/almanac/images/Almanac_IndexButtonHighlight.png" id="11_2lf6e"]
+[ext_resource type="Texture2D" uid="uid://by6f7dtj7xwyl" path="res://vanilla/global/ui/almanac/images/Almanac_CloseButton.png" id="12_c0kc3"]
+[ext_resource type="Texture2D" uid="uid://dvvwljsoi48k0" path="res://vanilla/global/ui/almanac/images/Almanac_ZombieBack.png" id="13_c0kc3"]
+[ext_resource type="Texture2D" uid="uid://cirk7fooo1xk7" path="res://vanilla/global/ui/almanac/images/Almanac_CloseButtonHighlight.png" id="13_syje4"]
+[ext_resource type="Texture2D" uid="uid://cuqhmv8h1x4gq" path="res://vanilla/global/ui/almanac/images/Almanac_ZombieCard.png" id="14_olyxs"]
+[ext_resource type="Texture2D" uid="uid://c3dswq0xi2bxo" path="res://vanilla/global/ui/almanac/images/Challenge_Background.png" id="14_syje4"]
+[ext_resource type="Texture2D" uid="uid://bwfpi6anmfdld" path="res://vanilla/global/ui/almanac/images/Almanac_DetailPreviewBorder.png" id="15_lslpw"]
+[ext_resource type="Theme" uid="uid://0j105f1bc5rj" path="res://vanilla/global/ui/almanac/pages/article_theme.tres" id="16_article"]
+[ext_resource type="FontFile" uid="uid://c2v6pq5tfmtye" path="res://vanilla/fonts/方正艺黑.TTF" id="entry_name_font"]
+[ext_resource type="PackedScene" uid="uid://b7bct6c6r3i2x" path="res://vanilla/global/ui/almanac/almanac_preview.tscn" id="preview"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_detail_zombie"]
+atlas = ExtResource("14_olyxs")
+region = Rect2(0, 0, 324, 270)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_olyxs"]
+texture = ExtResource("12_c0kc3")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mogde"]
+texture = ExtResource("13_syje4")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_buj66"]
+texture = ExtResource("13_syje4")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_c0kc3"]
+texture = ExtResource("10_srvyh")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_syje4"]
+texture = ExtResource("11_2lf6e")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lslpw"]
+texture = ExtResource("11_2lf6e")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ayx16"]
+texture = ExtResource("13_syje4")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_x6cvp"]
+texture = ExtResource("13_syje4")
+
+[node name="Almanac" type="CanvasLayer" unique_id=493382675 node_paths=PackedStringArray("index_page", "plant_page", "zombie_page", "detail_page", "global_search_input", "global_results_scroll", "global_results", "global_result_template", "index_plant_preview_host", "index_zombie_preview_host", "plant_search_input", "plant_card_grid_container", "plant_name_label", "plant_description_label", "plant_entry_preview", "plant_detail_button", "zombie_search_input", "zombie_grid", "zombie_name_label", "zombie_description", "zombie_entry_preview", "zombie_detail_button", "article_host", "detail_scroll", "detail_title", "contents_scroll", "contents", "contents_template", "detail_preview", "detail_entry_preview", "detail_preview_frame")]
+layer = 40
+script = ExtResource("1_husgb")
+index_page = NodePath("Index")
+plant_page = NodePath("Plant")
+zombie_page = NodePath("Zombie")
+detail_page = NodePath("Detail")
+global_search_input = NodePath("Index/SearchInput")
+global_results_scroll = NodePath("Index/SearchResults")
+global_results = NodePath("Index/SearchResults/VBoxContainer")
+global_result_template = NodePath("Index/SearchResults/VBoxContainer/ResultTemplate")
+index_plant_preview_host = NodePath("Index/Plant/EntityPlace")
+index_zombie_preview_host = NodePath("Index/Zombie/EntityPlace")
+plant_search_input = NodePath("Plant/SearchInput")
+plant_card_grid_container = NodePath("Plant/GridContainer")
+plant_name_label = NodePath("Plant/PlantPreview/PlantName")
+plant_description_label = NodePath("Plant/PlantPreview/Description")
+plant_entry_preview = NodePath("Plant/PlantPreviewBackgroundHost")
+plant_detail_button = NodePath("Plant/DetailButton")
+zombie_search_input = NodePath("Zombie/SearchInput")
+zombie_grid = NodePath("Zombie/GridContainer")
+zombie_name_label = NodePath("Zombie/ZombiePreview/ZombieName")
+zombie_description = NodePath("Zombie/ZombiePreview/Description")
+zombie_entry_preview = NodePath("Zombie/ZombiePreviewBackgroundHost")
+zombie_detail_button = NodePath("Zombie/DetailButton")
+article_host = NodePath("Detail/Content/MainContent/Sections")
+detail_scroll = NodePath("Detail/Content/MainContent")
+detail_title = NodePath("Detail/Title")
+contents_scroll = NodePath("Detail/Content/SideBar/ContentsScroll")
+contents = NodePath("Detail/Content/SideBar/ContentsScroll/Menu")
+contents_template = NodePath("Detail/Content/SideBar/ContentsScroll/Menu/ItemTemplate")
+detail_preview = NodePath("Detail/Content/SideBar/Preview")
+detail_entry_preview = NodePath("Detail/Content/SideBar/Preview/BackgroundHost")
+detail_preview_frame = NodePath("Detail/Content/SideBar/Preview/PreviewBackground")
+detail_plant_frame = ExtResource("15_lslpw")
+detail_zombie_frame = SubResource("AtlasTexture_detail_zombie")
+
+[node name="Index" type="TextureRect" parent="." unique_id=2092599746]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_8aliv")
+
+[node name="Title" type="Label" parent="Index" unique_id=608659466]
+z_index = 1
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -285.06097
+offset_top = 27.105576
+offset_right = 285.06097
+offset_bottom = 70.153824
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.8627451, 0.8627451, 0.8627451, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("2_xk01w")
+theme_override_font_sizes/font_size = 31
+text = "图鉴"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SearchInput" type="LineEdit" parent="Index" unique_id=756915743]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -121.107544
+offset_top = 110.0
+offset_right = 121.107544
+offset_bottom = 141.0
+grow_horizontal = 2
+theme = ExtResource("2_jvqwy")
+placeholder_text = "搜索整个图鉴 Wiki"
+
+[node name="SearchResults" type="ScrollContainer" parent="Index" unique_id=1937810930]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -121.106995
+offset_top = 149.0
+offset_right = 121.10797
+offset_bottom = 350.23553
+grow_horizontal = 2
+theme = ExtResource("2_jvqwy")
+horizontal_scroll_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Index/SearchResults" unique_id=1311543643]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ResultTemplate" type="Button" parent="Index/SearchResults/VBoxContainer" unique_id=336826088]
+visible = false
+layout_mode = 2
+mouse_default_cursor_shape = 2
+alignment = 0
+
+[node name="Plant" type="Control" parent="Index" unique_id=865663177]
+anchors_preset = 0
+offset_left = 170.731
+offset_top = 186.307
+offset_right = 511.98303
+offset_bottom = 405.53302
+theme = ExtResource("2_jvqwy")
+
+[node name="ViewPlantButton" type="Control" parent="Index/Plant" unique_id=1307151454]
+z_index = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Button" type="Button" parent="Index/Plant/ViewPlantButton" unique_id=18371177]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -71.10306
+offset_top = -54.77858
+offset_right = 71.10306
+offset_bottom = -6.7785797
+grow_horizontal = 2
+grow_vertical = 0
+mouse_default_cursor_shape = 2
+text = "查看植物"
+script = ExtResource("3_3x3ru")
+
+[node name="EntityPlace" parent="Index/Plant" unique_id=1518895222 instance=ExtResource("preview")]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = -232.366
+offset_right = 100.0
+offset_bottom = -32.366
+grow_horizontal = 2
+grow_vertical = 0
+subject_position = Vector2(100, 150)
+show_background = false
+
+[node name="Zombie" type="Control" parent="Index" unique_id=2084027127]
+anchors_preset = 0
+offset_left = 554.58453
+offset_top = 186.307
+offset_right = 895.83655
+offset_bottom = 405.53302
+theme = ExtResource("5_56rk7")
+
+[node name="ViewZombieButton" type="Control" parent="Index/Zombie" unique_id=775629612]
+z_index = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Button" type="Button" parent="Index/Zombie/ViewZombieButton" unique_id=1114466268]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -71.10306
+offset_top = -54.77858
+offset_right = 71.10306
+offset_bottom = -6.7785797
+grow_horizontal = 2
+grow_vertical = 0
+mouse_default_cursor_shape = 2
+text = "查看僵尸"
+script = ExtResource("3_3x3ru")
+
+[node name="EntityPlace" parent="Index/Zombie" unique_id=1467630357 instance=ExtResource("preview")]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = -232.366
+offset_right = 100.0
+offset_bottom = -32.366
+grow_horizontal = 2
+grow_vertical = 0
+subject_position = Vector2(100, 150)
+show_background = false
+
+[node name="CloseButton" type="Control" parent="Index" unique_id=666617488]
+z_index = 1
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_default_cursor_shape = 2
+
+[node name="Button" type="Button" parent="Index/CloseButton" unique_id=120898172]
+layout_mode = 1
+offset_left = -90.19269
+offset_top = -27.123108
+offset_right = -1.192688
+offset_bottom = -1.1231079
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_jvqwy")
+theme_override_colors/font_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_focus_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_pressed_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_hover_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_olyxs")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_mogde")
+theme_override_styles/hover = SubResource("StyleBoxTexture_buj66")
+text = "关闭   "
+script = ExtResource("3_3x3ru")
+
+[node name="Plant" type="TextureRect" parent="." unique_id=1511595226]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_jvqwy")
+texture = ExtResource("7_t0qej")
+
+[node name="PlantPreviewBackgroundHost" parent="Plant" unique_id=133513326 instance=ExtResource("preview")]
+layout_mode = 0
+offset_left = 678.18176
+offset_top = 100.0
+offset_right = 878.18176
+offset_bottom = 300.0
+subject_position = Vector2(99.81824, 109.0853)
+
+[node name="PlantPreview" type="TextureRect" parent="Plant" unique_id=1367978114]
+layout_mode = 0
+offset_left = 619.52
+offset_top = 82.27997
+offset_right = 943.52
+offset_bottom = 566.27997
+texture = ExtResource("8_84t27")
+
+[node name="PlantName" type="Label" parent="Plant/PlantPreview" unique_id=1106805787]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -130.56226
+offset_top = 181.08966
+offset_right = 43.246094
+offset_bottom = 211.72339
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.8352941, 0.62352943, 0.16862746, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("entry_name_font")
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Description" type="RichTextLabel" parent="Plant/PlantPreview" unique_id=1419579751]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -139.89233
+offset_top = -260.91876
+offset_right = 130.56226
+offset_bottom = -28.457031
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("2_jvqwy")
+bbcode_enabled = true
+
+[node name="GridContainer" type="GridContainer" parent="Plant" unique_id=1177846451]
+layout_mode = 0
+offset_left = 158.61111
+offset_top = 91.31949
+offset_right = 573.00183
+offset_bottom = 552.3434
+theme_override_constants/h_separation = 2
+theme_override_constants/v_separation = 8
+columns = 8
+
+[node name="IndexButton" type="Control" parent="Plant" unique_id=949473067]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+grow_vertical = 0
+
+[node name="Button" type="Button" parent="Plant/IndexButton" unique_id=409578819]
+layout_mode = 0
+offset_top = -27.123108
+offset_right = 164.0
+offset_bottom = -1.1231079
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_focus_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_pressed_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_hover_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_c0kc3")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_syje4")
+theme_override_styles/hover = SubResource("StyleBoxTexture_lslpw")
+text = "   图鉴目录"
+script = ExtResource("3_3x3ru")
+
+[node name="CloseButton" type="Control" parent="Plant" unique_id=962421200]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Button" type="Button" parent="Plant/CloseButton" unique_id=1174550999]
+layout_mode = 0
+offset_left = -90.19269
+offset_top = -27.123108
+offset_right = -1.192688
+offset_bottom = -1.1231079
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_focus_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_pressed_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_hover_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_olyxs")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ayx16")
+theme_override_styles/hover = SubResource("StyleBoxTexture_x6cvp")
+text = "关闭   "
+script = ExtResource("3_3x3ru")
+
+[node name="Title" type="Label" parent="Plant" unique_id=1335404091]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 145.18176
+offset_top = 20.328644
+offset_right = 272.85986
+offset_bottom = 59.376892
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.8352941, 0.62352943, 0.16862746, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("2_xk01w")
+theme_override_font_sizes/font_size = 31
+text = "植物图鉴"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SearchInput" type="LineEdit" parent="Plant" unique_id=106258209]
+layout_mode = 0
+offset_left = 203.66061
+offset_top = 20.328644
+offset_right = 618.66064
+offset_bottom = 59.328644
+placeholder_text = "搜索植物"
+
+[node name="DetailButton" type="Button" parent="Plant" unique_id=269946803]
+layout_mode = 0
+offset_left = 824.7661
+offset_top = 258.3195
+offset_right = 912.7661
+offset_bottom = 301.3195
+mouse_default_cursor_shape = 2
+text = "详细资料"
+
+[node name="Zombie" type="TextureRect" parent="." unique_id=1800078226]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5_56rk7")
+texture = ExtResource("13_c0kc3")
+
+[node name="ZombiePreviewBackgroundHost" parent="Zombie" unique_id=110696274 instance=ExtResource("preview")]
+layout_mode = 0
+offset_left = 680.18176
+offset_top = 125.399994
+offset_right = 880.18176
+offset_bottom = 325.4
+subject_position = Vector2(97.81824, 153.55759)
+
+[node name="ZombiePreview" type="TextureRect" parent="Zombie" unique_id=1272923577]
+layout_mode = 0
+offset_left = 619.52
+offset_top = 82.27997
+offset_right = 943.52
+offset_bottom = 579.27997
+texture = ExtResource("14_olyxs")
+
+[node name="ZombieName" type="Label" parent="Zombie/ZombiePreview" unique_id=184936989]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -130.56226
+offset_top = 259.95557
+offset_right = 43.246094
+offset_bottom = 288.99612
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0.76862746, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("entry_name_font")
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Description" type="RichTextLabel" parent="Zombie/ZombiePreview" unique_id=1234811664]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -130.56226
+offset_top = -198.19147
+offset_right = 130.56226
+offset_bottom = -41.45703
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("5_56rk7")
+bbcode_enabled = true
+
+[node name="GridContainer" type="GridContainer" parent="Zombie" unique_id=1678896150]
+layout_mode = 0
+offset_left = 41.105103
+offset_top = 82.27997
+offset_right = 608.3959
+offset_bottom = 572.8769
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 4
+columns = 5
+
+[node name="IndexButton" type="Control" parent="Zombie" unique_id=1993042905]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+grow_vertical = 0
+
+[node name="Button" type="Button" parent="Zombie/IndexButton" unique_id=11056139]
+layout_mode = 0
+offset_top = -27.123108
+offset_right = 164.0
+offset_bottom = -1.1231079
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_focus_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_pressed_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_hover_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_c0kc3")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_syje4")
+theme_override_styles/hover = SubResource("StyleBoxTexture_lslpw")
+text = "   图鉴目录"
+script = ExtResource("3_3x3ru")
+
+[node name="CloseButton" type="Control" parent="Zombie" unique_id=466315372]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Button" type="Button" parent="Zombie/CloseButton" unique_id=2103985494]
+layout_mode = 0
+offset_left = -90.19269
+offset_top = -27.123108
+offset_right = -1.192688
+offset_bottom = -1.1231079
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_focus_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_pressed_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_hover_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_olyxs")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ayx16")
+theme_override_styles/hover = SubResource("StyleBoxTexture_x6cvp")
+text = "关闭   "
+script = ExtResource("3_3x3ru")
+
+[node name="Title" type="Label" parent="Zombie" unique_id=2091013294]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 85.660645
+offset_top = 27.105576
+offset_right = 318.6781
+offset_bottom = 66.153824
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0.76862746, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("2_xk01w")
+theme_override_font_sizes/font_size = 31
+text = "僵尸图鉴"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SearchInput" type="LineEdit" parent="Zombie" unique_id=693702334]
+layout_mode = 0
+offset_left = 182.66061
+offset_top = 25.328644
+offset_right = 597.66064
+offset_bottom = 62.328644
+placeholder_text = "搜索僵尸"
+
+[node name="DetailButton" type="Button" parent="Zombie" unique_id=2028260154]
+layout_mode = 0
+offset_left = 824.7661
+offset_top = 333.16476
+offset_right = 922.17395
+offset_bottom = 381.16476
+mouse_default_cursor_shape = 2
+text = "详细资料"
+
+[node name="Detail" type="TextureRect" parent="." unique_id=1874421424]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_jvqwy")
+texture = ExtResource("14_syje4")
+
+[node name="Title" type="Label" parent="Detail" unique_id=114158186]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -287.0949
+offset_top = 27.105576
+offset_right = 285.06097
+offset_bottom = 67.894424
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.8627451, 0.8627451, 0.8627451, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("2_xk01w")
+theme_override_font_sizes/font_size = 31
+text = "文章标题"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Content" type="HBoxContainer" parent="Detail" unique_id=1026970975]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -507.0
+offset_top = -208.68051
+offset_right = 507.0
+offset_bottom = 245.31946
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="MainContent" type="ScrollContainer" parent="Detail/Content" unique_id=1138811906]
+custom_minimum_size = Vector2(680, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_scroll_mode = 0
+
+[node name="Sections" type="VBoxContainer" parent="Detail/Content/MainContent" unique_id=1041515595]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("16_article")
+theme_override_constants/separation = 18
+
+[node name="SideBar" type="VBoxContainer" parent="Detail/Content" unique_id=1944243014]
+custom_minimum_size = Vector2(324, 0)
+layout_mode = 2
+
+[node name="Preview" type="Control" parent="Detail/Content/SideBar" unique_id=343043737]
+clip_contents = true
+custom_minimum_size = Vector2(324, 200)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="BackgroundHost" parent="Detail/Content/SideBar/Preview" unique_id=886211882 instance=ExtResource("preview")]
+layout_mode = 0
+offset_left = 62.0
+offset_top = -24.0
+offset_right = 262.0
+offset_bottom = 176.0
+subject_position = Vector2(100, 154)
+
+[node name="PreviewBackground" type="TextureRect" parent="Detail/Content/SideBar/Preview" unique_id=1320961918]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("15_lslpw")
+
+[node name="ContentsScroll" type="ScrollContainer" parent="Detail/Content/SideBar" unique_id=649567295]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Menu" type="VBoxContainer" parent="Detail/Content/SideBar/ContentsScroll" unique_id=2126654926]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("16_article")
+
+[node name="ItemTemplate" type="MarginContainer" parent="Detail/Content/SideBar/ContentsScroll/Menu" unique_id=309373465]
+visible = false
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Detail/Content/SideBar/ContentsScroll/Menu/ItemTemplate" unique_id=1513987712]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.286, 0.188, 0.098, 1)
+theme_override_colors/font_focus_color = Color(0.286, 0.188, 0.098, 1)
+theme_override_colors/font_pressed_color = Color(0.549, 0.271, 0.102, 1)
+theme_override_colors/font_hover_color = Color(0.549, 0.271, 0.102, 1)
+text = "章节标题"
+flat = true
+alignment = 0
+clip_text = true
+
+[node name="IndexButton" type="Control" parent="Detail" unique_id=1499626288]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+grow_vertical = 0
+
+[node name="Button" type="Button" parent="Detail/IndexButton" unique_id=2002371920]
+layout_mode = 0
+offset_top = -27.123108
+offset_right = 164.0
+offset_bottom = -1.1231079
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_focus_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_pressed_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_hover_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_c0kc3")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_syje4")
+theme_override_styles/hover = SubResource("StyleBoxTexture_lslpw")
+text = "   图鉴目录"
+script = ExtResource("3_3x3ru")
+
+[node name="BackButton" type="Control" parent="Detail" unique_id=1456381695]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -27.123108
+offset_bottom = -27.123108
+grow_vertical = 0
+
+[node name="Button" type="Button" parent="Detail/BackButton" unique_id=1319115546]
+layout_mode = 0
+offset_top = -27.123108
+offset_right = 164.0
+offset_bottom = -1.1231079
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_focus_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_pressed_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_hover_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_c0kc3")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_syje4")
+theme_override_styles/hover = SubResource("StyleBoxTexture_lslpw")
+text = "   返回上一级"
+script = ExtResource("3_3x3ru")
+
+[node name="CloseButton" type="Control" parent="Detail" unique_id=1497693952]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Button" type="Button" parent="Detail/CloseButton" unique_id=354637156]
+layout_mode = 0
+offset_left = -90.19269
+offset_top = -27.123108
+offset_right = -1.192688
+offset_bottom = -1.1231079
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_focus_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_pressed_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_hover_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_olyxs")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ayx16")
+theme_override_styles/hover = SubResource("StyleBoxTexture_x6cvp")
+text = "关闭   "
+script = ExtResource("3_3x3ru")
+
+[connection signal="text_changed" from="Index/SearchInput" to="." method="_on_global_search_changed"]
+[connection signal="button_down" from="Index/Plant/ViewPlantButton/Button" to="Index/Plant/ViewPlantButton/Button" method="_on_button_down"]
+[connection signal="button_up" from="Index/Plant/ViewPlantButton/Button" to="Index/Plant/ViewPlantButton/Button" method="_on_button_up"]
+[connection signal="pressed" from="Index/Plant/ViewPlantButton/Button" to="." method="_on_view_plant_button_pressed"]
+[connection signal="button_down" from="Index/Zombie/ViewZombieButton/Button" to="Index/Zombie/ViewZombieButton/Button" method="_on_button_down"]
+[connection signal="button_up" from="Index/Zombie/ViewZombieButton/Button" to="Index/Zombie/ViewZombieButton/Button" method="_on_button_up"]
+[connection signal="pressed" from="Index/Zombie/ViewZombieButton/Button" to="." method="_on_view_zombie_button_pressed"]
+[connection signal="button_down" from="Index/CloseButton/Button" to="Index/CloseButton/Button" method="_on_button_down"]
+[connection signal="button_up" from="Index/CloseButton/Button" to="Index/CloseButton/Button" method="_on_button_up"]
+[connection signal="pressed" from="Index/CloseButton/Button" to="." method="_on_close_button_pressed"]
+[connection signal="meta_clicked" from="Plant/PlantPreview/Description" to="." method="_on_rich_meta_clicked"]
+[connection signal="button_down" from="Plant/IndexButton/Button" to="Plant/IndexButton/Button" method="_on_button_down"]
+[connection signal="button_up" from="Plant/IndexButton/Button" to="Plant/IndexButton/Button" method="_on_button_up"]
+[connection signal="pressed" from="Plant/IndexButton/Button" to="." method="_on_index_button_pressed"]
+[connection signal="button_down" from="Plant/CloseButton/Button" to="Plant/CloseButton/Button" method="_on_button_down"]
+[connection signal="button_up" from="Plant/CloseButton/Button" to="Plant/CloseButton/Button" method="_on_button_up"]
+[connection signal="pressed" from="Plant/CloseButton/Button" to="." method="_on_close_button_pressed"]
+[connection signal="text_changed" from="Plant/SearchInput" to="." method="_on_search_changed"]
+[connection signal="pressed" from="Plant/DetailButton" to="." method="_open_current_detail"]
+[connection signal="meta_clicked" from="Zombie/ZombiePreview/Description" to="." method="_on_rich_meta_clicked"]
+[connection signal="button_down" from="Zombie/IndexButton/Button" to="Zombie/IndexButton/Button" method="_on_button_down"]
+[connection signal="button_up" from="Zombie/IndexButton/Button" to="Zombie/IndexButton/Button" method="_on_button_up"]
+[connection signal="pressed" from="Zombie/IndexButton/Button" to="." method="_on_index_button_pressed"]
+[connection signal="button_down" from="Zombie/CloseButton/Button" to="Zombie/CloseButton/Button" method="_on_button_down"]
+[connection signal="button_up" from="Zombie/CloseButton/Button" to="Zombie/CloseButton/Button" method="_on_button_up"]
+[connection signal="pressed" from="Zombie/CloseButton/Button" to="." method="_on_close_button_pressed"]
+[connection signal="text_changed" from="Zombie/SearchInput" to="." method="_on_zombie_search_changed"]
+[connection signal="pressed" from="Zombie/DetailButton" to="." method="_open_current_detail"]
+[connection signal="button_down" from="Detail/IndexButton/Button" to="Detail/IndexButton/Button" method="_on_button_down"]
+[connection signal="button_up" from="Detail/IndexButton/Button" to="Detail/IndexButton/Button" method="_on_button_up"]
+[connection signal="pressed" from="Detail/IndexButton/Button" to="." method="_on_index_button_pressed"]
+[connection signal="button_down" from="Detail/BackButton/Button" to="Detail/BackButton/Button" method="_on_button_down"]
+[connection signal="button_up" from="Detail/BackButton/Button" to="Detail/BackButton/Button" method="_on_button_up"]
+[connection signal="pressed" from="Detail/BackButton/Button" to="." method="_navigate_back_or_close_detail"]
+[connection signal="button_down" from="Detail/CloseButton/Button" to="Detail/CloseButton/Button" method="_on_button_down"]
+[connection signal="button_up" from="Detail/CloseButton/Button" to="Detail/CloseButton/Button" method="_on_button_up"]
+[connection signal="pressed" from="Detail/CloseButton/Button" to="." method="_on_close_button_pressed"]

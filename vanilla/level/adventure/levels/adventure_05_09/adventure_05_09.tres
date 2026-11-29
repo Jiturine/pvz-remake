@@ -1,0 +1,76 @@
+[gd_resource type="Resource" script_class="AdventureLevelDefinition" format=3 uid="uid://drp6pjkkrffq7"]
+
+[ext_resource type="Script" uid="uid://cgfm6vlbtti7j" path="res://vanilla/level/rules/lawn_battle_rule/lawn_battle_rule_config.gd" id="1_rule"]
+[ext_resource type="Script" uid="uid://ifufflu851sl" path="res://vanilla/level/adventure/adventure_level_definition.gd" id="2_definition"]
+[ext_resource type="Script" uid="uid://b1ppv325vb5t4" path="res://vanilla/level/adventure/levels/adventure_05_09/adventure_05_09.gd" id="3_level"]
+[ext_resource type="Script" uid="uid://cgh7qtk8xqbn1" path="res://vanilla/level/lawn_battle/lawn_battle_config.gd" id="4_config"]
+[ext_resource type="Script" uid="uid://d2f8i04r6cfc7" path="res://vanilla/level/rules/sky_sun_rule/sky_sun_rule_config.gd" id="5_sun"]
+[ext_resource type="Script" uid="uid://dnf0eguttyklh" path="res://vanilla/level/rules/lawn_mower_rule/lawn_mower_rule_config.gd" id="6_mower"]
+[ext_resource type="Script" path="res://vanilla/level/adventure/zombie_note_reward_definition.gd" id="7_reward"]
+[ext_resource type="Script" uid="uid://cqm77hegamqql" path="res://vanilla/level/rules/roof_ambush_rule/roof_ambush_rule_config.gd" id="8_ambush"]
+[ext_resource type="Texture2D" uid="uid://ceamevlgm38j1" path="res://vanilla/scenes/adventure_reward/zombie_note_reward/ZombieNote.png" id="9_note"]
+[ext_resource type="Texture2D" uid="uid://s30l4hbhctlb" path="res://vanilla/scenes/adventure_reward/zombie_note_reward/ZombieFinalNote.png" id="10_text"]
+[ext_resource type="Script" uid="uid://dv8h6olghk6pe" path="res://vanilla/level/rules/zombie_loot_rule/zombie_loot_rule_config.gd" id="LootConfig"]
+[ext_resource type="Script" uid="uid://cbvkrstfccr0m" path="res://vanilla/level/rules/rake_rule/rake_rule_config.gd" id="RakeConfig"]
+[ext_resource type="Script" uid="uid://boaqaortm4guy" path="res://vanilla/level/rules/wave_rule/wave_rule_config.gd" id="WaveConfig"]
+
+[sub_resource type="Resource" id="HouseEntryRule"]
+script = ExtResource("1_rule")
+rule_id = &"vanilla:house_entry"
+
+[sub_resource type="Resource" id="WaveRule"]
+script = ExtResource("WaveConfig")
+wave_num = 30
+flag_waves = Array[int]([9, 19, 29])
+zombie_spawn_types = Array[StringName]([&"normal_zombie", &"conehead_zombie", &"buckethead_zombie", &"jack_in_the_box_zombie", &"bungee_zombie", &"ladder_zombie", &"catapult_zombie", &"gargantuar"])
+unlock_yeti_achievement = true
+
+[sub_resource type="Resource" id="RakeRule"]
+script = ExtResource("RakeConfig")
+
+[sub_resource type="Resource" id="ZombieLoot"]
+script = ExtResource("LootConfig")
+plant_pool = Array[StringName]([&"cabbage_pult", &"kernel_pult", &"coffee_bean", &"garlic", &"umbrella_leaf", &"melon_pult"])
+rule_id = &"vanilla:zombie_loot"
+
+[sub_resource type="Resource" id="SkySun"]
+script = ExtResource("5_sun")
+rule_id = &"vanilla:sky_sun"
+
+[sub_resource type="Resource" id="Mowers"]
+script = ExtResource("6_mower")
+rule_id = &"vanilla:lawn_mowers"
+
+[sub_resource type="Resource" id="SkyAmbush"]
+script = ExtResource("8_ambush")
+zombie_count = 3
+rule_id = &"vanilla:roof_ambush"
+
+[sub_resource type="Resource" id="Battle"]
+script = ExtResource("4_config")
+initial_sun = 50
+max_card_slot_num = 6
+field_name = &"roof_day"
+location_title = "{player_name}的屋顶"
+bgm_name = &"graze_the_roof"
+rules = Array[ExtResource("1_rule")]([SubResource("HouseEntryRule"), SubResource("WaveRule"), SubResource("RakeRule"), SubResource("ZombieLoot"), SubResource("SkySun"), SubResource("Mowers"), SubResource("SkyAmbush")])
+
+[sub_resource type="Resource" id="Reward"]
+script = ExtResource("7_reward")
+detail_texture = ExtResource("9_note")
+detail_overlay_texture = ExtResource("10_text")
+detail_overlay_offset = Vector2(34, 58)
+reward_id = &"zombie_final_note"
+drop_entity_id = &"dropped_note"
+title = "你发现了张便签："
+display_name = "僵尸便签"
+
+[resource]
+script = ExtResource("2_definition")
+level_number = 49
+area = 5
+sub_level = 9
+reward = SubResource("Reward")
+battle_config = SubResource("Battle")
+id = &"adventure_05_09"
+level_script = ExtResource("3_level")

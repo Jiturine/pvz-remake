@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cnuvv1gt1exar"]
+
+[ext_resource type="PackedScene" path="res://vanilla/cards/normal_card.tscn" id="1_jgsp7"]
+[ext_resource type="Texture2D" path="res://vanilla/entities/plants/cabbage_pult/card_portrait.png" id="2_2d4t8"]
+
+[node name="Card" unique_id=54760021 instance=ExtResource("1_jgsp7") node_paths=PackedStringArray("portrait")]
+portrait = NodePath("Background/Entity")
+
+[node name="Entity" type="TextureRect" parent="Background" index="2" unique_id=929344334]
+layout_mode = 0
+offset_left = 7
+offset_top = 7
+offset_right = 55
+offset_bottom = 55
+mouse_filter = 2
+texture = ExtResource("2_2d4t8")
+expand_mode = 1

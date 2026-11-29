@@ -1,0 +1,279 @@
+[gd_scene format=3 uid="uid://0ovdbk8ds4t4"]
+
+[ext_resource type="Script" uid="uid://bmgtpm0yne7wf" path="res://vanilla/entities/plants/snow_pea/snow_pea.gd" id="1_ioldo"]
+[ext_resource type="Animation" uid="uid://c7j1d7tpx7mbx" path="res://vanilla/entities/plants/snow_pea/animations/SnowPea_head_idle.tres" id="1_qu854"]
+[ext_resource type="Animation" uid="uid://u1ivlmt3cn0q" path="res://vanilla/entities/plants/snow_pea/animations/SnowPea_blink.tres" id="2_cbna8"]
+[ext_resource type="Animation" uid="uid://dkiv7yipv78dc" path="res://vanilla/entities/plants/snow_pea/animations/SnowPea_idle.tres" id="2_ioldo"]
+[ext_resource type="Animation" uid="uid://bs4f4lntba83u" path="res://vanilla/entities/plants/snow_pea/animations/SnowPea_shooting.tres" id="3_cbna8"]
+[ext_resource type="Texture2D" uid="uid://cmefnyb4fe8rw" path="res://vanilla/entities/plants/plantshadow.png" id="4_x4aem"]
+[ext_resource type="Script" uid="uid://cj86so22qv281" path="res://vanilla/entities/effect_layer.gd" id="5_sv4d6"]
+[ext_resource type="Texture2D" uid="uid://bpk8nrb1d66eu" path="res://vanilla/entities/plants/snow_pea/images/PeaShooter_backleaf.png" id="8_x4aem"]
+[ext_resource type="Texture2D" uid="uid://brpdlqxtj0cks" path="res://vanilla/entities/plants/snow_pea/images/PeaShooter_backleaf_lefttip.png" id="9_sv4d6"]
+[ext_resource type="Texture2D" uid="uid://bydxst8045gtr" path="res://vanilla/entities/plants/snow_pea/images/PeaShooter_backleaf_righttip.png" id="10_lilh2"]
+[ext_resource type="Texture2D" uid="uid://bv0q6dvnpfydc" path="res://vanilla/entities/plants/snow_pea/images/PeaShooter_stalk_bottom.png" id="11_h4aoi"]
+[ext_resource type="Texture2D" uid="uid://vxvwt57f1e2a" path="res://vanilla/entities/plants/snow_pea/images/PeaShooter_stalk_top.png" id="12_e8sbr"]
+[ext_resource type="Texture2D" uid="uid://dg0dp5ucjq0p" path="res://vanilla/entities/plants/snow_pea/images/PeaShooter_frontleaf.png" id="13_0oqsg"]
+[ext_resource type="Texture2D" uid="uid://c1apr7s5os8yy" path="res://vanilla/entities/plants/snow_pea/images/PeaShooter_frontleaf_righttip.png" id="14_1aq50"]
+[ext_resource type="Texture2D" uid="uid://fghbckks53xn" path="res://vanilla/entities/plants/snow_pea/images/PeaShooter_frontleaf_lefttip.png" id="15_nnepf"]
+[ext_resource type="Texture2D" uid="uid://dfysbpgnbi4t1" path="res://vanilla/entities/plants/snow_pea/images/SnowPea_crystals1.png" id="16_cbna8"]
+[ext_resource type="Texture2D" uid="uid://2ptsey3hb272" path="res://vanilla/entities/plants/snow_pea/images/SnowPea_crystals2.png" id="17_x4aem"]
+[ext_resource type="Texture2D" uid="uid://t1d8tuxiqw0d" path="res://vanilla/entities/plants/snow_pea/images/SnowPea_crystals3.png" id="18_sv4d6"]
+[ext_resource type="Texture2D" uid="uid://bjnijo7ewqw0o" path="res://vanilla/entities/plants/snow_pea/images/SnowPea_head.png" id="19_lilh2"]
+[ext_resource type="Texture2D" uid="uid://dyam7w6c3cug4" path="res://vanilla/entities/plants/snow_pea/images/SnowPea_blink1.png" id="20_cbna8"]
+[ext_resource type="Texture2D" uid="uid://jsr2483ijfpk" path="res://vanilla/entities/plants/snow_pea/images/SnowPea_mouth.png" id="21_h4aoi"]
+
+[ext_resource type="Shader" path="res://vanilla/entities/effect_layer.gdshader" id="effect_shader"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wjbx3"]
+_data = {
+&"SnowPea_blink": ExtResource("2_cbna8"),
+&"SnowPea_head_idle": ExtResource("1_qu854"),
+&"SnowPea_idle": ExtResource("2_ioldo"),
+&"SnowPea_shooting": ExtResource("3_cbna8")
+}
+
+[sub_resource type="AnimationNodeAdd2" id="AnimationNodeAdd2_wjbx3"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ioldo"]
+animation = &"SnowPea_blink"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_cbna8"]
+sync = true
+mix_mode = 1
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_x4aem"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_sv4d6"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_i6a3a"]
+animation = &"SnowPea_head_idle"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_ioldo"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_i6a3a"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_37tah"]
+animation = &"SnowPea_idle"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_cbna8"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_37tah"]
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_wjbx3"]
+sync = true
+fadein_time = 0.3
+fadeout_time = 0.3
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wjbx3"]
+animation = &"SnowPea_shooting"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_wjbx3"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_wjbx3"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_i6a3a"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_w8uvc"]
+graph_offset = Vector2(-596.452, -167.72739)
+nodes/output/position = Vector2(680, 200)
+nodes/Shooting/node = SubResource("AnimationNodeAnimation_wjbx3")
+nodes/Shooting/position = Vector2(-500, 180)
+nodes/ShootingTimeSeek/node = SubResource("AnimationNodeTimeSeek_wjbx3")
+nodes/ShootingTimeSeek/position = Vector2(-260, 180)
+nodes/ShootingTimeScale/node = SubResource("AnimationNodeTimeScale_wjbx3")
+nodes/ShootingTimeScale/position = Vector2(-80, 180)
+nodes/HeadIdle/node = SubResource("AnimationNodeAnimation_i6a3a")
+nodes/HeadIdle/position = Vector2(-680, -340)
+nodes/HeadIdleTimeSeek/node = SubResource("AnimationNodeTimeSeek_i6a3a")
+nodes/HeadIdleTimeSeek/position = Vector2(-460, -340)
+nodes/OneShot/node = SubResource("AnimationNodeOneShot_wjbx3")
+nodes/OneShot/position = Vector2(140, -20)
+nodes/Idle/node = SubResource("AnimationNodeAnimation_37tah")
+nodes/Idle/position = Vector2(-240, 420)
+nodes/IdleTimeSeek/node = SubResource("AnimationNodeTimeSeek_37tah")
+nodes/IdleTimeSeek/position = Vector2(-20, 400)
+nodes/Add2/node = SubResource("AnimationNodeAdd2_wjbx3")
+nodes/Add2/position = Vector2(340, 180)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_i6a3a")
+nodes/TimeScale/position = Vector2(520, 200)
+nodes/HeadIdleTimeScale/node = SubResource("AnimationNodeTimeScale_ioldo")
+nodes/HeadIdleTimeScale/position = Vector2(-260, -340)
+nodes/IdleTimeScale/node = SubResource("AnimationNodeTimeScale_cbna8")
+nodes/IdleTimeScale/position = Vector2(160, 400)
+nodes/Blink/node = SubResource("AnimationNodeAnimation_ioldo")
+nodes/Blink/position = Vector2(-639.0303, -52.14709)
+nodes/BlinkTimeSeek/node = SubResource("AnimationNodeTimeSeek_sv4d6")
+nodes/BlinkTimeSeek/position = Vector2(-460, -60)
+nodes/BlinkTimeScale/node = SubResource("AnimationNodeTimeScale_x4aem")
+nodes/BlinkTimeScale/position = Vector2(-260, -60)
+nodes/BlinkOneShot/node = SubResource("AnimationNodeOneShot_cbna8")
+nodes/BlinkOneShot/position = Vector2(-40, -200)
+node_connections = [&"output", 0, &"TimeScale", &"ShootingTimeSeek", 0, &"Shooting", &"ShootingTimeScale", 0, &"ShootingTimeSeek", &"HeadIdleTimeSeek", 0, &"HeadIdle", &"OneShot", 0, &"BlinkOneShot", &"OneShot", 1, &"ShootingTimeScale", &"IdleTimeSeek", 0, &"Idle", &"Add2", 0, &"OneShot", &"Add2", 1, &"IdleTimeScale", &"TimeScale", 0, &"Add2", &"HeadIdleTimeScale", 0, &"HeadIdleTimeSeek", &"IdleTimeScale", 0, &"IdleTimeSeek", &"BlinkTimeSeek", 0, &"Blink", &"BlinkTimeScale", 0, &"BlinkTimeSeek", &"BlinkOneShot", 0, &"HeadIdleTimeScale", &"BlinkOneShot", 1, &"BlinkTimeScale"]
+
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial_1"]
+resource_local_to_scene = true
+shader = ExtResource("effect_shader")
+
+[node name="SnowPea" type="Node2D" unique_id=1261917502 node_paths=PackedStringArray("projectile_marker", "body", "shadow", "animation_player", "animation_tree")]
+script = ExtResource("1_ioldo")
+projectile_marker = NodePath("Body/BodyCorrect/Anim_stem/Anim_stem_correct/ProjectileMarker")
+body = NodePath("Body")
+shadow = NodePath("Shadow")
+animation_player = NodePath("AnimationPlayer")
+animation_tree = NodePath("AnimationTree")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=826932260]
+libraries/ = SubResource("AnimationLibrary_wjbx3")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1047145738]
+deterministic = false
+tree_root = SubResource("AnimationNodeBlendTree_w8uvc")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/ShootingTimeSeek/seek_request = -1.0
+parameters/ShootingTimeScale/scale = 2.9200000000000017
+parameters/HeadIdleTimeSeek/seek_request = -1.0
+parameters/OneShot/active = false
+parameters/OneShot/internal_active = false
+parameters/OneShot/request = 0
+parameters/IdleTimeSeek/seek_request = -1.0
+parameters/Add2/add_amount = 1.0
+parameters/TimeScale/scale = 1.0
+parameters/HeadIdleTimeScale/scale = 1.0
+parameters/IdleTimeScale/scale = 1.0
+parameters/BlinkTimeSeek/seek_request = -1.0
+parameters/BlinkTimeScale/scale = 1.25
+parameters/BlinkOneShot/active = false
+parameters/BlinkOneShot/internal_active = false
+parameters/BlinkOneShot/request = 0
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1731469937]
+texture = ExtResource("4_x4aem")
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=1582076796]
+script = ExtResource("5_sv4d6")
+effect_material = SubResource("EffectMaterial_1")
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=1919655870]
+position = Vector2(-40.782745, -67.98944)
+
+[node name="Backleaf" type="Sprite2D" parent="Body/BodyCorrect" unique_id=863604543]
+position = Vector2(27.5, 55.41708)
+scale = Vector2(0.6013416, 0.44931677)
+texture = ExtResource("8_x4aem")
+centered = false
+
+[node name="Backleaf_left_tip" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1624719336]
+position = Vector2(24.182919, 56.634163)
+rotation = -0.08361079
+scale = Vector2(0.64468324, 0.515)
+texture = ExtResource("9_sv4d6")
+centered = false
+
+[node name="Backleaf_right_tip" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1633726512]
+position = Vector2(48.478054, 55.15611)
+rotation = 0.11114701
+scale = Vector2(0.6432681, 0.48887786)
+texture = ExtResource("10_lilh2")
+centered = false
+
+[node name="Stalk_bottom" type="Sprite2D" parent="Body/BodyCorrect" unique_id=406230452]
+position = Vector2(39.97319, 49.41708)
+rotation = 0.39227024
+scale = Vector2(0.56239027, 0.7038043)
+skew = -0.13870808
+texture = ExtResource("11_h4aoi")
+centered = false
+
+[node name="Stalk_top" type="Sprite2D" parent="Body/BodyCorrect" unique_id=596934720]
+position = Vector2(37.268322, 37.03903)
+rotation = 0.28661078
+scale = Vector2(0.5616097, 0.8235362)
+skew = -0.079
+texture = ExtResource("12_e8sbr")
+centered = false
+
+[node name="Frontleaf" type="Sprite2D" parent="Body/BodyCorrect" unique_id=388662769]
+position = Vector2(21.960974, 55.87805)
+scale = Vector2(0.5861708, 0.50765836)
+texture = ExtResource("13_0oqsg")
+centered = false
+
+[node name="Frontleaf_right_tip" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1278970397]
+position = Vector2(56.55611, 56.67805)
+rotation = -0.09285299
+scale = Vector2(0.67741406, 0.5412195)
+texture = ExtResource("14_1aq50")
+centered = false
+
+[node name="Frontleaf_tip_left" type="Sprite2D" parent="Body/BodyCorrect" unique_id=986092910]
+position = Vector2(19.021946, 61.21708)
+rotation = 0.04616975
+scale = Vector2(0.60887784, 0.5593416)
+skew = -0.0019513485
+texture = ExtResource("15_nnepf")
+centered = false
+
+[node name="Anim_stem" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1322580288]
+position = Vector2(42.529297, 43.61708)
+centered = false
+
+[node name="Anim_stem_correct" type="Node2D" parent="Body/BodyCorrect/Anim_stem" unique_id=1379096802]
+position = Vector2(-37.6, -48.7)
+
+[node name="SnowPea_crystals1" type="Sprite2D" parent="Body/BodyCorrect/Anim_stem/Anim_stem_correct" unique_id=1978490480]
+position = Vector2(7.7219462, 12.446378)
+rotation = -0.057610787
+scale = Vector2(0.6013903, 0.55387783)
+skew = 0.036147013
+texture = ExtResource("16_cbna8")
+centered = false
+
+[node name="SnowPea_crystals2" type="Sprite2D" parent="Body/BodyCorrect/Anim_stem/Anim_stem_correct" unique_id=761740504]
+position = Vector2(7.682919, 15.863459)
+rotation = -0.07324538
+scale = Vector2(0.64395136, 0.52987784)
+skew = 0.008171867
+texture = ExtResource("17_x4aem")
+centered = false
+
+[node name="SnowPea_crystals3" type="Sprite2D" parent="Body/BodyCorrect/Anim_stem/Anim_stem_correct" unique_id=1928459082]
+position = Vector2(7.7, 24.968325)
+rotation = -0.17661078
+scale = Vector2(0.5595611, 0.5548779)
+skew = 0.17661078
+texture = ExtResource("18_sv4d6")
+centered = false
+
+[node name="Anim_face" type="Sprite2D" parent="Body/BodyCorrect/Anim_stem/Anim_stem_correct" unique_id=925525149]
+position = Vector2(19.4, 13.495135)
+scale = Vector2(0.555, 0.5592681)
+texture = ExtResource("19_lilh2")
+centered = false
+
+[node name="Anim_face_correct" type="Node2D" parent="Body/BodyCorrect/Anim_stem/Anim_stem_correct/Anim_face" unique_id=1199704186]
+position = Vector2(-34.594593, -35.6)
+scale = Vector2(1.8018018, 2)
+
+[node name="Anim_blink" type="Sprite2D" parent="Body/BodyCorrect/Anim_stem/Anim_stem_correct/Anim_face/Anim_face_correct" unique_id=528363094]
+visible = false
+position = Vector2(37.5, 23.5)
+scale = Vector2(0.555, 0.555)
+texture = ExtResource("20_cbna8")
+centered = false
+
+[node name="SnowPea_mouth" type="Sprite2D" parent="Body/BodyCorrect/Anim_stem/Anim_stem_correct" unique_id=962009167]
+position = Vector2(52.639027, 13.595135)
+rotation = -0.07826917
+scale = Vector2(0.5573903, 0.5610973)
+skew = 0.07826917
+texture = ExtResource("21_h4aoi")
+centered = false
+
+[node name="Idle_shoot_blink" type="Sprite2D" parent="Body/BodyCorrect/Anim_stem/Anim_stem_correct" unique_id=92469239]
+visible = false
+centered = false
+
+[node name="ProjectileMarker" type="Marker2D" parent="Body/BodyCorrect/Anim_stem/Anim_stem_correct" unique_id=1462586835]
+position = Vector2(64.138, 30.327)

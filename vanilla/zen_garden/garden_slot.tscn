@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://c63bclxwgnspf"]
+
+[ext_resource type="Script" uid="uid://b8fmaay3uae81" path="res://vanilla/zen_garden/garden_slot.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://cmefnyb4fe8rw" path="res://vanilla/entities/plants/plantshadow.png" id="2"]
+
+[node name="GardenSlot" type="Marker2D" unique_id=545889106 node_paths=PackedStringArray("hit_area", "placement_shadow")]
+script = ExtResource("1")
+hit_area = NodePath("HitArea")
+placement_shadow = NodePath("PlacementShadow")
+
+[node name="HitArea" type="TextureRect" parent="." unique_id=242799333]
+visible = false
+offset_left = -40.0
+offset_top = -90.0
+offset_right = 40.0
+offset_bottom = 20.0
+
+[node name="PlacementShadow" type="Sprite2D" parent="." unique_id=1378447394]
+visible = false
+z_index = -1
+position = Vector2(-1.9, -16.4)
+scale = Vector2(1.7, 1.7)
+texture = ExtResource("2")
+
+[connection signal="gui_input" from="HitArea" to="." method="_on_hit_area_gui_input"]

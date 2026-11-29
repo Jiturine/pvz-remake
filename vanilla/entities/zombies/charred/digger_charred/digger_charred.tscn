@@ -1,0 +1,162 @@
+[gd_scene format=3 uid="uid://eggjk2h4yep2"]
+
+[ext_resource type="Texture2D" uid="uid://4fgpommy7xar" path="res://vanilla/entities/zombies/charred/digger_charred/images/Zombie_charred_diggerbody1_noaxe.png" id="5_2r3gp"]
+[ext_resource type="Texture2D" uid="uid://dpbk65sx12c3e" path="res://vanilla/entities/zombies/charred/digger_charred/images/Zombie_charred_pile1.png" id="6_w3im0"]
+[ext_resource type="Texture2D" uid="uid://n1shgd5naiq1" path="res://vanilla/entities/zombies/charred/digger_charred/images/Zombie_charred_pile2.png" id="7_cop63"]
+[ext_resource type="Texture2D" uid="uid://vts38y81a4mv" path="res://vanilla/entities/zombies/charred/digger_charred/images/Zombie_charred_tail.png" id="8_ncmi7"]
+[ext_resource type="Texture2D" uid="uid://dllemxrv3yr6d" path="res://vanilla/entities/zombies/charred/digger_charred/images/Zombie_charred_diggeraxe.png" id="9_1q3jh"]
+[ext_resource type="Texture2D" uid="uid://4oqvcout4k5y" path="res://vanilla/entities/zombies/charred/digger_charred/images/Zombie_charred_diggerhead.png" id="10_sm1l5"]
+[ext_resource type="Texture2D" uid="uid://csoj6220du14c" path="res://vanilla/entities/zombies/charred/digger_charred/images/Zombie_charred_diggerblink1.png" id="11_eb8cg"]
+[ext_resource type="Script" uid="uid://cj86so22qv281" path="res://vanilla/entities/effect_layer.gd" id="EffectLayer"]
+[ext_resource type="Shader" uid="uid://bitoyqv4otqyw" path="res://vanilla/entities/effect_layer.gdshader" id="EffectShader"]
+[ext_resource type="AnimationLibrary" uid="uid://ddnhq3nbo45d6" path="res://vanilla/entities/zombies/charred/digger_charred/animations/charred.tres" id="Library"]
+[ext_resource type="Script" uid="uid://6rm8sh4acysi" path="res://vanilla/entities/zombies/charred/digger_charred/digger_charred.gd" id="Script"]
+
+[sub_resource type="AnimationNodeAnimation" id="NoAxe"]
+animation = &"NoAxe"
+
+[sub_resource type="AnimationNodeTimeScale" id="TimeScale"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="TimeSeek"]
+
+[sub_resource type="AnimationNodeTransition" id="Variant"]
+input_0/name = "WithAxe"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = true
+input_1/name = "NoAxe"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = true
+
+[sub_resource type="AnimationNodeAnimation" id="WithAxe"]
+animation = &"WithAxe"
+
+[sub_resource type="AnimationNodeBlendTree" id="Tree"]
+resource_local_to_scene = true
+nodes/TimeSeek/node = SubResource("TimeSeek")
+nodes/TimeSeek/position = Vector2(-20, 140)
+nodes/TimeScale/node = SubResource("TimeScale")
+nodes/TimeScale/position = Vector2(140, 140)
+nodes/WithAxe/node = SubResource("WithAxe")
+nodes/WithAxe/position = Vector2(-500, 80)
+nodes/NoAxe/node = SubResource("NoAxe")
+nodes/NoAxe/position = Vector2(-500, 220)
+nodes/Variant/node = SubResource("Variant")
+nodes/Variant/position = Vector2(-260, 140)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Variant", &"TimeScale", 0, &"TimeSeek", &"Variant", 0, &"WithAxe", &"Variant", 1, &"NoAxe"]
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial"]
+resource_local_to_scene = true
+shader = ExtResource("EffectShader")
+shader_parameter/blend_multiply = Color(1, 1, 1, 1)
+shader_parameter/blend_add = Color(0, 0, 0, 0)
+shader_parameter/blend_texture_add = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_0 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_1 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_2 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_3 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_4 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_5 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_6 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_7 = Color(0, 0, 0, 0)
+shader_parameter/washed_out_strength = 0.0
+shader_parameter/washed_out_luminosity = 1.8
+shader_parameter/washed_out_saturation = 0.2
+
+[node name="digger_charred" type="Node2D" unique_id=502579435 node_paths=PackedStringArray("animation_tree")]
+script = ExtResource("Script")
+animation_tree = NodePath("AnimationTree")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=949734925]
+libraries/ = ExtResource("Library")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1361926913]
+deterministic = false
+tree_root = SubResource("Tree")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeSeek/seek_request = -1.0
+parameters/TimeScale/scale = 1.0
+parameters/Variant/current_state = "WithAxe"
+parameters/Variant/transition_request = ""
+parameters/Variant/current_index = 0
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=1887279823]
+script = ExtResource("EffectLayer")
+effect_material = SubResource("EffectMaterial")
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=961783767]
+position = Vector2(-45.78946, -127.210526)
+
+[node name="Anim_crumble" type="Sprite2D" parent="Body/BodyCorrect" unique_id=26405378]
+visible = false
+centered = false
+
+[node name="Anim_crumble_noaxe" type="Sprite2D" parent="Body/BodyCorrect" unique_id=819153357]
+centered = false
+
+[node name="Body" type="Sprite2D" parent="Body/BodyCorrect" unique_id=176246988]
+position = Vector2(7.8, 31.3)
+texture = ExtResource("5_2r3gp")
+centered = false
+
+[node name="Pile1_2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1098916153]
+visible = false
+position = Vector2(-1.9, 117.4)
+scale = Vector2(0.918, 0.728)
+texture = ExtResource("6_w3im0")
+centered = false
+
+[node name="Pille2_3" type="Sprite2D" parent="Body/BodyCorrect" unique_id=60952553]
+visible = false
+position = Vector2(12.6, 98)
+scale = Vector2(0.833, 0.604)
+texture = ExtResource("7_cop63")
+centered = false
+
+[node name="Pile2_2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=604759061]
+visible = false
+position = Vector2(8.5, 95.9)
+scale = Vector2(0.833, 0.65)
+texture = ExtResource("7_cop63")
+centered = false
+
+[node name="Tail" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1372722538]
+visible = false
+position = Vector2(19.7, 97.7)
+scale = Vector2(1, 0.382)
+texture = ExtResource("8_ncmi7")
+centered = false
+
+[node name="Pile2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1730845674]
+visible = false
+position = Vector2(-16.2, 113.7)
+scale = Vector2(0.483, 0.205)
+texture = ExtResource("7_cop63")
+centered = false
+
+[node name="Pile1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1785875524]
+visible = false
+position = Vector2(-18.9, 117.4)
+scale = Vector2(0.432, 0.402)
+texture = ExtResource("6_w3im0")
+centered = false
+
+[node name="Axe" type="Sprite2D" parent="Body/BodyCorrect" unique_id=498408023]
+visible = false
+position = Vector2(-16.2, 124.5)
+rotation = -1.569
+scale = Vector2(0.222, 1)
+texture = ExtResource("9_1q3jh")
+centered = false
+
+[node name="Head" type="Sprite2D" parent="Body/BodyCorrect" unique_id=606309760]
+position = Vector2(-2.4, 15.5)
+texture = ExtResource("10_sm1l5")
+centered = false
+
+[node name="Blink" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1462293996]
+visible = false
+position = Vector2(3.4, 30.7)
+texture = ExtResource("11_eb8cg")
+centered = false

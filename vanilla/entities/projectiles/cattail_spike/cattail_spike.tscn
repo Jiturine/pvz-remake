@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cexmn1qcsbn7x"]
+
+[ext_resource type="Script" uid="uid://cyuwnuh7r0q7f" path="res://vanilla/entities/projectiles/cattail_spike/cattail_spike.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://cqhntajnouumx" path="res://vanilla/entities/projectiles/projectile_shadow.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://b4r62xwgrf4l4" path="res://vanilla/entities/projectiles/spike/ProjectileCactus.png" id="3"]
+
+[node name="CattailSpike" type="Node2D" unique_id=89460052 node_paths=PackedStringArray("body")]
+script = ExtResource("1")
+body = NodePath("Body")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1678699638]
+texture = ExtResource("2")
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=574753568]
+
+[node name="Sprite2D" type="Sprite2D" parent="Body" unique_id=1903420944]
+texture = ExtResource("3")

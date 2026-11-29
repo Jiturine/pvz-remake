@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dsrqoraw32g1x"]
+
+[ext_resource type="PackedScene" path="res://vanilla/cards/normal_card.tscn" id="1_1y8eb"]
+[ext_resource type="Texture2D" path="res://vanilla/entities/plants/ice_shroom/card_portrait.png" id="2_xupgn"]
+
+[node name="Card" unique_id=54760021 instance=ExtResource("1_1y8eb") node_paths=PackedStringArray("portrait")]
+portrait = NodePath("Background/Entity")
+
+[node name="Entity" type="TextureRect" parent="Background" index="2" unique_id=458201571]
+layout_mode = 0
+offset_left = -5
+offset_top = -1
+offset_right = 55
+offset_bottom = 59
+mouse_filter = 2
+texture = ExtResource("2_xupgn")
+expand_mode = 1

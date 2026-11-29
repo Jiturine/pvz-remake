@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cy4kyqqbnhxmh"]
+
+[ext_resource type="Script" uid="uid://4btw2l0dljn4" path="res://vanilla/components/garden_component/garden_need_bubble.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://vttm5ae3n6qr" path="res://vanilla/components/garden_component/plantspeechbubble.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://bi1hapb1ymf50" path="res://vanilla/components/garden_component/zen_need_icons.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://uil65sukg10m" path="res://vanilla/components/garden_component/waterdrop.png" id="4"]
+
+[node name="GardenNeedBubble" type="Node2D" unique_id=909605855 node_paths=PackedStringArray("need_icon", "water_icon")]
+z_index = 3
+script = ExtResource("1")
+need_icon = NodePath("Bubble/NeedIcon")
+water_icon = NodePath("Bubble/WaterIcon")
+
+[node name="Bubble" type="Sprite2D" parent="." unique_id=41676412]
+position = Vector2(35, -55)
+texture = ExtResource("2")
+
+[node name="NeedIcon" type="Sprite2D" parent="Bubble" unique_id=155124328]
+position = Vector2(1, -3)
+texture = ExtResource("3")
+hframes = 3
+
+[node name="WaterIcon" type="Sprite2D" parent="Bubble" unique_id=1206292856]
+position = Vector2(0.5, -3.5)
+texture = ExtResource("4")

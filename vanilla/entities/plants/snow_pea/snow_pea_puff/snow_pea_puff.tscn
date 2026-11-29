@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://cm8q52th2ft3q"]
+
+[ext_resource type="Script" uid="uid://br28bud6yadbk" path="res://vanilla/entities/plants/snow_pea/snow_pea_puff/snow_pea_puff.gd" id="1_ahoif"]
+[ext_resource type="Texture2D" uid="uid://c5ljftonlyeeg" path="res://vanilla/entities/plants/snow_pea/snow_pea_puff/SnowPea_particles.png" id="2_ahoif"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_r07uu"]
+particles_animation = true
+particles_anim_h_frames = 3
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_ahoif"]
+_data = [Vector2(0.8, 0.5426252), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_qi4r3"]
+curve = SubResource("Curve_ahoif")
+
+[sub_resource type="Curve" id="Curve_7eno6"]
+_data = [Vector2(0.75000006, 0.72733426), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_xcv66"]
+curve = SubResource("Curve_7eno6")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_pd211"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 10.0
+angle_min = -179.99998
+angle_max = 180.00002
+initial_velocity_min = 30.0
+initial_velocity_max = 50.0
+gravity = Vector3(0, 50, 0)
+scale_min = 0.79999995
+scale_max = 1.1999999
+scale_curve = SubResource("CurveTexture_xcv66")
+alpha_curve = SubResource("CurveTexture_qi4r3")
+anim_offset_max = 1.0
+
+[node name="SnowPeaPuff" type="Node2D" unique_id=1324304419 node_paths=PackedStringArray("particles")]
+script = ExtResource("1_ahoif")
+particles = NodePath("IceParticles")
+
+[node name="IceParticles" type="GPUParticles2D" parent="." unique_id=1623973917]
+material = SubResource("CanvasItemMaterial_r07uu")
+emitting = false
+amount = 12
+texture = ExtResource("2_ahoif")
+lifetime = 0.2
+one_shot = true
+explosiveness = 1.0
+use_fixed_seed = true
+seed = 3746006407
+process_material = SubResource("ParticleProcessMaterial_pd211")

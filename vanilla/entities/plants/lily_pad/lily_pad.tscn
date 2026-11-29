@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://swxouebnx4ee"]
+
+[ext_resource type="Texture2D" uid="uid://b0jdk70c4d4jh" path="res://vanilla/entities/plants/lily_pad/images/LilyPad_body.png" id="1_g4df2"]
+[ext_resource type="Script" uid="uid://qt3icn070gfp" path="res://vanilla/entities/plants/lily_pad/lily_pad.gd" id="1_qgpik"]
+[ext_resource type="Texture2D" uid="uid://bax7y8xr1nfa1" path="res://vanilla/entities/plants/lily_pad/images/LilyPad_blink1.png" id="3_pg7g3"]
+[ext_resource type="Script" uid="uid://cj86so22qv281" path="res://vanilla/entities/effect_layer.gd" id="4_0t7d6"]
+[ext_resource type="Animation" uid="uid://3l4bfpcs5tj0" path="res://vanilla/entities/plants/lily_pad/animations/LilyPad_blink.tres" id="4_ju0rn"]
+[ext_resource type="Animation" uid="uid://em3g28vvshix" path="res://vanilla/entities/plants/lily_pad/animations/LilyPad_idle.tres" id="5_0t7d6"]
+
+[ext_resource type="Shader" path="res://vanilla/entities/effect_layer.gdshader" id="effect_shader"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_j4w1r"]
+_data = {
+&"Blink": ExtResource("4_ju0rn"),
+&"Idle": ExtResource("5_0t7d6")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_pg7g3"]
+animation = &"Blink"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_j4w1r"]
+sync = true
+mix_mode = 1
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_ju0rn"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_0t7d6"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_taq2p"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_pg7g3"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_g4df2"]
+graph_offset = Vector2(-775.09644, 9.447403)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_pg7g3")
+nodes/TimeScale/position = Vector2(100, 120)
+nodes/Idle/node = SubResource("AnimationNodeAnimation_taq2p")
+nodes/Idle/position = Vector2(-340, 80)
+nodes/BlinkOneShot/node = SubResource("AnimationNodeOneShot_j4w1r")
+nodes/BlinkOneShot/position = Vector2(-100, 140)
+nodes/Blink/node = SubResource("AnimationNodeAnimation_pg7g3")
+nodes/Blink/position = Vector2(-760, 320)
+nodes/BlinkTimeSeek/node = SubResource("AnimationNodeTimeSeek_0t7d6")
+nodes/BlinkTimeSeek/position = Vector2(-540, 300)
+nodes/BlinkTimeScale/node = SubResource("AnimationNodeTimeScale_ju0rn")
+nodes/BlinkTimeScale/position = Vector2(-360, 300)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"BlinkOneShot", &"BlinkOneShot", 0, &"Idle", &"BlinkOneShot", 1, &"BlinkTimeScale", &"BlinkTimeSeek", 0, &"Blink", &"BlinkTimeScale", 0, &"BlinkTimeSeek"]
+
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial_1"]
+resource_local_to_scene = true
+shader = ExtResource("effect_shader")
+
+[node name="LilyPad" type="Node2D" unique_id=638279245 node_paths=PackedStringArray("body", "shadow", "animation_player", "animation_tree")]
+script = ExtResource("1_qgpik")
+body = NodePath("Body")
+shadow = NodePath("Shadow")
+animation_player = NodePath("AnimationPlayer")
+animation_tree = NodePath("AnimationTree")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+visible = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=860813915]
+libraries/ = SubResource("AnimationLibrary_j4w1r")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=578553897]
+deterministic = false
+tree_root = SubResource("AnimationNodeBlendTree_g4df2")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeScale/scale = 1.0
+parameters/BlinkOneShot/active = false
+parameters/BlinkOneShot/internal_active = false
+parameters/BlinkOneShot/request = 0
+parameters/BlinkTimeSeek/seek_request = -1.0
+parameters/BlinkTimeScale/scale = 1.25
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=1767097304]
+z_index = -2
+script = ExtResource("4_0t7d6")
+effect_material = SubResource("EffectMaterial_1")
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=891360059]
+position = Vector2(-41.421997, -45.477295)
+
+[node name="Anim_idle" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1283945109]
+position = Vector2(-0.2, 5.5)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_g4df2")
+centered = false
+
+[node name="Anim_blink" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1110405695]
+visible = false
+position = Vector2(45.2, 50.1)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("3_pg7g3")
+centered = false

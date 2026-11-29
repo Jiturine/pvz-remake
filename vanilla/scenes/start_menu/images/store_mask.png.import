@@ -1,0 +1,16 @@
+[remap]
+
+importer="bitmap"
+type="BitMap"
+uid="uid://b2cb2dn6vp52j"
+path="res://.godot/imported/store_mask.png-0f086d75dfe4094936689e2f74e8419f.res"
+
+[deps]
+
+source_file="res://vanilla/scenes/start_menu/images/store_mask.png"
+dest_files=["res://.godot/imported/store_mask.png-0f086d75dfe4094936689e2f74e8419f.res"]
+
+[params]
+
+create_from=1
+threshold=0.5

@@ -1,0 +1,344 @@
+[gd_scene format=3 uid="uid://c7po6g2nl8aao"]
+
+[ext_resource type="Animation" uid="uid://bsonado2f3nfw" path="res://vanilla/entities/plants/cob_cannon/animations/CobCannon_blink.tres" id="1_hd25n"]
+[ext_resource type="Script" uid="uid://bg2wcitvwehwo" path="res://vanilla/entities/plants/cob_cannon/cob_cannon.gd" id="1_wxf2x"]
+[ext_resource type="Animation" uid="uid://d0pw1upfjrw5l" path="res://vanilla/entities/plants/cob_cannon/animations/CobCannon_charge.tres" id="2_wxf2x"]
+[ext_resource type="Animation" uid="uid://clfkrpwbxuxmq" path="res://vanilla/entities/plants/cob_cannon/animations/CobCannon_idle.tres" id="3_nuhw2"]
+[ext_resource type="Animation" uid="uid://de58pwfxch8p4" path="res://vanilla/entities/plants/cob_cannon/animations/CobCannon_shooting.tres" id="4_ni7x7"]
+[ext_resource type="Animation" uid="uid://bdymln36yurj8" path="res://vanilla/entities/plants/cob_cannon/animations/CobCannon_unarmed_idle.tres" id="5_qevjs"]
+[ext_resource type="Script" uid="uid://cj86so22qv281" path="res://vanilla/entities/effect_layer.gd" id="6_ptlk5"]
+[ext_resource type="Texture2D" uid="uid://butjp0xil63g" path="res://vanilla/entities/plants/cob_cannon/images/CobCannon_wheel.png" id="7_palfg"]
+[ext_resource type="Texture2D" uid="uid://b5o6pk4xjr1a1" path="res://vanilla/entities/plants/cob_cannon/images/CobCannon_log.png" id="8_j6q1c"]
+[ext_resource type="Texture2D" uid="uid://caawaswy7yg4t" path="res://vanilla/entities/plants/cob_cannon/images/CobCannon_fuse.png" id="9_bhh8t"]
+[ext_resource type="Texture2D" uid="uid://cxfj6wdto7tgu" path="res://vanilla/entities/plants/cob_cannon/images/CobCannon_husk4.png" id="10_2ius4"]
+[ext_resource type="Texture2D" uid="uid://dvi44o02rysp5" path="res://vanilla/entities/plants/cob_cannon/images/CobCannon_husk3.png" id="11_5pq3n"]
+[ext_resource type="Texture2D" uid="uid://dtcs7wsm0gadg" path="res://vanilla/entities/plants/cob_cannon/images/CobCannon_cob.png" id="12_x1wlg"]
+[ext_resource type="Texture2D" uid="uid://bti2itj61ewvb" path="res://vanilla/entities/plants/cob_cannon/images/CobCannon_husk2.png" id="13_rmh2l"]
+[ext_resource type="Texture2D" uid="uid://drjfrfmbwadm6" path="res://vanilla/entities/plants/cob_cannon/images/CobCannon_husk1.png" id="14_7ivfr"]
+[ext_resource type="Texture2D" uid="uid://c7dputvxndsw6" path="res://vanilla/entities/plants/cob_cannon/images/CobCannon_blink1.png" id="15_8tw0y"]
+[ext_resource type="Shader" uid="uid://bitoyqv4otqyw" path="res://vanilla/entities/effect_layer.gdshader" id="effect_shader"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xo5bm"]
+animation = &"Charge"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_8e07j"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_kmo16"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_fc1rj"]
+graph_offset = Vector2(-549.0232, 267.3668)
+nodes/output/position = Vector2(320, 160)
+nodes/Charge/node = SubResource("AnimationNodeAnimation_xo5bm")
+nodes/Charge/position = Vector2(-141.96872, 159.8871)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_kmo16")
+nodes/TimeSeek/position = Vector2(26.666666, 160)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_8e07j")
+nodes/TimeScale/position = Vector2(160, 160)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Charge", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_526qw"]
+animation = &"Blink"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_qyrgn"]
+sync = true
+mix_mode = 1
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_3ihos"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_xo5bm"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_nlgdw"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_hrgfj"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_8e07j"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_kmo16"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_nlgdw"]
+graph_offset = Vector2(-570.9526, 84.204834)
+nodes/output/position = Vector2(653.3333, 213.33333)
+nodes/Idle/node = SubResource("AnimationNodeAnimation_nlgdw")
+nodes/Idle/position = Vector2(-133.33333, 80)
+nodes/IdleTimeSeek/node = SubResource("AnimationNodeTimeSeek_8e07j")
+nodes/IdleTimeSeek/position = Vector2(13.333333, 80)
+nodes/IdleTimeScale/node = SubResource("AnimationNodeTimeScale_hrgfj")
+nodes/IdleTimeScale/position = Vector2(160, 80)
+nodes/BlinkOneShot/node = SubResource("AnimationNodeOneShot_qyrgn")
+nodes/BlinkOneShot/position = Vector2(318.33267, 173.45714)
+nodes/Blink/node = SubResource("AnimationNodeAnimation_526qw")
+nodes/Blink/position = Vector2(-173.33333, 266.66666)
+nodes/BlinkTimeSeek/node = SubResource("AnimationNodeTimeSeek_xo5bm")
+nodes/BlinkTimeSeek/position = Vector2(-26.666666, 266.66666)
+nodes/BlinkTimeScale/node = SubResource("AnimationNodeTimeScale_3ihos")
+nodes/BlinkTimeScale/position = Vector2(146.66667, 266.66666)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_kmo16")
+nodes/TimeScale/position = Vector2(493.33334, 186.66667)
+node_connections = [&"output", 0, &"TimeScale", &"IdleTimeSeek", 0, &"Idle", &"IdleTimeScale", 0, &"IdleTimeSeek", &"BlinkOneShot", 0, &"IdleTimeScale", &"BlinkOneShot", 1, &"BlinkTimeScale", &"BlinkTimeSeek", 0, &"Blink", &"BlinkTimeScale", 0, &"BlinkTimeSeek", &"TimeScale", 0, &"BlinkOneShot"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qyrgn"]
+animation = &"Shooting"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_xo5bm"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_hrgfj"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_526qw"]
+graph_offset = Vector2(-506.66666, 10.666667)
+nodes/output/position = Vector2(413.33334, 173.33333)
+nodes/Shooting/node = SubResource("AnimationNodeAnimation_qyrgn")
+nodes/Shooting/position = Vector2(-80, 106.666664)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_hrgfj")
+nodes/TimeSeek/position = Vector2(80, 133.33333)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_xo5bm")
+nodes/TimeScale/position = Vector2(226.66667, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Shooting", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_nlgdw"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_526qw"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3ihos"]
+animation = &"UnarmedIdle"
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_xo5bm"]
+graph_offset = Vector2(-458.52307, -60.97844)
+nodes/UnarmedIdle/node = SubResource("AnimationNodeAnimation_3ihos")
+nodes/UnarmedIdle/position = Vector2(-240, 80)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_526qw")
+nodes/TimeSeek/position = Vector2(-53.333332, 93.333336)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_nlgdw")
+nodes/TimeScale/position = Vector2(120, 106.666664)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"UnarmedIdle", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qyrgn"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_3ihos"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Shooting"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_hrgfj"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.UnarmedIdle"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ihgl7"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Charge"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_o5434"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Idle"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_x6c0l"]
+states/Charge/node = SubResource("AnimationNodeBlendTree_fc1rj")
+states/Charge/position = Vector2(348.66666, 221.77779)
+states/Idle/node = SubResource("AnimationNodeBlendTree_nlgdw")
+states/Idle/position = Vector2(358, 105)
+states/Shooting/node = SubResource("AnimationNodeBlendTree_526qw")
+states/Shooting/position = Vector2(508.6667, 111)
+states/UnarmedIdle/node = SubResource("AnimationNodeBlendTree_xo5bm")
+states/UnarmedIdle/position = Vector2(507.33337, 222.66667)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_qyrgn"), "Idle", "Shooting", SubResource("AnimationNodeStateMachineTransition_3ihos"), "Shooting", "UnarmedIdle", SubResource("AnimationNodeStateMachineTransition_hrgfj"), "UnarmedIdle", "Charge", SubResource("AnimationNodeStateMachineTransition_ihgl7"), "Charge", "Idle", SubResource("AnimationNodeStateMachineTransition_o5434")]
+graph_offset = Vector2(-26, 18)
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_3gj7g"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_uilp4"]
+graph_offset = Vector2(-628.6667, 255.31)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_3gj7g")
+nodes/TimeScale/position = Vector2(120, 133.33333)
+nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_x6c0l")
+nodes/StateMachine/position = Vector2(-120, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"StateMachine"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3gj7g"]
+_data = {
+&"Blink": ExtResource("1_hd25n"),
+&"Charge": ExtResource("2_wxf2x"),
+&"Idle": ExtResource("3_nuhw2"),
+&"Shooting": ExtResource("4_ni7x7"),
+&"UnarmedIdle": ExtResource("5_qevjs")
+}
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial_1"]
+resource_local_to_scene = true
+shader = ExtResource("effect_shader")
+shader_parameter/blend_multiply = Color(1, 1, 1, 1)
+shader_parameter/blend_add = Color(0, 0, 0, 0)
+shader_parameter/blend_texture_add = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_0 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_1 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_2 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_3 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_4 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_5 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_6 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_7 = Color(0, 0, 0, 0)
+shader_parameter/washed_out_strength = 0.0
+shader_parameter/washed_out_luminosity = 1.8
+shader_parameter/washed_out_saturation = 0.2
+
+[sub_resource type="StyleBoxEmpty" id="InteractionEmpty"]
+
+[node name="CobCannon" type="Node2D" unique_id=1795827826 node_paths=PackedStringArray("projectile_marker", "cob_sprite", "body", "shadow", "animation_player", "animation_tree")]
+script = ExtResource("1_wxf2x")
+projectile_marker = NodePath("Body/BodyCorrect/CobCannon_cob/ProjectileMarker")
+cob_sprite = NodePath("Body/BodyCorrect/CobCannon_cob")
+body = NodePath("Body")
+shadow = NodePath("Shadow")
+animation_player = NodePath("AnimationPlayer")
+animation_tree = NodePath("AnimationTree")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1689283588]
+deterministic = false
+callback_mode_method = 1
+tree_root = SubResource("AnimationNodeBlendTree_uilp4")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeScale/scale = 1.0
+parameters/StateMachine/Charge/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Charge/TimeScale/scale = 1.0
+parameters/StateMachine/Idle/IdleTimeSeek/seek_request = -1.0
+parameters/StateMachine/Idle/IdleTimeScale/scale = 1.0
+parameters/StateMachine/Idle/BlinkOneShot/active = false
+parameters/StateMachine/Idle/BlinkOneShot/internal_active = false
+parameters/StateMachine/Idle/BlinkOneShot/request = 0
+parameters/StateMachine/Idle/BlinkTimeSeek/seek_request = -1.0
+parameters/StateMachine/Idle/BlinkTimeScale/scale = 1.25
+parameters/StateMachine/Idle/TimeScale/scale = 1.0
+parameters/StateMachine/Shooting/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Shooting/TimeScale/scale = 1.0
+parameters/StateMachine/UnarmedIdle/TimeSeek/seek_request = -1.0
+parameters/StateMachine/UnarmedIdle/TimeScale/scale = 1.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2135590731]
+libraries/ = SubResource("AnimationLibrary_3gj7g")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=711160580]
+visible = false
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=19660591]
+script = ExtResource("6_ptlk5")
+effect_material = SubResource("EffectMaterial_1")
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=1775544901]
+position = Vector2(-39.32541, -72.2251)
+
+[node name="CobCannon_backwheels" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1770538428]
+position = Vector2(31.7, -5.7)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("7_palfg")
+centered = false
+
+[node name="CobCannon_backwheels2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1072113922]
+position = Vector2(98.6, -5.7)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("7_palfg")
+centered = false
+
+[node name="CobCannon_log2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1123563673]
+position = Vector2(15.2, 11.317418)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("8_j6q1c")
+centered = false
+
+[node name="CobCannon_fuse" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1360971643]
+position = Vector2(-12.793548, 20.380642)
+rotation = -0.7980903
+scale = Vector2(0.7994129, 0.8005871)
+skew = -0.015264453
+texture = ExtResource("9_bhh8t")
+centered = false
+
+[node name="CobCannon_husk4" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1823670542]
+position = Vector2(51.14129, 5.710966)
+scale = Vector2(1.0023483, 0.9982387)
+texture = ExtResource("10_2ius4")
+centered = false
+
+[node name="CobCannon_husk3" type="Sprite2D" parent="Body/BodyCorrect" unique_id=147385742]
+position = Vector2(67.25871, -7.9477434)
+scale = Vector2(0.80176127, 0.7988258)
+texture = ExtResource("11_5pq3n")
+centered = false
+
+[node name="CobCannon_cob" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1673435157]
+position = Vector2(24.04129, -5.689034)
+scale = Vector2(0.80176127, 0.7988258)
+texture = ExtResource("12_x1wlg")
+centered = false
+
+[node name="ProjectileMarker" type="Marker2D" parent="Body/BodyCorrect/CobCannon_cob" unique_id=2000514491]
+position = Vector2(81, 39)
+
+[node name="CobCannon_husk2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=729890232]
+position = Vector2(13.382582, 0.6522566)
+scale = Vector2(0.80176127, 0.7988258)
+texture = ExtResource("13_rmh2l")
+centered = false
+
+[node name="Anim_face" type="Sprite2D" parent="Body/BodyCorrect" unique_id=678823066]
+position = Vector2(11.682582, -16.989035)
+scale = Vector2(0.80176127, 0.7988258)
+texture = ExtResource("14_7ivfr")
+centered = false
+
+[node name="Anim_face_correct" type="Node2D" parent="Body/BodyCorrect/Anim_face" unique_id=232510919]
+position = Vector2(-14.75, 21.75)
+scale = Vector2(1.2499999, 1.2499999)
+
+[node name="CobCannon_blink" type="Sprite2D" parent="Body/BodyCorrect/Anim_face/Anim_face_correct" unique_id=923535948]
+visible = false
+position = Vector2(51.8, 0)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("15_8tw0y")
+centered = false
+
+[node name="CobCannon_shoot_blink" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1601001687]
+visible = false
+position = Vector2(-0.2, 31.6)
+rotation = -1.848
+scale = Vector2(0.687, 0.889)
+skew = 0.279
+centered = false
+
+[node name="CobCannon_log1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1470874369]
+position = Vector2(6.2, 35.05871)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("8_j6q1c")
+centered = false
+
+[node name="CobCannon_outerwheels" type="Sprite2D" parent="Body/BodyCorrect" unique_id=430629579]
+position = Vector2(13, 31.9)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("7_palfg")
+centered = false
+
+[node name="CobCannon_outerwheels2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=543874465]
+position = Vector2(87.3, 31.9)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("7_palfg")
+centered = false
+
+[node name="InteractionButton" type="Button" parent="." unique_id=26234477]
+offset_left = -40.0
+offset_top = -80.0
+offset_right = 100.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("InteractionEmpty")
+theme_override_styles/pressed = SubResource("InteractionEmpty")
+theme_override_styles/hover = SubResource("InteractionEmpty")
+theme_override_styles/hover_pressed = SubResource("InteractionEmpty")
+theme_override_styles/disabled = SubResource("InteractionEmpty")
+theme_override_styles/focus = SubResource("InteractionEmpty")
+action_mode = 0
+flat = true
+
+[connection signal="pressed" from="InteractionButton" to="." method="_on_body_clicked"]

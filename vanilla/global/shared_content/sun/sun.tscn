@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://dyvo0o7gbangk"]
+
+[ext_resource type="Script" uid="uid://k3qc0ysjqyke" path="res://vanilla/global/shared_content/sun/sun.gd" id="1_auhkq"]
+[ext_resource type="Texture2D" uid="uid://bgpdwusovy857" path="res://vanilla/global/shared_content/sun/images/Sun3.png" id="2_as02q"]
+[ext_resource type="Texture2D" uid="uid://w3uvcbbjmad3" path="res://vanilla/global/shared_content/sun/images/Sun2.png" id="3_uvjqx"]
+[ext_resource type="Texture2D" uid="uid://cmwth560lf4wi" path="res://vanilla/global/shared_content/sun/images/Sun1.png" id="4_cjn1d"]
+[ext_resource type="Animation" uid="uid://bi7ljw3c5dlp5" path="res://vanilla/global/shared_content/sun/animations/sun.tres" id="5_1gl3p"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tyoih"]
+_data = {
+&"sun": ExtResource("5_1gl3p")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_auhkq"]
+animation = &"sun"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_as02q"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_uvjqx"]
+nodes/output/position = Vector2(1060, 240)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_auhkq")
+nodes/Animation/position = Vector2(580, 220)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_as02q")
+nodes/TimeScale/position = Vector2(780, 200)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_87383"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tyoih"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_swvjl"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_l3at5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_s10y5"]
+
+[node name="Sun" type="Node2D" unique_id=1624519266 node_paths=PackedStringArray("button")]
+script = ExtResource("1_auhkq")
+button = NodePath("Button")
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=1418832758]
+
+[node name="Sun3" type="Sprite2D" parent="Body" unique_id=630529797]
+self_modulate = Color(1, 1, 1, 0.75)
+position = Vector2(53.427616, -48.60089)
+rotation = 1.6209822
+scale = Vector2(0.87857014, 0.87857014)
+texture = ExtResource("2_as02q")
+centered = false
+
+[node name="Sun2" type="Sprite2D" parent="Body" unique_id=28124178]
+self_modulate = Color(1, 1, 1, 0.9428062)
+position = Vector2(-7.2008915, -44.293655)
+rotation = 0.6101269
+scale = Vector2(0.81823057, 0.81823057)
+texture = ExtResource("3_uvjqx")
+centered = false
+
+[node name="Sun1" type="Sprite2D" parent="Body" unique_id=862907799]
+position = Vector2(-14.2, -14.2)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("4_cjn1d")
+centered = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1791170348]
+libraries/ = SubResource("AnimationLibrary_tyoih")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1426007533]
+tree_root = SubResource("AnimationNodeBlendTree_uvjqx")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeScale/scale = 1.0
+
+[node name="Button" type="Button" parent="." unique_id=51541921]
+unique_name_in_owner = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -30.0
+offset_right = 30.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_87383")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_tyoih")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_swvjl")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_l3at5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_s10y5")
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

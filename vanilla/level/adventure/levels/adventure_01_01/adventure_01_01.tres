@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="AdventureLevelDefinition" format=3 uid="uid://b1qx8yv0y52xb"]
+
+[ext_resource type="Script" uid="uid://cgfm6vlbtti7j" path="res://vanilla/level/rules/lawn_battle_rule/lawn_battle_rule_config.gd" id="1_7n5sm"]
+[ext_resource type="Script" uid="uid://ifufflu851sl" path="res://vanilla/level/adventure/adventure_level_definition.gd" id="1_definition"]
+[ext_resource type="Script" uid="uid://dtu352yuqweln" path="res://vanilla/level/adventure/levels/adventure_01_01/adventure_01_01.gd" id="2_level"]
+[ext_resource type="Script" uid="uid://cgh7qtk8xqbn1" path="res://vanilla/level/lawn_battle/lawn_battle_config.gd" id="3_config"]
+[ext_resource type="Script" uid="uid://rvv8ll8g0sbp" path="res://vanilla/level/rules/wave_rule/zombie_spawn_definition.gd" id="3_ga4ow"]
+[ext_resource type="Resource" uid="uid://vf8gth3t1ska" path="res://vanilla/level/rules/wave_rule/classic_wave_spawns.tres" id="4_rphmd"]
+[ext_resource type="Script" uid="uid://d2f8i04r6cfc7" path="res://vanilla/level/rules/sky_sun_rule/sky_sun_rule_config.gd" id="4_sky_sun"]
+[ext_resource type="Script" uid="uid://ks1xw64bmfah" path="res://vanilla/level/adventure/plant_card_reward_definition.gd" id="5_reward"]
+[ext_resource type="Script" uid="uid://cbvkrstfccr0m" path="res://vanilla/level/rules/rake_rule/rake_rule_config.gd" id="RakeConfig"]
+[ext_resource type="Script" uid="uid://boaqaortm4guy" path="res://vanilla/level/rules/wave_rule/wave_rule_config.gd" id="WaveConfig"]
+[ext_resource type="Script" path="res://vanilla/level/rules/lawn_mower_rule/lawn_mower_rule_config.gd" id="MowerConfig"]
+
+[sub_resource type="Resource" id="HouseEntryRule"]
+script = ExtResource("1_7n5sm")
+rule_id = &"vanilla:house_entry"
+
+[sub_resource type="Resource" id="WaveRule"]
+script = ExtResource("WaveConfig")
+wave_num = 4
+zombie_spawn_types = Array[StringName]([&"normal_zombie"])
+first_wave_countdown = 0.99
+unlock_yeti_achievement = true
+
+[sub_resource type="Resource" id="RakeRule"]
+script = ExtResource("RakeConfig")
+active_rows = Array[int]([2])
+
+[sub_resource type="Resource" id="SkySunRuleConfig_0101"]
+script = ExtResource("4_sky_sun")
+rule_id = &"vanilla:sky_sun"
+
+[sub_resource type="Resource" id="Mowers"]
+script = ExtResource("MowerConfig")
+active_rows = Array[int]([2])
+
+[sub_resource type="Resource" id="LawnBattleConfig_0101"]
+script = ExtResource("3_config")
+initial_sun = 150
+max_card_slot_num = 1
+bgm_name = &"grasswalk"
+rules = Array[ExtResource("1_7n5sm")]([SubResource("HouseEntryRule"), SubResource("WaveRule"), SubResource("RakeRule"), SubResource("SkySunRuleConfig_0101"), SubResource("Mowers")])
+
+[sub_resource type="Resource" id="AdventureReward_0101"]
+script = ExtResource("5_reward")
+card_id = &"sunflower"
+reward_id = &"sunflower"
+drop_entity_id = &"dropped_award_card"
+title = "你得到一株新植物！"
+display_name = "向日葵"
+description = "提供你额外的阳光"
+
+[resource]
+script = ExtResource("1_definition")
+reward = SubResource("AdventureReward_0101")
+battle_config = SubResource("LawnBattleConfig_0101")
+id = &"adventure_01_01"
+level_script = ExtResource("2_level")

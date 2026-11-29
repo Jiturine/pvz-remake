@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://vanilla/entities/zombies/zombie_drop_item.gd" id="1"]
+[ext_resource type="Texture2D" path="res://vanilla/entities/zombies/zombie_yeti/images/Zombie_yeti_outerarm_hand.png" id="2"]
+[ext_resource type="Texture2D" path="res://vanilla/entities/zombies/zombie_yeti/images/Zombie_yeti_outerarm_lower.png" id="3"]
+
+[ext_resource type="Script" path="res://vanilla/entities/effect_layer.gd" id="DropEffectScript"]
+[ext_resource type="Shader" path="res://vanilla/entities/effect_layer.gdshader" id="DropEffectShader"]
+
+[sub_resource type="ShaderMaterial" id="DropEffectMaterial"]
+resource_local_to_scene = true
+shader = ExtResource("DropEffectShader")
+
+[node name="ZombieYetiArm" type="Node2D" node_paths=PackedStringArray("effect_layer")]
+effect_layer = NodePath("EffectLayer")
+script = ExtResource("1")
+
+[node name="Zombie_outerarm_hand" type="Sprite2D" parent="."]
+position = Vector2(-13.39798457, 6.90398944)
+rotation = -0.23244954
+scale = Vector2(0.71286429, 0.71286429)
+skew = 0
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+flip_h = false
+flip_v = false
+
+[node name="Zombie_outerarm_lower" type="Sprite2D" parent="."]
+position = Vector2(-9.48201441, -29.10212793)
+rotation = 0
+scale = Vector2(0.71499997, 0.71499997)
+skew = 0
+texture = ExtResource("3")
+centered = false
+offset = Vector2(0, 0)
+flip_h = false
+flip_v = false
+
+[node name="EffectLayer" type="Node2D" parent="." node_paths=PackedStringArray("visual_root")]
+script = ExtResource("DropEffectScript")
+visual_root = NodePath("..")
+effect_material = SubResource("DropEffectMaterial")

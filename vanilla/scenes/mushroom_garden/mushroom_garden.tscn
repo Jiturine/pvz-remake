@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://nbn3g3wts54i"]
+
+[ext_resource type="Script" uid="uid://bdhh6de5wgnq6" path="res://vanilla/scenes/mushroom_garden/mushroom_garden.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://dvfuvmel3q65c" path="res://vanilla/scenes/mushroom_garden/Background_MushroomGarden.png" id="2_background"]
+[ext_resource type="PackedScene" uid="uid://c63bclxwgnspf" path="res://vanilla/zen_garden/garden_slot.tscn" id="3_slot"]
+
+[node name="MushroomGarden" type="Node2D" unique_id=532820866 node_paths=PackedStringArray("slots")]
+script = ExtResource("1_script")
+slots = NodePath("Slots")
+scene_id = &"vanilla:mushroom_garden"
+slot_ids = Array[StringName]([&"slot_01", &"slot_02", &"slot_03", &"slot_04", &"slot_05", &"slot_06", &"slot_07", &"slot_08"])
+garden_slot_scene = ExtResource("3_slot")
+
+[node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=35769307]
+layer = -1
+
+[node name="Background" type="Sprite2D" parent="BackgroundLayer" unique_id=1202426648]
+texture = ExtResource("2_background")
+centered = false
+
+[node name="Slots" type="Node2D" parent="." unique_id=1466336908]
+
+[node name="Slot_01" parent="Slots" unique_id=468209883 instance=ExtResource("3_slot")]
+position = Vector2(280, 506)
+slot_id = &"slot_01"
+
+[node name="Slot_02" parent="Slots" unique_id=485924138 instance=ExtResource("3_slot")]
+position = Vector2(412, 433)
+slot_id = &"slot_02"
+
+[node name="Slot_03" parent="Slots" unique_id=970867971 instance=ExtResource("3_slot")]
+position = Vector2(470, 529)
+slot_id = &"slot_03"
+
+[node name="Slot_04" parent="Slots" unique_id=352532973 instance=ExtResource("3_slot")]
+position = Vector2(531, 361)
+slot_id = &"slot_04"
+
+[node name="Slot_05" parent="Slots" unique_id=437222081 instance=ExtResource("3_slot")]
+position = Vector2(558, 270)
+slot_id = &"slot_05"
+
+[node name="Slot_06" parent="Slots" unique_id=1577876543 instance=ExtResource("3_slot")]
+position = Vector2(630, 452)
+slot_id = &"slot_06"
+
+[node name="Slot_07" parent="Slots" unique_id=779316855 instance=ExtResource("3_slot")]
+position = Vector2(655, 543)
+slot_id = &"slot_07"
+
+[node name="Slot_08" parent="Slots" unique_id=84687020 instance=ExtResource("3_slot")]
+position = Vector2(728, 351)
+slot_id = &"slot_08"

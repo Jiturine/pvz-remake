@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://da1salwa63gke"]
+
+[ext_resource type="Script" uid="uid://clw8imxw6tl6y" path="res://vanilla/global/shared_content/whack_pow/whack_pow.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://dggufsp6u0efv" path="res://vanilla/global/shared_content/whack_pow/Pow.png" id="2_texture"]
+
+[sub_resource type="Curve" id="Fade"]
+_data = [Vector2(0, 1), 0.0, 0.0, 1, 1, Vector2(0.9, 1), 0.0, 0.0, 1, 1, Vector2(1, 0), 0.0, 0.0, 1, 1]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="FadeTexture"]
+curve = SubResource("Fade")
+
+[sub_resource type="Curve" id="Growth"]
+_data = [Vector2(0, 0.4), 0.0, 0.0, 1, 1, Vector2(0.07, 1), 0.0, 0.0, 1, 1, Vector2(1, 1), 0.0, 0.0, 1, 1]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="GrowthTexture"]
+curve = SubResource("Growth")
+
+[sub_resource type="ParticleProcessMaterial" id="Motion"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+gravity = Vector3(0, 0, 0)
+scale_min = 0.5
+scale_max = 0.5
+scale_curve = SubResource("GrowthTexture")
+alpha_curve = SubResource("FadeTexture")
+
+[node name="WhackPow" type="Node2D" unique_id=1152365198 node_paths=PackedStringArray("particles")]
+script = ExtResource("1_script")
+particles = NodePath("Pow")
+
+[node name="Pow" type="GPUParticles2D" parent="." unique_id=1590123339]
+emitting = false
+amount = 1
+texture = ExtResource("2_texture")
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+fixed_fps = 100
+fract_delta = false
+process_material = SubResource("Motion")

@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://ngwkpnokh2dr"]
+
+[ext_resource type="Texture2D" uid="uid://b27a722urcqrr" path="res://vanilla/global/shared_content/tombstone/tombstone_rise/dirtsmall.png" id="1_asn55"]
+[ext_resource type="Script" uid="uid://pcjl5ay8po7p" path="res://vanilla/global/shared_content/tombstone/tombstone_rise/tombstone_rise.gd" id="1_tbxsu"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_asn55"]
+particles_animation = true
+particles_anim_h_frames = 8
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_asn55"]
+_data = [Vector2(0.6966667, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_tbxsu"]
+curve = SubResource("Curve_asn55")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_3xkd1"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(37.5, 25, 1)
+angle_min = -179.99998
+angle_max = 180.00002
+direction = Vector3(0, -1, 0)
+spread = 30.0
+initial_velocity_min = 100.0
+initial_velocity_max = 200.0
+gravity = Vector3(0, 500, 0)
+damping_min = 2.0
+damping_max = 2.0
+scale_min = 0.7
+scale_max = 0.9
+alpha_curve = SubResource("CurveTexture_tbxsu")
+anim_offset_max = 1.0
+
+[node name="TombstoneRise" type="Node2D" unique_id=1324391481 node_paths=PackedStringArray("dirt_small")]
+script = ExtResource("1_tbxsu")
+dirt_small = NodePath("DirtSmall")
+
+[node name="DirtSmall" type="GPUParticles2D" parent="." unique_id=850933310]
+material = SubResource("CanvasItemMaterial_asn55")
+emitting = false
+amount = 17
+texture = ExtResource("1_asn55")
+lifetime = 0.4
+randomness = 0.25
+use_fixed_seed = true
+seed = 3490638324
+process_material = SubResource("ParticleProcessMaterial_3xkd1")

@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://whdysy6urshq"]
+
+[ext_resource type="Script" uid="uid://c3kxfhqowbvng" path="res://vanilla/entities/projectiles/puff/puff_trail/puff_trail.gd" id="1_dolow"]
+[ext_resource type="Texture2D" uid="uid://cu4l5vk5jq4n" path="res://vanilla/entities/projectiles/puff/puff_splat/PuffShroom_puff2.png" id="2_dolow"]
+
+[sub_resource type="Curve" id="Curve_tpn8n"]
+_data = [Vector2(0.80333334, 0.6041949), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_xgasd"]
+curve = SubResource("Curve_tpn8n")
+
+[sub_resource type="Curve" id="Curve_1tiho"]
+_data = [Vector2(0, 0.7976996), 0.0, 0.0, 0, 0, Vector2(0.10000001, 1), 0.0, 0.0, 0, 0, Vector2(0.6966667, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_4fc2o"]
+curve = SubResource("Curve_1tiho")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_5vbew"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 10.0
+angle_min = -179.99998
+angle_max = 180.00002
+spread = 180.0
+initial_velocity_min = 10.0
+initial_velocity_max = 10.0
+gravity = Vector3(0, 500, 0)
+scale_min = 0.39999998
+scale_curve = SubResource("CurveTexture_4fc2o")
+alpha_curve = SubResource("CurveTexture_xgasd")
+
+[node name="PuffTrail" type="Node2D" unique_id=133825451 node_paths=PackedStringArray("trail")]
+script = ExtResource("1_dolow")
+trail = NodePath("Trail")
+
+[node name="Trail" type="GPUParticles2D" parent="." unique_id=2111447273]
+emitting = false
+amount = 4
+texture = ExtResource("2_dolow")
+lifetime = 0.2
+draw_order = 0
+use_fixed_seed = true
+process_material = SubResource("ParticleProcessMaterial_5vbew")

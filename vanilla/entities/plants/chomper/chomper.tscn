@@ -1,0 +1,388 @@
+[gd_scene format=3 uid="uid://dx7mixvyh4yq3"]
+
+[ext_resource type="Script" uid="uid://bf82boslfr3hr" path="res://vanilla/entities/plants/chomper/chomper.gd" id="1_a7yb4"]
+[ext_resource type="Animation" uid="uid://c0dwvylsxwefs" path="res://vanilla/entities/plants/chomper/animations/Chomper_bite.tres" id="2_68b0d"]
+[ext_resource type="Animation" uid="uid://bltewiqyue4mi" path="res://vanilla/entities/plants/chomper/animations/Chomper_chew.tres" id="3_2orx6"]
+[ext_resource type="Animation" uid="uid://bh545ootpmged" path="res://vanilla/entities/plants/chomper/animations/Chomper_idle.tres" id="4_2bt5e"]
+[ext_resource type="Animation" uid="uid://ds7n64ndpxkml" path="res://vanilla/entities/plants/chomper/animations/Chomper_swallow.tres" id="5_whxxk"]
+[ext_resource type="Texture2D" uid="uid://cmefnyb4fe8rw" path="res://vanilla/entities/plants/plantshadow.png" id="6_xfhix"]
+[ext_resource type="Script" uid="uid://cj86so22qv281" path="res://vanilla/entities/effect_layer.gd" id="7_awq6x"]
+[ext_resource type="Texture2D" uid="uid://cuyt7edkg5p83" path="res://vanilla/entities/plants/chomper/images/Chomper_groundleaf4.png" id="7_wpboi"]
+[ext_resource type="Texture2D" uid="uid://bxrcmdnvybq46" path="res://vanilla/entities/plants/chomper/images/Chomper_groundleaf3.png" id="8_wp1wl"]
+[ext_resource type="Texture2D" uid="uid://8b6sd5co0p5" path="res://vanilla/entities/plants/chomper/images/Chomper_stem3.png" id="9_1adu2"]
+[ext_resource type="Texture2D" uid="uid://54tbb7434en3" path="res://vanilla/entities/plants/chomper/images/Chomper_stem2.png" id="10_gjoj7"]
+[ext_resource type="Texture2D" uid="uid://b3qqks2krnx5o" path="res://vanilla/entities/plants/chomper/images/Chomper_stem1.png" id="11_tl4nv"]
+[ext_resource type="Texture2D" uid="uid://dcqrj0j8l1hco" path="res://vanilla/entities/plants/chomper/images/Chomper_groundleaf1.png" id="13_qab2f"]
+[ext_resource type="Texture2D" uid="uid://c4p7tcua6rn81" path="res://vanilla/entities/plants/chomper/images/Chomper_groundleaf1tip.png" id="14_ine1o"]
+[ext_resource type="Texture2D" uid="uid://dsgqfjy04joil" path="res://vanilla/entities/plants/chomper/images/Chomper_Headleaf4.png" id="15_7jntj"]
+[ext_resource type="Texture2D" uid="uid://ccbxwfhsxj841" path="res://vanilla/entities/plants/chomper/images/Chomper_Headleaf3.png" id="16_by1uk"]
+[ext_resource type="Texture2D" uid="uid://bvtgnmgyjb4qe" path="res://vanilla/entities/plants/chomper/images/Chomper_Headleaf2.png" id="17_0il71"]
+[ext_resource type="Texture2D" uid="uid://dv27521jh70l5" path="res://vanilla/entities/plants/chomper/images/Chomper_Headleaf1.png" id="18_8eeiw"]
+[ext_resource type="Texture2D" uid="uid://cf0tot8jpkgfj" path="res://vanilla/entities/plants/chomper/images/Chomper_insidemouth.png" id="19_1wre3"]
+[ext_resource type="Texture2D" uid="uid://b2p3rhgkuan4j" path="res://vanilla/entities/plants/chomper/images/Chomper_tongue.png" id="20_e5ly3"]
+[ext_resource type="Texture2D" uid="uid://dwxt1q2um4dfv" path="res://vanilla/entities/plants/chomper/images/Chomper_underjaw.png" id="21_gdn0w"]
+[ext_resource type="Texture2D" uid="uid://wgr6g0ornt26" path="res://vanilla/entities/plants/chomper/images/Chomper_bottomlip.png" id="22_85hbs"]
+[ext_resource type="Texture2D" uid="uid://bblrwn4jekl4v" path="res://vanilla/entities/plants/chomper/images/Chomper_groundleaf2.png" id="25_iwpca"]
+[ext_resource type="Texture2D" uid="uid://ceoffma7oqaag" path="res://vanilla/entities/plants/chomper/images/Chomper_groundleaf2tip.png" id="26_0fq1q"]
+[ext_resource type="Texture2D" uid="uid://dbb3m2fgk7hik" path="res://vanilla/entities/plants/chomper/images/Chomper_spike.png" id="27_64llg"]
+[ext_resource type="Texture2D" uid="uid://cflcj2qsn0xci" path="res://vanilla/entities/plants/chomper/images/Chomper_topjaw.png" id="28_3brae"]
+
+[ext_resource type="Shader" path="res://vanilla/entities/effect_layer.gdshader" id="effect_shader"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jd6jk"]
+_data = {
+&"Chomper_bite": ExtResource("2_68b0d"),
+&"Chomper_chew": ExtResource("3_2orx6"),
+&"Chomper_idle": ExtResource("4_2bt5e"),
+&"Chomper_swallow": ExtResource("5_whxxk")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_pmesd"]
+animation = &"Chomper_bite"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_awq6x"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_eobc3"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_70qpv"]
+graph_offset = Vector2(-252.04999, -6.789978)
+nodes/output/position = Vector2(600, 200)
+nodes/Bite/node = SubResource("AnimationNodeAnimation_pmesd")
+nodes/Bite/position = Vector2(84.54548, 177.27278)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_eobc3")
+nodes/TimeSeek/position = Vector2(280, 180)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_awq6x")
+nodes/TimeScale/position = Vector2(440, 180)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Bite", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3eg7n"]
+animation = &"Chomper_chew"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_26fe6"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_8fr1k"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_1thq8"]
+nodes/output/position = Vector2(660, 220)
+nodes/Chew/node = SubResource("AnimationNodeAnimation_3eg7n")
+nodes/Chew/position = Vector2(91.81821, 180.90915)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_8fr1k")
+nodes/TimeSeek/position = Vector2(300, 180)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_26fe6")
+nodes/TimeScale/position = Vector2(488.42975, 190.90909)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Chew", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_kmraa"]
+animation = &"Chomper_idle"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_41w4f"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_pmesd"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_eobc3"]
+nodes/output/position = Vector2(720, 220)
+nodes/Idle/node = SubResource("AnimationNodeAnimation_kmraa")
+nodes/Idle/position = Vector2(170.90915, 159.09096)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_pmesd")
+nodes/TimeSeek/position = Vector2(360, 180)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_41w4f")
+nodes/TimeScale/position = Vector2(540, 180)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Idle", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ere4h"]
+animation = &"Chomper_swallow"
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_1thq8"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_2fb4d"]
+nodes/output/position = Vector2(560, 240)
+nodes/Swallow/node = SubResource("AnimationNodeAnimation_ere4h")
+nodes/Swallow/position = Vector2(119.09094, 218.18188)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_1thq8")
+nodes/TimeSeek/position = Vector2(360, 240)
+node_connections = [&"output", 0, &"TimeSeek", &"TimeSeek", 0, &"Swallow"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_3eg7n"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8fr1k"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Bite"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ere4h"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Chew"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_1thq8"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Swallow"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_2fb4d"]
+xfade_time = 0.2
+switch_mode = 2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Idle"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_u2x30"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Idle"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_kmraa"]
+states/Bite/node = SubResource("AnimationNodeBlendTree_70qpv")
+states/Bite/position = Vector2(494, 95)
+states/Chew/node = SubResource("AnimationNodeBlendTree_1thq8")
+states/Chew/position = Vector2(490, -16)
+states/Idle/node = SubResource("AnimationNodeBlendTree_eobc3")
+states/Idle/position = Vector2(346, 95)
+states/Start/position = Vector2(204, 95)
+states/Swallow/node = SubResource("AnimationNodeBlendTree_2fb4d")
+states/Swallow/position = Vector2(346, -16)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_3eg7n"), "Idle", "Bite", SubResource("AnimationNodeStateMachineTransition_8fr1k"), "Bite", "Chew", SubResource("AnimationNodeStateMachineTransition_ere4h"), "Chew", "Swallow", SubResource("AnimationNodeStateMachineTransition_1thq8"), "Swallow", "Idle", SubResource("AnimationNodeStateMachineTransition_2fb4d"), "Bite", "Idle", SubResource("AnimationNodeStateMachineTransition_u2x30")]
+graph_offset = Vector2(46, -64)
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_pmesd"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_ere4h"]
+graph_offset = Vector2(-451.6123, 7.030192)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_pmesd")
+nodes/TimeScale/position = Vector2(120, 120)
+nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_kmraa")
+nodes/StateMachine/position = Vector2(-120, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"StateMachine"]
+
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial_1"]
+resource_local_to_scene = true
+shader = ExtResource("effect_shader")
+
+[node name="Chomper" type="Node2D" unique_id=1464050226 node_paths=PackedStringArray("body", "shadow", "animation_player", "animation_tree")]
+script = ExtResource("1_a7yb4")
+body = NodePath("Body")
+shadow = NodePath("Shadow")
+animation_player = NodePath("AnimationPlayer")
+animation_tree = NodePath("AnimationTree")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1485260413]
+libraries/ = SubResource("AnimationLibrary_jd6jk")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=39957474]
+deterministic = false
+tree_root = SubResource("AnimationNodeBlendTree_ere4h")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeScale/scale = 1.0
+parameters/StateMachine/Bite/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Bite/TimeScale/scale = 2.0
+parameters/StateMachine/Chew/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Chew/TimeScale/scale = 1.25
+parameters/StateMachine/Idle/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Idle/TimeScale/scale = 1.0
+parameters/StateMachine/Swallow/TimeSeek/seek_request = -1.0
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1860216084]
+texture = ExtResource("6_xfhix")
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=467123069]
+script = ExtResource("7_awq6x")
+effect_material = SubResource("EffectMaterial_1")
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=1173338591]
+position = Vector2(-29.917145, -77.89737)
+
+[node name="Anim_swallow" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1302040700]
+visible = false
+centered = false
+
+[node name="Anim_chew" type="Sprite2D" parent="Body/BodyCorrect" unique_id=816162825]
+visible = false
+centered = false
+
+[node name="Anim_bite" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1326487515]
+visible = false
+centered = false
+
+[node name="Anim_idle" type="Sprite2D" parent="Body/BodyCorrect" unique_id=168841947]
+position = Vector2(0.2, -2.1)
+centered = false
+
+[node name="Chomper_groundleaf4" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1684760521]
+position = Vector2(32.057587, 65.41206)
+rotation = -0.2060896
+scale = Vector2(0.639, 0.884)
+texture = ExtResource("7_wpboi")
+centered = false
+
+[node name="Chomper_groundleaf3" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1120416468]
+position = Vector2(9, 59.61207)
+rotation = 0.2072724
+scale = Vector2(0.639, 0.7690621)
+texture = ExtResource("8_wp1wl")
+centered = false
+
+[node name="Chomper_stem3" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1887189362]
+position = Vector2(29.984827, 64.13035)
+rotation = 0.15381004
+scale = Vector2(0.71608603, 0.8731792)
+skew = -0.16751374
+texture = ExtResource("9_1adu2")
+centered = false
+
+[node name="Chomper_stem2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1610860086]
+position = Vector2(18.64552, 41.812065)
+rotation = 0.34985185
+scale = Vector2(0.79163796, 0.774)
+skew = -0.07278614
+texture = ExtResource("10_gjoj7")
+centered = false
+
+[node name="Chomper_stem1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=489823306]
+position = Vector2(21.321386, 32.54241)
+rotation = 0.44597968
+scale = Vector2(0.8257312, 0.73775506)
+skew = -0.0972724
+texture = ExtResource("11_tl4nv")
+centered = false
+
+[node name="Chomper_stomach" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1464671124]
+visible = false
+centered = false
+
+[node name="Chomper_groundleaf1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=900736950]
+position = Vector2(8.47276, 61.896893)
+rotation = 0.24397253
+scale = Vector2(0.639, 0.639)
+texture = ExtResource("13_qab2f")
+centered = false
+
+[node name="Chomper_groundleaf1tip" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1963828465]
+position = Vector2(-5.130347, 71.1031)
+rotation = -0.11022103
+scale = Vector2(0.64, 0.637)
+skew = 0.074244924
+texture = ExtResource("14_ine1o")
+centered = false
+
+[node name="Chomper_Headleaf4" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1727681264]
+position = Vector2(21.87276, 38.95448)
+rotation = -0.5123513
+scale = Vector2(0.7984241, 0.7984241)
+texture = ExtResource("15_7jntj")
+centered = false
+
+[node name="Chomper_Headleaf3" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1337096349]
+position = Vector2(25.321386, 19.303106)
+rotation = -0.27281004
+scale = Vector2(0.799, 0.799)
+texture = ExtResource("16_by1uk")
+centered = false
+
+[node name="Chomper_Headleaf2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1837458100]
+position = Vector2(19.333452, 20.97276)
+rotation = -0.29460335
+scale = Vector2(0.799, 0.7994242)
+skew = 0.009424134
+texture = ExtResource("17_0il71")
+centered = false
+
+[node name="Chomper_Headleaf1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=844450846]
+position = Vector2(14.67276, 35.908962)
+rotation = -0.5123513
+scale = Vector2(0.7984241, 0.7984241)
+texture = ExtResource("18_8eeiw")
+centered = false
+
+[node name="Chomper_insidemouth" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1272156276]
+position = Vector2(38.306213, 32.34863)
+rotation = -0.16098924
+scale = Vector2(0.81342417, 0.75024134)
+texture = ExtResource("19_1wre3")
+centered = false
+
+[node name="Chomper_tongue" type="Sprite2D" parent="Body/BodyCorrect" unique_id=2037224908]
+position = Vector2(44.048626, 35.90621)
+rotation = 0.14482796
+scale = Vector2(0.7978483, 0.78166544)
+skew = 0.01360693
+texture = ExtResource("20_e5ly3")
+centered = false
+
+[node name="Chomper_underjaw" type="Sprite2D" parent="Body/BodyCorrect" unique_id=225628568]
+position = Vector2(25.391039, 28.24552)
+rotation = -0.28353763
+scale = Vector2(0.75615174, 0.733)
+texture = ExtResource("21_gdn0w")
+centered = false
+
+[node name="Chomper_bottomlip" type="Sprite2D" parent="Body/BodyCorrect" unique_id=34627840]
+position = Vector2(36.5638, 28.97276)
+rotation = -0.25180644
+scale = Vector2(0.795, 0.7760896)
+skew = -0.0017275987
+texture = ExtResource("22_85hbs")
+centered = false
+
+[node name="Zombie_outerarm_hand" type="Sprite2D" parent="Body/BodyCorrect" unique_id=707858812]
+visible = false
+centered = false
+
+[node name="Zombie_outerarm_lower" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1319487065]
+visible = false
+centered = false
+
+[node name="Chomper_groundleaf2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1153039378]
+position = Vector2(30.4, 68.31517)
+rotation = 0.007210274
+scale = Vector2(0.64, 0.64)
+texture = ExtResource("25_iwpca")
+centered = false
+
+[node name="Chomper_groundleaf2tip" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1312317960]
+position = Vector2(52.242413, 73.02724)
+rotation = 0.013148147
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("26_0fq1q")
+centered = false
+
+[node name="Chomper_tongue_lick" type="Sprite2D" parent="Body/BodyCorrect" unique_id=746960106]
+visible = false
+centered = false
+
+[node name="Chomper_spike4" type="Sprite2D" parent="Body/BodyCorrect" unique_id=321672230]
+position = Vector2(59.90968, -2.1210275)
+rotation = -0.06509198
+scale = Vector2(0.798, 0.798)
+texture = ExtResource("27_64llg")
+centered = false
+
+[node name="Chomper_spike3" type="Sprite2D" parent="Body/BodyCorrect" unique_id=317552317]
+position = Vector2(47.17933, 1.3879331)
+rotation = -0.374178
+scale = Vector2(0.795, 0.795)
+texture = ExtResource("27_64llg")
+centered = false
+
+[node name="Chomper_spike2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=924103082]
+position = Vector2(35.403465, 9.666547)
+rotation = -0.72384346
+scale = Vector2(0.79242414, 0.79242414)
+texture = ExtResource("27_64llg")
+centered = false
+
+[node name="Chomper_spike1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=128871824]
+position = Vector2(27.197252, 18.863441)
+rotation = -0.97096413
+scale = Vector2(0.79242414, 0.79242414)
+texture = ExtResource("27_64llg")
+centered = false
+
+[node name="Chomper_topjaw" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1525792505]
+position = Vector2(29.012426, 9.818279)
+rotation = -0.12302389
+scale = Vector2(0.8732724, 0.78166544)
+skew = 0.014758662
+texture = ExtResource("28_3brae")
+centered = false

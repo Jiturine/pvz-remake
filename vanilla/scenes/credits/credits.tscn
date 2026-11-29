@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://dgodf2g6joev3"]
+
+[ext_resource type="Script" uid="uid://bbqmojra6sgca" path="res://vanilla/scenes/credits/credits.gd" id="1"]
+[ext_resource type="Script" uid="uid://dbih1ax825mym" path="res://vanilla/scenes/credits/credits_scenery.gd" id="2"]
+[ext_resource type="Script" uid="uid://b7qc7qbxuaa1p" path="res://vanilla/scenes/credits/credits_wipes.gd" id="3"]
+[ext_resource type="Script" uid="uid://dgytng3egh6ua" path="res://vanilla/scenes/credits/credits_end_button.gd" id="4"]
+[ext_resource type="Script" uid="uid://ct0y0a0h4xum6" path="res://vanilla/scenes/credits/credits_roll.gd" id="5"]
+
+[node name="Credits" type="Control" unique_id=1322577263 node_paths=PackedStringArray("stage", "frame", "scenery", "wipes", "music", "extra_audio", "brain", "final_credits", "fade", "strobe", "end_buttons", "replay_button", "menu_button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+stage = NodePath("Frame/Stage")
+frame = NodePath("Frame")
+scenery = NodePath("Frame/Stage/Scenery")
+wipes = NodePath("Frame/Stage/Wipes")
+music = NodePath("Music")
+extra_audio = NodePath("ExtraAudio")
+brain = NodePath("Frame/Stage/Brain")
+final_credits = NodePath("Frame/Stage/FinalCredits")
+fade = NodePath("Fade")
+strobe = NodePath("Frame/Stage/Strobe")
+end_buttons = NodePath("Frame/EndButtons")
+replay_button = NodePath("Frame/EndButtons/Replay")
+menu_button = NodePath("Frame/EndButtons/Menu")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1762042329]
+z_index = -1000
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Frame" type="Control" parent="." unique_id=801622312]
+clip_contents = true
+anchors_preset = 0
+offset_right = 800.0
+offset_bottom = 600.0
+mouse_filter = 2
+
+[node name="Stage" type="Node2D" parent="Frame" unique_id=1893794933]
+
+[node name="Scenery" type="Node2D" parent="Frame/Stage" unique_id=126763315]
+script = ExtResource("2")
+
+[node name="Wipes" type="Node2D" parent="Frame/Stage" unique_id=1120299291]
+script = ExtResource("3")
+
+[node name="Brain" type="Sprite2D" parent="Frame/Stage" unique_id=258694085]
+z_index = 100
+centered = false
+
+[node name="FinalCredits" type="Control" parent="Frame/Stage" unique_id=161371298]
+z_index = 200
+layout_mode = 3
+anchors_preset = 0
+offset_right = 800.0
+offset_bottom = 1000.0
+mouse_filter = 2
+script = ExtResource("5")
+
+[node name="Strobe" type="ColorRect" parent="Frame/Stage" unique_id=2023521931]
+z_index = 150
+offset_right = 800.0
+offset_bottom = 600.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="EndButtons" type="Control" parent="Frame" unique_id=1246171877]
+anchors_preset = 0
+offset_right = 800.0
+offset_bottom = 600.0
+mouse_filter = 2
+
+[node name="Replay" type="Button" parent="Frame/EndButtons" unique_id=387365478]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 530.0
+offset_right = 135.0
+offset_bottom = 595.0
+mouse_default_cursor_shape = 2
+text = "重播"
+script = ExtResource("4")
+replay_style = true
+
+[node name="Menu" type="Button" parent="Frame/EndButtons" unique_id=1065718165]
+layout_mode = 0
+offset_left = 298.0
+offset_top = 554.0
+offset_right = 507.0
+offset_bottom = 600.0
+mouse_default_cursor_shape = 2
+text = "主菜单"
+script = ExtResource("4")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=203458157]
+
+[node name="ExtraAudio" type="AudioStreamPlayer" parent="." unique_id=1589308328]
+
+[node name="Fade" type="ColorRect" parent="." unique_id=191121086]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[connection signal="resized" from="." to="." method="_layout_stage"]
+[connection signal="pressed" from="Frame/EndButtons/Replay" to="." method="_on_replay_button_pressed"]
+[connection signal="pressed" from="Frame/EndButtons/Menu" to="." method="_return_to_menu"]

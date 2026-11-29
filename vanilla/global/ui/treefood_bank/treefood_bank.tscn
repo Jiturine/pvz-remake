@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://duw5vu5snfwmr"]
+
+[ext_resource type="Script" uid="uid://jlfu0ihsjsmv" path="res://vanilla/global/ui/treefood_bank/treefood_bank.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bts30qgok20me" path="res://vanilla/global/ui/fertilizer_bank/ShovelBank.png" id="2_background"]
+[ext_resource type="Texture2D" uid="uid://cx1ws3lkk2rru" path="res://vanilla/global/ui/treefood_bank/TreeFood.png" id="3_icon"]
+[ext_resource type="PackedScene" uid="uid://bbop52um6o1is" path="res://vanilla/global/ui/hover_tooltip/hover_tooltip.tscn" id="HoverTooltipScene"]
+
+[sub_resource type="StyleBoxEmpty" id="Empty"]
+
+[node name="TreefoodBank" type="CanvasLayer" unique_id=1527533067 node_paths=PackedStringArray("stored_tool", "cursor_tool", "count_label", "button", "background", "hover_tooltip")]
+process_mode = 3
+layer = 8
+script = ExtResource("1_script")
+stored_tool = NodePath("Background/Tool")
+cursor_tool = NodePath("CursorLayer/CursorTool")
+count_label = NodePath("Background/Count")
+cursor_draw_offset = Vector2(-35, -35)
+button = NodePath("Background/Button")
+background = NodePath("Background")
+hover_tooltip = NodePath("Background/Tooltip")
+
+[node name="Background" type="TextureRect" parent="." unique_id=626971244]
+offset_left = 30.0
+offset_right = 100.0
+offset_bottom = 72.0
+mouse_filter = 2
+texture = ExtResource("2_background")
+
+[node name="Tool" type="TextureRect" parent="Background" unique_id=1527791312]
+layout_mode = 0
+offset_left = -5.0
+offset_top = -4.0
+offset_right = 75.0
+offset_bottom = 76.0
+mouse_filter = 2
+texture = ExtResource("3_icon")
+
+[node name="Button" type="Button" parent="Background" unique_id=403715031]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("Empty")
+theme_override_styles/pressed = SubResource("Empty")
+theme_override_styles/hover = SubResource("Empty")
+theme_override_styles/disabled = SubResource("Empty")
+theme_override_styles/focus = SubResource("Empty")
+
+[node name="Count" type="Label" parent="Background" unique_id=1300130680]
+visible = false
+layout_mode = 0
+offset_top = 50.0
+offset_right = 65.0
+offset_bottom = 72.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+horizontal_alignment = 2
+
+[node name="Tooltip" parent="Background" unique_id=1571513088 instance=ExtResource("HoverTooltipScene")]
+text = "给树施肥"
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_horizontal = 1
+
+[node name="CursorLayer" type="CanvasLayer" parent="." unique_id=8329786]
+layer = 20
+
+[node name="CursorTool" type="TextureRect" parent="CursorLayer" unique_id=918292687]
+visible = false
+offset_right = 80.0
+offset_bottom = 80.0
+mouse_filter = 2
+texture = ExtResource("3_icon")
+
+[connection signal="pressed" from="Background/Button" to="." method="_on_button_pressed"]

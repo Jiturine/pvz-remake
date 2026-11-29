@@ -1,0 +1,114 @@
+[gd_resource type="Animation" format=3 uid="uid://dencrblhxc70j"]
+
+[ext_resource type="Texture2D" uid="uid://bw24aj2pmnhua" path="res://vanilla/global/shared_content/fire/images/fire4.png" id="0_fuck"]
+[ext_resource type="Texture2D" uid="uid://dw2yetl3g3dqg" path="res://vanilla/global/shared_content/fire/images/fire4b.png" id="1_fuck"]
+[ext_resource type="Texture2D" uid="uid://c4rnlb7kswc8q" path="res://vanilla/global/shared_content/fire/images/fire5.png" id="2_fuck"]
+[ext_resource type="Texture2D" uid="uid://ddih6nd1b5oks" path="res://vanilla/global/shared_content/fire/images/fire5b.png" id="3_fuck"]
+[ext_resource type="Texture2D" uid="uid://cfhumrbu5ojda" path="res://vanilla/global/shared_content/fire/images/fire6.png" id="4_fuck"]
+[ext_resource type="Texture2D" uid="uid://errfwmo1f4cb" path="res://vanilla/global/shared_content/fire/images/fire6b.png" id="5_fuck"]
+[ext_resource type="Texture2D" uid="uid://4h1j2duwrx8r" path="res://vanilla/global/shared_content/fire/images/fire7.png" id="6_fuck"]
+[ext_resource type="Texture2D" uid="uid://bhow1cjrvmx5p" path="res://vanilla/global/shared_content/fire/images/fire7b.png" id="7_fuck"]
+[ext_resource type="Texture2D" uid="uid://beexbwcvmyc0f" path="res://vanilla/global/shared_content/fire/images/fire8.png" id="8_fuck"]
+
+[resource]
+resource_name = "fire_done"
+length = 0.75
+step = 0.083333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body/BodyCorrect/Layer 1:visible")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.75),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [true, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body/BodyCorrect/Layer 1:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.083333, 0.166667, 0.25, 0.333333, 0.416667, 0.5, 0.583333, 0.666667, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-41.8, 26.4), Vector2(-43.9, 22.9), Vector2(-41.5, 14.1), Vector2(-42, 6.1), Vector2(-44.6, -3.4), Vector2(-43.9, -14.6), Vector2(-44, -29.1), Vector2(-45.7, -30.3), Vector2(-44.4, -39.5), Vector2(-44.2, -46.5)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Body/BodyCorrect/Layer 1:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.083333, 0.166667, 0.25, 0.333333, 0.416667, 0.5, 0.583333, 0.666667, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Body/BodyCorrect/Layer 1:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.083333, 0.166667, 0.25, 0.333333, 0.416667, 0.5, 0.583333, 0.666667, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.8, 0.844), Vector2(0.8, 0.8), Vector2(0.8, 0.8), Vector2(0.8, 0.8), Vector2(0.8, 0.8), Vector2(0.8, 0.8), Vector2(0.8, 0.8), Vector2(0.8, 0.8), Vector2(0.8, 0.8), Vector2(0.8, 0.8)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Body/BodyCorrect/Layer 1:skew")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.083333, 0.166667, 0.25, 0.333333, 0.416667, 0.5, 0.583333, 0.666667, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Body/BodyCorrect/Layer 1:texture")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.083333, 0.166667, 0.25, 0.333333, 0.416667, 0.5, 0.583333, 0.666667, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [ExtResource("0_fuck"), ExtResource("1_fuck"), ExtResource("2_fuck"), ExtResource("3_fuck"), ExtResource("4_fuck"), ExtResource("5_fuck"), ExtResource("6_fuck"), ExtResource("7_fuck"), ExtResource("8_fuck"), ExtResource("8_fuck")]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Body/BodyCorrect/Layer 1:self_modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.083333, 0.166667, 0.25, 0.333333, 0.416667, 0.5, 0.583333, 0.666667, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/7/type = "method"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath(".")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.75),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_on_animation_done_finished"
+}]
+}

@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://vanilla/level/lawn_battle/zombie_preview_interaction.gd" id="Script"]
+[ext_resource type="PackedScene" path="res://vanilla/global/ui/hover_tooltip/hover_tooltip.tscn" id="Tooltip"]
+
+[node name="ZombiePreviewInteraction" type="Control" node_paths=PackedStringArray("tooltip_anchor", "hover_tooltip")]
+mouse_filter = 2
+script = ExtResource("Script")
+tooltip_anchor = NodePath("TooltipAnchor")
+hover_tooltip = NodePath("TooltipAnchor/HoverTooltip")
+
+[node name="TooltipAnchor" type="Control" parent="."]
+mouse_filter = 2
+
+[node name="HoverTooltip" parent="TooltipAnchor" instance=ExtResource("Tooltip")]
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0

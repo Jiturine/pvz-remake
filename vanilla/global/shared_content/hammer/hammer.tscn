@@ -1,0 +1,194 @@
+[gd_scene format=3 uid="uid://cq833qfku2wlr"]
+
+[ext_resource type="Script" uid="uid://c61i66n1hsx4u" path="res://vanilla/global/shared_content/hammer/hammer.gd" id="1_4rtj0"]
+[ext_resource type="Animation" uid="uid://cgjkxhebejf5j" path="res://vanilla/global/shared_content/hammer/animations/Hammer_open_pot.tres" id="1_qr3xu"]
+[ext_resource type="Animation" uid="uid://bu3rmpx8wfaqq" path="res://vanilla/global/shared_content/hammer/animations/Hammer_whack_zombie.tres" id="2_4rtj0"]
+[ext_resource type="Texture2D" uid="uid://dggiopsogogsy" path="res://vanilla/global/shared_content/hammer/images/Hammer_3.png" id="3_u7syu"]
+[ext_resource type="Texture2D" uid="uid://0th3t88q77hh" path="res://vanilla/global/shared_content/hammer/images/Hammer_1.png" id="4_i2quj"]
+[ext_resource type="Texture2D" uid="uid://bc8s6cclpsgog" path="res://vanilla/global/shared_content/hammer/images/Hammer_2.png" id="5_jtv6j"]
+
+[sub_resource type="Animation" id="Animation_pose"]
+resource_name = "WhackPose"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("BodyCorrect/Hammer_3:visible")
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [true]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("BodyCorrect/Hammer_3:position")
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(57.9, -19.3)]}
+tracks/2/type = "value"
+tracks/2/path = NodePath("BodyCorrect/Hammer_3:rotation")
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [1.115]}
+tracks/3/type = "value"
+tracks/3/path = NodePath("BodyCorrect/Hammer_3:scale")
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(0.797, 0.797)]}
+tracks/4/type = "value"
+tracks/4/path = NodePath("BodyCorrect/Hammer_3:skew")
+tracks/4/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [0.0]}
+tracks/5/type = "value"
+tracks/5/path = NodePath("BodyCorrect/Hammer_3:texture")
+tracks/5/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [ExtResource("3_u7syu")]}
+tracks/6/type = "value"
+tracks/6/path = NodePath("BodyCorrect/Hammer_3:self_modulate")
+tracks/6/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Color(1, 1, 1, 1)]}
+tracks/7/type = "value"
+tracks/7/path = NodePath("BodyCorrect/Hammer_2:visible")
+tracks/7/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [true]}
+tracks/8/type = "value"
+tracks/8/path = NodePath("BodyCorrect/Hammer_2:position")
+tracks/8/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(74.6, -29.3)]}
+tracks/9/type = "value"
+tracks/9/path = NodePath("BodyCorrect/Hammer_2:rotation")
+tracks/9/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [1.115]}
+tracks/10/type = "value"
+tracks/10/path = NodePath("BodyCorrect/Hammer_2:scale")
+tracks/10/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(0.797, 0.797)]}
+tracks/11/type = "value"
+tracks/11/path = NodePath("BodyCorrect/Hammer_2:skew")
+tracks/11/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [0.0]}
+tracks/12/type = "value"
+tracks/12/path = NodePath("BodyCorrect/Hammer_2:texture")
+tracks/12/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [ExtResource("4_i2quj")]}
+tracks/13/type = "value"
+tracks/13/path = NodePath("BodyCorrect/Hammer_2:self_modulate")
+tracks/13/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Color(1, 1, 1, 1)]}
+tracks/14/type = "value"
+tracks/14/path = NodePath("BodyCorrect/Hammer1:visible")
+tracks/14/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [true]}
+tracks/15/type = "value"
+tracks/15/path = NodePath("BodyCorrect/Hammer1:position")
+tracks/15/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(65.3, 4.1)]}
+tracks/16/type = "value"
+tracks/16/path = NodePath("BodyCorrect/Hammer1:rotation")
+tracks/16/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [1.115]}
+tracks/17/type = "value"
+tracks/17/path = NodePath("BodyCorrect/Hammer1:scale")
+tracks/17/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(0.797, 0.797)]}
+tracks/18/type = "value"
+tracks/18/path = NodePath("BodyCorrect/Hammer1:skew")
+tracks/18/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [0.0]}
+tracks/19/type = "value"
+tracks/19/path = NodePath("BodyCorrect/Hammer1:texture")
+tracks/19/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [ExtResource("5_jtv6j")]}
+tracks/20/type = "value"
+tracks/20/path = NodePath("BodyCorrect/Hammer1:self_modulate")
+tracks/20/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Color(1, 1, 1, 1)]}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vq6vc"]
+_data = {
+&"WhackPose": SubResource("Animation_pose"),
+&"OpenPot": ExtResource("1_qr3xu"),
+&"WhackZombie": ExtResource("2_4rtj0")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fotpa"]
+animation = &"OpenPot"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_81sof"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_8av8l"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_rm5wi"]
+graph_offset = Vector2(-284.4, 39.5)
+nodes/OpenPot/node = SubResource("AnimationNodeAnimation_fotpa")
+nodes/OpenPot/position = Vector2(-160, 100)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_8av8l")
+nodes/TimeSeek/position = Vector2(-20, 120)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_81sof")
+nodes/TimeScale/position = Vector2(140, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"OpenPot", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_8av8l"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_rm5wi"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ywjq0"]
+animation = &"WhackZombie"
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_ywjq0"]
+graph_offset = Vector2(-569, 6)
+nodes/WhackZombie/node = SubResource("AnimationNodeAnimation_ywjq0")
+nodes/WhackZombie/position = Vector2(-180, 100)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_rm5wi")
+nodes/TimeSeek/position = Vector2(0, 100)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_8av8l")
+nodes/TimeScale/position = Vector2(140, 100)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"WhackZombie", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_bu6pq"]
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.WhackZombie"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_7ufwx"]
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.OpenPot"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNode_pose"]
+animation = &"WhackPose"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Transition_pose"]
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.WhackPose"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_mfxua"]
+states/WhackPose/node = SubResource("AnimationNode_pose")
+states/WhackPose/position = Vector2(100, 77)
+states/OpenPot/node = SubResource("AnimationNodeBlendTree_rm5wi")
+states/OpenPot/position = Vector2(336, 176)
+states/WhackZombie/node = SubResource("AnimationNodeBlendTree_ywjq0")
+states/WhackZombie/position = Vector2(352, 77)
+transitions = ["Start", "WhackPose", SubResource("Transition_pose"), "WhackZombie", "WhackPose", SubResource("Transition_pose"), "OpenPot", "WhackPose", SubResource("Transition_pose"), "WhackPose", "WhackZombie", SubResource("AnimationNodeStateMachineTransition_bu6pq"), "WhackPose", "OpenPot", SubResource("AnimationNodeStateMachineTransition_7ufwx"), "Start", "WhackZombie", SubResource("AnimationNodeStateMachineTransition_bu6pq"), "Start", "OpenPot", SubResource("AnimationNodeStateMachineTransition_7ufwx"), "WhackZombie", "OpenPot", SubResource("AnimationNodeStateMachineTransition_7ufwx"), "OpenPot", "WhackZombie", SubResource("AnimationNodeStateMachineTransition_bu6pq")]
+graph_offset = Vector2(-261, 4)
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_00g0p"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_driio"]
+graph_offset = Vector2(-641, 35)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_00g0p")
+nodes/TimeScale/position = Vector2(140, 120)
+nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_mfxua")
+nodes/StateMachine/position = Vector2(-120, 100)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"StateMachine"]
+
+[node name="Hammer" type="Node2D" unique_id=593688980 node_paths=PackedStringArray("animation_tree", "animation_player")]
+script = ExtResource("1_4rtj0")
+animation_tree = NodePath("AnimationTree")
+animation_player = NodePath("AnimationPlayer")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1156946793]
+libraries = { &"": SubResource("AnimationLibrary_vq6vc") }
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=552613557]
+deterministic = false
+tree_root = SubResource("AnimationNodeBlendTree_driio")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeScale/scale = 1.0
+parameters/StateMachine/OpenPot/TimeSeek/seek_request = -1.0
+parameters/StateMachine/OpenPot/TimeScale/scale = 3.3333333333333335
+parameters/StateMachine/WhackZombie/TimeSeek/seek_request = -1.0
+parameters/StateMachine/WhackZombie/TimeScale/scale = 2.0
+
+[node name="BodyCorrect" type="Node2D" parent="." unique_id=811095232]
+position = Vector2(-45.25122, -6.0645905)
+
+[node name="Hammer_3" type="Sprite2D" parent="BodyCorrect" unique_id=101909307]
+position = Vector2(57.9, -19.3)
+rotation = 1.115
+scale = Vector2(0.797, 0.797)
+texture = ExtResource("3_u7syu")
+centered = false
+
+[node name="Hammer_2" type="Sprite2D" parent="BodyCorrect" unique_id=1822135252]
+position = Vector2(74.6, -29.3)
+rotation = 1.115
+scale = Vector2(0.797, 0.797)
+texture = ExtResource("4_i2quj")
+centered = false
+
+[node name="Hammer1" type="Sprite2D" parent="BodyCorrect" unique_id=368475347]
+position = Vector2(65.3, 4.1)
+rotation = 1.115
+scale = Vector2(0.797, 0.797)
+texture = ExtResource("5_jtv6j")
+centered = false

@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dye4wmcli8oat"]
+
+[ext_resource type="Script" path="res://vanilla/global/shared_content/garden_loot/garden_chocolate_loot.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://bar80p6i26jbf" path="res://vanilla/global/shared_content/garden_loot/chocolate.png" id="2"]
+
+[node name="GardenChocolateLoot" type="Node2D" unique_id=1053153371 node_paths=PackedStringArray("button")]
+z_index = 90
+script = ExtResource("1")
+button = NodePath("Button")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1887944054]
+texture = ExtResource("2")
+
+[node name="Button" type="Button" parent="." unique_id=1037509161]
+offset_left = -40.0
+offset_top = -40.0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_default_cursor_shape = 2
+flat = true
+
+[connection signal="pressed" from="Button" to="." method="collect"]

@@ -1,0 +1,16 @@
+[remap]
+
+importer="bitmap"
+type="BitMap"
+uid="uid://bihdy5icsd6nt"
+path="res://.godot/imported/adventure_button_mask.png-ce2f0f0bab5b9dde006a1cfe3f0af313.res"
+
+[deps]
+
+source_file="res://vanilla/scenes/start_menu/images/adventure_button_mask.png"
+dest_files=["res://.godot/imported/adventure_button_mask.png-ce2f0f0bab5b9dde006a1cfe3f0af313.res"]
+
+[params]
+
+create_from=1
+threshold=0.5

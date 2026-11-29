@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://b8lwvxx2tvpcb"]
+
+[ext_resource type="Script" uid="uid://bn7hb1vo4b3ys" path="res://vanilla/global/ui/progress_meter/progress_meter.gd" id="1_34ppu"]
+[ext_resource type="Texture2D" uid="uid://banvddf471k2d" path="res://vanilla/global/ui/progress_meter/FlagMeter.png" id="1_tp0n4"]
+[ext_resource type="Texture2D" uid="uid://dkr1slqq8pqkj" path="res://vanilla/global/ui/progress_meter/FlagMeterParts.png" id="2_34ppu"]
+[ext_resource type="Texture2D" uid="uid://cjwrhh25g1op2" path="res://vanilla/global/ui/progress_meter/FlagMeterLevelProgress.png" id="2_mfutr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_34ppu"]
+atlas = ExtResource("1_tp0n4")
+region = Rect2(0, 0, 0, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oaust"]
+atlas = ExtResource("1_tp0n4")
+region = Rect2(0, 27, 0, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u7vou"]
+atlas = ExtResource("2_34ppu")
+region = Rect2(25, 0, 25, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mfutr"]
+atlas = ExtResource("2_34ppu")
+region = Rect2(50, 0, 25, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s216o"]
+atlas = ExtResource("2_34ppu")
+region = Rect2(0, 0, 25, 0)
+
+[node name="ProgressMeter" type="CanvasLayer" unique_id=1913423065 node_paths=PackedStringArray("progress_bar", "flag_node", "zombie_avatar")]
+script = ExtResource("1_34ppu")
+progress_bar = NodePath("Control/ProgressBar")
+flag_node = NodePath("Control/ProgressBar/Flag")
+zombie_avatar = NodePath("Control/ProgressBar/ZombieAvatar")
+
+[node name="Control" type="Control" parent="." unique_id=219422157]
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="ProgressBar" type="TextureProgressBar" parent="Control" unique_id=523305411]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -158.0
+offset_top = -27.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+max_value = 1.0
+step = 0.0
+fill_mode = 1
+texture_under = SubResource("AtlasTexture_34ppu")
+texture_progress = SubResource("AtlasTexture_oaust")
+
+[node name="Flag" type="Control" parent="Control/ProgressBar" unique_id=130482328]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -155.919
+offset_top = -32.306946
+offset_right = -155.919
+offset_bottom = -32.306946
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="FlagPole" type="TextureRect" parent="Control/ProgressBar/Flag" unique_id=137564162]
+layout_mode = 0
+offset_right = 25.0
+offset_bottom = 25.0
+texture = SubResource("AtlasTexture_u7vou")
+
+[node name="FlagTop" type="TextureRect" parent="Control/ProgressBar/Flag" unique_id=693509944]
+layout_mode = 0
+offset_top = 2.5969849
+offset_right = 25.0
+offset_bottom = 27.596985
+texture = SubResource("AtlasTexture_mfutr")
+
+[node name="LevelProgressLabel" type="TextureRect" parent="Control/ProgressBar" unique_id=453843010]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -120.509155
+offset_top = -11.9696045
+offset_right = -34.509155
+offset_bottom = -0.9696045
+grow_horizontal = 0
+grow_vertical = 0
+texture = ExtResource("2_mfutr")
+
+[node name="ZombieAvatar" type="TextureRect" parent="Control/ProgressBar" unique_id=1634910017]
+z_index = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -20.86792
+offset_top = -29.709959
+offset_right = 4.13208
+offset_bottom = -4.709959
+texture = SubResource("AtlasTexture_s216o")

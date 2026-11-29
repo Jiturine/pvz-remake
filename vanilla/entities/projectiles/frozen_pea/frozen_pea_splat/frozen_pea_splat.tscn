@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://cclfge0gpb08n"]
+
+[ext_resource type="Script" uid="uid://drj3o6ndyoio1" path="res://vanilla/entities/projectiles/frozen_pea/frozen_pea_splat/frozen_pea_splat.gd" id="1_7rm7e"]
+[ext_resource type="Texture2D" uid="uid://b8knjmlbhk06u" path="res://vanilla/entities/projectiles/frozen_pea/frozen_pea_splat/SnowPea_splats.png" id="2_7rm7e"]
+[ext_resource type="Texture2D" uid="uid://o0vdvkql4ka6" path="res://vanilla/entities/projectiles/frozen_pea/frozen_pea_splat/SnowPea_particles.png" id="3_gn774"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_1chne"]
+particles_animation = true
+particles_anim_h_frames = 4
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_vp1gu"]
+_data = [Vector2(0.7033334, 0.90324765), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_xsb8q"]
+curve = SubResource("Curve_vp1gu")
+
+[sub_resource type="Curve" id="Curve_vbacb"]
+_data = [Vector2(0, 0.4986468), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_ay8kd"]
+curve = SubResource("Curve_vbacb")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_b8l6w"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(1, 1, 0)
+emission_shape = 1
+emission_sphere_radius = 10.0
+angle_min = -179.99998
+angle_max = 180.00002
+gravity = Vector3(0, 0, 0)
+scale_min = 0.79999995
+scale_max = 1.1999999
+scale_curve = SubResource("CurveTexture_ay8kd")
+alpha_curve = SubResource("CurveTexture_xsb8q")
+anim_offset_max = 1.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_7rm7e"]
+particles_animation = true
+particles_anim_h_frames = 3
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_gn774"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.8, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_vp1gu"]
+curve = SubResource("Curve_gn774")
+
+[sub_resource type="Curve" id="Curve_7rm7e"]
+_data = [Vector2(0, 0.5074425), 0.0, 0.0, 0, 0, Vector2(0.10000001, 1), 0.0, 0.0, 0, 0, Vector2(0.70000005, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_gn774"]
+curve = SubResource("Curve_7rm7e")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_6ups5"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 1.0
+angle_min = -199.99998
+angle_max = 200.00002
+direction = Vector3(0, -1, 0)
+spread = 180.0
+initial_velocity_min = 150.0
+initial_velocity_max = 150.0
+gravity = Vector3(0, 600, 0)
+damping_min = 20.0
+damping_max = 20.0
+scale_min = 0.79999995
+scale_max = 1.1999999
+scale_curve = SubResource("CurveTexture_gn774")
+alpha_curve = SubResource("CurveTexture_vp1gu")
+anim_offset_max = 1.0
+
+[node name="FrozenPeaSplat" type="Node2D" unique_id=391466167 node_paths=PackedStringArray("splat_particle", "splat_bits_particles")]
+z_index = 2000
+z_as_relative = false
+script = ExtResource("1_7rm7e")
+splat_particle = NodePath("FrozenPeaSplat")
+splat_bits_particles = NodePath("FrozenPeaSplatBits")
+
+[node name="FrozenPeaSplat" type="GPUParticles2D" parent="." unique_id=1147624173]
+material = SubResource("CanvasItemMaterial_1chne")
+emitting = false
+amount = 1
+texture = ExtResource("2_7rm7e")
+lifetime = 0.2
+one_shot = true
+use_fixed_seed = true
+seed = 1800017306
+draw_order = 0
+process_material = SubResource("ParticleProcessMaterial_b8l6w")
+
+[node name="FrozenPeaSplatBits" type="GPUParticles2D" parent="." unique_id=272127342]
+material = SubResource("CanvasItemMaterial_7rm7e")
+emitting = false
+amount = 10
+texture = ExtResource("3_gn774")
+lifetime = 0.3
+one_shot = true
+explosiveness = 1.0
+use_fixed_seed = true
+seed = 258202557
+draw_order = 0
+process_material = SubResource("ParticleProcessMaterial_6ups5")

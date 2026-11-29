@@ -1,0 +1,41 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://vanilla/entities/projectiles/basketball/umbrella_reflect.gd" id="1"]
+[ext_resource type="Texture2D" path="res://vanilla/entities/projectiles/basketball/Zombie_catapult_basketball.png" id="2"]
+
+[sub_resource type="Curve" id="Fade"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.85, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="FadeTexture"]
+curve = SubResource("Fade")
+
+[sub_resource type="ParticleProcessMaterial" id="Motion"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+direction = Vector3(-0.422618, -0.906308, 0)
+spread = 15.0
+initial_velocity_min = 430.0
+initial_velocity_max = 430.0
+gravity = Vector3(0, 1000, 0)
+angular_velocity_min = -720.0
+angular_velocity_max = 720.0
+scale_min = 1.1
+scale_max = 1.1
+alpha_curve = SubResource("FadeTexture")
+
+[node name="UmbrellaReflect" type="Node2D" node_paths=PackedStringArray("basketball")]
+z_index = 3000
+script = ExtResource("1")
+basketball = NodePath("Basketball")
+
+[node name="Basketball" type="GPUParticles2D" parent="."]
+emitting = false
+amount = 1
+lifetime = 0.8
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+visibility_rect = Rect2(-400, -250, 800, 700)
+process_material = SubResource("Motion")
+texture = ExtResource("2")

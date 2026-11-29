@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://vanilla/global/shared_content/garden_flower_pot/images/Glow_particle2.png" id="spark"]
+
+[sub_resource type="CanvasItemMaterial" id="Blend"]
+resource_local_to_scene = true
+
+[sub_resource type="Gradient" id="Alpha"]
+offsets = PackedFloat32Array(0, 0.3, 0.7, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="AlphaTexture"]
+gradient = SubResource("Alpha")
+
+[sub_resource type="ParticleProcessMaterial" id="Motion"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 0.0
+emission_ring_radius = 50.0
+emission_ring_inner_radius = 40.0
+direction = Vector3(0, -1, 0)
+spread = 90.0
+gravity = Vector3(0, 100, 0)
+initial_velocity_min = 40.0
+initial_velocity_max = 70.0
+damping_min = 60.0
+damping_max = 105.0
+scale_min = 0.7
+scale_max = 0.9
+lifetime_randomness = 0.5
+color_ramp = SubResource("AlphaTexture")
+
+[node name="HappySparks" type="GPUParticles2D"]
+z_index = -2
+position = Vector2(0, 20)
+emitting = false
+amount = 18
+lifetime = 0.6
+preprocess = 0.6
+texture = ExtResource("spark")
+material = SubResource("Blend")
+process_material = SubResource("Motion")
+local_coords = true
+visibility_rect = Rect2(-100, -100, 200, 200)

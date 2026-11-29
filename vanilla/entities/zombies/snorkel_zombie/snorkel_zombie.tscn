@@ -1,0 +1,654 @@
+[gd_scene format=3 uid="uid://0esfryrtn7g6"]
+
+[ext_resource type="Texture2D" uid="uid://cuw20w3lw88y7" path="res://vanilla/entities/zombies/snorkel_zombie/images/Zombie_snorkle_innerarm_hand.png" id="1_ktqxv"]
+[ext_resource type="Script" uid="uid://dr36ysuo3jukk" path="res://vanilla/entities/zombies/snorkel_zombie/snorkel_zombie.gd" id="1_vdx5c"]
+[ext_resource type="Texture2D" uid="uid://bhjg6wc22vnnt" path="res://vanilla/entities/zombies/snorkel_zombie/images/Zombie_snorkle_innerarm_lower.png" id="2_2oi5u"]
+[ext_resource type="Texture2D" uid="uid://bukcpx78i6cxv" path="res://vanilla/entities/zombies/snorkel_zombie/images/Zombie_snorkle_innerarm_upper.png" id="3_v3ren"]
+[ext_resource type="Texture2D" uid="uid://dggnc5lfx1mob" path="res://vanilla/entities/zombies/snorkel_zombie/images/Zombie_snorkle_innerleg_upper.png" id="4_roj6s"]
+[ext_resource type="Texture2D" uid="uid://vx1d5s468mh7" path="res://vanilla/entities/zombies/snorkel_zombie/images/Zombie_snorkle_innerleg_foot.png" id="5_hp0n0"]
+[ext_resource type="Texture2D" uid="uid://dxgialbgm4dpd" path="res://vanilla/entities/zombies/snorkel_zombie/images/Zombie_snorkle_innerleg_lower.png" id="6_j01vk"]
+[ext_resource type="Texture2D" uid="uid://dn7xaw5gnyeug" path="res://vanilla/entities/zombies/snorkel_zombie/images/Zombie_snorkle_outerleg_lower.png" id="7_m6prr"]
+[ext_resource type="Texture2D" uid="uid://c6b0ul4bkejax" path="res://vanilla/entities/zombies/snorkel_zombie/images/Zombie_snorkle_outerleg_upper.png" id="8_h2bji"]
+[ext_resource type="Texture2D" uid="uid://cmu16ba8eqwja" path="res://vanilla/entities/zombies/snorkel_zombie/images/Zombie_snorkle_outerleg_foot.png" id="9_vvm60"]
+[ext_resource type="Texture2D" uid="uid://bimlpsnhey8h6" path="res://vanilla/entities/zombies/snorkel_zombie/images/Zombie_snorkle_body2.png" id="10_8hx5r"]
+[ext_resource type="Texture2D" uid="uid://d31r35a1am0ql" path="res://vanilla/entities/zombies/snorkel_zombie/images/Zombie_snorkle_body1.png" id="11_3mryl"]
+[ext_resource type="Animation" uid="uid://btkvnlujdatmc" path="res://vanilla/entities/zombies/normal_zombie_base/animations/Zombie_mowed.tres" id="12_roj6s"]
+[ext_resource type="Script" uid="uid://cj86so22qv281" path="res://vanilla/entities/effect_layer.gd" id="13_b2tky"]
+[ext_resource type="Texture2D" uid="uid://co67o8qlwqvsh" path="res://vanilla/entities/zombies/snorkel_zombie/images/Zombie_outerarm_hand.png" id="16_v2qja"]
+[ext_resource type="Texture2D" uid="uid://cumjaflc6ggbd" path="res://vanilla/entities/zombies/snorkel_zombie/images/Zombie_snorkle_outerarm_upper.png" id="17_ktqxv"]
+[ext_resource type="Texture2D" uid="uid://ck0kbim6qswss" path="res://vanilla/entities/zombies/snorkel_zombie/images/Zombie_snorkle_outerarm_lower.png" id="18_pl8wy"]
+[ext_resource type="Animation" uid="uid://cv4o5fyshlcwd" path="res://vanilla/entities/zombies/snorkel_zombie/animations/Zombie_snorkle_aquarium_bite.tres" id="20_kos0y"]
+[ext_resource type="Animation" uid="uid://df6v2haw4ed4o" path="res://vanilla/entities/zombies/snorkel_zombie/animations/Zombie_snorkle_aquarium_death.tres" id="21_n0fmp"]
+[ext_resource type="Animation" uid="uid://ou8j388ffw12" path="res://vanilla/entities/zombies/snorkel_zombie/animations/Zombie_snorkle_aquarium_swim.tres" id="22_0kh8p"]
+[ext_resource type="Animation" uid="uid://cww473fnmrfxv" path="res://vanilla/entities/zombies/snorkel_zombie/animations/Zombie_snorkle_death.tres" id="23_6fcme"]
+[ext_resource type="Animation" uid="uid://bnaxiymk83yud" path="res://vanilla/entities/zombies/snorkel_zombie/animations/Zombie_snorkle_eat.tres" id="24_bsf5m"]
+[ext_resource type="Animation" uid="uid://cqy24h1akm0u0" path="res://vanilla/entities/zombies/snorkel_zombie/animations/Zombie_snorkle_idle.tres" id="25_b26ls"]
+[ext_resource type="Animation" uid="uid://dnmav3ua81q78" path="res://vanilla/entities/zombies/snorkel_zombie/animations/Zombie_snorkle_jumpinpool.tres" id="26_43pq4"]
+[ext_resource type="Animation" uid="uid://j4qhwtsucqxo" path="res://vanilla/entities/zombies/snorkel_zombie/animations/Zombie_snorkle_swim.tres" id="27_q24xf"]
+[ext_resource type="Texture2D" uid="uid://cibofhwpgnqd1" path="res://vanilla/entities/zombies/snorkel_zombie/images/Zombie_snorkle_head.png" id="28_2oi5u"]
+[ext_resource type="Animation" uid="uid://w1evxddii7j0" path="res://vanilla/entities/zombies/snorkel_zombie/animations/Zombie_snorkle_uptoeat.tres" id="28_duis5"]
+[ext_resource type="Animation" uid="uid://cppqbwdgahg3e" path="res://vanilla/entities/zombies/snorkel_zombie/animations/Zombie_snorkle_walk.tres" id="29_8cx2t"]
+[ext_resource type="Texture2D" uid="uid://cmefnyb4fe8rw" path="res://vanilla/entities/plants/plantshadow.png" id="30_p3853"]
+[ext_resource type="Texture2D" uid="uid://2p3hyjg4rmc5" path="res://vanilla/entities/zombies/snorkel_zombie/images/Zombie_snorkle_outerarm_upper2.png" id="30_roj6s"]
+[ext_resource type="Shader" uid="uid://bitoyqv4otqyw" path="res://vanilla/entities/effect_layer.gdshader" id="effect_shader"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dus7a"]
+_data = {
+&"AquariumBite": ExtResource("20_kos0y"),
+&"AquariumDeath": ExtResource("21_n0fmp"),
+&"AquariumSwim": ExtResource("22_0kh8p"),
+&"Death": ExtResource("23_6fcme"),
+&"Eat": ExtResource("24_bsf5m"),
+&"Idle": ExtResource("25_b26ls"),
+&"JumpInPool": ExtResource("26_43pq4"),
+&"Swim": ExtResource("27_q24xf"),
+&"UpToEat": ExtResource("28_duis5"),
+&"Walk": ExtResource("29_8cx2t"),
+&"mowed": ExtResource("12_roj6s")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xljs8"]
+animation = &"AquariumBite"
+advance_on_start = true
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_kk22g"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_c2dh0"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_eug5m"]
+graph_offset = Vector2(-353.33334, 39.333332)
+nodes/output/position = Vector2(373.33334, 146.66667)
+nodes/AquariumEat/node = SubResource("AnimationNodeAnimation_xljs8")
+nodes/AquariumEat/position = Vector2(-93.333336, 133.33333)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_c2dh0")
+nodes/TimeSeek/position = Vector2(80, 133.33333)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_kk22g")
+nodes/TimeScale/position = Vector2(226.66667, 133.33333)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"AquariumEat", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_c2dh0"]
+animation = &"AquariumDeath"
+advance_on_start = true
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_eug5m"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_n5bim"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_23ost"]
+graph_offset = Vector2(-326.66666, 42)
+nodes/AquariumDeath/node = SubResource("AnimationNodeAnimation_c2dh0")
+nodes/AquariumDeath/position = Vector2(-213.33333, 106.666664)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_n5bim")
+nodes/TimeSeek/position = Vector2(-13.333333, 106.666664)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_eug5m")
+nodes/TimeScale/position = Vector2(133.33333, 106.666664)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"AquariumDeath", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_kk22g"]
+animation = &"AquariumSwim"
+advance_on_start = true
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_xljs8"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_eug5m"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_n5bim"]
+graph_offset = Vector2(-360.66666, 42)
+nodes/AquariumSwim/node = SubResource("AnimationNodeAnimation_kk22g")
+nodes/AquariumSwim/position = Vector2(-213.33333, 133.33333)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_eug5m")
+nodes/TimeSeek/position = Vector2(-26.666666, 133.33333)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_xljs8")
+nodes/TimeScale/position = Vector2(120, 133.33333)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"AquariumSwim", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_xljs8"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_eug5m"]
+xfade_time = 0.2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_n5bim"]
+xfade_time = 0.2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_23ost"]
+xfade_time = 0.2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_c2dh0"]
+states/AquariumBite/node = SubResource("AnimationNodeBlendTree_eug5m")
+states/AquariumBite/position = Vector2(589.3334, 132.33333)
+states/AquariumDeath/node = SubResource("AnimationNodeBlendTree_23ost")
+states/AquariumDeath/position = Vector2(406, 170)
+states/AquariumSwim/node = SubResource("AnimationNodeBlendTree_n5bim")
+states/AquariumSwim/position = Vector2(404.66666, 72)
+transitions = ["Start", "AquariumSwim", SubResource("AnimationNodeStateMachineTransition_xljs8"), "AquariumSwim", "AquariumBite", SubResource("AnimationNodeStateMachineTransition_eug5m"), "AquariumBite", "AquariumSwim", SubResource("AnimationNodeStateMachineTransition_n5bim"), "AquariumSwim", "AquariumDeath", SubResource("AnimationNodeStateMachineTransition_23ost")]
+graph_offset = Vector2(96, -14)
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_v3ren"]
+animation = &"UpToEat"
+play_mode = 1
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_hp0n0"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_j01vk"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_m6prr"]
+graph_offset = Vector2(-340.66666, 10)
+nodes/output/position = Vector2(293.33334, 120)
+nodes/BackToPool/node = SubResource("AnimationNodeAnimation_v3ren")
+nodes/BackToPool/position = Vector2(-200, 80)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_j01vk")
+nodes/TimeSeek/position = Vector2(-26.666666, 80)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_hp0n0")
+nodes/TimeScale/position = Vector2(120, 80)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"BackToPool", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vdx5c"]
+animation = &"Death"
+advance_on_start = true
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_b2tky"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_ktqxv"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_vdx5c"]
+graph_offset = Vector2(-304.53333, 47.93334)
+nodes/Death/node = SubResource("AnimationNodeAnimation_vdx5c")
+nodes/Death/position = Vector2(-146.66667, 120)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_ktqxv")
+nodes/TimeSeek/position = Vector2(0, 120)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_b2tky")
+nodes/TimeScale/position = Vector2(146.66667, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Death", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_j13mw"]
+animation = &"Eat"
+advance_on_start = true
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_vdx5c"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_b2tky"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_j13mw"]
+graph_offset = Vector2(-160, 40)
+nodes/Eat/node = SubResource("AnimationNodeAnimation_j13mw")
+nodes/Eat/position = Vector2(-160, 106.666664)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_b2tky")
+nodes/TimeSeek/position = Vector2(-13.333333, 106.666664)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_vdx5c")
+nodes/TimeScale/position = Vector2(133.33333, 106.666664)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Eat", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_eug5m"]
+animation = &"Idle"
+advance_on_start = true
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_n5bim"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_23ost"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_c2dh0"]
+graph_offset = Vector2(-436, 8)
+nodes/Idle/node = SubResource("AnimationNodeAnimation_eug5m")
+nodes/Idle/position = Vector2(-146.66667, 106.666664)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_23ost")
+nodes/TimeSeek/position = Vector2(0, 106.666664)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_n5bim")
+nodes/TimeScale/position = Vector2(146.66667, 106.666664)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Idle", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_n5bim"]
+animation = &"JumpInPool"
+advance_on_start = true
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_23ost"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_v0anj"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_7rveh"]
+graph_offset = Vector2(-196.66667, 56.666668)
+nodes/output/position = Vector2(306.66666, 133.33333)
+nodes/JumpInPool/node = SubResource("AnimationNodeAnimation_n5bim")
+nodes/JumpInPool/position = Vector2(-160, 93.333336)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_v0anj")
+nodes/TimeSeek/position = Vector2(0, 93.333336)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_23ost")
+nodes/TimeScale/position = Vector2(160, 93.333336)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"JumpInPool", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_roj6s"]
+animation = &"mowed"
+advance_on_start = true
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_roj6s"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_hp0n0"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_h2bji"]
+graph_offset = Vector2(-693.1, -29.499985)
+nodes/Mowed/node = SubResource("AnimationNodeAnimation_roj6s")
+nodes/Mowed/position = Vector2(-160, 100)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_hp0n0")
+nodes/TimeSeek/position = Vector2(0, 100)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_roj6s")
+nodes/TimeScale/position = Vector2(160, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Mowed", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_b2tky"]
+animation = &"Swim"
+advance_on_start = true
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_ktqxv"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_2oi5u"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_xljs8"]
+graph_offset = Vector2(-160, 34.666668)
+nodes/Swim/node = SubResource("AnimationNodeAnimation_b2tky")
+nodes/Swim/position = Vector2(-133.33333, 133.33333)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_2oi5u")
+nodes/TimeSeek/position = Vector2(0, 133.33333)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_ktqxv")
+nodes/TimeScale/position = Vector2(146.66667, 133.33333)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Swim", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_j13mw"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_vdx5c"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ktqxv"]
+animation = &"UpToEat"
+advance_on_start = true
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_2oi5u"]
+graph_offset = Vector2(-280, 36.666668)
+nodes/UpToEat/node = SubResource("AnimationNodeAnimation_ktqxv")
+nodes/UpToEat/position = Vector2(-146.66667, 106.666664)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_vdx5c")
+nodes/TimeSeek/position = Vector2(0, 106.666664)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_j13mw")
+nodes/TimeScale/position = Vector2(146.66667, 106.666664)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"UpToEat", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_walk"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_walk"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_walk"]
+animation = &"Walk"
+advance_on_start = true
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_kk22g"]
+graph_offset = Vector2(-280, 36.666668)
+nodes/Walk/node = SubResource("AnimationNodeAnimation_walk")
+nodes/Walk/position = Vector2(-146.66667, 106.666664)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_walk")
+nodes/TimeSeek/position = Vector2(0, 106.666664)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_walk")
+nodes/TimeScale/position = Vector2(146.66667, 106.666664)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Walk", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_v0anj"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_7rveh"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Walk"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5j3o8"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.JumpInPool"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_j13mw"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Swim"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_b2tky"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Eat"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_2oi5u"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.UpToEat"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_v3ren"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Death"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_roj6s"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Death"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_hp0n0"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Death"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_walk_death"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Death"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_entry_death"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Death"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_j01vk"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Mowed"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_m6prr"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Mowed"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_h2bji"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.BackToPool"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vvm60"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Swim"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_xljs8"]
+states/BackToPool/node = SubResource("AnimationNodeBlendTree_m6prr")
+states/BackToPool/position = Vector2(619.24, 384.3333)
+states/Death/node = SubResource("AnimationNodeBlendTree_vdx5c")
+states/Death/position = Vector2(771.3869, 311)
+states/Eat/node = SubResource("AnimationNodeBlendTree_j13mw")
+states/Eat/position = Vector2(541.33826, 288.79147)
+states/Idle/node = SubResource("AnimationNodeBlendTree_c2dh0")
+states/Idle/position = Vector2(348.66666, 99.358025)
+states/JumpInPool/node = SubResource("AnimationNodeBlendTree_7rveh")
+states/JumpInPool/position = Vector2(691.3869, 100)
+states/Mowed/node = SubResource("AnimationNodeBlendTree_h2bji")
+states/Mowed/position = Vector2(366, 235.55554)
+states/Swim/node = SubResource("AnimationNodeBlendTree_xljs8")
+states/Swim/position = Vector2(772.4692, 201.55554)
+states/UpToEat/node = SubResource("AnimationNodeBlendTree_2oi5u")
+states/UpToEat/position = Vector2(542.20984, 194.49884)
+states/Walk/node = SubResource("AnimationNodeBlendTree_kk22g")
+states/Walk/position = Vector2(521.3334, 101.33333)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_v0anj"), "Idle", "Walk", SubResource("AnimationNodeStateMachineTransition_7rveh"), "Walk", "JumpInPool", SubResource("AnimationNodeStateMachineTransition_5j3o8"), "JumpInPool", "Swim", SubResource("AnimationNodeStateMachineTransition_j13mw"), "UpToEat", "Eat", SubResource("AnimationNodeStateMachineTransition_b2tky"), "Swim", "UpToEat", SubResource("AnimationNodeStateMachineTransition_2oi5u"), "Swim", "Death", SubResource("AnimationNodeStateMachineTransition_v3ren"), "UpToEat", "Death", SubResource("AnimationNodeStateMachineTransition_roj6s"), "Eat", "Death", SubResource("AnimationNodeStateMachineTransition_hp0n0"), "Walk", "Death", SubResource("AnimationNodeStateMachineTransition_walk_death"), "JumpInPool", "Death", SubResource("AnimationNodeStateMachineTransition_entry_death"), "Walk", "Mowed", SubResource("AnimationNodeStateMachineTransition_j01vk"), "Idle", "Mowed", SubResource("AnimationNodeStateMachineTransition_m6prr"), "Eat", "BackToPool", SubResource("AnimationNodeStateMachineTransition_h2bji"), "BackToPool", "Swim", SubResource("AnimationNodeStateMachineTransition_vvm60"), "UpToEat", "BackToPool", SubResource("AnimationNodeStateMachineTransition_h2bji"), "BackToPool", "Death", SubResource("AnimationNodeStateMachineTransition_hp0n0")]
+graph_offset = Vector2(302, 186)
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_kk22g"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_c2dh0"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_kk22g"]
+states/Aquarium/node = SubResource("AnimationNodeStateMachine_c2dh0")
+states/Aquarium/position = Vector2(349.99997, 60)
+states/Classic/node = SubResource("AnimationNodeStateMachine_xljs8")
+states/Classic/position = Vector2(349.55554, 166.66667)
+transitions = ["Start", "Aquarium", SubResource("AnimationNodeStateMachineTransition_kk22g"), "Start", "Classic", SubResource("AnimationNodeStateMachineTransition_c2dh0")]
+graph_offset = Vector2(73, 79)
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_c2dh0"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_vwutv"]
+graph_offset = Vector2(-93.333336, 57.432495)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_c2dh0")
+nodes/TimeScale/position = Vector2(133.33333, 133.33333)
+nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_kk22g")
+nodes/StateMachine/position = Vector2(-93.333336, 133.33333)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"StateMachine"]
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial_1"]
+resource_local_to_scene = true
+shader = ExtResource("effect_shader")
+shader_parameter/blend_multiply = Color(1, 1, 1, 1)
+shader_parameter/blend_add = Color(0, 0, 0, 0)
+shader_parameter/blend_texture_add = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_0 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_1 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_2 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_3 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_4 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_5 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_6 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_7 = Color(0, 0, 0, 0)
+shader_parameter/washed_out_strength = 0.0
+shader_parameter/washed_out_luminosity = 1.8
+shader_parameter/washed_out_saturation = 0.2
+
+[node name="Zombie_snorkle" type="Node2D" unique_id=1555177879 node_paths=PackedStringArray("head_group", "head_sprite", "outer_arm_group", "outer_arm_upper_sprite", "outer_arm_lower_sprite", "ground_node", "bite_particle_marker", "head_drop_marker", "arm_drop_marker", "water_clip", "butter_marker", "body", "shadow", "animation_player", "animation_tree")]
+script = ExtResource("1_vdx5c")
+almanac_animation_state = "Classic/Idle"
+head_group = NodePath("Body/BodyCorrect/Head")
+head_sprite = NodePath("Body/BodyCorrect/Head/Anim_head1")
+outer_arm_group = NodePath("Body/BodyCorrect/OuterArm")
+outer_arm_upper_sprite = NodePath("Body/BodyCorrect/Zombie_snorkle_outerarm_upper")
+outer_arm_upper_texture_with_bone = ExtResource("30_roj6s")
+outer_arm_lower_sprite = NodePath("Body/BodyCorrect/OuterArm/Zombie_outerarm_lower")
+ground_node = NodePath("Body/BodyCorrect/_ground")
+bite_particle_marker = NodePath("Body/BodyCorrect/Head/Anim_head1/BiteParticleMarker")
+head_drop_marker = NodePath("Body/BodyCorrect/Head/Anim_head1/HeadDropMarker")
+arm_drop_marker = NodePath("Body/BodyCorrect/OuterArm/Zombie_outerarm_lower/ArmDropMarker")
+water_clip = NodePath("Body/BodyCorrect/WaterClip")
+butter_marker = NodePath("Body/BodyCorrect/Head/Anim_head1/ButterMarker")
+body = NodePath("Body")
+shadow = NodePath("Shadow")
+animation_player = NodePath("AnimationPlayer")
+animation_tree = NodePath("AnimationTree")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1587032105]
+libraries/ = SubResource("AnimationLibrary_dus7a")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=603107387]
+deterministic = false
+callback_mode_method = 1
+tree_root = SubResource("AnimationNodeBlendTree_vwutv")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeScale/scale = 1.0
+parameters/StateMachine/Aquarium/AquariumBite/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Aquarium/AquariumBite/TimeScale/scale = 1.0
+parameters/StateMachine/Aquarium/AquariumDeath/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Aquarium/AquariumDeath/TimeScale/scale = 1.0
+parameters/StateMachine/Aquarium/AquariumSwim/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Aquarium/AquariumSwim/TimeScale/scale = 1.0
+parameters/StateMachine/Classic/BackToPool/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Classic/BackToPool/TimeScale/scale = 2.0
+parameters/StateMachine/Classic/Death/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Classic/Death/TimeScale/scale = 1.1666666666666667
+parameters/StateMachine/Classic/Eat/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Classic/Eat/TimeScale/scale = 1.6666666666666667
+parameters/StateMachine/Classic/Idle/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Classic/Idle/TimeScale/scale = 1.0
+parameters/StateMachine/Classic/JumpInPool/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Classic/JumpInPool/TimeScale/scale = 1.3333333333333333
+parameters/StateMachine/Classic/Mowed/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Classic/Mowed/TimeScale/scale = 0.6666666666666666
+parameters/StateMachine/Classic/Swim/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Classic/Swim/TimeScale/scale = 1.0
+parameters/StateMachine/Classic/UpToEat/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Classic/UpToEat/TimeScale/scale = 2.0
+parameters/StateMachine/Classic/Walk/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Classic/Walk/TimeScale/scale = 1.0
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1838981249]
+texture = ExtResource("30_p3853")
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=1106625365]
+script = ExtResource("13_b2tky")
+effect_material = SubResource("EffectMaterial_1")
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=1788885280]
+position = Vector2(-55.5182, -117.5907)
+scale = Vector2(1.001, 1)
+
+[node name="_ground" type="Sprite2D" parent="Body/BodyCorrect" unique_id=562862311]
+visible = false
+position = Vector2(-9.382616, 80.1)
+centered = false
+
+[node name="Zombie_snorkle_innerarm_hand" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1229027598]
+position = Vector2(59.343483, 85.14347)
+rotation = -1.2012175
+scale = Vector2(0.86373913, 0.8647391)
+skew = -0.005
+texture = ExtResource("1_ktqxv")
+centered = false
+
+[node name="Zombie_snorkle_innerarm_lower" type="Sprite2D" parent="Body/BodyCorrect" unique_id=257728348]
+position = Vector2(52.5, 63.317387)
+rotation = -0.6016958
+scale = Vector2(0.7827391, 0.7857391)
+skew = -0.00352173
+texture = ExtResource("2_2oi5u")
+centered = false
+
+[node name="Zombie_snorkle_innerarm_upper" type="Sprite2D" parent="Body/BodyCorrect" unique_id=356651977]
+position = Vector2(28.7, 58.860863)
+rotation = -1.1194783
+scale = Vector2(0.7887391, 0.7917391)
+skew = 0.002260865
+texture = ExtResource("3_v3ren")
+centered = false
+
+[node name="Zombie_snorkle_innerleg_upper" type="Sprite2D" parent="Body/BodyCorrect" unique_id=484983266]
+position = Vector2(57.773914, 75.982605)
+rotation = 0.99313027
+scale = Vector2(0.7842174, 0.9866959)
+skew = -0.02452173
+texture = ExtResource("4_roj6s")
+centered = false
+
+[node name="Zombie_snorkle_innerleg_foot" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1076661082]
+position = Vector2(31.395632, 111.78261)
+rotation = 0.28965265
+scale = Vector2(0.7877391, 0.7877391)
+texture = ExtResource("5_hp0n0")
+centered = false
+
+[node name="Zombie_snorkle_innerleg_lower" type="Sprite2D" parent="Body/BodyCorrect" unique_id=369798507]
+position = Vector2(31.8, 98.16955)
+rotation = -0.15025939
+scale = Vector2(0.78695655, 0.8626523)
+skew = 0.000782595
+texture = ExtResource("6_j01vk")
+centered = false
+
+[node name="Zombie_snorkle_outerleg_lower" type="Sprite2D" parent="Body/BodyCorrect" unique_id=334576409]
+position = Vector2(65.68262, 106.06521)
+rotation = -1.0061738
+scale = Vector2(0.78847826, 0.78847826)
+texture = ExtResource("7_m6prr")
+centered = false
+
+[node name="Zombie_snorkle_outerleg_upper" type="Sprite2D" parent="Body/BodyCorrect" unique_id=135495293]
+position = Vector2(51.821728, 76.152176)
+rotation = -0.36104408
+scale = Vector2(0.78973913, 1.2774785)
+texture = ExtResource("8_h2bji")
+centered = false
+
+[node name="Zombie_snorkle_outerleg_toe" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1372951762]
+position = Vector2(69.682625, 146.73479)
+rotation = -1.09987
+scale = Vector2(0.78847826, 0.78847826)
+texture = ExtResource("9_vvm60")
+centered = false
+
+[node name="Zombie_snorkle_body2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=765893363]
+position = Vector2(44.760864, 66.569565)
+rotation = 0.07986931
+scale = Vector2(0.7967391, 0.85295635)
+skew = -0.13947827
+texture = ExtResource("10_8hx5r")
+centered = false
+
+[node name="Zombie_snorkle_body1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=971472822]
+position = Vector2(33.552174, 38.94782)
+rotation = 0.05717405
+scale = Vector2(0.7977391, 0.798)
+skew = -0.003
+texture = ExtResource("11_3mryl")
+centered = false
+
+[node name="Head" type="Node2D" parent="Body/BodyCorrect" unique_id=133735122]
+
+[node name="Anim_head1" type="Sprite2D" parent="Body/BodyCorrect/Head" unique_id=1053503336]
+position = Vector2(13.378269, 4.7652006)
+rotation = 0.05839156
+scale = Vector2(0.797, 0.797)
+skew = -0.003
+texture = ExtResource("28_2oi5u")
+centered = false
+
+[node name="ButterMarker" type="Marker2D" parent="Body/BodyCorrect/Head/Anim_head1" unique_id=599768267]
+position = Vector2(23.379925, 23.020632)
+
+[node name="BiteParticleMarker" type="Marker2D" parent="Body/BodyCorrect/Head/Anim_head1" unique_id=1229663851]
+position = Vector2(14.473411, 52.70327)
+
+[node name="HeadDropMarker" type="Marker2D" parent="Body/BodyCorrect/Head/Anim_head1" unique_id=806277642]
+position = Vector2(28, 29.5)
+
+[node name="Anim_head_lips" type="Sprite2D" parent="Body/BodyCorrect/Head" unique_id=255109513]
+visible = false
+centered = false
+
+[node name="Anim_head_jaw" type="Sprite2D" parent="Body/BodyCorrect/Head" unique_id=1494001894]
+visible = false
+centered = false
+
+[node name="Anim_head_snorkle" type="Sprite2D" parent="Body/BodyCorrect/Head" unique_id=1904468097]
+visible = false
+centered = false
+
+[node name="Zombie_snorkle_outerarm_upper" type="Sprite2D" parent="Body/BodyCorrect" unique_id=497902129]
+position = Vector2(52.452175, 40.291298)
+rotation = 0.17691319
+scale = Vector2(0.79373914, 0.7957391)
+skew = -0.00147827
+texture = ExtResource("17_ktqxv")
+centered = false
+
+[node name="OuterArm" type="Node2D" parent="Body/BodyCorrect" unique_id=143016479]
+
+[node name="Zombie_outerarm_hand" type="Sprite2D" parent="Body/BodyCorrect/OuterArm" unique_id=960445418]
+position = Vector2(35.656517, 68.53911)
+rotation = 0.8743055
+scale = Vector2(0.7887391, 0.7887391)
+texture = ExtResource("16_v2qja")
+centered = false
+
+[node name="Zombie_outerarm_lower" type="Sprite2D" parent="Body/BodyCorrect/OuterArm" unique_id=1478186893]
+position = Vector2(47.07826, 60.926075)
+rotation = 0.5771745
+scale = Vector2(0.7917391, 0.7934783)
+skew = -0.002739135
+texture = ExtResource("18_pl8wy")
+centered = false
+
+[node name="ArmDropMarker" type="Marker2D" parent="Body/BodyCorrect/OuterArm/Zombie_outerarm_lower" unique_id=1142325336]
+position = Vector2(10, 12)
+
+[node name="Zombie_snorkle_whitewater2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=2024261390]
+visible = false
+centered = false
+
+[node name="Zombie_snorkle_whitewater" type="Sprite2D" parent="Body/BodyCorrect" unique_id=44433626]
+visible = false
+centered = false
+
+[node name="WaterClip" type="Marker2D" parent="Body/BodyCorrect" unique_id=1449886315]
+position = Vector2(16.414438, 122.5907)

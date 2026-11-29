@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dika4v52do182"]
+
+[ext_resource type="PackedScene" uid="uid://17lex6dgoan8" path="res://vanilla/global/shared_content/garden_flower_pot/garden_flower_pot.tscn" id="1_pot"]
+[ext_resource type="PackedScene" uid="uid://clm0yxd3terqv" path="res://vanilla/global/shared_content/garden_sprout/garden_sprout.tscn" id="2_sprout"]
+[ext_resource type="Script" uid="uid://cffs6fklmcc3y" path="res://vanilla/scenes/store/items/potted_marigold/potted_marigold.gd" id="3_script"]
+
+[node name="PottedMarigold" type="Node2D" unique_id=1174719708]
+script = ExtResource("3_script")
+
+[node name="Visual" type="Node2D" parent="." unique_id=1147370152]
+scale = Vector2(0.7, 0.7)
+
+[node name="Pot" parent="Visual" unique_id=73988160 instance=ExtResource("1_pot")]
+position = Vector2(0, 26)
+
+[node name="Sprout" parent="Visual" unique_id=433613278 instance=ExtResource("2_sprout")]
+position = Vector2(0, -5)

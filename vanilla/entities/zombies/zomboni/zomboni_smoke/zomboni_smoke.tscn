@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://dsgaj63xse7e8"]
+
+[ext_resource type="Script" uid="uid://kvrtpksi5bvp" path="res://vanilla/entities/zombies/zomboni/zomboni_smoke/zomboni_smoke.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://cs5i6jmptwgo2" path="res://vanilla/entities/zombies/zomboni/zomboni_smoke/ZamboniSmoke.png" id="2"]
+
+[sub_resource type="CanvasItemMaterial" id="Atlas"]
+particles_animation = true
+particles_anim_h_frames = 3
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="ParticleProcessMaterial" id="SmokeMaterial"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 4.0
+direction = Vector3(0.5, -1, 0)
+spread = 35.0
+initial_velocity_min = 10.0
+initial_velocity_max = 25.0
+angular_velocity_min = -100.0
+angular_velocity_max = 100.0
+gravity = Vector3(0, -10, 0)
+damping_min = 4.0
+damping_max = 8.0
+scale_min = 0.0
+scale_max = 1.5
+anim_offset_max = 1.0
+
+[node name="ZomboniSmoke" type="Node2D" unique_id=1140311734 node_paths=PackedStringArray("smoke")]
+script = ExtResource("1")
+smoke = NodePath("Smoke")
+
+[node name="Smoke" type="GPUParticles2D" parent="." unique_id=660412832]
+material = SubResource("Atlas")
+emitting = false
+amount = 10
+texture = ExtResource("2")
+lifetime = 0.5
+randomness = 0.35
+visibility_rect = Rect2(-80, -100, 160, 180)
+process_material = SubResource("SmokeMaterial")

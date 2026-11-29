@@ -1,0 +1,84 @@
+[gd_scene format=3]
+
+[ext_resource type="AnimationLibrary" path="res://vanilla/entities/zombies/charred/zomboni_charred/animations/charred.tres" id="Library"]
+[ext_resource type="Script" path="res://vanilla/entities/zombies/charred/zomboni_charred/zomboni_charred.gd" id="Script"]
+[ext_resource type="Script" path="res://vanilla/entities/effect_layer.gd" id="EffectLayer"]
+
+[ext_resource type="Shader" path="res://vanilla/entities/effect_layer.gdshader" id="EffectShader"]
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial"]
+resource_local_to_scene = true
+shader = ExtResource("EffectShader")
+
+[sub_resource type="AnimationNodeAnimation" id="Charred"]
+animation = &"Charred"
+
+[sub_resource type="AnimationNodeTimeSeek" id="TimeSeek"]
+
+[sub_resource type="AnimationNodeTimeScale" id="TimeScale"]
+
+[sub_resource type="AnimationNodeBlendTree" id="Tree"]
+resource_local_to_scene = true
+nodes/TimeSeek/node = SubResource("TimeSeek")
+nodes/TimeSeek/position = Vector2(-20, 140)
+nodes/TimeScale/node = SubResource("TimeScale")
+nodes/TimeScale/position = Vector2(140, 140)
+nodes/Charred/node = SubResource("Charred")
+nodes/Charred/position = Vector2(-180, 140)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"TimeSeek", &"TimeSeek", 0, &"Charred"]
+
+[node name="zomboni_charred" type="Node2D" node_paths=PackedStringArray("animation_tree")]
+script = ExtResource("Script")
+animation_tree = NodePath("AnimationTree")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries/ = ExtResource("Library")
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+tree_root = SubResource("Tree")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeScale/scale = 1.0
+parameters/TimeSeek/seek_request = -1.0
+
+[node name="Body" type="CanvasGroup" parent="."]
+script = ExtResource("EffectLayer")
+effect_material = SubResource("EffectMaterial")
+
+[node name="BodyCorrect" type="Node2D" parent="Body"]
+position = Vector2(0, -161)
+
+[node name="Anim_blink" type="Sprite2D" parent="Body/BodyCorrect"]
+centered = false
+
+[node name="Anim_crumble" type="Sprite2D" parent="Body/BodyCorrect"]
+centered = false
+
+[node name="Body" type="Sprite2D" parent="Body/BodyCorrect"]
+centered = false
+
+[node name="Tail2_2" type="Sprite2D" parent="Body/BodyCorrect"]
+centered = false
+
+[node name="Pile1" type="Sprite2D" parent="Body/BodyCorrect"]
+centered = false
+
+[node name="Tail2" type="Sprite2D" parent="Body/BodyCorrect"]
+centered = false
+
+[node name="Pile2_4" type="Sprite2D" parent="Body/BodyCorrect"]
+centered = false
+
+[node name="Pile2_3" type="Sprite2D" parent="Body/BodyCorrect"]
+centered = false
+
+[node name="Pile2_2" type="Sprite2D" parent="Body/BodyCorrect"]
+centered = false
+
+[node name="Pile2" type="Sprite2D" parent="Body/BodyCorrect"]
+centered = false
+
+[node name="Head" type="Sprite2D" parent="Body/BodyCorrect"]
+centered = false
+
+[node name="Blink" type="Sprite2D" parent="Body/BodyCorrect"]
+centered = false

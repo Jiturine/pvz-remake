@@ -1,0 +1,180 @@
+[gd_scene format=3 uid="uid://l63p4rr5sqgo"]
+
+[ext_resource type="PackedScene" uid="uid://tdfkjtgppnjc" path="res://vanilla/entities/zombies/normal_zombie_base/normal_zombie_base.tscn" id="1_46jls"]
+[ext_resource type="Script" uid="uid://d3vy8hjx2kosb" path="res://vanilla/entities/zombies/buckethead_zombie/buckethead_zombie.gd" id="2_vw2ss"]
+[ext_resource type="Texture2D" uid="uid://cdl30n56yekr0" path="res://vanilla/entities/zombies/normal_zombie_base/images/Zombie_bucket2.png" id="3_ubvgf"]
+[ext_resource type="Texture2D" uid="uid://c45m1snhdwp18" path="res://vanilla/entities/zombies/normal_zombie_base/images/Zombie_bucket3.png" id="4_t7bo1"]
+[ext_resource type="Shader" uid="uid://bitoyqv4otqyw" path="res://vanilla/entities/effect_layer.gdshader" id="5_t7bo1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ljr1i"]
+resource_local_to_scene = true
+shader = ExtResource("5_t7bo1")
+shader_parameter/blend_multiply = Color(1, 1, 1, 1)
+shader_parameter/blend_add = Color(0, 0, 0, 0)
+shader_parameter/blend_texture_add = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_0 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_1 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_2 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_3 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_4 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_5 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_6 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_7 = Color(0, 0, 0, 0)
+shader_parameter/washed_out_strength = 0.0
+shader_parameter/washed_out_luminosity = 1.8
+shader_parameter/washed_out_saturation = 0.2
+
+[node name="Zombie" unique_id=1063608105 node_paths=PackedStringArray("bucket_node", "bucket_seaweed_node") instance=ExtResource("1_46jls")]
+script = ExtResource("2_vw2ss")
+bucket_texture_2 = ExtResource("3_ubvgf")
+bucket_texture_3 = ExtResource("4_t7bo1")
+bucket_node = NodePath("Body/BodyCorrect/Head/Anim_bucket")
+bucket_seaweed_node = NodePath("Body/BodyCorrect/Head/Anim_bucket/PoolRiseSeaweed")
+
+[node name="Body" parent="." index="3" unique_id=802648875]
+effect_material = SubResource("ShaderMaterial_ljr1i")
+
+[node name="_ground" parent="Body/BodyCorrect" parent_id_path=PackedInt32Array(1931880192) index="0" unique_id=1250596155]
+position = Vector2(10.248815, 40)
+
+[node name="Anim_innerarm3" parent="Body/BodyCorrect/NormalInnerArm" parent_id_path=PackedInt32Array(19675794) index="0" unique_id=503455765]
+position = Vector2(13.85462, 82.23483)
+rotation = -0.12638266
+
+[node name="Anim_innerarm2" parent="Body/BodyCorrect/NormalInnerArm" parent_id_path=PackedInt32Array(19675794) index="1" unique_id=999765112]
+position = Vector2(17.11161, 67.22903)
+rotation = 0.027989367
+
+[node name="Anim_innerarm1" parent="Body/BodyCorrect/NormalInnerArm" parent_id_path=PackedInt32Array(19675794) index="2" unique_id=1159251431]
+position = Vector2(23.194195, 45.48602)
+rotation = 0.10075715
+scale = Vector2(0.994686, 0.994686)
+
+[node name="Zombie_flaghand" parent="Body/BodyCorrect" parent_id_path=PackedInt32Array(1931880192) index="2" unique_id=1906779346]
+visible = false
+position = Vector2(-11.574408, 46.715046)
+rotation = -0.2912085
+
+[node name="Zombie_innerarm_screendoor" parent="Body/BodyCorrect" parent_id_path=PackedInt32Array(1931880192) index="3" unique_id=967674373]
+visible = false
+position = Vector2(-3.5058053, 51.489452)
+rotation = -0.1829395
+scale = Vector2(0.80537206, 0.799)
+skew = 0.11726656
+
+[node name="Zombie_neck" parent="Body/BodyCorrect" parent_id_path=PackedInt32Array(1931880192) index="4" unique_id=691099231]
+position = Vector2(26.688389, 33.623222)
+rotation = 0.06710547
+
+[node name="Zombie_innerleg_upper" parent="Body/BodyCorrect" parent_id_path=PackedInt32Array(1931880192) index="5" unique_id=1652962866]
+position = Vector2(37.55462, 79.39182)
+rotation = -0.46317416
+scale = Vector2(0.805686, 0.8074194)
+skew = -0.14374407
+
+[node name="Zombie_innerleg_lower" parent="Body/BodyCorrect" parent_id_path=PackedInt32Array(1931880192) index="6" unique_id=1553946249]
+position = Vector2(40.466232, 104.99182)
+rotation = -0.97104496
+scale = Vector2(0.796686, 0.796686)
+
+[node name="Zombie_innerleg_foot" parent="Body/BodyCorrect" parent_id_path=PackedInt32Array(1931880192) index="7" unique_id=1436814049]
+position = Vector2(57.246445, 113.38602)
+rotation = -0.9348577
+scale = Vector2(0.796686, 0.796686)
+
+[node name="Zombie_outerleg_upper" parent="Body/BodyCorrect" parent_id_path=PackedInt32Array(1931880192) index="8" unique_id=1859753953]
+position = Vector2(47.44301, 64.8)
+rotation = 0.29384956
+scale = Vector2(0.81311613, 0.82148814)
+
+[node name="Zombie_outerleg_foot" parent="Body/BodyCorrect" parent_id_path=PackedInt32Array(1931880192) index="9" unique_id=714729647]
+position = Vector2(25.21161, 111.7)
+rotation = -0.13037203
+scale = Vector2(0.799686, 0.799686)
+
+[node name="Zombie_outerleg_lower" parent="Body/BodyCorrect" parent_id_path=PackedInt32Array(1931880192) index="10" unique_id=1540250498]
+position = Vector2(44.917416, 90.90581)
+scale = Vector2(0.796686, 0.9)
+
+[node name="Zombie_body" parent="Body/BodyCorrect" parent_id_path=PackedInt32Array(1931880192) index="11" unique_id=963320445]
+position = Vector2(26.425592, 32.623222)
+rotation = 0.0873614
+
+[node name="DuckyTube" parent="Body/BodyCorrect" parent_id_path=PackedInt32Array(1931880192) index="12" unique_id=1690190269]
+visible = false
+
+[node name="Zombie_duckytube" parent="Body/BodyCorrect/DuckyTube" index="0" unique_id=687333727]
+position = Vector2(-1.7, 39.860424)
+rotation = 0.16765167
+
+[node name="Zombie_tie" parent="Body/BodyCorrect" parent_id_path=PackedInt32Array(1931880192) index="14" unique_id=1250135521]
+position = Vector2(20.8, 50.217415)
+rotation = -0.15076779
+scale = Vector2(0.797686, 0.797686)
+
+[node name="Anim_screendoor" parent="Body/BodyCorrect" parent_id_path=PackedInt32Array(1931880192) index="15" unique_id=1605081788]
+position = Vector2(-8.062797, 31.797628)
+rotation = -0.032174163
+
+[node name="Zombie_innerarm_screendoor_hand" parent="Body/BodyCorrect" parent_id_path=PackedInt32Array(1931880192) index="16" unique_id=2078368210]
+visible = false
+position = Vector2(-7.8197875, 48.25462)
+
+[node name="Zombie_outerarm_screendoor" parent="Body/BodyCorrect" parent_id_path=PackedInt32Array(1931880192) index="17" unique_id=271506532]
+visible = false
+position = Vector2(28.362797, 40.123222)
+rotation = 0.071989365
+
+[node name="Zombie_outerarm_upper" parent="Body/BodyCorrect" parent_id_path=PackedInt32Array(1931880192) index="18" unique_id=1650957727]
+position = Vector2(36.125595, 40.048813)
+rotation = -0.34138268
+scale = Vector2(0.795686, 0.795686)
+
+[node name="Anim_head1" parent="Body/BodyCorrect/Head" parent_id_path=PackedInt32Array(1568202145) index="0" unique_id=148376268]
+position = Vector2(20.513983, -0.74538004)
+rotation = 0.42682585
+scale = Vector2(0.796686, 0.796686)
+
+[node name="Anim_head2" parent="Body/BodyCorrect/Head/Face" parent_id_path=PackedInt32Array(792918280) index="0" unique_id=1034628495]
+position = Vector2(12.056991, 34.860424)
+rotation = 0.22711611
+skew = 0.06737204
+
+[node name="Anim_tongue" parent="Body/BodyCorrect/Head/Face" parent_id_path=PackedInt32Array(792918280) index="1" unique_id=1131343722]
+position = Vector2(17.55699, 37.75462)
+rotation = 0.23541701
+scale = Vector2(0.796, 0.682314)
+
+[node name="Zombie_mustache" parent="Body/BodyCorrect/Head" parent_id_path=PackedInt32Array(1568202145) index="2" unique_id=2111858208]
+visible = false
+position = Vector2(9.451185, 18.391823)
+rotation = 0.42682585
+scale = Vector2(0.796686, 0.796686)
+
+[node name="Anim_hair" parent="Body/BodyCorrect/Head" parent_id_path=PackedInt32Array(1568202145) index="3" unique_id=166242105]
+visible = false
+position = Vector2(17.782583, -4.976778)
+rotation = 0.42682585
+scale = Vector2(0.796686, 0.796686)
+
+[node name="Anim_cone" parent="Body/BodyCorrect/Head" parent_id_path=PackedInt32Array(1568202145) index="4" unique_id=1070507665]
+visible = false
+position = Vector2(34.039574, -22.576778)
+rotation = 0.4473377
+scale = Vector2(0.797686, 0.797686)
+
+[node name="Anim_bucket" parent="Body/BodyCorrect/Head" parent_id_path=PackedInt32Array(1568202145) index="5" unique_id=1380449300]
+visible = true
+position = Vector2(14.833769, -16.54538)
+rotation = 0.2429076
+scale = Vector2(0.798686, 0.798686)
+
+[node name="Zombie_outerarm_hand" parent="Body/BodyCorrect/OuterArmLower" parent_id_path=PackedInt32Array(962438910) index="0" unique_id=171201577]
+position = Vector2(46.029026, 89.51161)
+rotation = -0.9846386
+scale = Vector2(0.794686, 0.794686)
+
+[node name="Zombie_outerarm_lower" parent="Body/BodyCorrect/OuterArmLower" parent_id_path=PackedInt32Array(962438910) index="1" unique_id=259553724]
+position = Vector2(37.217415, 70.217415)
+rotation = -0.7253827
+scale = Vector2(0.794686, 0.794686)

@@ -1,0 +1,158 @@
+[gd_scene format=3 uid="uid://bq6yuym16eyp8"]
+
+[ext_resource type="Texture2D" uid="uid://ci1urkr8840yw" path="res://vanilla/global/credits/credits_zombie_conehead/images/Zombie_innerarm_hand.png" id="0_fuck"]
+[ext_resource type="Texture2D" uid="uid://djpcrc3wdcp2c" path="res://vanilla/global/credits/credits_zombie_conehead/images/Zombie_innerarm_lower.png" id="1_fuck"]
+[ext_resource type="Texture2D" uid="uid://bu1jfys6b8yih" path="res://vanilla/global/credits/credits_zombie_conehead/images/Zombie_innerarm_upper.png" id="2_fuck"]
+[ext_resource type="Texture2D" uid="uid://bocss0isauos" path="res://vanilla/global/credits/credits_zombie_conehead/images/Zombie_neck.png" id="3_fuck"]
+[ext_resource type="Texture2D" uid="uid://bbg8q6ku0uawf" path="res://vanilla/global/credits/credits_zombie_conehead/images/Zombie_head.png" id="4_fuck"]
+[ext_resource type="Texture2D" uid="uid://dbsjepf0qxje8" path="res://vanilla/global/credits/credits_zombie_conehead/images/Zombie_innerleg_upper.png" id="5_fuck"]
+[ext_resource type="Texture2D" uid="uid://bbbdexql7hpum" path="res://vanilla/global/credits/credits_zombie_conehead/images/Zombie_innerleg_lower.png" id="6_fuck"]
+[ext_resource type="Texture2D" uid="uid://drs675is64bwk" path="res://vanilla/global/credits/credits_zombie_conehead/images/Zombie_innerleg_foot.png" id="7_fuck"]
+[ext_resource type="Texture2D" uid="uid://dkihe4ssodpls" path="res://vanilla/global/credits/credits_zombie_conehead/images/Zombie_outerleg_upper.png" id="8_fuck"]
+[ext_resource type="Texture2D" uid="uid://bxfbfumtrujiy" path="res://vanilla/global/credits/credits_zombie_conehead/images/Zombie_outerleg_foot.png" id="9_fuck"]
+[ext_resource type="Texture2D" uid="uid://de7xbo64vrsue" path="res://vanilla/global/credits/credits_zombie_conehead/images/Zombie_outerleg_lower.png" id="10_fuck"]
+[ext_resource type="Texture2D" uid="uid://bcef0mpdselak" path="res://vanilla/global/credits/credits_zombie_conehead/images/Zombie_body.png" id="11_fuck"]
+[ext_resource type="Texture2D" uid="uid://bjaftfek1l4hn" path="res://vanilla/global/credits/credits_zombie_conehead/images/Zombie_tie.png" id="12_fuck"]
+[ext_resource type="Texture2D" uid="uid://bv57vxrf1hn0b" path="res://vanilla/global/credits/credits_zombie_conehead/images/Zombie_jaw.png" id="13_fuck"]
+[ext_resource type="Texture2D" uid="uid://evbq0s587eym" path="res://vanilla/global/credits/credits_zombie_conehead/images/Zombie_tongue.png" id="14_fuck"]
+[ext_resource type="Texture2D" uid="uid://dhb6eguewhijs" path="res://vanilla/global/credits/credits_zombie_conehead/images/Zombie_outerarm_hand.png" id="15_fuck"]
+[ext_resource type="Texture2D" uid="uid://cmxc4fcihf7lj" path="res://vanilla/global/credits/credits_zombie_conehead/images/Zombie_outerarm_upper.png" id="16_fuck"]
+[ext_resource type="Texture2D" uid="uid://kmq1xffmf7yc" path="res://vanilla/global/credits/credits_zombie_conehead/images/Zombie_outerarm_lower.png" id="17_fuck"]
+[ext_resource type="Texture2D" uid="uid://dgjtutjgdrw0c" path="res://vanilla/global/credits/credits_zombie_conehead/images/Zombie_cone1.png" id="18_fuck"]
+[ext_resource type="Animation" uid="uid://cxjjr1amrj6u5" path="res://vanilla/global/credits/credits_zombie_conehead/animations/Conehead.tres" id="20_na6rd"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fuck"]
+_data = {
+&"Conehead": ExtResource("20_na6rd")
+}
+
+[node name="Zombie_credits_conehead" type="Node2D" unique_id=903053681]
+
+[node name="Anim_idle" type="Sprite2D" parent="." unique_id=1876632335]
+centered = false
+
+[node name="Anim_innerarm3" type="Sprite2D" parent="." unique_id=574459271]
+position = Vector2(24.4, 81.2)
+rotation = -0.101
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("0_fuck")
+centered = false
+
+[node name="Anim_innerarm2" type="Sprite2D" parent="." unique_id=850447138]
+position = Vector2(23.8, 67.1)
+rotation = -0.101
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_fuck")
+centered = false
+
+[node name="Anim_innerarm1" type="Sprite2D" parent="." unique_id=959445361]
+position = Vector2(23.9, 47.1)
+rotation = -0.101
+texture = ExtResource("2_fuck")
+centered = false
+
+[node name="Zombie_neck" type="Sprite2D" parent="." unique_id=1467322648]
+position = Vector2(29.4, 34)
+rotation = 0.002
+scale = Vector2(0.838, 0.798)
+texture = ExtResource("3_fuck")
+centered = false
+
+[node name="Anim_head1" type="Sprite2D" parent="." unique_id=489277472]
+position = Vector2(6.7, 8.8)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("4_fuck")
+centered = false
+
+[node name="Zombie_innerleg_upper" type="Sprite2D" parent="." unique_id=2124987885]
+position = Vector2(44.1, 76.8)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("5_fuck")
+centered = false
+
+[node name="Zombie_innerleg_lower" type="Sprite2D" parent="." unique_id=330087989]
+position = Vector2(31.6, 90.3)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("6_fuck")
+centered = false
+
+[node name="Zombie_innerleg_foot" type="Sprite2D" parent="." unique_id=959860335]
+position = Vector2(35.3, 105.8)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("7_fuck")
+centered = false
+
+[node name="Zombie_outerleg_upper" type="Sprite2D" parent="." unique_id=2139472852]
+position = Vector2(54.8, 67.8)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("8_fuck")
+centered = false
+
+[node name="Zombie_outerleg_foot" type="Sprite2D" parent="." unique_id=11002294]
+position = Vector2(44.6, 109.3)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("9_fuck")
+centered = false
+
+[node name="Zombie_outerleg_lower" type="Sprite2D" parent="." unique_id=1316900907]
+position = Vector2(60.4, 93.6)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("10_fuck")
+centered = false
+
+[node name="Zombie_body" type="Sprite2D" parent="." unique_id=1925609338]
+position = Vector2(28.9, 33.8)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("11_fuck")
+centered = false
+
+[node name="Zombie_tie" type="Sprite2D" parent="." unique_id=943072147]
+position = Vector2(23.8, 50.9)
+rotation = -0.148
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("12_fuck")
+centered = false
+
+[node name="Anim_head2" type="Sprite2D" parent="." unique_id=1361756382]
+position = Vector2(13.5, 40.6)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("13_fuck")
+centered = false
+
+[node name="Anim_tongue" type="Sprite2D" parent="." unique_id=1230209342]
+position = Vector2(20.4, 43)
+rotation = -0.075
+scale = Vector2(0.799, 0.673)
+texture = ExtResource("14_fuck")
+centered = false
+
+[node name="Zombie_outerarm_hand" type="Sprite2D" parent="." unique_id=1138143185]
+position = Vector2(32.9, 83.1)
+rotation = -0.052
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("15_fuck")
+centered = false
+
+[node name="Zombie_outerarm_upper" type="Sprite2D" parent="." unique_id=673325065]
+position = Vector2(42.7, 42.5)
+rotation = -0.052
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("16_fuck")
+centered = false
+
+[node name="Zombie_outerarm_lower" type="Sprite2D" parent="." unique_id=891515898]
+position = Vector2(36.3, 66)
+rotation = -0.052
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("17_fuck")
+centered = false
+
+[node name="Anim_cone" type="Sprite2D" parent="." unique_id=1873111703]
+position = Vector2(13.1, -18.7)
+rotation = 0.087
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("18_fuck")
+centered = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=36981969]
+libraries/ = SubResource("AnimationLibrary_fuck")

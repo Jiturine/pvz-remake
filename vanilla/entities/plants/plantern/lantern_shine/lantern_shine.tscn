@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://c3u1vbfwrkext"]
+
+[ext_resource type="Script" uid="uid://hwbpddg4tvx2" path="res://vanilla/entities/plants/plantern/lantern_shine/lantern_shine.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://dqw058wly77gf" path="res://vanilla/entities/plants/plantern/lantern_shine/LanternShine.png" id="2_texture"]
+
+[sub_resource type="Curve" id="Curve_bounce_alpha"]
+_data = [Vector2(0, 0.3), 0.0, 0.4, 0, 0, Vector2(0.5, 0.5), 0.4, -0.4, 0, 0, Vector2(1, 0.3), -0.4, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_bounce_alpha"]
+curve = SubResource("Curve_bounce_alpha")
+
+[sub_resource type="Curve" id="Curve_bounce_scale"]
+_data = [Vector2(0, 0.7), 0.0, 0.6, 0, 0, Vector2(0.5, 1), 0.6, -0.6, 0, 0, Vector2(1, 0.7), -0.6, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_bounce_scale"]
+curve = SubResource("Curve_bounce_scale")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_counterclockwise"]
+resource_local_to_scene = true
+lifetime_randomness = 0.5
+particle_flag_disable_z = true
+angle_min = -180.0
+angle_max = 180.0
+angular_velocity_min = -40.0
+angular_velocity_max = -20.0
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_bounce_scale")
+alpha_curve = SubResource("CurveTexture_bounce_alpha")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_clockwise"]
+resource_local_to_scene = true
+lifetime_randomness = 0.5
+particle_flag_disable_z = true
+angle_min = -180.0
+angle_max = 180.0
+angular_velocity_min = 20.0
+angular_velocity_max = 40.0
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_bounce_scale")
+alpha_curve = SubResource("CurveTexture_bounce_alpha")
+
+[node name="LanternShine" type="Node2D" unique_id=1042665969 node_paths=PackedStringArray("counterclockwise", "clockwise")]
+script = ExtResource("1_script")
+counterclockwise = NodePath("Counterclockwise")
+clockwise = NodePath("Clockwise")
+
+[node name="Counterclockwise" type="GPUParticles2D" parent="." unique_id=105028637]
+emitting = false
+amount = 10
+texture = ExtResource("2_texture")
+lifetime = 1.2
+fixed_fps = 100
+process_material = SubResource("ParticleProcessMaterial_counterclockwise")
+
+[node name="Clockwise" type="GPUParticles2D" parent="." unique_id=1185881952]
+emitting = false
+amount = 10
+texture = ExtResource("2_texture")
+lifetime = 1.2
+fixed_fps = 100
+process_material = SubResource("ParticleProcessMaterial_clockwise")

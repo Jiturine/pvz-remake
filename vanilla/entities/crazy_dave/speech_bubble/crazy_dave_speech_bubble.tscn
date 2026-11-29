@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://cj275nqwb1qh8"]
+
+[ext_resource type="Script" uid="uid://1yyxr073lk7e" path="res://vanilla/entities/crazy_dave/speech_bubble/crazy_dave_speech_bubble.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://8xqkjrbnv8x5" path="res://vanilla/entities/crazy_dave/speech_bubble/speech_bubble.png" id="2_bubble"]
+[ext_resource type="FontFile" uid="uid://cu6jlyq16yocb" path="res://vanilla/fonts/方正少儿.TTF" id="3_font"]
+
+[node name="CrazyDaveSpeechBubble" type="Control" unique_id=813924915 node_paths=PackedStringArray("message_label", "background")]
+custom_minimum_size = Vector2(280, 183)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 280.0
+offset_bottom = 183.0
+mouse_filter = 2
+script = ExtResource("1_script")
+message_label = NodePath("Message")
+background = NodePath("Background")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1852322547]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_bubble")
+
+[node name="Message" type="Label" parent="." unique_id=1204495103]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 6.0
+offset_right = 258.0
+offset_bottom = 150.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

@@ -1,0 +1,211 @@
+[gd_scene format=3 uid="uid://cq6f2j1agingo"]
+
+[ext_resource type="Texture2D" uid="uid://cxtx2e6rhcfos" path="res://vanilla/entities/plants/starfruit/images/Starfruit_body.png" id="0_fuck"]
+[ext_resource type="Animation" uid="uid://c6gki4terlkqs" path="res://vanilla/entities/plants/starfruit/animations/Starfruit_blink.tres" id="1_anim"]
+[ext_resource type="Script" uid="uid://dyip6apb305vt" path="res://vanilla/entities/plants/starfruit/starfruit.gd" id="1_fgekk"]
+[ext_resource type="Texture2D" uid="uid://bc6087l5meslq" path="res://vanilla/entities/plants/starfruit/images/Starfruit_mouth.png" id="1_fuck"]
+[ext_resource type="Animation" uid="uid://hhaaofxff2am" path="res://vanilla/entities/plants/starfruit/animations/Starfruit_idle.tres" id="2_anim"]
+[ext_resource type="Texture2D" uid="uid://bmmqxvdisly0y" path="res://vanilla/entities/plants/starfruit/images/Starfruit_smile.png" id="2_fuck"]
+[ext_resource type="Animation" uid="uid://d18y2knl7vsav" path="res://vanilla/entities/plants/starfruit/animations/Starfruit_shoot.tres" id="3_anim"]
+[ext_resource type="Texture2D" uid="uid://q7i8uaifc37b" path="res://vanilla/entities/plants/starfruit/images/Starfruit_leaf.png" id="3_fuck"]
+[ext_resource type="Texture2D" uid="uid://dr3gnqewinho7" path="res://vanilla/entities/plants/starfruit/images/Starfruit_stem.png" id="4_fuck"]
+[ext_resource type="Script" uid="uid://cj86so22qv281" path="res://vanilla/entities/effect_layer.gd" id="5_ji00j"]
+
+[ext_resource type="Shader" path="res://vanilla/entities/effect_layer.gdshader" id="effect_shader"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kbqgs"]
+_data = {
+&"Blink": ExtResource("1_anim"),
+&"Idle": ExtResource("2_anim"),
+&"Shoot": ExtResource("3_anim")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5ebvh"]
+animation = &"Blink"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_06j85"]
+sync = true
+mix_mode = 1
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_2afss"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_pospw"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2afss"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_do71a"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_06j85"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_kbqgs"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_pospw"]
+graph_offset = Vector2(-245.75299, 156.47855)
+nodes/output/position = Vector2(640, 240)
+nodes/Idle/node = SubResource("AnimationNodeAnimation_2afss")
+nodes/Idle/position = Vector2(-240, 120)
+nodes/IdleTimeSeek/node = SubResource("AnimationNodeTimeSeek_06j85")
+nodes/IdleTimeSeek/position = Vector2(-80, 120)
+nodes/IdleTimeScale/node = SubResource("AnimationNodeTimeScale_do71a")
+nodes/IdleTimeScale/position = Vector2(100, 120)
+nodes/Blink/node = SubResource("AnimationNodeAnimation_5ebvh")
+nodes/Blink/position = Vector2(-240, 320)
+nodes/BlinkTimeSeek/node = SubResource("AnimationNodeTimeSeek_pospw")
+nodes/BlinkTimeSeek/position = Vector2(-80, 320)
+nodes/BlinkTimeScale/node = SubResource("AnimationNodeTimeScale_2afss")
+nodes/BlinkTimeScale/position = Vector2(100, 320)
+nodes/BlinkOneShot/node = SubResource("AnimationNodeOneShot_06j85")
+nodes/BlinkOneShot/position = Vector2(300, 160)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_kbqgs")
+nodes/TimeScale/position = Vector2(480, 200)
+node_connections = [&"output", 0, &"TimeScale", &"IdleTimeSeek", 0, &"Idle", &"IdleTimeScale", 0, &"IdleTimeSeek", &"BlinkTimeSeek", 0, &"Blink", &"BlinkTimeScale", 0, &"BlinkTimeSeek", &"BlinkOneShot", 0, &"IdleTimeScale", &"BlinkOneShot", 1, &"BlinkTimeScale", &"TimeScale", 0, &"BlinkOneShot"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_pospw"]
+animation = &"Shoot"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_pospw"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_2afss"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_2afss"]
+nodes/output/position = Vector2(600, 160)
+nodes/Shoot/node = SubResource("AnimationNodeAnimation_pospw")
+nodes/Shoot/position = Vector2(100, 140)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_2afss")
+nodes/TimeSeek/position = Vector2(280, 140)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_pospw")
+nodes/TimeScale/position = Vector2(440, 140)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Shoot", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_pospw"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Shooting"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_2afss"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Idle"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5ebvh"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_2afss"]
+states/Idle/node = SubResource("AnimationNodeBlendTree_pospw")
+states/Idle/position = Vector2(331, 100)
+states/Shoot/node = SubResource("AnimationNodeBlendTree_2afss")
+states/Shoot/position = Vector2(331, 213)
+transitions = ["Idle", "Shoot", SubResource("AnimationNodeStateMachineTransition_pospw"), "Shoot", "Idle", SubResource("AnimationNodeStateMachineTransition_2afss"), "Start", "Idle", SubResource("AnimationNodeStateMachineTransition_5ebvh")]
+graph_offset = Vector2(-165, -62)
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_5ebvh"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_i1vu2"]
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_5ebvh")
+nodes/TimeScale/position = Vector2(140, 120)
+nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_2afss")
+nodes/StateMachine/position = Vector2(-140, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"StateMachine"]
+
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial_1"]
+resource_local_to_scene = true
+shader = ExtResource("effect_shader")
+
+[node name="Starfruit" type="Node2D" unique_id=52356206 node_paths=PackedStringArray("up_marker", "down_marker", "up_right_marker", "down_right_marker", "left_marker", "body", "shadow", "animation_player", "animation_tree")]
+script = ExtResource("1_fgekk")
+up_marker = NodePath("Body/BodyCorrect/Anim_face/UpMarker")
+down_marker = NodePath("Body/BodyCorrect/Anim_face/DownMarker")
+up_right_marker = NodePath("Body/BodyCorrect/Anim_face/UpRightMarker")
+down_right_marker = NodePath("Body/BodyCorrect/Anim_face/DownRightMarker")
+left_marker = NodePath("Body/BodyCorrect/Anim_face/LeftMarker")
+body = NodePath("Body")
+shadow = NodePath("Shadow")
+animation_player = NodePath("AnimationPlayer")
+animation_tree = NodePath("AnimationTree")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=397779711]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1124749087]
+libraries/ = SubResource("AnimationLibrary_kbqgs")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=2134871670]
+deterministic = false
+tree_root = SubResource("AnimationNodeBlendTree_i1vu2")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeScale/scale = 1.0
+parameters/StateMachine/Idle/IdleTimeSeek/seek_request = -1.0
+parameters/StateMachine/Idle/IdleTimeScale/scale = 1.0
+parameters/StateMachine/Idle/BlinkTimeSeek/seek_request = -1.0
+parameters/StateMachine/Idle/BlinkTimeScale/scale = 1.0
+parameters/StateMachine/Idle/BlinkOneShot/active = false
+parameters/StateMachine/Idle/BlinkOneShot/internal_active = false
+parameters/StateMachine/Idle/BlinkOneShot/request = 0
+parameters/StateMachine/Idle/TimeScale/scale = 1.0
+parameters/StateMachine/Shoot/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Shoot/TimeScale/scale = 2.3333333
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=417568014]
+script = ExtResource("5_ji00j")
+effect_material = SubResource("EffectMaterial_1")
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=1658866742]
+position = Vector2(-43.762222, -58.292664)
+
+[node name="Anim_face" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1818081408]
+position = Vector2(4.224803, 9.016798)
+scale = Vector2(0.684504, 0.720372)
+texture = ExtResource("0_fuck")
+centered = false
+
+[node name="Anim_face_correct" type="Node2D" parent="Body/BodyCorrect/Anim_face" unique_id=2049149051]
+position = Vector2(-4.390934, -13.73938)
+scale = Vector2(1.4164307, 1.4164307)
+
+[node name="Starfruit_eyes" type="Sprite2D" parent="Body/BodyCorrect/Anim_face/Anim_face_correct" unique_id=1158762385]
+visible = false
+centered = false
+
+[node name="UpMarker" type="Marker2D" parent="Body/BodyCorrect/Anim_face" unique_id=928735190]
+position = Vector2(40.23017, 2.021025)
+
+[node name="DownMarker" type="Marker2D" parent="Body/BodyCorrect/Anim_face" unique_id=1063584505]
+position = Vector2(41.323467, 86.12869)
+
+[node name="UpRightMarker" type="Marker2D" parent="Body/BodyCorrect/Anim_face" unique_id=282634632]
+position = Vector2(94.12107, 17.137444)
+
+[node name="DownRightMarker" type="Marker2D" parent="Body/BodyCorrect/Anim_face" unique_id=1721317910]
+position = Vector2(101.80132, 68.7223)
+
+[node name="LeftMarker" type="Marker2D" parent="Body/BodyCorrect/Anim_face" unique_id=332889880]
+position = Vector2(2.354011, 37.23645)
+
+[node name="Starfruit_mouth" type="Sprite2D" parent="Body/BodyCorrect" unique_id=103658317]
+visible = false
+position = Vector2(43.3, 41.6)
+scale = Vector2(0.329, 0.256)
+texture = ExtResource("1_fuck")
+centered = false
+
+[node name="Starfruit_smile" type="Sprite2D" parent="Body/BodyCorrect" unique_id=864261106]
+position = Vector2(34.6, 35.029198)
+scale = Vector2(0.684504, 0.720372)
+texture = ExtResource("2_fuck")
+centered = false
+
+[node name="Starfruit_leaf" type="Sprite2D" parent="Body/BodyCorrect" unique_id=228741790]
+position = Vector2(28.678804, 2.8795938)
+rotation = 0.16026044
+scale = Vector2(0.68550396, 0.716956)
+skew = 0.018372042
+texture = ExtResource("3_fuck")
+centered = false
+
+[node name="Starfruit_stem" type="Sprite2D" parent="Body/BodyCorrect" unique_id=701876372]
+position = Vector2(30.012402, 5.2043967)
+scale = Vector2(0.6650079, 0.7794442)
+texture = ExtResource("4_fuck")
+centered = false

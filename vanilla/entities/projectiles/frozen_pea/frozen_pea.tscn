@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cwdgfnauejmg3"]
+
+[ext_resource type="Texture2D" uid="uid://cqhntajnouumx" path="res://vanilla/entities/projectiles/projectile_shadow.png" id="1_i2mi4"]
+[ext_resource type="Texture2D" uid="uid://boa62tkh5o3ji" path="res://vanilla/entities/projectiles/frozen_pea/ProjectileSnowPea.png" id="1_tvphd"]
+[ext_resource type="Script" uid="uid://qtmoi7obis5d" path="res://vanilla/entities/projectiles/frozen_pea/frozen_pea.gd" id="2_script"]
+[ext_resource type="PackedScene" uid="uid://pufr23dujwxe" path="res://vanilla/entities/projectiles/frozen_pea/frozen_pea_trail/frozen_pea_trail.tscn" id="3_trail"]
+
+[node name="FrozenPea" type="Node2D" unique_id=1135910043 node_paths=PackedStringArray("trail")]
+script = ExtResource("2_script")
+trail = NodePath("FrozenPeaTrail")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1019143585]
+position = Vector2(0, 66.15921)
+texture = ExtResource("1_i2mi4")
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=1130855566]
+
+[node name="Sprite2D" type="Sprite2D" parent="Body" unique_id=1989628313]
+texture = ExtResource("1_tvphd")
+
+[node name="FrozenPeaTrail" parent="." unique_id=419036267 instance=ExtResource("3_trail")]

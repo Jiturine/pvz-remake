@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://bhvxyb0v58elo"]
+
+[ext_resource type="Script" path="res://vanilla/entities/zombies/zombie_drop_item.gd" id="1"]
+[ext_resource type="Texture2D" path="res://vanilla/global/shared_content/zombie_drop_items/normal_zombie_head/Zombie_hair.png" id="2"]
+[ext_resource type="Texture2D" path="res://vanilla/global/shared_content/zombie_drop_items/normal_zombie_head/Zombie_head.png" id="3"]
+[ext_resource type="Texture2D" path="res://vanilla/global/shared_content/zombie_drop_items/normal_zombie_head/Zombie_jaw.png" id="4"]
+
+[ext_resource type="Script" path="res://vanilla/entities/effect_layer.gd" id="DropEffectScript"]
+[ext_resource type="Shader" path="res://vanilla/entities/effect_layer.gdshader" id="DropEffectShader"]
+
+[sub_resource type="ShaderMaterial" id="DropEffectMaterial"]
+resource_local_to_scene = true
+shader = ExtResource("DropEffectShader")
+
+[node name="NormalZombieHead" type="Node2D" node_paths=PackedStringArray("effect_layer")]
+effect_layer = NodePath("EffectLayer")
+script = ExtResource("1")
+
+[node name="ZombieHair" type="Sprite2D" parent="."]
+position = Vector2(-0.80000001, -10.39975572)
+rotation = 0
+scale = Vector2(0.80000001, 0.80000001)
+skew = 0
+texture = ExtResource("2")
+centered = true
+offset = Vector2(0, 0)
+flip_h = false
+flip_v = false
+
+[node name="ZombieHead" type="Sprite2D" parent="."]
+position = Vector2(-1.51629907, -2.40024495)
+rotation = 0
+scale = Vector2(0.80000001, 0.80000001)
+skew = 0
+texture = ExtResource("3")
+centered = true
+offset = Vector2(0, 0)
+flip_h = false
+flip_v = false
+
+[node name="ZombieJaw" type="Sprite2D" parent="."]
+position = Vector2(-2.25225526, 16.79975581)
+rotation = 0
+scale = Vector2(0.80000001, 0.80000001)
+skew = 0
+texture = ExtResource("4")
+centered = true
+offset = Vector2(0, 0)
+flip_h = false
+flip_v = false
+
+[node name="EffectLayer" type="Node2D" parent="." node_paths=PackedStringArray("visual_root")]
+script = ExtResource("DropEffectScript")
+visual_root = NodePath("..")
+effect_material = SubResource("DropEffectMaterial")

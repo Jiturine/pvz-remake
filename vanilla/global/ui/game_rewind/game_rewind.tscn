@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://d1v7u2jab3wet"]
+
+[ext_resource type="Script" uid="uid://dhx4xavuk7ayx" path="res://vanilla/global/ui/game_rewind/game_rewind.gd" id="1_wm818"]
+[ext_resource type="Texture2D" uid="uid://de3fxmwen3ivf" path="res://vanilla/global/ui/game_rewind/FinalWave.png" id="5_8lc6v"]
+[ext_resource type="Texture2D" uid="uid://4sg67n32lgow" path="res://vanilla/global/ui/game_rewind/StartReady.png" id="6_48fje"]
+[ext_resource type="Texture2D" uid="uid://echp7ck0jyn4" path="res://vanilla/global/ui/game_rewind/Approaching.png" id="6_yqmp3"]
+[ext_resource type="Animation" uid="uid://b656yqje6pno4" path="res://vanilla/global/ui/game_rewind/animations/final_wave.tres" id="7_m1bgx"]
+[ext_resource type="Animation" uid="uid://s4froao22x6i" path="res://vanilla/global/ui/game_rewind/animations/approaching.tres" id="7_mdglp"]
+[ext_resource type="Texture2D" uid="uid://07f5vewq8sig" path="res://vanilla/global/ui/game_rewind/ZombiesWon.png" id="8_48fje"]
+[ext_resource type="Animation" uid="uid://cn1vg2cc0wu5l" path="res://vanilla/global/ui/game_rewind/animations/ready_set_plant.tres" id="8_arqhv"]
+[ext_resource type="Animation" uid="uid://dtbutvvrlrktq" path="res://vanilla/global/ui/game_rewind/animations/zombies_won.tres" id="9_m1bgx"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5krqk"]
+_data = {
+&"ready_set_plant": ExtResource("8_arqhv")
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_i0dkc"]
+_data = {
+&"final_wave": ExtResource("7_m1bgx")
+}
+
+[sub_resource type="Animation" id="Animation_48fje"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_m1bgx"]
+_data = {
+&"RESET": SubResource("Animation_48fje"),
+&"approaching": ExtResource("7_mdglp")
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fuck"]
+_data = {
+&"ZombiesWon": ExtResource("9_m1bgx")
+}
+
+[node name="GameRewind" type="CanvasLayer" unique_id=353560892 node_paths=PackedStringArray("ready_set_plant_animation_player", "ready_set_plant_node", "approaching_animation_player", "approaching_node", "final_wave_animation_player", "final_wave_node", "zombies_won_node", "zombies_won_animation_player")]
+script = ExtResource("1_wm818")
+ready_set_plant_animation_player = NodePath("Control/StartReadySetPlant/AnimationPlayer")
+ready_set_plant_node = NodePath("Control/StartReadySetPlant")
+approaching_animation_player = NodePath("Control/Approaching/AnimationPlayer")
+approaching_node = NodePath("Control/Approaching")
+final_wave_animation_player = NodePath("Control/FinalWave/AnimationPlayer")
+final_wave_node = NodePath("Control/FinalWave")
+zombies_won_node = NodePath("Control/ZombiesWon")
+zombies_won_animation_player = NodePath("Control/ZombiesWon/AnimationPlayer")
+
+[node name="Control" type="Control" parent="." unique_id=1891743898]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="StartReadySetPlant" type="Node2D" parent="Control" unique_id=479099273]
+visible = false
+
+[node name="Plant" type="Sprite2D" parent="Control/StartReadySetPlant" unique_id=889633761]
+visible = false
+centered = false
+
+[node name="Set" type="Sprite2D" parent="Control/StartReadySetPlant" unique_id=1075529747]
+visible = false
+centered = false
+
+[node name="Ready" type="Sprite2D" parent="Control/StartReadySetPlant" unique_id=862718985]
+position = Vector2(-147.2, -63.7)
+texture = ExtResource("6_48fje")
+centered = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Control/StartReadySetPlant" unique_id=491387734]
+libraries/ = SubResource("AnimationLibrary_5krqk")
+
+[node name="FinalWave" type="Node2D" parent="Control" unique_id=1702544501]
+visible = false
+position = Vector2(-364.66235, -272.71213)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Control/FinalWave" unique_id=409045305]
+libraries/ = SubResource("AnimationLibrary_i0dkc")
+
+[node name="FinalWave" type="Sprite2D" parent="Control/FinalWave" unique_id=661735396]
+self_modulate = Color(1, 1, 1, 0.69239974)
+position = Vector2(-63.464127, 197.14796)
+scale = Vector2(2.5765607, 2.5765607)
+texture = ExtResource("5_8lc6v")
+centered = false
+
+[node name="Approaching" type="Node2D" parent="Control" unique_id=863010020]
+visible = false
+
+[node name="Sprite2D" type="Sprite2D" parent="Control/Approaching" unique_id=1864544803]
+position = Vector2(0, 40)
+texture = ExtResource("6_yqmp3")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Control/Approaching" unique_id=375820410]
+libraries/ = SubResource("AnimationLibrary_m1bgx")
+
+[node name="ZombiesWon" type="Node2D" parent="Control" unique_id=627393235]
+position = Vector2(-428.12646, -272.71213)
+
+[node name="Fullscreen" type="ColorRect" parent="Control/ZombiesWon"]
+self_modulate = Color(1, 1, 1, 0.5)
+top_level = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+[node name="ZombiesWon" type="Sprite2D" parent="Control/ZombiesWon" unique_id=532319787]
+visible = false
+position = Vector2(129.9, 59.4)
+texture = ExtResource("8_48fje")
+centered = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Control/ZombiesWon" unique_id=887861993]
+libraries/ = SubResource("AnimationLibrary_fuck")

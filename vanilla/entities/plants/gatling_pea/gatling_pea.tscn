@@ -1,0 +1,306 @@
+[gd_scene format=3 uid="uid://cie0i1s7jvfbt"]
+
+[ext_resource type="Texture2D" uid="uid://c7gcwck3vwayy" path="res://vanilla/entities/plants/gatling_pea/images/Peashooter_backleaf.png" id="1_03cf4"]
+[ext_resource type="Script" uid="uid://d6mmj6jrsxk7" path="res://vanilla/entities/plants/gatling_pea/gatling_pea.gd" id="1_bph4j"]
+[ext_resource type="Texture2D" uid="uid://q7028cpfgxwk" path="res://vanilla/entities/plants/gatling_pea/images/Gatlingpea_blink1.png" id="1_j0w53"]
+[ext_resource type="Animation" uid="uid://bhk7e0opxxk4e" path="res://vanilla/entities/plants/gatling_pea/animations/GatlingPea_blink.tres" id="2_6gh1h"]
+[ext_resource type="Texture2D" uid="uid://c8fwfu85jqj6l" path="res://vanilla/entities/plants/gatling_pea/images/Peashooter_backleaf_lefttip.png" id="2_565ok"]
+[ext_resource type="Texture2D" uid="uid://bybj2mgdwcij2" path="res://vanilla/entities/plants/gatling_pea/images/Peashooter_backleaf_righttip.png" id="3_dd4kh"]
+[ext_resource type="Animation" uid="uid://slwx1ea6mtyp" path="res://vanilla/entities/plants/gatling_pea/animations/GatlingPea_head_idle.tres" id="3_e0ddo"]
+[ext_resource type="Texture2D" uid="uid://6sp265cfnqmn" path="res://vanilla/entities/plants/gatling_pea/images/Peashooter_stalk_bottom.png" id="4_bph4j"]
+[ext_resource type="Animation" uid="uid://dytqcper655bc" path="res://vanilla/entities/plants/gatling_pea/animations/GatlingPea_idle.tres" id="4_lf3o6"]
+[ext_resource type="Texture2D" uid="uid://df0mwajeragm0" path="res://vanilla/entities/plants/gatling_pea/images/Peashooter_stalk_top.png" id="5_2xakv"]
+[ext_resource type="Texture2D" uid="uid://cmefnyb4fe8rw" path="res://vanilla/entities/plants/plantshadow.png" id="5_plt42"]
+[ext_resource type="Animation" uid="uid://dc07xxoa7aqcw" path="res://vanilla/entities/plants/gatling_pea/animations/GatlingPea_shooting.tres" id="5_xnbmc"]
+[ext_resource type="Script" uid="uid://cj86so22qv281" path="res://vanilla/entities/effect_layer.gd" id="6_e0ddo"]
+[ext_resource type="Texture2D" uid="uid://cpkbue8j0rb4v" path="res://vanilla/entities/plants/gatling_pea/images/Peashooter_frontleaf.png" id="6_quivk"]
+[ext_resource type="Texture2D" uid="uid://doxul2j4n7oby" path="res://vanilla/entities/plants/gatling_pea/images/Peashooter_frontleaf_righttip.png" id="7_bekai"]
+[ext_resource type="Texture2D" uid="uid://bcts1sp5ycr0u" path="res://vanilla/entities/plants/gatling_pea/images/Peashooter_frontleaf_lefttip.png" id="8_tptma"]
+[ext_resource type="Texture2D" uid="uid://cexogcadh6mc4" path="res://vanilla/entities/plants/gatling_pea/images/Gatlingpea_head.png" id="9_l83dr"]
+[ext_resource type="Texture2D" uid="uid://jakyqbfknwfo" path="res://vanilla/entities/plants/gatling_pea/images/Gatlingpea_mouth.png" id="10_vwbju"]
+[ext_resource type="Texture2D" uid="uid://3d4jfa03fm74" path="res://vanilla/entities/plants/gatling_pea/images/Gatlingpea_barrel.png" id="11_uo58o"]
+[ext_resource type="Texture2D" uid="uid://b1lvovrqlwyff" path="res://vanilla/entities/plants/gatling_pea/images/Gatlingpea_mouth_overlay.png" id="12_c8tx3"]
+[ext_resource type="Texture2D" uid="uid://bm4r83aflo87n" path="res://vanilla/entities/plants/gatling_pea/images/Peashooter_eyebrow.png" id="14_v2q01"]
+[ext_resource type="Texture2D" uid="uid://07vqisvhph1l" path="res://vanilla/entities/plants/gatling_pea/images/Gatlingpea_helmet.png" id="15_mfkyg"]
+
+[ext_resource type="Shader" path="res://vanilla/entities/effect_layer.gdshader" id="effect_shader"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_stqjy"]
+_data = {
+&"Blink": ExtResource("2_6gh1h"),
+&"HeadIdle": ExtResource("3_e0ddo"),
+&"Idle": ExtResource("4_lf3o6"),
+&"Shooting": ExtResource("5_xnbmc")
+}
+
+[sub_resource type="AnimationNodeAdd2" id="AnimationNodeAdd2_e0ddo"]
+sync = true
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lf3o6"]
+animation = &"Blink"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_xnbmc"]
+sync = true
+mix_mode = 1
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_lntkn"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_65wgw"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_k448m"]
+animation = &"HeadIdle"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_tnkiq"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_kh4n3"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lntkn"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_k448m"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_tnkiq"]
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_kh4n3"]
+sync = true
+fadein_time = 0.2
+fadeout_time = 0.2
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_65wgw"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_e0ddo"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xnbmc"]
+animation = &"Shooting"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_dd4kh"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_stqjy"]
+graph_offset = Vector2(-518.49176, 170.02779)
+nodes/output/position = Vector2(906.6667, 413.33334)
+nodes/HeadIdle/node = SubResource("AnimationNodeAnimation_k448m")
+nodes/HeadIdle/position = Vector2(-506.66666, 40)
+nodes/HeadIdleTimeSeek/node = SubResource("AnimationNodeTimeSeek_kh4n3")
+nodes/HeadIdleTimeSeek/position = Vector2(-346.66666, 40)
+nodes/HeadIdleTimeScale/node = SubResource("AnimationNodeTimeScale_tnkiq")
+nodes/HeadIdleTimeScale/position = Vector2(-133.33333, 40)
+nodes/Blink/node = SubResource("AnimationNodeAnimation_lf3o6")
+nodes/Blink/position = Vector2(-506.66666, 226.66667)
+nodes/BlinkTimeSeek/node = SubResource("AnimationNodeTimeSeek_65wgw")
+nodes/BlinkTimeSeek/position = Vector2(-360, 226.66667)
+nodes/BlinkTimeScale/node = SubResource("AnimationNodeTimeScale_lntkn")
+nodes/BlinkTimeScale/position = Vector2(-186.66667, 226.66667)
+nodes/BlinkOneShot/node = SubResource("AnimationNodeOneShot_xnbmc")
+nodes/BlinkOneShot/position = Vector2(80, 120)
+nodes/Shooting/node = SubResource("AnimationNodeAnimation_xnbmc")
+nodes/Shooting/position = Vector2(-400, 426.66666)
+nodes/ShootingTimeSeek/node = SubResource("AnimationNodeTimeSeek_e0ddo")
+nodes/ShootingTimeSeek/position = Vector2(-240, 426.66666)
+nodes/ShootingTimeScale/node = SubResource("AnimationNodeTimeScale_65wgw")
+nodes/ShootingTimeScale/position = Vector2(-53.333332, 426.66666)
+nodes/ShootingOneShot/node = SubResource("AnimationNodeOneShot_kh4n3")
+nodes/ShootingOneShot/position = Vector2(253.33333, 266.66666)
+nodes/Add2/node = SubResource("AnimationNodeAdd2_e0ddo")
+nodes/Add2/position = Vector2(520, 373.33334)
+nodes/Idle/node = SubResource("AnimationNodeAnimation_lntkn")
+nodes/Idle/position = Vector2(40, 613.3333)
+nodes/IdleTimeSeek/node = SubResource("AnimationNodeTimeSeek_tnkiq")
+nodes/IdleTimeSeek/position = Vector2(186.66667, 613.3333)
+nodes/IdleTimeScale/node = SubResource("AnimationNodeTimeScale_k448m")
+nodes/IdleTimeScale/position = Vector2(346.66666, 613.3333)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_dd4kh")
+nodes/TimeScale/position = Vector2(720, 386.66666)
+node_connections = [&"output", 0, &"TimeScale", &"HeadIdleTimeSeek", 0, &"HeadIdle", &"HeadIdleTimeScale", 0, &"HeadIdleTimeSeek", &"BlinkTimeSeek", 0, &"Blink", &"BlinkTimeScale", 0, &"BlinkTimeSeek", &"BlinkOneShot", 0, &"HeadIdleTimeScale", &"BlinkOneShot", 1, &"BlinkTimeScale", &"ShootingTimeSeek", 0, &"Shooting", &"ShootingTimeScale", 0, &"ShootingTimeSeek", &"ShootingOneShot", 0, &"BlinkOneShot", &"ShootingOneShot", 1, &"ShootingTimeScale", &"Add2", 0, &"ShootingOneShot", &"Add2", 1, &"IdleTimeScale", &"IdleTimeSeek", 0, &"Idle", &"IdleTimeScale", 0, &"IdleTimeSeek", &"TimeScale", 0, &"Add2"]
+
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial_1"]
+resource_local_to_scene = true
+shader = ExtResource("effect_shader")
+
+[node name="GatlingPea" type="Node2D" unique_id=383449361 node_paths=PackedStringArray("projectile_marker", "body", "shadow", "animation_player", "animation_tree")]
+script = ExtResource("1_bph4j")
+projectile_marker = NodePath("Body/BodyCorrect/Anim_idle/Anim_stem_correct/GatlingPea_barrel2/ProjectileMarker")
+body = NodePath("Body")
+shadow = NodePath("Shadow")
+animation_player = NodePath("AnimationPlayer")
+animation_tree = NodePath("AnimationTree")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=333217971]
+libraries/ = SubResource("AnimationLibrary_stqjy")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=627708386]
+deterministic = false
+tree_root = SubResource("AnimationNodeBlendTree_stqjy")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/HeadIdleTimeSeek/seek_request = -1.0
+parameters/HeadIdleTimeScale/scale = 1.0
+parameters/BlinkTimeSeek/seek_request = -1.0
+parameters/BlinkTimeScale/scale = 1.0
+parameters/BlinkOneShot/active = false
+parameters/BlinkOneShot/internal_active = false
+parameters/BlinkOneShot/request = 0
+parameters/ShootingTimeSeek/seek_request = -1.0
+parameters/ShootingTimeScale/scale = 3.1700000000000017
+parameters/ShootingOneShot/active = false
+parameters/ShootingOneShot/internal_active = false
+parameters/ShootingOneShot/request = 0
+parameters/Add2/add_amount = 1.0
+parameters/IdleTimeSeek/seek_request = -1.0
+parameters/IdleTimeScale/scale = 1.0
+parameters/TimeScale/scale = 1.0
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1293980544]
+texture = ExtResource("5_plt42")
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=862777399]
+script = ExtResource("6_e0ddo")
+effect_material = SubResource("EffectMaterial_1")
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=1376462208]
+position = Vector2(-41.992065, -68.84955)
+
+[node name="Backleaf" type="Sprite2D" parent="Body/BodyCorrect" unique_id=87634322]
+position = Vector2(27.65896, 53.82312)
+scale = Vector2(0.57264155, 0.5153065)
+texture = ExtResource("1_03cf4")
+centered = false
+
+[node name="Backleaf_left_tip" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1993204511]
+position = Vector2(25.017921, 54.44104)
+rotation = 0.02805197
+scale = Vector2(0.58587277, 0.52994806)
+texture = ExtResource("2_565ok")
+centered = false
+
+[node name="Backleaf_right_tip" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1194041703]
+position = Vector2(47.5, 53.62312)
+rotation = 0.011641576
+scale = Vector2(0.6255663, 0.53053766)
+texture = ExtResource("3_dd4kh")
+centered = false
+
+[node name="Stalk_bottom" type="Sprite2D" parent="Body/BodyCorrect" unique_id=2084038238]
+position = Vector2(37.48208, 50.63584)
+rotation = 0.16059497
+scale = Vector2(0.559, 0.6363871)
+skew = -0.055566303
+texture = ExtResource("4_bph4j")
+centered = false
+
+[node name="Stalk_top" type="Sprite2D" parent="Body/BodyCorrect" unique_id=204283588]
+position = Vector2(33.346237, 37.653763)
+rotation = 0.1401326
+scale = Vector2(0.5612312, 0.81984943)
+skew = -0.054745518
+texture = ExtResource("5_2xakv")
+centered = false
+
+[node name="Frontleaf" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1828025970]
+position = Vector2(22.35896, 55.18208)
+scale = Vector2(0.57164156, 0.53053766)
+texture = ExtResource("6_quivk")
+centered = false
+
+[node name="Frontleaf_right_tip" type="Sprite2D" parent="Body/BodyCorrect" unique_id=368552206]
+position = Vector2(55.658962, 56.44104)
+rotation = -0.11449103
+scale = Vector2(0.68290144, 0.5475896)
+texture = ExtResource("7_bekai")
+centered = false
+
+[node name="Frontleaf_tip_left" type="Sprite2D" parent="Body/BodyCorrect" unique_id=910783935]
+position = Vector2(19.5, 60.9)
+rotation = 0.10543906
+scale = Vector2(0.6089247, 0.5471792)
+texture = ExtResource("8_tptma")
+centered = false
+
+[node name="Anim_idle" type="Sprite2D" parent="Body/BodyCorrect" unique_id=304158441]
+position = Vector2(39.305195, 43.335842)
+centered = false
+
+[node name="Anim_stem_correct" type="Node2D" parent="Body/BodyCorrect/Anim_idle" unique_id=173151879]
+position = Vector2(-37.6, -48.7)
+
+[node name="Anim_face" type="Sprite2D" parent="Body/BodyCorrect/Anim_idle/Anim_stem_correct" unique_id=1703253799]
+position = Vector2(19.3, 12.476882)
+scale = Vector2(0.555, 0.57546234)
+texture = ExtResource("9_l83dr")
+centered = false
+
+[node name="Anim_face_correct" type="Node2D" parent="Body/BodyCorrect/Anim_idle/Anim_stem_correct/Anim_face" unique_id=1455730254]
+position = Vector2(-34.594593, -35.6)
+scale = Vector2(1.8018018, 2)
+
+[node name="Anim_blink" type="Sprite2D" parent="Body/BodyCorrect/Anim_idle/Anim_stem_correct/Anim_face/Anim_face_correct" unique_id=1263236574]
+visible = false
+position = Vector2(37.5, 23)
+scale = Vector2(0.555, 0.555)
+texture = ExtResource("1_j0w53")
+centered = false
+
+[node name="GatlingPea_mouth" type="Sprite2D" parent="Body/BodyCorrect/Anim_idle/Anim_stem_correct" unique_id=2073154096]
+position = Vector2(49.5, 9.776882)
+scale = Vector2(0.555, 0.57546234)
+texture = ExtResource("10_vwbju")
+centered = false
+
+[node name="GatlingPea_barrel3" type="Sprite2D" parent="Body/BodyCorrect/Anim_idle/Anim_stem_correct" unique_id=356915445]
+position = Vector2(58.2, 17.05896)
+rotation = -0.016
+scale = Vector2(0.55, 0.55)
+skew = 0.016
+texture = ExtResource("11_uo58o")
+centered = false
+
+[node name="GatlingPea_barrel4" type="Sprite2D" parent="Body/BodyCorrect/Anim_idle/Anim_stem_correct" unique_id=2106672048]
+position = Vector2(56, 23.15896)
+rotation = -0.016
+scale = Vector2(0.55, 0.55)
+skew = 0.016
+texture = ExtResource("11_uo58o")
+centered = false
+
+[node name="GatlingPea_barrel2" type="Sprite2D" parent="Body/BodyCorrect/Anim_idle/Anim_stem_correct" unique_id=131782144]
+position = Vector2(56.1, 11.35896)
+rotation = -0.016
+scale = Vector2(0.55, 0.55)
+skew = 0.016
+texture = ExtResource("11_uo58o")
+centered = false
+
+[node name="ProjectileMarker" type="Marker2D" parent="Body/BodyCorrect/Anim_idle/Anim_stem_correct/GatlingPea_barrel2" unique_id=714058476]
+position = Vector2(36.787334, 19.206259)
+
+[node name="GatlingPea_barrel1" type="Sprite2D" parent="Body/BodyCorrect/Anim_idle/Anim_stem_correct" unique_id=2104305383]
+position = Vector2(53.1, 17.35896)
+rotation = -0.016
+scale = Vector2(0.55, 0.55)
+skew = 0.016
+texture = ExtResource("11_uo58o")
+centered = false
+
+[node name="GatlingPea_mouth_overlay" type="Sprite2D" parent="Body/BodyCorrect/Anim_idle/Anim_stem_correct" unique_id=159915770]
+position = Vector2(49.4, 9.758961)
+scale = Vector2(0.555, 0.57546234)
+texture = ExtResource("12_c8tx3")
+centered = false
+
+[node name="Idle_shoot_blink" type="Sprite2D" parent="Body/BodyCorrect/Anim_idle/Anim_stem_correct" unique_id=1726746803]
+visible = false
+centered = false
+
+[node name="PeaShooter_eyebrow" type="Sprite2D" parent="Body/BodyCorrect/Anim_idle/Anim_stem_correct" unique_id=256195051]
+position = Vector2(35.5, 16.117922)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("14_v2q01")
+centered = false
+
+[node name="GatlingPea_helmet" type="Sprite2D" parent="Body/BodyCorrect/Anim_idle/Anim_stem_correct" unique_id=1486917582]
+position = Vector2(10.441039, 0.77168477)
+rotation = 0.07
+scale = Vector2(0.5901792, 0.6022831)
+skew = 0.023589605
+texture = ExtResource("15_mfkyg")
+centered = false

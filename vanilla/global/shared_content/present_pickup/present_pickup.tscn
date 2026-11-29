@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://dxtrk3xafpgnv"]
+
+[ext_resource type="Script" uid="uid://dev8firysu304" path="res://vanilla/global/shared_content/present_pickup/present_pickup.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://do56betxuhtue" path="res://vanilla/global/shared_content/starburst/Star40.png" id="2_star"]
+[ext_resource type="Texture2D" uid="uid://cegcw2xsbhbww" path="res://vanilla/global/shared_content/starburst/AwardRays_star.png" id="3_ray"]
+
+[sub_resource type="CanvasItemMaterial" id="Additive"]
+blend_mode = 1
+
+[sub_resource type="Curve" id="FadeCurve"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.8, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="FadeTexture"]
+curve = SubResource("FadeCurve")
+
+[sub_resource type="Curve" id="SpinCurve"]
+_data = [Vector2(0, 1), 0.0, 0.0, 1, 1, Vector2(0.8, 0.125), 0.0, 0.0, 1, 1, Vector2(1, 0.125), 0.0, 0.0, 1, 1]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="SpinTexture"]
+curve = SubResource("SpinCurve")
+
+[sub_resource type="Curve" id="DampingCurve"]
+_data = [Vector2(0, 1), 0.0, 0.0, 1, 1, Vector2(0.25, 0.5267), 0.0, 0.0, 1, 1, Vector2(0.5, 0.2774), 0.0, 0.0, 1, 1, Vector2(0.75, 0.1461), 0.0, 0.0, 1, 1, Vector2(1, 0.0769), 0.0, 0.0, 1, 1]
+point_count = 5
+
+[sub_resource type="CurveTexture" id="DampingTexture"]
+curve = SubResource("DampingCurve")
+
+[sub_resource type="Gradient" id="GoldColors"]
+colors = PackedColorArray(1, 0.9, 0, 1, 1, 0.9, 0.4, 1)
+
+[sub_resource type="GradientTexture1D" id="GoldRamp"]
+gradient = SubResource("GoldColors")
+
+[sub_resource type="Gradient" id="WhiteColors"]
+colors = PackedColorArray(1, 1, 0.6, 1, 1, 1, 0.8, 1)
+
+[sub_resource type="GradientTexture1D" id="WhiteRamp"]
+gradient = SubResource("WhiteColors")
+
+[sub_resource type="Gradient" id="OrangeColors"]
+colors = PackedColorArray(1, 0.6, 0, 1, 1, 0.7, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="OrangeRamp"]
+gradient = SubResource("OrangeColors")
+
+[sub_resource type="ParticleProcessMaterial" id="GoldStars"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 50.0
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, -1, 0)
+spread = 180.0
+initial_velocity_min = 300.0
+initial_velocity_max = 600.0
+angular_velocity_min = -720.0
+angular_velocity_max = 720.0
+angular_velocity_curve = SubResource("SpinTexture")
+alpha_curve = SubResource("FadeTexture")
+gravity = Vector3(0, 500, 0)
+damping_min = 1538.7988
+damping_max = 3077.5977
+damping_curve = SubResource("DampingTexture")
+scale_min = 0.2
+scale_max = 0.5
+color_initial_ramp = SubResource("GoldRamp")
+
+[sub_resource type="ParticleProcessMaterial" id="WhiteStars"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 50.0
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, -1, 0)
+spread = 180.0
+initial_velocity_min = 300.0
+initial_velocity_max = 600.0
+angular_velocity_min = -720.0
+angular_velocity_max = 720.0
+angular_velocity_curve = SubResource("SpinTexture")
+alpha_curve = SubResource("FadeTexture")
+gravity = Vector3(0, 500, 0)
+damping_min = 1538.7988
+damping_max = 3077.5977
+damping_curve = SubResource("DampingTexture")
+scale_min = 0.2
+scale_max = 0.5
+color_initial_ramp = SubResource("WhiteRamp")
+
+[sub_resource type="ParticleProcessMaterial" id="OrangeRays"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 50.0
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, -1, 0)
+spread = 180.0
+initial_velocity_min = 300.0
+initial_velocity_max = 600.0
+angular_velocity_min = -720.0
+angular_velocity_max = 720.0
+angular_velocity_curve = SubResource("SpinTexture")
+alpha_curve = SubResource("FadeTexture")
+gravity = Vector3(0, 500, 0)
+damping_min = 1538.7988
+damping_max = 3077.5977
+damping_curve = SubResource("DampingTexture")
+scale_min = 0.2
+scale_max = 0.4
+color_initial_ramp = SubResource("OrangeRamp")
+
+[node name="PresentPickup" type="Node2D" unique_id=94459501 node_paths=PackedStringArray("emitters")]
+script = ExtResource("1_script")
+emitters = [NodePath("GoldStars"), NodePath("WhiteStars"), NodePath("OrangeRays")]
+
+[node name="GoldStars" type="GPUParticles2D" parent="." unique_id=310352933]
+material = SubResource("Additive")
+emitting = false
+amount = 25
+texture = ExtResource("2_star")
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("GoldStars")
+
+[node name="WhiteStars" type="GPUParticles2D" parent="." unique_id=1500333474]
+material = SubResource("Additive")
+emitting = false
+amount = 20
+texture = ExtResource("2_star")
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("WhiteStars")
+
+[node name="OrangeRays" type="GPUParticles2D" parent="." unique_id=1611380043]
+material = SubResource("Additive")
+emitting = false
+amount = 5
+texture = ExtResource("3_ray")
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("OrangeRays")

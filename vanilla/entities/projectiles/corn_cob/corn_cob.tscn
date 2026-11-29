@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://ygec0rxva4mx"]
+
+[ext_resource type="Script" uid="uid://byjt5kvgfw8l0" path="res://vanilla/entities/projectiles/corn_cob/corn_cob.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dtcs7wsm0gadg" path="res://vanilla/entities/plants/cob_cannon/images/CobCannon_cob.png" id="2"]
+
+[node name="CornCob" type="Node2D" unique_id=1943743002 node_paths=PackedStringArray("body")]
+z_index = 90
+script = ExtResource("1")
+body = NodePath("Body")
+
+[node name="Body" type="Sprite2D" parent="." unique_id=2012600857]
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("2")

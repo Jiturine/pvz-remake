@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://buoh6kosewd35"]
+
+[ext_resource type="Texture2D" uid="uid://cfnnxdgrf2ukg" path="res://vanilla/global/credits/credits_main_2/images/Credits_box.png" id="1_s3lbi"]
+[ext_resource type="Texture2D" uid="uid://bgo4hb8thj7j3" path="res://vanilla/global/credits/credits_main_2/images/Plantshadow.png" id="2_lkdwe"]
+[ext_resource type="Animation" uid="uid://dpu864nrholxt" path="res://vanilla/global/credits/credits_main_2/animations/Main2.tres" id="3_upmjh"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fuck"]
+_data = {
+&"Main2": ExtResource("3_upmjh")
+}
+
+[node name="Credits_Main2" type="Node2D" unique_id=487300768]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=135171238]
+visible = false
+centered = false
+
+[node name="Background2" type="Sprite2D" parent="." unique_id=211165199]
+position = Vector2(810, 68)
+texture = ExtResource("1_s3lbi")
+centered = false
+
+[node name="Background3" type="Sprite2D" parent="." unique_id=1497012196]
+visible = false
+centered = false
+
+[node name="Background4" type="Sprite2D" parent="." unique_id=1894746799]
+visible = false
+centered = false
+
+[node name="Attacher__Stage2" type="Sprite2D" parent="." unique_id=980189012]
+visible = false
+centered = false
+
+[node name="Attacher__Stage22" type="Sprite2D" parent="." unique_id=58551522]
+visible = false
+centered = false
+
+[node name="Attacher__Stage" type="Sprite2D" parent="." unique_id=1239679202]
+visible = false
+centered = false
+
+[node name="Attacher__Stage21" type="Sprite2D" parent="." unique_id=145385259]
+visible = false
+centered = false
+
+[node name="SpotBack" type="Sprite2D" parent="." unique_id=1332071392]
+visible = false
+centered = false
+
+[node name="Attacher__SunFlower" type="Sprite2D" parent="." unique_id=240821763]
+visible = false
+centered = false
+
+[node name="Attacher__SunFlower2" type="Sprite2D" parent="." unique_id=794855212]
+visible = false
+centered = false
+
+[node name="Mic" type="Sprite2D" parent="." unique_id=1874120141]
+visible = false
+centered = false
+
+[node name="Mic2" type="Sprite2D" parent="." unique_id=861786411]
+visible = false
+centered = false
+
+[node name="Attacher__ZombieArmy" type="Sprite2D" parent="." unique_id=59462376]
+visible = false
+centered = false
+
+[node name="Attacher__ZombieArmy2" type="Sprite2D" parent="." unique_id=393040529]
+visible = false
+centered = false
+
+[node name="Attacher__Zombie3" type="Sprite2D" parent="." unique_id=592227997]
+visible = false
+centered = false
+
+[node name="Attacher__Zombie32" type="Sprite2D" parent="." unique_id=136080506]
+visible = false
+centered = false
+
+[node name="Attacher__Zombie2" type="Sprite2D" parent="." unique_id=900426216]
+visible = false
+centered = false
+
+[node name="Attacher__Zombie22" type="Sprite2D" parent="." unique_id=2104702822]
+visible = false
+centered = false
+
+[node name="Attacher__Zombie1" type="Sprite2D" parent="." unique_id=502252277]
+position = Vector2(908, 214.1)
+texture = ExtResource("2_lkdwe")
+centered = false
+
+[node name="Attacher__Zombie12" type="Sprite2D" parent="." unique_id=1603060039]
+position = Vector2(880, 103.1)
+centered = false
+
+[node name="Attacher__undead" type="Sprite2D" parent="." unique_id=1470117845]
+visible = false
+centered = false
+
+[node name="SpotFront" type="Sprite2D" parent="." unique_id=788867353]
+visible = false
+centered = false
+
+[node name="Words" type="Sprite2D" parent="." unique_id=1008626518]
+visible = false
+centered = false
+
+[node name="Words2" type="Sprite2D" parent="." unique_id=1833759847]
+visible = false
+centered = false
+
+[node name="AnimLib" type="AnimationPlayer" parent="." unique_id=1175717309]
+libraries/ = SubResource("AnimationLibrary_fuck")

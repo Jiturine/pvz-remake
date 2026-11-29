@@ -1,0 +1,6 @@
+[gd_resource type="Theme" format=3 uid="uid://c6eysyvoaup0"]
+
+[ext_resource type="FontFile" uid="uid://c2v6pq5tfmtye" path="res://vanilla/fonts/方正艺黑.TTF" id="1_vf6wg"]
+
+[resource]
+default_font = ExtResource("1_vf6wg")

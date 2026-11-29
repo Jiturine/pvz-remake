@@ -1,0 +1,419 @@
+[gd_scene format=3 uid="uid://clirim57nenbw"]
+
+[ext_resource type="Animation" uid="uid://bua7qaawb26ch" path="res://vanilla/entities/zombies/zomboss/zomboss_driver/animations/Zombie_Boss_driver_swell.tres" id="1_anim"]
+[ext_resource type="Animation" uid="uid://bin87xq8c0hqv" path="res://vanilla/entities/zombies/zomboss/zomboss_driver/animations/Zombie_Boss_driver_idle.tres" id="2_anim"]
+[ext_resource type="Texture2D" uid="uid://duhwglyka3gcc" path="res://vanilla/entities/zombies/zomboss/zomboss_driver/images/Zombie_bossdriver_upperarm.png" id="2_fuck"]
+[ext_resource type="Animation" uid="uid://diggitx2knvdu" path="res://vanilla/entities/zombies/zomboss/zomboss_driver/animations/Zombie_Boss_driver_drive.tres" id="3_anim"]
+[ext_resource type="Texture2D" uid="uid://croldce32cukt" path="res://vanilla/entities/zombies/zomboss/zomboss_driver/images/Zombie_bossdriver_lowerarm2.png" id="3_fuck"]
+[ext_resource type="Animation" uid="uid://c37p86wgn0yu4" path="res://vanilla/entities/zombies/zomboss/zomboss_driver/animations/Zombie_Boss_driver_damage.tres" id="4_anim"]
+[ext_resource type="Texture2D" uid="uid://duuk4v8t07bpq" path="res://vanilla/entities/zombies/zomboss/zomboss_driver/images/Zombie_bossdriver_innerhand.png" id="4_fuck"]
+[ext_resource type="Animation" uid="uid://gybttqtnh7pw" path="res://vanilla/entities/zombies/zomboss/zomboss_driver/animations/Zombie_Boss_driver_laugh.tres" id="5_anim"]
+[ext_resource type="Texture2D" uid="uid://b1llyri75gxwe" path="res://vanilla/entities/zombies/zomboss/zomboss_driver/images/Zombie_bossdriver_lowerarm.png" id="5_fuck"]
+[ext_resource type="Animation" uid="uid://b5pbpvhroy2py" path="res://vanilla/entities/zombies/zomboss/zomboss_driver/animations/Zombie_Boss_driver_death.tres" id="6_anim"]
+[ext_resource type="Texture2D" uid="uid://rw03sjjeh87m" path="res://vanilla/entities/zombies/zomboss/zomboss_driver/images/Zombie_bossdriver_body.png" id="6_fuck"]
+[ext_resource type="Animation" uid="uid://b5fcpdyourll8" path="res://vanilla/entities/zombies/zomboss/zomboss_driver/animations/Zombie_Boss_driver_flag.tres" id="7_anim"]
+[ext_resource type="Texture2D" uid="uid://cuyc0ltteq2ko" path="res://vanilla/entities/zombies/zomboss/zomboss_driver/images/Zombie_bossdriver_brain.png" id="7_fuck"]
+[ext_resource type="Animation" uid="uid://da3jqg87nsyut" path="res://vanilla/entities/zombies/zomboss/zomboss_driver/animations/Zombie_Boss_driver_flag_loop.tres" id="8_anim"]
+[ext_resource type="Script" uid="uid://cj86so22qv281" path="res://vanilla/entities/effect_layer.gd" id="9_eemjf"]
+[ext_resource type="Texture2D" uid="uid://cr02xgepmfym" path="res://vanilla/entities/zombies/zomboss/zomboss_driver/images/Zombie_boss_flagpole.png" id="10_krpu6"]
+[ext_resource type="Texture2D" uid="uid://cafwoy7b5fx26" path="res://vanilla/entities/zombies/zomboss/zomboss_driver/images/Zombie_boss_flag.png" id="11_vkdvf"]
+[ext_resource type="Texture2D" uid="uid://mkbt22kc6smd" path="res://vanilla/entities/zombies/zomboss/zomboss_driver/images/Zombie_bossdriver_outerhand.png" id="12_fuck"]
+[ext_resource type="Texture2D" uid="uid://bkiiqvk88dprc" path="res://vanilla/entities/zombies/zomboss/zomboss_driver/images/Zombie_bossdriver_face2.png" id="16_lcxpn"]
+[ext_resource type="Texture2D" uid="uid://cyav7dggi80st" path="res://vanilla/entities/zombies/zomboss/zomboss_driver/images/Zombie_bossdriver_jaw2.png" id="17_krpu6"]
+
+[ext_resource type="Script" path="res://vanilla/entities/zombies/zomboss/zomboss_driver/zomboss_driver.gd" id="boss_script"]
+
+[ext_resource type="Shader" path="res://vanilla/entities/effect_layer.gdshader" id="effect_shader"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hoj6r"]
+animation = &"Damage"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_yqnqs"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_s4ixh"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_hworm"]
+graph_offset = Vector2(-416.66666, -41.333332)
+nodes/output/position = Vector2(320, 146.66667)
+nodes/Damage/node = SubResource("AnimationNodeAnimation_hoj6r")
+nodes/Damage/position = Vector2(-133.33333, 120)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_s4ixh")
+nodes/TimeSeek/position = Vector2(13.333333, 120)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_yqnqs")
+nodes/TimeScale/position = Vector2(160, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Damage", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hf4ir"]
+animation = &"Death"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_fwq0g"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_pht63"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_s5vov"]
+graph_offset = Vector2(-299.33334, -49.333332)
+nodes/Death/node = SubResource("AnimationNodeAnimation_hf4ir")
+nodes/Death/position = Vector2(-173.33333, 120)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_pht63")
+nodes/TimeSeek/position = Vector2(0, 133.33333)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_fwq0g")
+nodes/TimeScale/position = Vector2(146.66667, 146.66667)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Death", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rtvqi"]
+animation = &"Drive"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_tcgrq"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_gouhu"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_hjyao"]
+graph_offset = Vector2(-415.33334, -30)
+nodes/Drive/node = SubResource("AnimationNodeAnimation_rtvqi")
+nodes/Drive/position = Vector2(-173.33333, 106.666664)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_gouhu")
+nodes/TimeSeek/position = Vector2(-13.333333, 93.333336)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_tcgrq")
+nodes/TimeScale/position = Vector2(146.66667, 80)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Drive", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dc8wq"]
+animation = &"Flag"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_1edxu"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_n0od0"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_a157i"]
+graph_offset = Vector2(-355.33334, -36)
+nodes/output/position = Vector2(346.66666, 146.66667)
+nodes/Flag/node = SubResource("AnimationNodeAnimation_dc8wq")
+nodes/Flag/position = Vector2(-120, 120)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_n0od0")
+nodes/TimeSeek/position = Vector2(40, 120)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_1edxu")
+nodes/TimeScale/position = Vector2(200, 106.666664)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Flag", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_uou7c"]
+animation = &"FlagLoop"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_j58dw"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_1fxfi"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_0yrev"]
+graph_offset = Vector2(-541.3333, -25.333334)
+nodes/FlagLoop/node = SubResource("AnimationNodeAnimation_uou7c")
+nodes/FlagLoop/position = Vector2(-160, 120)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_1fxfi")
+nodes/TimeSeek/position = Vector2(0, 133.33333)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_j58dw")
+nodes/TimeScale/position = Vector2(146.66667, 133.33333)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"FlagLoop", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jqygj"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_32lvj"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_g4blg"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_nxx0s"]
+graph_offset = Vector2(-352, -15.333333)
+nodes/output/position = Vector2(320, 146.66667)
+nodes/Idle/node = SubResource("AnimationNodeAnimation_jqygj")
+nodes/Idle/position = Vector2(-133.33333, 106.666664)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_g4blg")
+nodes/TimeSeek/position = Vector2(13.333333, 106.666664)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_32lvj")
+nodes/TimeScale/position = Vector2(160, 106.666664)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Idle", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_irrsq"]
+animation = &"Laugh"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_aebya"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_l277q"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_g7iv5"]
+graph_offset = Vector2(-208, 2)
+nodes/output/position = Vector2(413.33334, 146.66667)
+nodes/Laugh/node = SubResource("AnimationNodeAnimation_irrsq")
+nodes/Laugh/position = Vector2(-66.666664, 146.66667)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_l277q")
+nodes/TimeSeek/position = Vector2(80, 146.66667)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_aebya")
+nodes/TimeScale/position = Vector2(240, 146.66667)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Laugh", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8rrka"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_6f6y6"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Drive"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_rvegf"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Laugh"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_6sd8j"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Laugh"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vla0u"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Damage"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ljnfb"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Damage"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_kqqvy"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Damage"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_q5tq5"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.FlagLoop"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_uv8ll"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Flag"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_7q0jr"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Death"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_1mic1"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Death"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_khhyi"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Death"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_nsqbh"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Death"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_krpu6"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Idle"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vkdvf"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Idle"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_hoj6r"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Idle"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_bogv3"]
+states/Damage/node = SubResource("AnimationNodeBlendTree_hworm")
+states/Damage/position = Vector2(642.3333, 44.370377)
+states/Death/node = SubResource("AnimationNodeBlendTree_s5vov")
+states/Death/position = Vector2(453.0741, 121.333336)
+states/Drive/node = SubResource("AnimationNodeBlendTree_hjyao")
+states/Drive/position = Vector2(331.88892, -64)
+states/Flag/node = SubResource("AnimationNodeBlendTree_a157i")
+states/Flag/position = Vector2(454.1852, 213.1111)
+states/FlagLoop/node = SubResource("AnimationNodeBlendTree_0yrev")
+states/FlagLoop/position = Vector2(453.44446, 315.3333)
+states/Idle/node = SubResource("AnimationNodeBlendTree_nxx0s")
+states/Idle/position = Vector2(267.66666, 41.703712)
+states/Laugh/node = SubResource("AnimationNodeBlendTree_g7iv5")
+states/Laugh/position = Vector2(559.8889, -64.44444)
+states/Start/position = Vector2(135.33334, 42.888897)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_8rrka"), "Idle", "Drive", SubResource("AnimationNodeStateMachineTransition_6f6y6"), "Drive", "Laugh", SubResource("AnimationNodeStateMachineTransition_rvegf"), "Idle", "Laugh", SubResource("AnimationNodeStateMachineTransition_6sd8j"), "Drive", "Damage", SubResource("AnimationNodeStateMachineTransition_vla0u"), "Idle", "Damage", SubResource("AnimationNodeStateMachineTransition_ljnfb"), "Laugh", "Damage", SubResource("AnimationNodeStateMachineTransition_kqqvy"), "Flag", "FlagLoop", SubResource("AnimationNodeStateMachineTransition_q5tq5"), "Death", "Flag", SubResource("AnimationNodeStateMachineTransition_uv8ll"), "Damage", "Death", SubResource("AnimationNodeStateMachineTransition_7q0jr"), "Idle", "Death", SubResource("AnimationNodeStateMachineTransition_1mic1"), "Drive", "Death", SubResource("AnimationNodeStateMachineTransition_khhyi"), "Laugh", "Death", SubResource("AnimationNodeStateMachineTransition_nsqbh"), "Drive", "Idle", SubResource("AnimationNodeStateMachineTransition_krpu6"), "Laugh", "Idle", SubResource("AnimationNodeStateMachineTransition_vkdvf"), "Damage", "Idle", SubResource("AnimationNodeStateMachineTransition_hoj6r")]
+graph_offset = Vector2(12, -206)
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_1e4f2"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_gky3m"]
+graph_offset = Vector2(-196.66667, -14.666667)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_1e4f2")
+nodes/TimeScale/position = Vector2(146.66667, 133.33333)
+nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_bogv3")
+nodes/StateMachine/position = Vector2(-80, 133.33333)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"StateMachine"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lcxpn"]
+_data = {
+&"Damage": ExtResource("4_anim"),
+&"Death": ExtResource("6_anim"),
+&"Drive": ExtResource("3_anim"),
+&"Flag": ExtResource("7_anim"),
+&"FlagLoop": ExtResource("8_anim"),
+&"Idle": ExtResource("2_anim"),
+&"Laugh": ExtResource("5_anim"),
+&"Swell": ExtResource("1_anim")
+}
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial_1"]
+resource_local_to_scene = true
+shader = ExtResource("effect_shader")
+
+[node name="Zombie_Boss_driver" type="Node2D" unique_id=1937278217 node_paths=PackedStringArray("animation_tree", "animation_player", "effect_layer")]
+script = ExtResource("boss_script")
+animation_tree = NodePath("AnimationTree")
+animation_player = NodePath("AnimationPlayer")
+effect_layer = NodePath("EffectLayer")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1377110027]
+callback_mode_method = 1
+deterministic = false
+tree_root = SubResource("AnimationNodeBlendTree_gky3m")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeScale/scale = 1.0
+parameters/StateMachine/Damage/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Damage/TimeScale/scale = 1.0
+parameters/StateMachine/Death/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Death/TimeScale/scale = 1.5
+parameters/StateMachine/Drive/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Drive/TimeScale/scale = 3
+parameters/StateMachine/Flag/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Flag/TimeScale/scale = 1.0
+parameters/StateMachine/FlagLoop/TimeSeek/seek_request = -1.0
+parameters/StateMachine/FlagLoop/TimeScale/scale = 1.0
+parameters/StateMachine/Idle/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Idle/TimeScale/scale = 1.5
+parameters/StateMachine/Laugh/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Laugh/TimeScale/scale = 1.5
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1369408437]
+libraries/ = SubResource("AnimationLibrary_lcxpn")
+
+[node name="EffectLayer" type="Node2D" parent="." unique_id=1450556504]
+script = ExtResource("9_eemjf")
+effect_material = SubResource("EffectMaterial_1")
+
+[node name="BodyCorrect" type="Node2D" parent="EffectLayer" unique_id=2082030454]
+
+[node name="Flagpole" type="Sprite2D" parent="EffectLayer/BodyCorrect" unique_id=1101264697]
+position = Vector2(42.7, 39.1)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("10_krpu6")
+centered = false
+
+[node name="Flag" type="Sprite2D" parent="EffectLayer/BodyCorrect" unique_id=1893072625]
+position = Vector2(44.4, 40.5)
+rotation = 0.06705667
+scale = Vector2(0.72846985, 0.8)
+skew = -0.06705667
+texture = ExtResource("11_vkdvf")
+centered = false
+
+[node name="Driver_innerarm_upper" type="Sprite2D" parent="EffectLayer/BodyCorrect" unique_id=1522375614]
+position = Vector2(88.8, 111.8)
+rotation = 1.658
+scale = Vector2(0.627, 1.011)
+skew = -0.054
+texture = ExtResource("2_fuck")
+centered = false
+
+[node name="Driver_innerarm_lower2" type="Sprite2D" parent="EffectLayer/BodyCorrect" unique_id=470325616]
+position = Vector2(34.2, 104.3)
+rotation = 0.59
+scale = Vector2(0.663, 0.758)
+skew = 0.283
+texture = ExtResource("3_fuck")
+centered = false
+
+[node name="Driver_innerarm_hand" type="Sprite2D" parent="EffectLayer/BodyCorrect" unique_id=376950862]
+position = Vector2(38.4, 103.3)
+rotation = 1.607
+scale = Vector2(0.805, 0.81)
+skew = 0.248
+texture = ExtResource("4_fuck")
+centered = false
+
+[node name="Driver_innerrarm_lower" type="Sprite2D" parent="EffectLayer/BodyCorrect" unique_id=588006668]
+position = Vector2(46.3, 100.9)
+rotation = 0.651
+scale = Vector2(0.652, 0.768)
+skew = 0.267
+texture = ExtResource("5_fuck")
+centered = false
+
+[node name="Driver_body" type="Sprite2D" parent="EffectLayer/BodyCorrect" unique_id=2007396994]
+position = Vector2(85.2, 98.8)
+rotation = 0.372
+scale = Vector2(0.811, 0.657)
+skew = 0.311
+texture = ExtResource("6_fuck")
+centered = false
+
+[node name="Driver_brain" type="Sprite2D" parent="EffectLayer/BodyCorrect" unique_id=845501162]
+position = Vector2(61.1, 97.6)
+rotation = 0.099
+scale = Vector2(0.687, 0.814)
+skew = -0.052
+texture = ExtResource("7_fuck")
+centered = false
+
+[node name="Driver_face" type="Sprite2D" parent="EffectLayer/BodyCorrect" unique_id=1426020084]
+position = Vector2(55.6, 111.2)
+rotation = 0.045
+scale = Vector2(0.72, 0.72)
+skew = 0.108
+texture = ExtResource("16_lcxpn")
+centered = false
+
+[node name="Driver_jaw" type="Sprite2D" parent="EffectLayer/BodyCorrect" unique_id=2074117008]
+position = Vector2(66.6, 119.3)
+rotation = 0.045
+scale = Vector2(0.72, 0.72)
+skew = 0.03
+texture = ExtResource("17_krpu6")
+centered = false
+
+[node name="Driver_outerarm_upper" type="Sprite2D" parent="EffectLayer/BodyCorrect" unique_id=69508530]
+position = Vector2(94.6, 121.3)
+rotation = 1.93
+scale = Vector2(0.816, 1.056)
+skew = 0.115
+texture = ExtResource("2_fuck")
+centered = false
+
+[node name="Driver_outerarm_lower2" type="Sprite2D" parent="EffectLayer/BodyCorrect" unique_id=2076952241]
+position = Vector2(46, 112.5)
+rotation = 0.438
+scale = Vector2(0.799, 0.838)
+skew = 0.307
+texture = ExtResource("3_fuck")
+centered = false
+
+[node name="Driver_outerarm_hand" type="Sprite2D" parent="EffectLayer/BodyCorrect" unique_id=730731887]
+position = Vector2(48.8, 110.7)
+rotation = 2.189
+scale = Vector2(0.849, 0.979)
+skew = 0.278
+texture = ExtResource("12_fuck")
+centered = false
+
+[node name="Driver_outerarm_lower" type="Sprite2D" parent="EffectLayer/BodyCorrect" unique_id=1998090156]
+position = Vector2(52.5, 107.1)
+rotation = 0.618
+scale = Vector2(0.786, 0.824)
+skew = 0.211
+texture = ExtResource("5_fuck")
+centered = false

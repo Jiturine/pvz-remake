@@ -1,0 +1,169 @@
+[gd_scene format=3 uid="uid://cuejf2c21wbkt"]
+
+[ext_resource type="PackedScene" uid="uid://dtjurcqcl1dax" path="res://vanilla/scenes/start_menu/achievement_scene/achievement_item.tscn" id="6_n6t5d"]
+[ext_resource type="Texture2D" uid="uid://5ve0rknvk4d6" path="res://vanilla/scenes/start_menu/achievement_scene/images/acheesements_back_highlight.png" id="acheesements_back_highlight"]
+[ext_resource type="Texture2D" uid="uid://clbd566p4xupc" path="res://vanilla/scenes/start_menu/achievement_scene/images/acheesements_bejeweled.png" id="acheesements_bejeweled"]
+[ext_resource type="Texture2D" uid="uid://djl87b47jhnp8" path="res://vanilla/scenes/start_menu/achievement_scene/images/acheesements_bookworm.png" id="acheesements_bookworm"]
+[ext_resource type="Texture2D" uid="uid://dohi2ojjx2520" path="res://vanilla/scenes/start_menu/achievement_scene/images/acheesements_china.png" id="acheesements_china"]
+[ext_resource type="Texture2D" uid="uid://dic76yhcqlfuw" path="res://vanilla/scenes/start_menu/achievement_scene/images/acheesements_hole_tile.png" id="acheesements_hole_tile"]
+[ext_resource type="Texture2D" uid="uid://bpnsq6owciqai" path="res://vanilla/scenes/start_menu/achievement_scene/images/acheesements_more_button.png" id="acheesements_more_button"]
+[ext_resource type="Texture2D" uid="uid://da8fabrnk2clo" path="res://vanilla/scenes/start_menu/achievement_scene/images/acheesements_more_button_highlight.png" id="acheesements_more_button_highlight"]
+[ext_resource type="Texture2D" uid="uid://c5nvbmv4xsmu7" path="res://vanilla/scenes/start_menu/achievement_scene/images/acheesements_more_rock.png" id="acheesements_more_rock"]
+[ext_resource type="Texture2D" uid="uid://7q3rfdlcyvf3" path="res://vanilla/scenes/start_menu/achievement_scene/images/acheesements_peggle.png" id="acheesements_peggle"]
+[ext_resource type="Texture2D" uid="uid://d03uedp4taioi" path="res://vanilla/scenes/start_menu/achievement_scene/images/acheesements_pipe.png" id="acheesements_pipe"]
+[ext_resource type="Texture2D" uid="uid://k2ifbs5kpcov" path="res://vanilla/scenes/start_menu/achievement_scene/images/acheesements_top_button.png" id="acheesements_top_button"]
+[ext_resource type="Texture2D" uid="uid://nawmm1mckyyy" path="res://vanilla/scenes/start_menu/achievement_scene/images/acheesements_top_button_highlight.png" id="acheesements_top_button_highlight"]
+[ext_resource type="Texture2D" uid="uid://bpjr2ldjrlpdx" path="res://vanilla/scenes/start_menu/achievement_scene/images/acheesements_zuma.png" id="acheesements_zuma"]
+[ext_resource type="Script" uid="uid://d0ktp4bbfdrq6" path="res://vanilla/scenes/start_menu/achievement_scene/achievement_scene.gd" id="script"]
+[ext_resource type="Texture2D" uid="uid://c70gh81ckg2is" path="res://vanilla/scenes/start_menu/achievement_scene/images/selectorscreen_achievements_bg.png" id="selectorscreen_achievements_bg"]
+
+[node name="AchievementScene" type="Control" unique_id=2109320582 node_paths=PackedStringArray("scroll", "items", "more_button")]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("script")
+scroll = NodePath("Scroll")
+items = NodePath("Scroll/Content/Items")
+more_button = NodePath("MoreButton")
+more_texture = ExtResource("acheesements_more_button")
+more_highlight = ExtResource("acheesements_more_button_highlight")
+top_texture = ExtResource("acheesements_top_button")
+top_highlight = ExtResource("acheesements_top_button_highlight")
+achievement_item_scene = ExtResource("6_n6t5d")
+
+[node name="Scroll" type="ScrollContainer" parent="." unique_id=1734361814]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="Content" type="Control" parent="Scroll" unique_id=1745587166]
+custom_minimum_size = Vector2(1066, 16150)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="BackgroundTop" type="TextureRect" parent="Scroll/Content" unique_id=648750444]
+layout_mode = 0
+offset_right = 1066.0
+offset_bottom = 225.0
+mouse_filter = 2
+texture = ExtResource("selectorscreen_achievements_bg")
+
+[node name="BackgroundTile" type="TextureRect" parent="Scroll/Content" unique_id=1235290292]
+texture_repeat = 2
+layout_mode = 0
+offset_top = 225.0
+offset_right = 1066.0
+offset_bottom = 15975.0
+mouse_filter = 2
+texture = ExtResource("acheesements_hole_tile")
+stretch_mode = 1
+
+[node name="BackgroundBottom" type="TextureRect" parent="Scroll/Content" unique_id=1836800364]
+layout_mode = 0
+offset_top = 15944.453
+offset_right = 1066.0
+offset_bottom = 16169.453
+mouse_filter = 2
+texture = ExtResource("acheesements_china")
+
+[node name="Bookworm" type="TextureRect" parent="Scroll/Content" unique_id=1831559203]
+layout_mode = 0
+offset_left = 133.0
+offset_top = 1125.0
+mouse_filter = 2
+texture = ExtResource("acheesements_bookworm")
+
+[node name="Bejeweled" type="TextureRect" parent="Scroll/Content" unique_id=1133914591]
+layout_mode = 0
+offset_left = 133.0
+offset_top = 2250.0
+mouse_filter = 2
+texture = ExtResource("acheesements_bejeweled")
+
+[node name="Peggle" type="TextureRect" parent="Scroll/Content" unique_id=661593078]
+layout_mode = 0
+offset_left = 133.0
+offset_top = 6750.0
+mouse_filter = 2
+texture = ExtResource("acheesements_peggle")
+
+[node name="Pipe" type="TextureRect" parent="Scroll/Content" unique_id=1095355775]
+layout_mode = 0
+offset_left = 133.0
+offset_top = 9000.0
+mouse_filter = 2
+texture = ExtResource("acheesements_pipe")
+
+[node name="Zuma" type="TextureRect" parent="Scroll/Content" unique_id=1996514644]
+layout_mode = 0
+offset_left = 133.0
+offset_top = 11250.0
+mouse_filter = 2
+texture = ExtResource("acheesements_zuma")
+
+[node name="BackButton" type="TextureButton" parent="Scroll/Content" unique_id=1452992162]
+layout_mode = 0
+offset_left = 261.7367
+offset_top = 55.282043
+offset_right = 354.7367
+offset_bottom = 94.28204
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_pressed = ExtResource("acheesements_back_highlight")
+texture_hover = ExtResource("acheesements_back_highlight")
+
+[node name="Items" type="GridContainer" parent="Scroll/Content" unique_id=1674135695]
+layout_mode = 0
+offset_left = 253.0
+offset_top = 178.0
+offset_right = 253.0
+offset_bottom = 178.0
+mouse_filter = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 0
+columns = 2
+
+[node name="MoreRock" type="TextureRect" parent="." unique_id=1152430541]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -110.0
+offset_top = -150.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("acheesements_more_rock")
+
+[node name="MoreButton" type="TextureButton" parent="." unique_id=124023732]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -110.0
+offset_top = -150.0
+grow_horizontal = 0
+grow_vertical = 0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("acheesements_more_button")
+texture_hover = ExtResource("acheesements_more_button_highlight")
+
+[connection signal="gui_input" from="Scroll" to="." method="_on_scroll_gui_input"]
+[connection signal="pressed" from="Scroll/Content/BackButton" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="MoreButton" to="." method="_on_more_pressed"]

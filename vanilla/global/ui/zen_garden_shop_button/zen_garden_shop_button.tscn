@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cjuskdx1i2yv4"]
+
+[ext_resource type="Texture2D" uid="uid://dxolfj377vev0" path="res://vanilla/global/ui/zen_garden_shop_button/zen_garden_shop.png" id="1_m2jq4"]
+[ext_resource type="Script" uid="uid://b8qcmfc8rwu6j" path="res://vanilla/global/ui/zen_garden_shop_button/zen_garden_shop_button.gd" id="1_rh50n"]
+[ext_resource type="Texture2D" uid="uid://d3rdeere2h5j5" path="res://vanilla/global/ui/zen_garden_shop_button/zen_garden_shop_highlight.png" id="2_rh50n"]
+[ext_resource type="BitMap" uid="uid://cwivn65g4rkhj" path="res://vanilla/global/ui/zen_garden_shop_button/zen_garden_shop_mask.png" id="3_2qc16"]
+
+[node name="ZenGardenShopButton" type="CanvasLayer" unique_id=356103846 node_paths=PackedStringArray("button")]
+script = ExtResource("1_rh50n")
+button = NodePath("TextureButton")
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=469909532]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -109.0
+offset_top = 52.429245
+offset_bottom = 109.429245
+grow_horizontal = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("1_m2jq4")
+texture_pressed = ExtResource("2_rh50n")
+texture_hover = ExtResource("2_rh50n")
+texture_click_mask = ExtResource("3_2qc16")
+
+[connection signal="pressed" from="TextureButton" to="." method="_on_pressed"]

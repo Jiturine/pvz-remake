@@ -1,0 +1,516 @@
+[gd_scene format=3 uid="uid://cfqbdn6n6gkme"]
+
+[ext_resource type="Script" uid="uid://dimjehxn41txo" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/tree_of_wisdom.gd" id="1_30n15"]
+[ext_resource type="Texture2D" uid="uid://bs4737rsni8jn" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/images/Tree01.png" id="1_rv2yl"]
+[ext_resource type="Texture2D" uid="uid://ddrps4q4ei4bc" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/images/Tree1.png" id="2_30n15"]
+[ext_resource type="Texture2D" uid="uid://vanscxjhx6i1" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/images/Tree2.png" id="3_r7wh5"]
+[ext_resource type="Texture2D" uid="uid://362tfbp0j17c" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/images/Tree3.png" id="4_wos7i"]
+[ext_resource type="Texture2D" uid="uid://ct04u2itv0xvk" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/images/Tree4.png" id="5_lmkck"]
+[ext_resource type="Texture2D" uid="uid://blmvwphwnw7n2" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/images/Tree5.png" id="6_dvia4"]
+[ext_resource type="Texture2D" uid="uid://dcdwv7mn8wsb2" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/images/Tree6.png" id="7_y0im3"]
+[ext_resource type="Texture2D" uid="uid://u38hwies8air" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/images/Tree7.png" id="8_cw6of"]
+[ext_resource type="Texture2D" uid="uid://c3sofigr8ahcf" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/images/Tree8.png" id="9_n365o"]
+[ext_resource type="Texture2D" uid="uid://bpmifjnvhf4yf" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/images/Tree_grass.png" id="10_8ow4k"]
+[ext_resource type="Texture2D" uid="uid://l3be4wf1d74o" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/images/Tree_overlay4.png" id="11_tx26h"]
+[ext_resource type="Texture2D" uid="uid://cf6i7xkvgxly6" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/images/Tree_overlay5.png" id="12_gq7yf"]
+[ext_resource type="Texture2D" uid="uid://bygyf4cn8f08g" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/images/Tree_overlay6.png" id="13_33frm"]
+[ext_resource type="Texture2D" uid="uid://c5rxsxg6edc6c" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/images/Tree_overlay7.png" id="14_7qrll"]
+[ext_resource type="Texture2D" uid="uid://387wdrfg844u" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/images/Tree_overlay8.png" id="15_lmuoa"]
+[ext_resource type="Texture2D" uid="uid://c0s1b0g676cw0" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/images/Leaf1.png" id="16_kcf3y"]
+[ext_resource type="Texture2D" uid="uid://bohwt60jtekl" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/images/Leaf2.png" id="17_g87hr"]
+[ext_resource type="Texture2D" uid="uid://ci6o80xq624eh" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/images/Leaf3.png" id="18_hud8k"]
+[ext_resource type="Texture2D" uid="uid://c8nv64yoqvb0q" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/images/Leaf4.png" id="19_xbvse"]
+[ext_resource type="Texture2D" uid="uid://d2lgnuoqbsibo" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/images/Leafbunch1.png" id="20_hri8p"]
+[ext_resource type="Texture2D" uid="uid://bpbgdqojmxu84" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/images/Leafbunch2.png" id="21_d3lpv"]
+[ext_resource type="Animation" uid="uid://bdrts45tuqxga" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow1.tres" id="22_jhy7j"]
+[ext_resource type="Animation" uid="uid://lfh5mcv0wexr" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow10.tres" id="23_ewdas"]
+[ext_resource type="Animation" uid="uid://buuyuif12y6f4" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow11.tres" id="24_08ddx"]
+[ext_resource type="Animation" uid="uid://daj4rnd8s2vrg" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow12.tres" id="25_67gup"]
+[ext_resource type="Animation" uid="uid://567krgqkvs6e" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow13.tres" id="26_rskli"]
+[ext_resource type="Animation" uid="uid://r5nrpfa6f82s" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow14.tres" id="27_5hqma"]
+[ext_resource type="Animation" uid="uid://dws37j1wfuhp7" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow15.tres" id="28_bdmnj"]
+[ext_resource type="Animation" uid="uid://bu6par0s7nn3d" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow16.tres" id="29_khntt"]
+[ext_resource type="Animation" uid="uid://bbcaxrbilosl5" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow17.tres" id="30_fjp37"]
+[ext_resource type="Animation" uid="uid://bq7omqiloe8k3" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow18.tres" id="31_r0eiq"]
+[ext_resource type="Animation" uid="uid://bdkfduegllu2" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow19.tres" id="32_dad0i"]
+[ext_resource type="Animation" uid="uid://ddwsa0jqkxqka" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow2.tres" id="33_108kj"]
+[ext_resource type="Animation" uid="uid://dp7648vmycb0w" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow20.tres" id="34_gutk7"]
+[ext_resource type="Animation" uid="uid://csuk3asjo6jsw" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow21.tres" id="35_oqiat"]
+[ext_resource type="Animation" uid="uid://2mmctti63dem" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow22.tres" id="36_6qiep"]
+[ext_resource type="Animation" uid="uid://dcyc355ul1rwy" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow23.tres" id="37_n5ldl"]
+[ext_resource type="Animation" uid="uid://b6dae5adqees5" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow24.tres" id="38_xw7jw"]
+[ext_resource type="Animation" uid="uid://dgqowsjy54vju" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow25.tres" id="39_ienol"]
+[ext_resource type="Animation" uid="uid://h3y1mqmmfa5d" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow26.tres" id="40_0d2mo"]
+[ext_resource type="Animation" uid="uid://bsdqbexiubu54" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow27.tres" id="41_gsjur"]
+[ext_resource type="Animation" uid="uid://bhopfgaq8hkk3" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow28.tres" id="42_c7pnw"]
+[ext_resource type="Animation" uid="uid://rh7f34621tga" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow29.tres" id="43_xdisg"]
+[ext_resource type="Animation" uid="uid://b8bgae5qr8i17" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow3.tres" id="44_shm02"]
+[ext_resource type="Animation" uid="uid://ca4uqtib8085y" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow30.tres" id="45_srshe"]
+[ext_resource type="Animation" uid="uid://bxgxiuate17uy" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow31.tres" id="46_o1b88"]
+[ext_resource type="Animation" uid="uid://b6vhxkp4feaxl" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow32.tres" id="47_7718w"]
+[ext_resource type="Animation" uid="uid://candtpvbhsjhq" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow33.tres" id="48_g5wul"]
+[ext_resource type="Animation" uid="uid://dggrv06bjvt0u" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow34.tres" id="49_w2kjn"]
+[ext_resource type="Animation" uid="uid://c8keipy2kslck" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow35.tres" id="50_btgn8"]
+[ext_resource type="Animation" uid="uid://djirguol3t6jp" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow36.tres" id="51_bua2t"]
+[ext_resource type="Animation" uid="uid://ck5iw2nb1gut2" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow37.tres" id="52_hlmu0"]
+[ext_resource type="Animation" uid="uid://cf28v7yb5713l" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow38.tres" id="53_e1wun"]
+[ext_resource type="Animation" uid="uid://cd1mkn2ftbryb" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow39.tres" id="54_c5vdj"]
+[ext_resource type="Animation" uid="uid://cadcfwi5fk7ev" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow4.tres" id="55_yakbj"]
+[ext_resource type="Animation" uid="uid://ct0augytsofc3" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow40.tres" id="56_im2gu"]
+[ext_resource type="Animation" uid="uid://3fosp7notre0" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow41.tres" id="57_xkujy"]
+[ext_resource type="Animation" uid="uid://08qaqfgfdghy" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow42.tres" id="58_ctcho"]
+[ext_resource type="Animation" uid="uid://bgwv3pxxjlual" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow43.tres" id="59_ea1d1"]
+[ext_resource type="Animation" uid="uid://bie3jl6778qnu" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow44.tres" id="60_lm4t8"]
+[ext_resource type="Animation" uid="uid://buy5md6nerbxa" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow45.tres" id="61_42ajb"]
+[ext_resource type="Animation" uid="uid://dvpvw7qnebn6i" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow46.tres" id="62_akh6g"]
+[ext_resource type="Animation" uid="uid://bydxy3md3j8ov" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow47.tres" id="63_cpmal"]
+[ext_resource type="Animation" uid="uid://dsonheaylgrlh" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow48.tres" id="64_dvfvd"]
+[ext_resource type="Animation" uid="uid://cutvhk6ctyn77" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow49.tres" id="65_3pxrb"]
+[ext_resource type="Animation" uid="uid://t11ayjfxfj6" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow5.tres" id="66_01m5q"]
+[ext_resource type="Animation" uid="uid://bbcd33i1kxnw1" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow50.tres" id="67_e8bk2"]
+[ext_resource type="Animation" uid="uid://b7ar27scx555v" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow51.tres" id="68_tjqeo"]
+[ext_resource type="Animation" uid="uid://dpxa44t3n406e" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow6.tres" id="69_n2xuu"]
+[ext_resource type="Animation" uid="uid://b5n6sir4selp2" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow7.tres" id="70_7mm26"]
+[ext_resource type="Animation" uid="uid://djgtxu77nff2n" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow8.tres" id="71_1ym2b"]
+[ext_resource type="Animation" uid="uid://cg1cnoaq3attc" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_grow9.tres" id="72_l2try"]
+[ext_resource type="Animation" uid="uid://cf3wcg5upp6a6" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/animations/TreeOfWisdom_start.tres" id="73_v12rw"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dhxpq"]
+_data = {
+&"Grow1": ExtResource("22_jhy7j"),
+&"Grow10": ExtResource("23_ewdas"),
+&"Grow11": ExtResource("24_08ddx"),
+&"Grow12": ExtResource("25_67gup"),
+&"Grow13": ExtResource("26_rskli"),
+&"Grow14": ExtResource("27_5hqma"),
+&"Grow15": ExtResource("28_bdmnj"),
+&"Grow16": ExtResource("29_khntt"),
+&"Grow17": ExtResource("30_fjp37"),
+&"Grow18": ExtResource("31_r0eiq"),
+&"Grow19": ExtResource("32_dad0i"),
+&"Grow2": ExtResource("33_108kj"),
+&"Grow20": ExtResource("34_gutk7"),
+&"Grow21": ExtResource("35_oqiat"),
+&"Grow22": ExtResource("36_6qiep"),
+&"Grow23": ExtResource("37_n5ldl"),
+&"Grow24": ExtResource("38_xw7jw"),
+&"Grow25": ExtResource("39_ienol"),
+&"Grow26": ExtResource("40_0d2mo"),
+&"Grow27": ExtResource("41_gsjur"),
+&"Grow28": ExtResource("42_c7pnw"),
+&"Grow29": ExtResource("43_xdisg"),
+&"Grow3": ExtResource("44_shm02"),
+&"Grow30": ExtResource("45_srshe"),
+&"Grow31": ExtResource("46_o1b88"),
+&"Grow32": ExtResource("47_7718w"),
+&"Grow33": ExtResource("48_g5wul"),
+&"Grow34": ExtResource("49_w2kjn"),
+&"Grow35": ExtResource("50_btgn8"),
+&"Grow36": ExtResource("51_bua2t"),
+&"Grow37": ExtResource("52_hlmu0"),
+&"Grow38": ExtResource("53_e1wun"),
+&"Grow39": ExtResource("54_c5vdj"),
+&"Grow4": ExtResource("55_yakbj"),
+&"Grow40": ExtResource("56_im2gu"),
+&"Grow41": ExtResource("57_xkujy"),
+&"Grow42": ExtResource("58_ctcho"),
+&"Grow43": ExtResource("59_ea1d1"),
+&"Grow44": ExtResource("60_lm4t8"),
+&"Grow45": ExtResource("61_42ajb"),
+&"Grow46": ExtResource("62_akh6g"),
+&"Grow47": ExtResource("63_cpmal"),
+&"Grow48": ExtResource("64_dvfvd"),
+&"Grow49": ExtResource("65_3pxrb"),
+&"Grow5": ExtResource("66_01m5q"),
+&"Grow50": ExtResource("67_e8bk2"),
+&"Grow51": ExtResource("68_tjqeo"),
+&"Grow6": ExtResource("69_n2xuu"),
+&"Grow7": ExtResource("70_7mm26"),
+&"Grow8": ExtResource("71_1ym2b"),
+&"Grow9": ExtResource("72_l2try"),
+&"Start": ExtResource("73_v12rw")
+}
+
+[node name="TreeOfWisdom" type="Node2D" unique_id=982212152]
+script = ExtResource("1_30n15")
+
+[node name="Tree01" type="Sprite2D" parent="." unique_id=1109136575]
+visible = false
+position = Vector2(384.2, 338)
+rotation = -0.033
+scale = Vector2(1, 1.865)
+texture = ExtResource("1_rv2yl")
+centered = false
+
+[node name="Tree1" type="Sprite2D" parent="." unique_id=808371371]
+visible = false
+position = Vector2(381, 275.2)
+scale = Vector2(1, 1.575)
+texture = ExtResource("2_30n15")
+centered = false
+
+[node name="Tree2" type="Sprite2D" parent="." unique_id=2036140239]
+visible = false
+position = Vector2(372.7, 197)
+scale = Vector2(1, 1.32)
+texture = ExtResource("3_r7wh5")
+centered = false
+
+[node name="Tree3" type="Sprite2D" parent="." unique_id=295167895]
+visible = false
+position = Vector2(326.7, 107)
+scale = Vector2(1, 1.259)
+texture = ExtResource("4_wos7i")
+centered = false
+
+[node name="Tree4" type="Sprite2D" parent="." unique_id=1397471594]
+visible = false
+position = Vector2(305, 28.2)
+scale = Vector2(1, 1.13)
+texture = ExtResource("5_lmkck")
+centered = false
+
+[node name="Tree5" type="Sprite2D" parent="." unique_id=1870113679]
+visible = false
+position = Vector2(261.5, -57.4)
+scale = Vector2(1, 1.161)
+texture = ExtResource("6_dvia4")
+centered = false
+
+[node name="Tree6" type="Sprite2D" parent="." unique_id=862217655]
+visible = false
+position = Vector2(128.7, -145.4)
+scale = Vector2(1.106, 1.186)
+texture = ExtResource("7_y0im3")
+centered = false
+
+[node name="Tree7" type="Sprite2D" parent="." unique_id=1464378269]
+visible = false
+position = Vector2(12.7, -137.9)
+scale = Vector2(1, 1.155)
+texture = ExtResource("8_cw6of")
+centered = false
+
+[node name="Tree8" type="Sprite2D" parent="." unique_id=2092256036]
+position = Vector2(-3.7, -52)
+texture = ExtResource("9_n365o")
+centered = false
+
+[node name="Tree9" type="Sprite2D" parent="." unique_id=2092098093]
+visible = false
+centered = false
+
+[node name="Grass" type="Sprite2D" parent="." unique_id=1900107295]
+position = Vector2(0, 393.1)
+texture = ExtResource("10_8ow4k")
+centered = false
+
+[node name="Overlay4" type="Sprite2D" parent="." unique_id=476129856]
+visible = false
+position = Vector2(347.4, 388.4)
+scale = Vector2(1, 1.13)
+texture = ExtResource("11_tx26h")
+centered = false
+
+[node name="Overlay5" type="Sprite2D" parent="." unique_id=1515226311]
+visible = false
+position = Vector2(337.6, 377.6)
+scale = Vector2(1, 1.161)
+texture = ExtResource("12_gq7yf")
+centered = false
+
+[node name="Overlay6" type="Sprite2D" parent="." unique_id=1440915769]
+visible = false
+position = Vector2(283.3, 358.5)
+scale = Vector2(1.106, 1.186)
+texture = ExtResource("13_33frm")
+centered = false
+
+[node name="Overlay7" type="Sprite2D" parent="." unique_id=2072216177]
+visible = false
+position = Vector2(230.7, 339.2)
+scale = Vector2(1, 1.155)
+texture = ExtResource("14_7qrll")
+centered = false
+
+[node name="Overlay8" type="Sprite2D" parent="." unique_id=897618479]
+position = Vector2(176.2, 349.4)
+texture = ExtResource("15_lmuoa")
+centered = false
+
+[node name="Overlay9" type="Sprite2D" parent="." unique_id=1972688380]
+visible = false
+centered = false
+
+[node name="Leaf1" type="Sprite2D" parent="." unique_id=1856713145]
+visible = false
+position = Vector2(517.5, 11)
+texture = ExtResource("16_kcf3y")
+centered = false
+
+[node name="Leaf2" type="Sprite2D" parent="." unique_id=1792837112]
+visible = false
+position = Vector2(290.6, 111.5)
+texture = ExtResource("17_g87hr")
+centered = false
+
+[node name="Leaf3" type="Sprite2D" parent="." unique_id=21901209]
+visible = false
+position = Vector2(197.8, 89.1)
+rotation = -0.522
+texture = ExtResource("18_hud8k")
+centered = false
+
+[node name="Leaf31" type="Sprite2D" parent="." unique_id=916445950]
+visible = false
+position = Vector2(461, 81.5)
+texture = ExtResource("16_kcf3y")
+centered = false
+
+[node name="Leaf32" type="Sprite2D" parent="." unique_id=1339435005]
+visible = false
+position = Vector2(258.2, 219.5)
+rotation = -0.784
+texture = ExtResource("18_hud8k")
+centered = false
+
+[node name="Leaf4" type="Sprite2D" parent="." unique_id=2051508645]
+visible = false
+position = Vector2(376.5, 79.4)
+texture = ExtResource("19_xbvse")
+centered = false
+
+[node name="Leaf11" type="Sprite2D" parent="." unique_id=184819021]
+visible = false
+position = Vector2(367.2, 57.2)
+rotation = -1.307
+texture = ExtResource("16_kcf3y")
+centered = false
+
+[node name="Leaf41" type="Sprite2D" parent="." unique_id=771800896]
+visible = false
+position = Vector2(300.1, 42)
+rotation = 0.524
+texture = ExtResource("19_xbvse")
+centered = false
+
+[node name="Leaf33" type="Sprite2D" parent="." unique_id=89085333]
+visible = false
+position = Vector2(284.6, -22.6)
+rotation = 0.262
+texture = ExtResource("18_hud8k")
+centered = false
+
+[node name="Leaf21" type="Sprite2D" parent="." unique_id=736651396]
+visible = false
+position = Vector2(396.2, 77.3)
+rotation = 0.262
+texture = ExtResource("17_g87hr")
+centered = false
+
+[node name="Leaf34" type="Sprite2D" parent="." unique_id=638887482]
+visible = false
+position = Vector2(399.3, 11.7)
+texture = ExtResource("18_hud8k")
+centered = false
+
+[node name="Leaf12" type="Sprite2D" parent="." unique_id=960991083]
+visible = false
+position = Vector2(376.4, -85.7)
+rotation = -2.878
+skew = 3.14
+texture = ExtResource("16_kcf3y")
+centered = false
+
+[node name="Leaf35" type="Sprite2D" parent="." unique_id=1075162666]
+visible = false
+position = Vector2(309, -17.8)
+texture = ExtResource("18_hud8k")
+centered = false
+
+[node name="Leaf42" type="Sprite2D" parent="." unique_id=83393237]
+visible = false
+position = Vector2(155.2, 48)
+rotation = -1.831
+texture = ExtResource("16_kcf3y")
+centered = false
+
+[node name="Leaf13" type="Sprite2D" parent="." unique_id=2120624708]
+visible = false
+position = Vector2(232.2, 102)
+rotation = -1.831
+texture = ExtResource("16_kcf3y")
+centered = false
+
+[node name="Leaf43" type="Sprite2D" parent="." unique_id=1215621408]
+visible = false
+position = Vector2(195.3, 180.5)
+rotation = -3.323
+texture = ExtResource("16_kcf3y")
+centered = false
+
+[node name="Leaf14" type="Sprite2D" parent="." unique_id=1861922576]
+visible = false
+position = Vector2(280.2, 177)
+rotation = 2.958
+texture = ExtResource("16_kcf3y")
+centered = false
+
+[node name="Leaf44" type="Sprite2D" parent="." unique_id=1556969636]
+visible = false
+position = Vector2(37.1, 40.6)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("20_hri8p")
+centered = false
+
+[node name="Leaf22" type="Sprite2D" parent="." unique_id=1547431651]
+visible = false
+position = Vector2(618.4, -126.8)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("20_hri8p")
+centered = false
+
+[node name="Leaf45" type="Sprite2D" parent="." unique_id=961551563]
+position = Vector2(160.7, 81.3)
+rotation = -3.323
+scale = Vector2(0.9, 0.9)
+skew = 3.142
+texture = ExtResource("21_d3lpv")
+centered = false
+
+[node name="Leaf36" type="Sprite2D" parent="." unique_id=563079793]
+position = Vector2(62.4, 0)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("20_hri8p")
+centered = false
+
+[node name="Leaf15" type="Sprite2D" parent="." unique_id=506404575]
+position = Vector2(704.4, -30.1)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("20_hri8p")
+centered = false
+
+[node name="Bunch3" type="Sprite2D" parent="." unique_id=1470897434]
+visible = false
+position = Vector2(591.6, -10.8)
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("21_d3lpv")
+centered = false
+
+[node name="Bunch31" type="Sprite2D" parent="." unique_id=1520188461]
+visible = false
+position = Vector2(82.3, -73)
+rotation = 3.142
+scale = Vector2(0.95, 0.95)
+skew = -3.142
+texture = ExtResource("21_d3lpv")
+centered = false
+
+[node name="Bunch32" type="Sprite2D" parent="." unique_id=275545055]
+visible = false
+position = Vector2(172.5, -125)
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("20_hri8p")
+centered = false
+
+[node name="Bunch1" type="Sprite2D" parent="." unique_id=1726748628]
+visible = false
+position = Vector2(196.7, 145.4)
+rotation = 2.958
+scale = Vector2(0.9, 0.9)
+skew = -3.14
+texture = ExtResource("21_d3lpv")
+centered = false
+
+[node name="Bunch11" type="Sprite2D" parent="." unique_id=1803024965]
+visible = false
+position = Vector2(211.4, 125.7)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("20_hri8p")
+centered = false
+
+[node name="Bunch12" type="Sprite2D" parent="." unique_id=74917470]
+visible = false
+position = Vector2(109, 45.9)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("20_hri8p")
+centered = false
+
+[node name="Bunch2" type="Sprite2D" parent="." unique_id=282839352]
+position = Vector2(145, 21.2)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("20_hri8p")
+centered = false
+
+[node name="Bunch13" type="Sprite2D" parent="." unique_id=1721042422]
+visible = false
+position = Vector2(536.9, -53.6)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("20_hri8p")
+centered = false
+
+[node name="Bunch21" type="Sprite2D" parent="." unique_id=1878106140]
+visible = false
+position = Vector2(532.6, 50.4)
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("21_d3lpv")
+centered = false
+
+[node name="Bunch22" type="Sprite2D" parent="." unique_id=895432116]
+visible = false
+position = Vector2(215.3, -74.9)
+rotation = 3.142
+scale = Vector2(0.95, 0.95)
+skew = -3.142
+texture = ExtResource("21_d3lpv")
+centered = false
+
+[node name="Bunch14" type="Sprite2D" parent="." unique_id=1784420149]
+position = Vector2(-24.2, -2.2)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("20_hri8p")
+centered = false
+
+[node name="Bunch15" type="Sprite2D" parent="." unique_id=163904406]
+visible = false
+position = Vector2(185, -33.2)
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("20_hri8p")
+centered = false
+
+[node name="Bunch23" type="Sprite2D" parent="." unique_id=1051392543]
+visible = false
+position = Vector2(289.5, 148.3)
+rotation = 2.958
+scale = Vector2(0.9, 0.9)
+skew = -3.14
+texture = ExtResource("21_d3lpv")
+centered = false
+
+[node name="Bunch16" type="Sprite2D" parent="." unique_id=303394610]
+visible = false
+position = Vector2(105.2, 75.5)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("20_hri8p")
+centered = false
+
+[node name="Bunch17" type="Sprite2D" parent="." unique_id=92949623]
+visible = false
+position = Vector2(522.8, 19.5)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("20_hri8p")
+centered = false
+
+[node name="Bunch18" type="Sprite2D" parent="." unique_id=1758480150]
+visible = false
+position = Vector2(108.8, -83.6)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("20_hri8p")
+centered = false
+
+[node name="Bunch24" type="Sprite2D" parent="." unique_id=956162011]
+visible = false
+centered = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1870186305]
+libraries/ = SubResource("AnimationLibrary_dhxpq")

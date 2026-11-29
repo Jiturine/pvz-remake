@@ -1,0 +1,16 @@
+[remap]
+
+importer="bitmap"
+type="BitMap"
+uid="uid://cq8h82l82mpq2"
+path="res://.godot/imported/button_BG_mask.png-4ca6627ebce13d907223124d1b8afd9d.res"
+
+[deps]
+
+source_file="res://vanilla/global/ui/shared/button_BG_mask.png"
+dest_files=["res://.godot/imported/button_BG_mask.png-4ca6627ebce13d907223124d1b8afd9d.res"]
+
+[params]
+
+create_from=1
+threshold=0.5

@@ -1,0 +1,51 @@
+[gd_resource type="Theme" format=3 uid="uid://dr5qfi1cnlvbm"]
+
+[ext_resource type="FontFile" uid="uid://c2v6pq5tfmtye" path="res://vanilla/fonts/方正艺黑.TTF" id="font"]
+[ext_resource type="Texture2D" uid="uid://hgnsmgsdx7n4" path="res://vanilla/global/ui/themes/plant_theme/plant_button_hovered.png" id="hover"]
+[ext_resource type="Texture2D" uid="uid://ddpcprmslyhhx" path="res://vanilla/global/ui/seed_chooser/SeedChooser_Button.png" id="normal"]
+[ext_resource type="Texture2D" uid="uid://bodbm0074b3wu" path="res://vanilla/global/ui/themes/plant_theme/plant_button_pressed.png" id="pressed"]
+
+[sub_resource type="StyleBoxTexture" id="disabled"]
+content_margin_top = 4.0
+content_margin_bottom = 4.0
+texture = ExtResource("normal")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+modulate_color = Color(0.45, 0.45, 0.45, 1)
+
+[sub_resource type="StyleBoxTexture" id="hover"]
+content_margin_top = 4.0
+content_margin_bottom = 4.0
+texture = ExtResource("hover")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="normal"]
+content_margin_top = 4.0
+content_margin_bottom = 4.0
+texture = ExtResource("normal")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="pressed"]
+content_margin_top = 4.0
+content_margin_bottom = 4.0
+texture = ExtResource("pressed")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+
+[resource]
+Button/font_sizes/font_size = 20
+Button/fonts/font = ExtResource("font")
+Button/styles/disabled = SubResource("disabled")
+Button/styles/hover = SubResource("hover")
+Button/styles/normal = SubResource("normal")
+Button/styles/pressed = SubResource("pressed")

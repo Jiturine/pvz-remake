@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://d24oo2kgwoyxl"]
+
+[ext_resource type="Script" uid="uid://cfkwr8krk1nd2" path="res://vanilla/cards/card.gd" id="1_pn6yo"]
+[ext_resource type="Shader" uid="uid://c0emjntm77vxd" path="res://vanilla/cards/inner_glow.gdshader" id="2_0ymib"]
+[ext_resource type="Texture2D" uid="uid://buva1iw8q1qoi" path="res://vanilla/cards/normal_card_background.png" id="2_5enei"]
+[ext_resource type="FontFile" uid="uid://c2v6pq5tfmtye" path="res://vanilla/fonts/方正艺黑.TTF" id="4_pdgff"]
+[ext_resource type="Texture2D" uid="uid://hxdaw44iy1sw" path="res://vanilla/cards/down_arrow.png" id="CardDownArrow"]
+[ext_resource type="Texture2D" uid="uid://bbdv40c8i60w6" path="res://vanilla/cards/gray_card_bakground.png" id="CardImitaterBackground"]
+[ext_resource type="PackedScene" uid="uid://bbop52um6o1is" path="res://vanilla/global/ui/hover_tooltip/hover_tooltip.tscn" id="HoverTooltipScene"]
+[ext_resource type="Shader" uid="uid://bitoyqv4otqyw" path="res://vanilla/entities/effect_layer.gdshader" id="PortraitShader"]
+
+[sub_resource type="ShaderMaterial" id="PortraitMaterial"]
+resource_local_to_scene = true
+shader = ExtResource("PortraitShader")
+shader_parameter/blend_multiply = Color(1, 1, 1, 1)
+shader_parameter/blend_add = Color(0, 0, 0, 0)
+shader_parameter/blend_texture_add = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_0 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_1 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_2 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_3 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_4 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_5 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_6 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_7 = Color(0, 0, 0, 0)
+shader_parameter/washed_out_strength = 0.0
+shader_parameter/washed_out_luminosity = 1.8
+shader_parameter/washed_out_saturation = 0.2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0ymib"]
+resource_local_to_scene = true
+shader = ExtResource("2_0ymib")
+shader_parameter/glow_intensity = 0.0
+shader_parameter/glow_color = Color(1, 1, 1, 1)
+shader_parameter/glow_width = 13.0
+shader_parameter/corner_radius = 3.3
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5enei"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0ymib"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pdgff"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gdvrd"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_m4vas"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_elq4c"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3gufp"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0, 0, 0, 0.5019608)
+
+[node name="Card2" type="Control" unique_id=54760021 node_paths=PackedStringArray("background", "button", "cost_node", "cool_down_bar", "hover_tooltip")]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_pn6yo")
+washed_background = ExtResource("CardImitaterBackground")
+portrait_material = SubResource("PortraitMaterial")
+down_arrow_texture = ExtResource("CardDownArrow")
+background = NodePath("Background")
+button = NodePath("Background/Button")
+cost_node = NodePath("Background/Cost")
+cool_down_bar = NodePath("CoolDown")
+hover_tooltip = NodePath("TooltipAnchor/Tooltip")
+
+[node name="Background" type="TextureRect" parent="." unique_id=2057968098]
+material = SubResource("ShaderMaterial_0ymib")
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_5enei")
+
+[node name="Button" type="Button" parent="Background" unique_id=1245247276]
+layout_mode = 0
+offset_right = 50.0
+offset_bottom = 70.0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5enei")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_0ymib")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_pdgff")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_gdvrd")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_m4vas")
+
+[node name="Cost" type="Label" parent="Background" unique_id=1225095298]
+texture_filter = 1
+layout_mode = 0
+offset_left = 4.0
+offset_top = 54.0
+offset_right = 33.0
+offset_bottom = 68.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_pdgff")
+theme_override_font_sizes/font_size = 12
+text = "100"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="TooltipAnchor" type="Control" parent="."]
+layout_mode = 0
+offset_right = 50.0
+offset_bottom = 70.0
+mouse_filter = 2
+
+[node name="Tooltip" parent="TooltipAnchor" unique_id=1088868604 instance=ExtResource("HoverTooltipScene")]
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_horizontal = 2
+
+[node name="CoolDown" type="ProgressBar" parent="." unique_id=295908894]
+layout_mode = 0
+offset_right = 50.0
+offset_bottom = 70.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxEmpty_elq4c")
+theme_override_styles/fill = SubResource("StyleBoxFlat_3gufp")
+max_value = 7.5
+step = 0.001
+value = 4.5
+fill_mode = 2
+show_percentage = false
+
+[connection signal="pressed" from="Background/Button" to="." method="_on_button_pressed"]

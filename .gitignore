@@ -1,0 +1,29 @@
+# Godot 4+ specific ignores
+.godot/
+/Godot/
+/android/
+
+# 测试
+/tests/
+
+# 临时文件
+/tmp/
+
+# 本地工具
+/tools/
+
+# 本地模组测试
+/mods/
+
+# VitePress杂项
+/docs/node_modules/
+/docs/.vitepress/cache/
+/docs/.vitepress/npm-cache/
+/docs/.vitepress/dist/
+
+#本地工具
+/.codex/
+/AGENTS.md
+
+# Godot 插件热重载生成的动态库副本。
+/addons/**/bin/~*

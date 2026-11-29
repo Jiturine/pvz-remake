@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://b8ceht35j8x2s"]
+
+[ext_resource type="Script" uid="uid://dvr0y6c77m5u4" path="res://vanilla/scenes/start_menu/decorations/menu_decoration.gd" id="1"]
+[ext_resource type="Animation" path="res://vanilla/scenes/start_menu/decorations/animations/Flower2_Flower2.tres" id="2"]
+[ext_resource type="Texture2D" uid="uid://jwfqimei1q4c" path="res://vanilla/scenes/start_menu/decorations/images/selectorscreen_flower2.png" id="2_vdjad"]
+
+[sub_resource type="AnimationLibrary" id="Library"]
+_data = {
+&"Play": ExtResource("2")
+}
+
+[node name="Flower2" type="Node2D" unique_id=613385943 node_paths=PackedStringArray("animation_player", "flower_sprite")]
+script = ExtResource("1")
+kind = 2
+animation_player = NodePath("AnimationPlayer")
+animation = &"Play"
+flower_sprite = NodePath("Flower2")
+click_center = Vector2(663, 455)
+
+[node name="Flower2" type="Sprite2D" parent="." unique_id=1550425927]
+position = Vector2(640, 437)
+scale = Vector2(1.001, 1.001)
+texture = ExtResource("2_vdjad")
+centered = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2021577427]
+libraries/ = SubResource("Library")
+
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_finished"]

@@ -1,0 +1,272 @@
+[gd_scene format=3 uid="uid://mej84x60gbt5"]
+
+[ext_resource type="Texture2D" uid="uid://bxmgjbfm21nlt" path="res://vanilla/entities/plants/marigold/images/PeaShooter_backleaf.png" id="0_fuck"]
+[ext_resource type="Texture2D" uid="uid://cmefnyb4fe8rw" path="res://vanilla/entities/plants/plantshadow.png" id="1_abtdl"]
+[ext_resource type="Animation" uid="uid://ca7hmd2e2inqj" path="res://vanilla/entities/plants/marigold/animations/Marigold_blink.tres" id="1_cf3f6"]
+[ext_resource type="Texture2D" uid="uid://dps4tr4jan4tn" path="res://vanilla/entities/plants/marigold/images/PeaShooter_backleaf_lefttip.png" id="1_fuck"]
+[ext_resource type="Script" uid="uid://bqdmbohxyfrgd" path="res://vanilla/entities/plants/marigold/marigold.gd" id="1_g3dfl"]
+[ext_resource type="Texture2D" uid="uid://c5kw1no5knx4" path="res://vanilla/entities/plants/marigold/images/PeaShooter_backleaf_righttip.png" id="2_fuck"]
+[ext_resource type="Animation" uid="uid://bal1hjljfqt3r" path="res://vanilla/entities/plants/marigold/animations/Marigold_idle.tres" id="2_gxwmq"]
+[ext_resource type="Texture2D" uid="uid://bpm3dh3ci2l8i" path="res://vanilla/entities/plants/marigold/images/PeaShooter_stalk_bottom.png" id="3_fuck"]
+[ext_resource type="Texture2D" uid="uid://b728x51hb8vou" path="res://vanilla/entities/plants/marigold/images/PeaShooter_stalk_top.png" id="4_fuck"]
+[ext_resource type="Script" uid="uid://cj86so22qv281" path="res://vanilla/entities/effect_layer.gd" id="4_gxwmq"]
+[ext_resource type="Texture2D" uid="uid://ts6xm0qnoblu" path="res://vanilla/entities/plants/marigold/images/PeaShooter_frontleaf.png" id="5_fuck"]
+[ext_resource type="Texture2D" uid="uid://d2n5r1afgbdpf" path="res://vanilla/entities/plants/marigold/images/PeaShooter_frontleaf_righttip.png" id="6_fuck"]
+[ext_resource type="Texture2D" uid="uid://cd4habafk6ifk" path="res://vanilla/entities/plants/marigold/images/PeaShooter_frontleaf_lefttip.png" id="7_fuck"]
+[ext_resource type="Texture2D" uid="uid://dlkvaw4usnseu" path="res://vanilla/entities/plants/marigold/images/Marigold_petals.png" id="8_fuck"]
+[ext_resource type="Texture2D" uid="uid://cotei033le2un" path="res://vanilla/entities/plants/marigold/images/Marigold_head.png" id="9_fuck"]
+[ext_resource type="Texture2D" uid="uid://5drh3j66ohmb" path="res://vanilla/entities/plants/marigold/images/Marigold_mouth.png" id="10_fuck"]
+[ext_resource type="Texture2D" uid="uid://652ht4hqwdcv" path="res://vanilla/entities/plants/marigold/images/Marigold_eyebrow1.png" id="11_fuck"]
+[ext_resource type="Texture2D" uid="uid://cb52tsmdfyf0m" path="res://vanilla/entities/plants/marigold/images/Marigold_eyebrow2.png" id="12_fuck"]
+[ext_resource type="Shader" uid="uid://bitoyqv4otqyw" path="res://vanilla/entities/effect_layer.gdshader" id="effect_shader"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tewbd"]
+animation = &"Blink"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_bkp2q"]
+sync = true
+mix_mode = 1
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_qrvbu"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_s81vx"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qrvbu"]
+animation = &"glow"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_tewbd"]
+sync = true
+mix_mode = 1
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_bkp2q"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_bkp2q"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_4qn1a"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_36ssa"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_tewbd"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_gc3s5"]
+graph_offset = Vector2(-698.1975, -56.55635)
+nodes/output/position = Vector2(540, 240)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_tewbd")
+nodes/TimeScale/position = Vector2(360, 220)
+nodes/Idle/node = SubResource("AnimationNodeAnimation_bkp2q")
+nodes/Idle/position = Vector2(-560, -20)
+nodes/IdleTimeSeek/node = SubResource("AnimationNodeTimeSeek_36ssa")
+nodes/IdleTimeSeek/position = Vector2(-400, -20)
+nodes/IdleTimeScale/node = SubResource("AnimationNodeTimeScale_4qn1a")
+nodes/IdleTimeScale/position = Vector2(-240, -20)
+nodes/Blink/node = SubResource("AnimationNodeAnimation_tewbd")
+nodes/Blink/position = Vector2(-560, 200)
+nodes/BlinkTimeSeek/node = SubResource("AnimationNodeTimeSeek_s81vx")
+nodes/BlinkTimeSeek/position = Vector2(-420, 200)
+nodes/BlinkTimeScale/node = SubResource("AnimationNodeTimeScale_qrvbu")
+nodes/BlinkTimeScale/position = Vector2(-260, 200)
+nodes/BlinkOneShot/node = SubResource("AnimationNodeOneShot_bkp2q")
+nodes/BlinkOneShot/position = Vector2(-60, 40)
+nodes/Glow/node = SubResource("AnimationNodeAnimation_qrvbu")
+nodes/Glow/position = Vector2(-260, 420)
+nodes/GlowTimeSeek/node = SubResource("AnimationNodeTimeSeek_bkp2q")
+nodes/GlowTimeSeek/position = Vector2(-80, 420)
+nodes/GlowOneShot/node = SubResource("AnimationNodeOneShot_tewbd")
+nodes/GlowOneShot/position = Vector2(140, 240)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"GlowOneShot", &"IdleTimeSeek", 0, &"Idle", &"IdleTimeScale", 0, &"IdleTimeSeek", &"BlinkTimeSeek", 0, &"Blink", &"BlinkTimeScale", 0, &"BlinkTimeSeek", &"BlinkOneShot", 0, &"IdleTimeScale", &"BlinkOneShot", 1, &"BlinkTimeScale", &"GlowTimeSeek", 0, &"Glow", &"GlowOneShot", 0, &"BlinkOneShot", &"GlowOneShot", 1, &"GlowTimeSeek"]
+
+[sub_resource type="Animation" id="Animation_bkp2q"]
+resource_name = "glow"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:glow_intensity")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.0, 1.77, 1.0]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_on_animation_produce_coin"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_g3dfl"]
+_data = {
+&"Blink": ExtResource("1_cf3f6"),
+&"Idle": ExtResource("2_gxwmq"),
+&"glow": SubResource("Animation_bkp2q")
+}
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial_1"]
+resource_local_to_scene = true
+shader = ExtResource("effect_shader")
+shader_parameter/blend_multiply = Color(1, 1, 1, 1)
+shader_parameter/blend_add = Color(0, 0, 0, 0)
+shader_parameter/blend_texture_add = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_0 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_1 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_2 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_3 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_4 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_5 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_6 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_7 = Color(0, 0, 0, 0)
+shader_parameter/washed_out_strength = 0.0
+shader_parameter/washed_out_luminosity = 1.8
+shader_parameter/washed_out_saturation = 0.2
+
+[node name="Marigold" type="Node2D" unique_id=315689156 node_paths=PackedStringArray("coin_produce_marker", "petals", "body", "shadow", "animation_player", "animation_tree")]
+script = ExtResource("1_g3dfl")
+coin_produce_marker = NodePath("Body/BodyCorrect/Anim_face/ProduceCoinMarker")
+petals = NodePath("Body/BodyCorrect/Marigold_petals")
+body = NodePath("Body")
+shadow = NodePath("Shadow")
+animation_player = NodePath("AnimationPlayer")
+animation_tree = NodePath("AnimationTree")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=539928991]
+deterministic = false
+tree_root = SubResource("AnimationNodeBlendTree_gc3s5")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeScale/scale = 1.0
+parameters/IdleTimeSeek/seek_request = -1.0
+parameters/IdleTimeScale/scale = 1.0
+parameters/BlinkTimeSeek/seek_request = -1.0
+parameters/BlinkTimeScale/scale = 1.25
+parameters/BlinkOneShot/active = false
+parameters/BlinkOneShot/internal_active = false
+parameters/BlinkOneShot/request = 0
+parameters/GlowTimeSeek/seek_request = -1.0
+parameters/GlowOneShot/active = false
+parameters/GlowOneShot/internal_active = false
+parameters/GlowOneShot/request = 0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1190830222]
+libraries/ = SubResource("AnimationLibrary_g3dfl")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1609299477]
+texture = ExtResource("1_abtdl")
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=133170022]
+script = ExtResource("4_gxwmq")
+effect_material = SubResource("EffectMaterial_1")
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=17806982]
+position = Vector2(-42.33467, -70.68608)
+
+[node name="Backleaf" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1507683371]
+position = Vector2(27.6, 54.401176)
+scale = Vector2(0.5830235, 0.4919472)
+texture = ExtResource("0_fuck")
+centered = false
+
+[node name="Backleaf_left_tip" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1287148686]
+position = Vector2(24.998827, 54.702347)
+rotation = 0.046823952
+scale = Vector2(0.6040528, 0.515)
+texture = ExtResource("1_fuck")
+centered = false
+
+[node name="Backleaf_right_tip" type="Sprite2D" parent="Body/BodyCorrect" unique_id=484286879]
+position = Vector2(47.70059, 54.10176)
+rotation = 0.021111496
+scale = Vector2(0.6669707, 0.51497066)
+texture = ExtResource("2_fuck")
+centered = false
+
+[node name="Stalk_bottom" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1232543467]
+position = Vector2(38.704697, 50.001175)
+rotation = 0.27630514
+scale = Vector2(0.56, 0.6458885)
+skew = -0.07897653
+texture = ExtResource("3_fuck")
+centered = false
+
+[node name="Stalk_top" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1757269985]
+position = Vector2(35.50763, 36.800587)
+rotation = 0.22924647
+scale = Vector2(0.56398827, 0.84291786)
+skew = -0.07502347
+texture = ExtResource("4_fuck")
+centered = false
+
+[node name="Frontleaf" type="Sprite2D" parent="Body/BodyCorrect" unique_id=114130557]
+position = Vector2(22.199413, 55.60176)
+scale = Vector2(0.58102345, 0.51596475)
+texture = ExtResource("5_fuck")
+centered = false
+
+[node name="Frontleaf_right_tip" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1282598098]
+position = Vector2(56.002346, 56.70059)
+rotation = -0.1308357
+scale = Vector2(0.70687675, 0.54299414)
+texture = ExtResource("6_fuck")
+centered = false
+
+[node name="Frontleaf_tip_left" type="Sprite2D" parent="Body/BodyCorrect" unique_id=2093740192]
+position = Vector2(19.6, 61.002346)
+rotation = 0.10076527
+scale = Vector2(0.6088944, 0.5510352)
+texture = ExtResource("7_fuck")
+centered = false
+
+[node name="Marigold_petals" type="Sprite2D" parent="Body/BodyCorrect" unique_id=2035678515]
+position = Vector2(17.40352, 0.7041077)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("8_fuck")
+centered = false
+
+[node name="Anim_face" type="Sprite2D" parent="Body/BodyCorrect" unique_id=639798140]
+position = Vector2(29.503521, 12.902934)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("9_fuck")
+centered = false
+
+[node name="Anim_face_correct" type="Node2D" parent="Body/BodyCorrect/Anim_face" unique_id=959815812]
+position = Vector2(-36.999996, -22)
+scale = Vector2(1.4285713, 1.4285713)
+
+[node name="Marigold_blink" type="Sprite2D" parent="Body/BodyCorrect/Anim_face/Anim_face_correct" unique_id=294538350]
+visible = false
+centered = false
+
+[node name="ProduceCoinMarker" type="Marker2D" parent="Body/BodyCorrect/Anim_face" unique_id=873342730]
+position = Vector2(23.640942, 20.740213)
+
+[node name="Marigold_mouth" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1013278956]
+position = Vector2(35.80352, 28.49824)
+rotation = -0.029894372
+scale = Vector2(0.7, 0.54445773)
+texture = ExtResource("10_fuck")
+centered = false
+
+[node name="Marigold_eyebrow1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1972075972]
+position = Vector2(34.204697, 18.004108)
+rotation = -0.18660682
+scale = Vector2(0.48900586, 0.48900586)
+texture = ExtResource("11_fuck")
+centered = false
+
+[node name="Marigold_eyebrow2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=370468507]
+position = Vector2(49.90059, 14.106456)
+rotation = 0.12157162
+scale = Vector2(0.489, 0.489)
+texture = ExtResource("12_fuck")
+centered = false

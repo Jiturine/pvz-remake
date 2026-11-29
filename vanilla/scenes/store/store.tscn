@@ -1,0 +1,213 @@
+[gd_scene format=3 uid="uid://ceypdlmxwip5j"]
+
+[ext_resource type="Script" uid="uid://duxaqf88x6i3f" path="res://vanilla/scenes/store/store.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bw7hxan0b1spi" path="res://vanilla/scenes/store/Store_Background.png" id="2_background"]
+[ext_resource type="Texture2D" uid="uid://duq6nqm18wi51" path="res://vanilla/scenes/store/Store_BackgroundNight.png" id="3_background_night"]
+[ext_resource type="Texture2D" uid="uid://dbrmmy74ohyjt" path="res://vanilla/scenes/store/Store_Car.png" id="4_car"]
+[ext_resource type="Texture2D" uid="uid://c62iv7bsalvma" path="res://vanilla/scenes/store/Store_Car_night.png" id="5_car_night"]
+[ext_resource type="Texture2D" uid="uid://bb8xq7igpmn3t" path="res://vanilla/scenes/store/Store_CarClosed.png" id="6_car_closed"]
+[ext_resource type="Texture2D" uid="uid://d3xqsyaka40l1" path="res://vanilla/scenes/store/Store_CarClosed_night.png" id="7_car_closed_night"]
+[ext_resource type="Texture2D" uid="uid://cvw0cihss0ndf" path="res://vanilla/scenes/store/Store_HatchbackOpen.png" id="8_hatch"]
+[ext_resource type="Texture2D" uid="uid://buh2nj7hb0pxk" path="res://vanilla/scenes/store/Store_Sign.png" id="9_sign"]
+[ext_resource type="Texture2D" uid="uid://b5bcc0g7akhmj" path="res://vanilla/scenes/store/Store_NextButton.png" id="10_next"]
+[ext_resource type="Texture2D" uid="uid://don53msu51r" path="res://vanilla/scenes/store/Store_NextButtonHighlight.png" id="11_next_highlight"]
+[ext_resource type="Texture2D" uid="uid://dunuclm47nfkl" path="res://vanilla/scenes/store/Store_PrevButton.png" id="12_prev"]
+[ext_resource type="Texture2D" uid="uid://bs2neoilscnkp" path="res://vanilla/scenes/store/Store_PrevButtonHighlight.png" id="13_prev_highlight"]
+[ext_resource type="Texture2D" uid="uid://cptlirsgh0py5" path="res://vanilla/scenes/store/Store_MainMenuButton.png" id="15_c3hmm"]
+[ext_resource type="Texture2D" uid="uid://4yge7ioap0xs" path="res://vanilla/scenes/store/Store_MainMenuButtonDown.png" id="16_bvw6y"]
+[ext_resource type="FontFile" uid="uid://cu6jlyq16yocb" path="res://vanilla/fonts/方正少儿.TTF" id="16_font"]
+[ext_resource type="Texture2D" uid="uid://b4patdekre1ko" path="res://vanilla/scenes/store/Store_MainMenuButtonHighlight.png" id="17_y15pf"]
+
+[ext_resource type="Texture2D" path="res://vanilla/global/credits/credits_we_are_the_undead/images/Store_SpeechBubble.png" id="20_store_bubble"]
+
+[sub_resource type="Animation" id="Animation_c3hmm"]
+resource_name = "Enter"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(285, -128.61536), Vector2(285, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_bvw6y"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(285, -128.61536)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_y15pf"]
+_data = {
+&"Enter": SubResource("Animation_c3hmm"),
+&"RESET": SubResource("Animation_bvw6y")
+}
+
+[node name="Store" type="Node2D" unique_id=1091180982 node_paths=PackedStringArray("background", "car_open", "car_closed", "car_night_overlay", "car_closed_night_overlay", "hatchback", "store_sign", "store_sign_animation_player", "next_button", "prev_button", "back_button", "slot_markers", "page_label", "dave_position")]
+script = ExtResource("1_script")
+background = NodePath("Background")
+background_night_texture = ExtResource("3_background_night")
+car_open = NodePath("CarOpen")
+car_night_overlay = NodePath("CarNightOverlay")
+car_closed = NodePath("CarClosed")
+car_closed_night_overlay = NodePath("CarClosedNightOverlay")
+hatchback = NodePath("HatchbackOpen")
+store_sign = NodePath("StoreSign")
+store_sign_animation_player = NodePath("StoreSign/AnimationPlayer")
+next_button = NodePath("NextButton")
+prev_button = NodePath("PrevButton")
+back_button = NodePath("TextureButton")
+slot_markers = [NodePath("SlotMarkers/Slot0"), NodePath("SlotMarkers/Slot1"), NodePath("SlotMarkers/Slot2"), NodePath("SlotMarkers/Slot3"), NodePath("SlotMarkers/Slot4"), NodePath("SlotMarkers/Slot5"), NodePath("SlotMarkers/Slot6"), NodePath("SlotMarkers/Slot7")]
+page_label = NodePath("PageLabel")
+dave_position = NodePath("DavePosition")
+dave_bubble_texture = ExtResource("20_store_bubble")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=529026779]
+texture = ExtResource("2_background")
+centered = false
+
+[node name="CarOpen" type="Sprite2D" parent="." unique_id=153119402]
+position = Vector2(196, 138)
+texture = ExtResource("4_car")
+centered = false
+
+[node name="HatchbackOpen" type="Sprite2D" parent="." unique_id=296574466]
+position = Vector2(299, 0)
+texture = ExtResource("8_hatch")
+centered = false
+
+[node name="CarClosed" type="Sprite2D" parent="." unique_id=1116630083]
+visible = false
+position = Vector2(196, 138)
+texture = ExtResource("6_car_closed")
+centered = false
+
+[node name="CarNightOverlay" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(196, 138)
+texture = ExtResource("5_car_night")
+centered = false
+
+[node name="CarClosedNightOverlay" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(196, 138)
+texture = ExtResource("7_car_closed_night")
+centered = false
+
+[node name="DavePosition" type="Marker2D" parent="." unique_id=1039420159]
+position = Vector2(-42, 68)
+
+[node name="SlotMarkers" type="Node2D" parent="." unique_id=1778150938]
+
+[node name="Slot0" type="Marker2D" parent="SlotMarkers" unique_id=1869382626]
+position = Vector2(422, 206)
+
+[node name="Slot1" type="Marker2D" parent="SlotMarkers" unique_id=208834381]
+position = Vector2(496, 206)
+
+[node name="Slot2" type="Marker2D" parent="SlotMarkers" unique_id=824952015]
+position = Vector2(570, 206)
+
+[node name="Slot3" type="Marker2D" parent="SlotMarkers" unique_id=697789863]
+position = Vector2(644, 206)
+
+[node name="Slot4" type="Marker2D" parent="SlotMarkers" unique_id=1029303109]
+position = Vector2(372, 310)
+
+[node name="Slot5" type="Marker2D" parent="SlotMarkers" unique_id=111989919]
+position = Vector2(446, 310)
+
+[node name="Slot6" type="Marker2D" parent="SlotMarkers" unique_id=267106504]
+position = Vector2(520, 310)
+
+[node name="Slot7" type="Marker2D" parent="SlotMarkers" unique_id=803884147]
+position = Vector2(594, 310)
+
+[node name="StoreSign" type="Sprite2D" parent="." unique_id=892914381]
+position = Vector2(285, -128.61536)
+texture = ExtResource("9_sign")
+centered = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="StoreSign" unique_id=1698662203]
+libraries/ = SubResource("AnimationLibrary_y15pf")
+
+[node name="PrevButton" type="TextureButton" parent="." unique_id=1756855696]
+offset_left = 252.0
+offset_top = 402.0
+offset_right = 348.0
+offset_bottom = 477.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("12_prev")
+texture_pressed = ExtResource("13_prev_highlight")
+texture_hover = ExtResource("13_prev_highlight")
+
+[node name="NextButton" type="TextureButton" parent="." unique_id=1838224413]
+offset_left = 596.0
+offset_top = 402.0
+offset_right = 732.0
+offset_bottom = 485.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("10_next")
+texture_pressed = ExtResource("11_next_highlight")
+texture_hover = ExtResource("11_next_highlight")
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=728733611]
+mouse_default_cursor_shape = 2
+offset_left = 399.17352
+offset_top = 506.6115
+offset_right = 537.1735
+offset_bottom = 586.6115
+texture_normal = ExtResource("15_c3hmm")
+texture_pressed = ExtResource("16_bvw6y")
+texture_hover = ExtResource("17_y15pf")
+
+[node name="BackButton" type="Label" parent="TextureButton" unique_id=1090763539]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -6.082947
+offset_top = 1.7379761
+offset_right = -6.082947
+offset_bottom = 1.7379761
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.384, 0.6, 0.922, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("16_font")
+theme_override_font_sizes/font_size = 24
+text = "主菜单"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PageLabel" type="Label" parent="." unique_id=270375574]
+offset_left = 390.0
+offset_top = 486.0
+offset_right = 550.0
+offset_bottom = 512.0
+theme_override_colors/font_color = Color(0.314, 0.314, 0.314, 1)
+theme_override_fonts/font = ExtResource("16_font")
+theme_override_font_sizes/font_size = 15
+text = "第1页，共 1 页"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="NextButton" to="." method="_on_next_pressed"]
+
+[connection signal="pressed" from="PrevButton" to="." method="_on_prev_pressed"]
+
+[connection signal="pressed" from="TextureButton" to="." method="_on_back_pressed"]

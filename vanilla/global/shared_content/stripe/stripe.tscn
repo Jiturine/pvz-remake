@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://cstk7wii5b0b4"]
+
+[ext_resource type="Texture2D" uid="uid://dqiq4ioirsq20" path="res://vanilla/global/shared_content/stripe/Wallnut_bowlingstripe.png" id="1_itwrm"]
+
+[ext_resource type="Script" path="res://vanilla/global/shared_content/stripe/stripe.gd" id="2_script"]
+
+[node name="Stripe" type="Node2D" unique_id=1469021109]
+
+script = ExtResource("2_script")
+z_index = -4096
+z_as_relative = false
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1046537254]
+position = Vector2(-11, 0)
+texture = ExtResource("1_itwrm")
+centered = false

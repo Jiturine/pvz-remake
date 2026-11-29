@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://5yr1d0v7m2ln"]
+
+[ext_resource type="Script" uid="uid://c802qesdpx3jb" path="res://vanilla/global/ui/tutorial_message/tutorial_message.gd" id="1_script"]
+[ext_resource type="FontFile" uid="uid://c2v6pq5tfmtye" path="res://vanilla/fonts/方正艺黑.TTF" id="2_font"]
+
+[node name="TutorialMessage" type="CanvasLayer" unique_id=760403549 node_paths=PackedStringArray("label")]
+layer = 20
+script = ExtResource("1_script")
+label = NodePath("Background/Label")
+
+[node name="Background" type="ColorRect" parent="." unique_id=353811380]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 400.0
+offset_bottom = -90.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.5019608)
+
+[node name="Label" type="Label" parent="Background" unique_id=1525166574]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -50.0
+offset_right = 1066.0
+offset_bottom = 50.0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.99215686, 0.9607843, 0.6784314, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

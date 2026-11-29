@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://cdcr5pcsepyq5"]
+
+[ext_resource type="Script" uid="uid://6dkaj6w5lopw" path="res://vanilla/entities/plants/imitater/imitater_morph/imitater_morph.gd" id="1_q1o1g"]
+[ext_resource type="Texture2D" uid="uid://d3o2iuevkica5" path="res://vanilla/entities/plants/imitater/imitater_morph/ImitaterClouds.png" id="2_m8g7j"]
+[ext_resource type="Texture2D" uid="uid://lwld8jmcynk5" path="res://vanilla/entities/plants/imitater/imitater_morph/ImitaterPuffs.png" id="3_7mceu"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_kw00r"]
+particles_animation = true
+particles_anim_h_frames = 2
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_cloud_alpha"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.7, 1), 0.0, 0.0, 0, 0, Vector2(0.9, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_cloud_alpha"]
+curve = SubResource("Curve_cloud_alpha")
+
+[sub_resource type="Curve" id="Curve_cloud_scale"]
+_data = [Vector2(0, 0.3), 0.0, 0.9, 0, 0, Vector2(1, 1.2), 0.9, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_cloud_scale"]
+curve = SubResource("Curve_cloud_scale")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_cloud"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+angle_min = -180.0
+angle_max = 180.0
+angular_velocity_min = 200.0
+angular_velocity_max = 200.0
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_cloud_scale")
+alpha_curve = SubResource("CurveTexture_cloud_alpha")
+anim_offset_max = 1.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_m8g7j"]
+particles_animation = true
+particles_anim_h_frames = 8
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_puff_alpha"]
+_data = [Vector2(0, 0), 0.0, 5.0, 0, 0, Vector2(0.2, 1), 5.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_puff_alpha"]
+curve = SubResource("Curve_puff_alpha")
+
+[sub_resource type="Curve" id="Curve_puff_scale"]
+_data = [Vector2(0, 1), 0.0, 0.875, 0, 0, Vector2(1, 1.875), 0.875, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_puff_scale"]
+curve = SubResource("Curve_puff_scale")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_puff"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 10.0
+angle_min = -180.0
+angle_max = 180.0
+angular_velocity_min = 300.0
+angular_velocity_max = 400.0
+gravity = Vector3(0, 0, 0)
+radial_accel_min = 100.0
+radial_accel_max = 150.0
+tangential_accel_min = -140.0
+tangential_accel_max = -70.0
+scale_min = 0.6
+scale_max = 0.8
+scale_curve = SubResource("CurveTexture_puff_scale")
+alpha_curve = SubResource("CurveTexture_puff_alpha")
+anim_offset_max = 1.0
+
+[node name="ImitaterMorph" type="Node2D" unique_id=244454216 node_paths=PackedStringArray("clouds", "puffs")]
+z_index = 4096
+script = ExtResource("1_q1o1g")
+clouds = NodePath("ImitaterClouds")
+puffs = NodePath("ImitaterPuffs")
+
+[node name="ImitaterClouds" type="GPUParticles2D" parent="." unique_id=728268609]
+material = SubResource("CanvasItemMaterial_kw00r")
+emitting = false
+amount = 1
+texture = ExtResource("2_m8g7j")
+lifetime = 0.6
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_cloud")
+
+[node name="ImitaterPuffs" type="GPUParticles2D" parent="." unique_id=1256418731]
+material = SubResource("CanvasItemMaterial_m8g7j")
+emitting = false
+amount = 10
+texture = ExtResource("3_7mceu")
+lifetime = 0.6
+one_shot = true
+explosiveness = 0.5
+process_material = SubResource("ParticleProcessMaterial_puff")

@@ -1,0 +1,262 @@
+[gd_scene format=3 uid="uid://bed065gp4otye"]
+
+[ext_resource type="Texture2D" uid="uid://bufxru308hmvs" path="res://vanilla/entities/plants/melon_pult/images/PeaShooter_frontleaf_righttip.png" id="0_fuck"]
+[ext_resource type="Script" uid="uid://bo1q2c5dy2v0e" path="res://vanilla/entities/plants/melon_pult/melon_pult.gd" id="1_a7qte"]
+[ext_resource type="Animation" uid="uid://cekynr4wfaxeb" path="res://vanilla/entities/plants/melon_pult/animations/Melonpult_blink.tres" id="1_anim"]
+[ext_resource type="Texture2D" uid="uid://d23dgr36xkgv3" path="res://vanilla/entities/plants/melon_pult/images/PeaShooter_frontleaf_lefttip.png" id="1_fuck"]
+[ext_resource type="Animation" uid="uid://dtxdps0cfjmot" path="res://vanilla/entities/plants/melon_pult/animations/Melonpult_idle.tres" id="2_anim"]
+[ext_resource type="Texture2D" uid="uid://ctcje8dp71ch4" path="res://vanilla/entities/plants/melon_pult/images/Cabbagepult_basket.png" id="2_fuck"]
+[ext_resource type="Animation" uid="uid://bghcxrg4fyda7" path="res://vanilla/entities/plants/melon_pult/animations/Melonpult_shooting.tres" id="3_anim"]
+[ext_resource type="Texture2D" uid="uid://dvrk7lhmuyric" path="res://vanilla/entities/plants/melon_pult/images/Melonpult_melon.png" id="3_fuck"]
+[ext_resource type="Texture2D" uid="uid://df81uyd73timi" path="res://vanilla/entities/plants/melon_pult/images/Cabbagepult_basket_overlay.png" id="4_fuck"]
+[ext_resource type="Texture2D" uid="uid://dmjqt41kl7awk" path="res://vanilla/entities/plants/melon_pult/images/Melonpult_stalk.png" id="5_fuck"]
+[ext_resource type="Texture2D" uid="uid://cj3jjamp7b7x2" path="res://vanilla/entities/plants/melon_pult/images/Melonpult_body.png" id="6_fuck"]
+[ext_resource type="Texture2D" uid="uid://dqhmmdsu13pd3" path="res://vanilla/entities/plants/melon_pult/images/Melonpult_blink1.png" id="7_fuck"]
+[ext_resource type="Texture2D" uid="uid://dht5fn1wsmi4s" path="res://vanilla/entities/plants/melon_pult/images/Melonpult_eyebrow.png" id="9_fuck"]
+[ext_resource type="Texture2D" uid="uid://f82rqnrrbcs3" path="res://vanilla/entities/plants/melon_pult/images/PeaShooter_frontleaf.png" id="10_fuck"]
+[ext_resource type="Script" uid="uid://cj86so22qv281" path="res://vanilla/entities/effect_layer.gd" id="11_8pwgi"]
+[ext_resource type="Texture2D" uid="uid://cmefnyb4fe8rw" path="res://vanilla/entities/plants/plantshadow.png" id="15_a7qte"]
+
+[ext_resource type="Shader" path="res://vanilla/entities/effect_layer.gdshader" id="effect_shader"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_f1oln"]
+_data = {
+&"Blink": ExtResource("1_anim"),
+&"Idle": ExtResource("2_anim"),
+&"Shooting": ExtResource("3_anim")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_blink"]
+animation = &"Blink"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_blink"]
+sync = true
+mix_mode = 1
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_blink"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_blink"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_idle"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_idle"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_idle"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_idle_all"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_idle"]
+nodes/output/position = Vector2(600, 220)
+nodes/Idle/node = SubResource("AnimationNodeAnimation_idle")
+nodes/Idle/position = Vector2(-180, 80)
+nodes/IdleTimeSeek/node = SubResource("AnimationNodeTimeSeek_idle")
+nodes/IdleTimeSeek/position = Vector2(-40, 80)
+nodes/IdleTimeScale/node = SubResource("AnimationNodeTimeScale_idle")
+nodes/IdleTimeScale/position = Vector2(120, 80)
+nodes/BlinkOneShot/node = SubResource("AnimationNodeOneShot_blink")
+nodes/BlinkOneShot/position = Vector2(300, 160)
+nodes/Blink/node = SubResource("AnimationNodeAnimation_blink")
+nodes/Blink/position = Vector2(-180, 300)
+nodes/BlinkTimeSeek/node = SubResource("AnimationNodeTimeSeek_blink")
+nodes/BlinkTimeSeek/position = Vector2(-40, 300)
+nodes/BlinkTimeScale/node = SubResource("AnimationNodeTimeScale_blink")
+nodes/BlinkTimeScale/position = Vector2(120, 300)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_idle_all")
+nodes/TimeScale/position = Vector2(460, 180)
+node_connections = [&"output", 0, &"TimeScale", &"IdleTimeSeek", 0, &"Idle", &"IdleTimeScale", 0, &"IdleTimeSeek", &"BlinkOneShot", 0, &"IdleTimeScale", &"BlinkOneShot", 1, &"BlinkTimeScale", &"BlinkTimeSeek", 0, &"Blink", &"BlinkTimeScale", 0, &"BlinkTimeSeek", &"TimeScale", 0, &"BlinkOneShot"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_shooting"]
+animation = &"Shooting"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_shooting"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_shooting"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_shooting"]
+nodes/output/position = Vector2(280, 160)
+nodes/Shooting/node = SubResource("AnimationNodeAnimation_shooting")
+nodes/Shooting/position = Vector2(-300, 120)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_shooting")
+nodes/TimeSeek/position = Vector2(-120, 120)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_shooting")
+nodes/TimeScale/position = Vector2(60, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Shooting", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Transition_start_idle"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Transition_idle_shooting"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Shooting"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Transition_shooting_idle"]
+switch_mode = 2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Idle"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_melon"]
+states/Idle/node = SubResource("AnimationNodeBlendTree_idle")
+states/Idle/position = Vector2(349, 105)
+states/Shooting/node = SubResource("AnimationNodeBlendTree_shooting")
+states/Shooting/position = Vector2(349, 189)
+transitions = ["Start", "Idle", SubResource("Transition_start_idle"), "Idle", "Shooting", SubResource("Transition_idle_shooting"), "Shooting", "Idle", SubResource("Transition_shooting_idle")]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_root"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_root"]
+nodes/output/position = Vector2(740, 280)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_root")
+nodes/TimeScale/position = Vector2(540, 240)
+nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_melon")
+nodes/StateMachine/position = Vector2(260, 240)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"StateMachine"]
+
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial_1"]
+resource_local_to_scene = true
+shader = ExtResource("effect_shader")
+
+[node name="Melonpult" type="Node2D" unique_id=510047463 node_paths=PackedStringArray("projectile_marker", "body", "shadow", "animation_player", "animation_tree")]
+script = ExtResource("1_a7qte")
+projectile_marker = NodePath("Body/BodyCorrect/Melonpult_mellon/ProjectileMarker")
+body = NodePath("Body")
+shadow = NodePath("Shadow")
+animation_player = NodePath("AnimationPlayer")
+animation_tree = NodePath("AnimationTree")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=470922996]
+libraries/ = SubResource("AnimationLibrary_f1oln")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1939369296]
+deterministic = false
+tree_root = SubResource("AnimationNodeBlendTree_root")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeScale/scale = 1.0
+parameters/StateMachine/Idle/IdleTimeSeek/seek_request = -1.0
+parameters/StateMachine/Idle/IdleTimeScale/scale = 1.0
+parameters/StateMachine/Idle/BlinkOneShot/active = false
+parameters/StateMachine/Idle/BlinkOneShot/internal_active = false
+parameters/StateMachine/Idle/BlinkOneShot/request = 0
+parameters/StateMachine/Idle/BlinkTimeSeek/seek_request = -1.0
+parameters/StateMachine/Idle/BlinkTimeScale/scale = 1.25
+parameters/StateMachine/Idle/TimeScale/scale = 1.0
+parameters/StateMachine/Shooting/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Shooting/TimeScale/scale = 2.92
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=855690591]
+texture = ExtResource("15_a7qte")
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=537186303]
+script = ExtResource("11_8pwgi")
+effect_material = SubResource("EffectMaterial_1")
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=2003171631]
+position = Vector2(-42.0644, -65.2209)
+
+[node name="Frontleaf_right_tip" type="Sprite2D" parent="Body/BodyCorrect" unique_id=221097941]
+position = Vector2(26.829994, 57.4075)
+rotation = -2.459475
+scale = Vector2(0.5734748, 0.443975)
+skew = 3.1426995
+texture = ExtResource("0_fuck")
+centered = false
+
+[node name="Frontleaf_tip_left" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1667765190]
+position = Vector2(64.77251, 48.705)
+rotation = 2.51165
+scale = Vector2(0.57197505, 0.498025)
+skew = -3.1411748
+texture = ExtResource("1_fuck")
+centered = false
+
+[node name="Cabbagepult_basket" type="Sprite2D" parent="Body/BodyCorrect" unique_id=341149845]
+position = Vector2(-26.012499, 18.93248)
+rotation = -0.16317467
+scale = Vector2(0.799, 0.799)
+texture = ExtResource("2_fuck")
+centered = false
+
+[node name="Melonpult_mellon" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1696811110]
+position = Vector2(-40.577488, -4.89753)
+rotation = -0.17604955
+scale = Vector2(0.998, 0.998)
+texture = ExtResource("3_fuck")
+centered = false
+
+[node name="ProjectileMarker" type="Marker2D" parent="Body/BodyCorrect/Melonpult_mellon" unique_id=860267705]
+position = Vector2(27.5, 24)
+
+[node name="Cabbagepult_basket_overlay" type="Sprite2D" parent="Body/BodyCorrect" unique_id=366613052]
+position = Vector2(-26.012499, 18.93248)
+rotation = -0.16317467
+scale = Vector2(0.799, 0.799)
+texture = ExtResource("4_fuck")
+centered = false
+
+[node name="Melonpult_stalk" type="Sprite2D" parent="Body/BodyCorrect" unique_id=617935974]
+position = Vector2(15.195001, 25.142494)
+rotation = -0.12707484
+scale = Vector2(0.802, 0.799)
+skew = 0.07034995
+texture = ExtResource("5_fuck")
+centered = false
+
+[node name="Anim_face" type="Sprite2D" parent="Body/BodyCorrect" unique_id=107898050]
+position = Vector2(14.592502, 34.415)
+scale = Vector2(0.82025, 0.77662504)
+texture = ExtResource("6_fuck")
+centered = false
+
+[node name="Anim_face_correct" type="Node2D" parent="Body/BodyCorrect/Anim_face" unique_id=844704173]
+position = Vector2(-19.124996, -41.624992)
+scale = Vector2(1.2499999, 1.2499999)
+
+[node name="Melonpult_blink" type="Sprite2D" parent="Body/BodyCorrect/Anim_face/Anim_face_correct" unique_id=1742758445]
+visible = false
+centered = false
+
+[node name="Melonpult_shooting_blink" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1926922439]
+visible = false
+position = Vector2(35.3, 47.7)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("7_fuck")
+centered = false
+
+[node name="Melonpult_eyebrow1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1535747102]
+position = Vector2(53.4, 45)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("9_fuck")
+centered = false
+
+[node name="Melonpult_eyebrow2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1441988450]
+position = Vector2(35.5, 45.9975)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("9_fuck")
+centered = false
+
+[node name="Frontleaf" type="Sprite2D" parent="Body/BodyCorrect" unique_id=432930223]
+position = Vector2(23.6025, 55.91)
+rotation = 0.101
+scale = Vector2(0.572, 0.40480003)
+skew = 0.003
+texture = ExtResource("10_fuck")
+centered = false
+
+[node name="Frontleaf_right_tip1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=531260996]
+position = Vector2(56.815, 60.0025)
+rotation = 0.0012998066
+scale = Vector2(0.572, 0.43295002)
+skew = -0.007
+texture = ExtResource("0_fuck")
+centered = false
+
+[node name="Frontleaf_tip_left1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1955958882]
+position = Vector2(20.8975, 60.0025)
+rotation = 0.1443501
+scale = Vector2(0.58385, 0.44714996)
+skew = 0.059700195
+texture = ExtResource("1_fuck")
+centered = false

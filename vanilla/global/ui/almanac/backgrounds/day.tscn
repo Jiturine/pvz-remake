@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://drfwv8y8o8v5c"]
+
+[ext_resource type="Texture2D" uid="uid://blcpo66fjah3o" path="res://vanilla/global/ui/almanac/images/Almanac_GroundDay.jpg" id="1"]
+
+[node name="Background" type="TextureRect" unique_id=916584557]
+offset_right = 200.0
+offset_bottom = 200.0
+mouse_filter = 2
+texture = ExtResource("1")
+expand_mode = 1
+stretch_mode = 6

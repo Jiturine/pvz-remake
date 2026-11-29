@@ -1,0 +1,16 @@
+[remap]
+
+importer="bitmap"
+type="BitMap"
+uid="uid://dh5ns312h71b8"
+path="res://.godot/imported/survival_button_maski.png-f6f476a1a832798b1b6f26c41044aa43.res"
+
+[deps]
+
+source_file="res://vanilla/scenes/start_menu/images/survival_button_maski.png"
+dest_files=["res://.godot/imported/survival_button_maski.png-f6f476a1a832798b1b6f26c41044aa43.res"]
+
+[params]
+
+create_from=1
+threshold=0.5

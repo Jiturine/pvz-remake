@@ -1,0 +1,441 @@
+[gd_scene format=3 uid="uid://embnj5q3cpdu"]
+
+[ext_resource type="Texture2D" uid="uid://bwrl1juug11w8" path="res://vanilla/entities/zombies/football_zombie/images/zombie_football_leftarm_upper.png" id="0_fuck"]
+[ext_resource type="Animation" uid="uid://ddpgp1jdp6o27" path="res://vanilla/entities/zombies/football_zombie/animations/Zombie_football_death.tres" id="1_anim"]
+[ext_resource type="Texture2D" uid="uid://cdt4qpapwm1a4" path="res://vanilla/entities/zombies/football_zombie/images/Zombie_football_leftleg_foot.png" id="1_fuck"]
+[ext_resource type="Script" uid="uid://dr23cl47l15pv" path="res://vanilla/entities/zombies/football_zombie/football_zombie.gd" id="1_mhuxw"]
+[ext_resource type="Animation" uid="uid://bo6krwn2e2dal" path="res://vanilla/entities/zombies/football_zombie/animations/Zombie_football_eat.tres" id="2_anim"]
+[ext_resource type="Texture2D" uid="uid://b8wh5cfbrcf8n" path="res://vanilla/entities/zombies/football_zombie/images/Zombie_football_leftleg_lower.png" id="2_fuck"]
+[ext_resource type="Animation" uid="uid://dhhgh3lscs8p7" path="res://vanilla/entities/zombies/football_zombie/animations/Zombie_football_walk.tres" id="3_anim"]
+[ext_resource type="Texture2D" uid="uid://c5tc2u71rrwo6" path="res://vanilla/entities/zombies/football_zombie/images/Zombie_football_leftleg_upper.png" id="3_fuck"]
+[ext_resource type="Animation" uid="uid://c38eg3q5ec2ta" path="res://vanilla/entities/zombies/football_zombie/animations/Zombie_football_idle.tres" id="4_anim"]
+[ext_resource type="Texture2D" uid="uid://dryov2627p4as" path="res://vanilla/entities/zombies/football_zombie/images/Zombie_football_lowerbody.png" id="4_fuck"]
+[ext_resource type="Texture2D" uid="uid://butibrv5m3o4j" path="res://vanilla/entities/zombies/football_zombie/images/Zombie_football_rightleg_lower.png" id="5_fuck"]
+[ext_resource type="Animation" uid="uid://btkvnlujdatmc" path="res://vanilla/entities/zombies/normal_zombie_base/animations/Zombie_mowed.tres" id="6_2qq4m"]
+[ext_resource type="Texture2D" uid="uid://b822o44sqtip6" path="res://vanilla/entities/zombies/football_zombie/images/Zombie_football_rightleg_foot.png" id="6_fuck"]
+[ext_resource type="Texture2D" uid="uid://dp6syegnp6l40" path="res://vanilla/entities/zombies/football_zombie/images/Zombie_football_rightleg_upper.png" id="7_fuck"]
+[ext_resource type="Texture2D" uid="uid://ciwdgxlrk3frg" path="res://vanilla/entities/zombies/football_zombie/images/Zombie_football_upperbody2.png" id="8_fuck"]
+[ext_resource type="Texture2D" uid="uid://bwshk6iv5karl" path="res://vanilla/entities/zombies/football_zombie/images/Zombie_football_upperbody.png" id="11_fuck"]
+[ext_resource type="Texture2D" uid="uid://bqmupmn5q31vq" path="res://vanilla/entities/zombies/football_zombie/images/Zombie_hair.png" id="12_fuck"]
+[ext_resource type="Texture2D" uid="uid://t1a1rf2jjnhj" path="res://vanilla/entities/zombies/football_zombie/images/Zombie_football_head.png" id="13_fuck"]
+[ext_resource type="Texture2D" uid="uid://dthjngrryrveq" path="res://vanilla/entities/zombies/football_zombie/images/zombie_football_rightarm_upper.png" id="14_fuck"]
+[ext_resource type="Texture2D" uid="uid://npq5mpunl5nd" path="res://vanilla/entities/zombies/football_zombie/images/zombie_football_rightarm_lower.png" id="15_fuck"]
+[ext_resource type="Texture2D" uid="uid://dwitpqdibiv30" path="res://vanilla/entities/zombies/football_zombie/images/Zombie_football_upperbody3.png" id="16_fuck"]
+[ext_resource type="Texture2D" uid="uid://r0yleh0b80ip" path="res://vanilla/entities/zombies/football_zombie/images/Zombie_jaw.png" id="17_fuck"]
+[ext_resource type="Texture2D" uid="uid://clhau86mnrcbm" path="res://vanilla/entities/zombies/football_zombie/images/Zombie_football_helmet.png" id="18_fuck"]
+[ext_resource type="Texture2D" uid="uid://bqiqbds2i6dr0" path="res://vanilla/entities/zombies/football_zombie/images/Zombie_football_leftarm_lower.png" id="19_p3n1a"]
+[ext_resource type="Texture2D" uid="uid://cmefnyb4fe8rw" path="res://vanilla/entities/plants/plantshadow.png" id="21_falc0"]
+[ext_resource type="Script" uid="uid://cj86so22qv281" path="res://vanilla/entities/effect_layer.gd" id="28_1uv7r"]
+[ext_resource type="Texture2D" uid="uid://b1fatojsdpwen" path="res://vanilla/entities/zombies/football_zombie/images/zombie_football_rightarm_hand.png" id="28_3ues4"]
+[ext_resource type="Texture2D" uid="uid://bv7o0k51if512" path="res://vanilla/entities/zombies/football_zombie/images/Zombie_football_leftarm_hand.png" id="28_kplug"]
+[ext_resource type="Texture2D" uid="uid://bhn57wdrv6xbt" path="res://vanilla/entities/zombies/football_zombie/images/zombie_football_leftarm_upper2.png" id="body_bone"]
+[ext_resource type="Shader" uid="uid://bitoyqv4otqyw" path="res://vanilla/entities/effect_layer.gdshader" id="effect_shader"]
+[ext_resource type="Texture2D" uid="uid://bepkv0lhasi81" path="res://vanilla/entities/zombies/football_zombie/images/Zombie_football_helmet2.png" id="helmet_damage_2"]
+[ext_resource type="Texture2D" uid="uid://ta4sjl4vj52k" path="res://vanilla/entities/zombies/football_zombie/images/Zombie_football_helmet3.png" id="helmet_damage_3"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_football_death"]
+animation = &"Death"
+advance_on_start = true
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_football_death"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_football_death"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_2qq4m"]
+nodes/Death/node = SubResource("AnimationNodeAnimation_football_death")
+nodes/Death/position = Vector2(-180, 100)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_football_death")
+nodes/TimeSeek/position = Vector2(20, 100)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_football_death")
+nodes/TimeScale/position = Vector2(180, 100)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Death", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_football_eat"]
+animation = &"Eat"
+advance_on_start = true
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_football_eat"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_football_eat"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_ypxce"]
+nodes/Eat/node = SubResource("AnimationNodeAnimation_football_eat")
+nodes/Eat/position = Vector2(-180, 100)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_football_eat")
+nodes/TimeSeek/position = Vector2(20, 100)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_football_eat")
+nodes/TimeScale/position = Vector2(180, 100)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Eat", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_football_idle"]
+animation = &"Idle"
+advance_on_start = true
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_football_idle"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_football_idle"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_p3n1a"]
+nodes/Idle/node = SubResource("AnimationNodeAnimation_football_idle")
+nodes/Idle/position = Vector2(-180, 100)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_football_idle")
+nodes/TimeSeek/position = Vector2(20, 100)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_football_idle")
+nodes/TimeScale/position = Vector2(180, 100)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Idle", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_football_mowed"]
+animation = &"mowed"
+advance_on_start = true
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_football_mowed"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_football_mowed"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_3ues4"]
+nodes/Mowed/node = SubResource("AnimationNodeAnimation_football_mowed")
+nodes/Mowed/position = Vector2(-180, 100)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_football_mowed")
+nodes/TimeSeek/position = Vector2(20, 100)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_football_mowed")
+nodes/TimeScale/position = Vector2(180, 100)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Mowed", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_football_walk"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_football_walk"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_football_walk"]
+animation = &"Walk"
+advance_on_start = true
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_kplug"]
+nodes/Walk/node = SubResource("AnimationNodeAnimation_football_walk")
+nodes/Walk/position = Vector2(-180, 100)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_football_walk")
+nodes/TimeSeek/position = Vector2(20, 100)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_football_walk")
+nodes/TimeScale/position = Vector2(180, 100)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Walk", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_1tpya"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5hmuu"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Walk"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_aoukl"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Eat"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vh6nm"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Walk"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_b3j0m"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Death"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_nfca7"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Death"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_6fw4m"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Mowed"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_61xix"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Mowed"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_deq80"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Mowed"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_2qq4m"]
+states/Death/node = SubResource("AnimationNodeBlendTree_2qq4m")
+states/Death/position = Vector2(438, 222)
+states/Eat/node = SubResource("AnimationNodeBlendTree_ypxce")
+states/Eat/position = Vector2(659, 102)
+states/Idle/node = SubResource("AnimationNodeBlendTree_p3n1a")
+states/Idle/position = Vector2(395, 104)
+states/Mowed/node = SubResource("AnimationNodeBlendTree_3ues4")
+states/Mowed/position = Vector2(684, 221)
+states/Walk/node = SubResource("AnimationNodeBlendTree_kplug")
+states/Walk/position = Vector2(528, 106)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_1tpya"), "Idle", "Walk", SubResource("AnimationNodeStateMachineTransition_5hmuu"), "Walk", "Eat", SubResource("AnimationNodeStateMachineTransition_aoukl"), "Eat", "Walk", SubResource("AnimationNodeStateMachineTransition_vh6nm"), "Walk", "Death", SubResource("AnimationNodeStateMachineTransition_b3j0m"), "Eat", "Death", SubResource("AnimationNodeStateMachineTransition_nfca7"), "Eat", "Mowed", SubResource("AnimationNodeStateMachineTransition_6fw4m"), "Walk", "Mowed", SubResource("AnimationNodeStateMachineTransition_61xix"), "Idle", "Mowed", SubResource("AnimationNodeStateMachineTransition_deq80")]
+graph_offset = Vector2(-52, -36)
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_ypxce"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_dbmou"]
+graph_offset = Vector2(-160, 17)
+nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_2qq4m")
+nodes/StateMachine/position = Vector2(-160, 140)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_ypxce")
+nodes/TimeScale/position = Vector2(120, 140)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"StateMachine"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_q0ci0"]
+_data = {
+&"Death": ExtResource("1_anim"),
+&"Eat": ExtResource("2_anim"),
+&"Idle": ExtResource("4_anim"),
+&"Walk": ExtResource("3_anim"),
+&"mowed": ExtResource("6_2qq4m")
+}
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial_1"]
+resource_local_to_scene = true
+shader = ExtResource("effect_shader")
+shader_parameter/blend_multiply = Color(1, 1, 1, 1)
+shader_parameter/blend_add = Color(0, 0, 0, 0)
+shader_parameter/blend_texture_add = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_0 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_1 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_2 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_3 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_4 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_5 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_6 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_7 = Color(0, 0, 0, 0)
+shader_parameter/washed_out_strength = 0.0
+shader_parameter/washed_out_luminosity = 1.8
+shader_parameter/washed_out_saturation = 0.2
+
+[node name="Zombie_football" type="Node2D" unique_id=493332450 node_paths=PackedStringArray("head_group", "outer_arm_lower_group", "outer_arm_hand_group", "outer_arm_upper_sprite", "ground_node", "outer_arm_lower_sprite", "head_sprite", "bite_particle_marker", "head_drop_marker", "arm_drop_marker", "hair_node", "helmet_node", "helmet_drop_marker", "water_clip", "butter_marker", "body", "shadow", "animation_player", "animation_tree")]
+script = ExtResource("1_mhuxw")
+head_group = NodePath("Body/BodyCorrect/Head")
+outer_arm_lower_group = NodePath("Body/BodyCorrect/LeftArmLower")
+outer_arm_hand_group = NodePath("Body/BodyCorrect/LeftArmHand")
+outer_arm_upper_sprite = NodePath("Body/BodyCorrect/Zombie_football_leftarm_upper")
+outer_arm_upper_texture_with_bone = ExtResource("body_bone")
+ground_node = NodePath("Body/BodyCorrect/_ground")
+outer_arm_lower_sprite = NodePath("Body/BodyCorrect/LeftArmLower/Zombie_football_leftarm_lower")
+head_sprite = NodePath("Body/BodyCorrect/Head/Anim_head1")
+bite_particle_marker = NodePath("Body/BodyCorrect/Head/Anim_head1/BiteParticleMarker")
+head_drop_marker = NodePath("Body/BodyCorrect/Head/Anim_head1/HeadDropMarker")
+arm_drop_marker = NodePath("Body/BodyCorrect/LeftArmLower/Zombie_football_leftarm_lower/ArmDropMarker")
+hair_node = NodePath("Body/BodyCorrect/Head/Anim_hair")
+helmet_node = NodePath("Body/BodyCorrect/Head/Zombie_football_helmet")
+helmet_texture_2 = ExtResource("helmet_damage_2")
+helmet_texture_3 = ExtResource("helmet_damage_3")
+helmet_drop_marker = NodePath("Body/BodyCorrect/Head/Zombie_football_helmet/HelmetDropMarker")
+water_clip = NodePath("Body/BodyCorrect/WaterClip")
+butter_marker = NodePath("Body/BodyCorrect/Head/Anim_head1/ButterMarker")
+body = NodePath("Body")
+shadow = NodePath("Shadow")
+animation_player = NodePath("AnimationPlayer")
+animation_tree = NodePath("AnimationTree")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1335017414]
+deterministic = false
+callback_mode_method = 1
+tree_root = SubResource("AnimationNodeBlendTree_dbmou")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/StateMachine/Death/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Death/TimeScale/scale = 2.0
+parameters/StateMachine/Eat/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Eat/TimeScale/scale = 3.0
+parameters/StateMachine/Idle/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Idle/TimeScale/scale = 1.0
+parameters/StateMachine/Mowed/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Mowed/TimeScale/scale = 0.6666666666666666
+parameters/StateMachine/Walk/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Walk/TimeScale/scale = 1.0
+parameters/TimeScale/scale = 1.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=450814146]
+libraries/ = SubResource("AnimationLibrary_q0ci0")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=728377248]
+texture = ExtResource("21_falc0")
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=649363358]
+script = ExtResource("28_1uv7r")
+effect_material = SubResource("EffectMaterial_1")
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=79623447]
+position = Vector2(-55.5182, -117.5907)
+scale = Vector2(1.001, 1)
+
+[node name="_ground" type="Sprite2D" parent="Body/BodyCorrect" unique_id=260065555]
+position = Vector2(-46.759644, 70.1)
+centered = false
+
+[node name="Zombie_football_leftarm_upper" type="Sprite2D" parent="Body/BodyCorrect" unique_id=21532612]
+position = Vector2(29.220474, 26.16321)
+rotation = 0.967
+scale = Vector2(0.7958012, 0.7958012)
+texture = ExtResource("0_fuck")
+centered = false
+
+[node name="Zombie_football_leftleg_foot" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1262805700]
+position = Vector2(114.7, 98.143326)
+rotation = -1.864
+scale = Vector2(0.79480124, 0.79480124)
+texture = ExtResource("1_fuck")
+centered = false
+
+[node name="Zombie_football_leftleg_lower" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1894575847]
+position = Vector2(97.6, 84.94333)
+rotation = -1.7094035
+scale = Vector2(0.79480124, 0.79480124)
+texture = ExtResource("2_fuck")
+centered = false
+
+[node name="Zombie_football_leftleg_upper" type="Sprite2D" parent="Body/BodyCorrect" unique_id=342264190]
+position = Vector2(77.5, 87.54333)
+rotation = -1.5503976
+scale = Vector2(0.7958012, 0.7958012)
+texture = ExtResource("3_fuck")
+centered = false
+
+[node name="Zombie_football_lowerbody" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1375755750]
+position = Vector2(72.9, 30.76321)
+rotation = 0.9621988
+scale = Vector2(0.75560236, 1.3752048)
+skew = -0.24679525
+texture = ExtResource("4_fuck")
+centered = false
+
+[node name="Zombie_football_rightleg_lower" type="Sprite2D" parent="Body/BodyCorrect" unique_id=677028510]
+position = Vector2(52.980118, 75.763214)
+rotation = 0.857
+scale = Vector2(0.7916024, 0.7916024)
+texture = ExtResource("5_fuck")
+centered = false
+
+[node name="Zombie_football_rightleg_foot" type="Sprite2D" parent="Body/BodyCorrect" unique_id=472204735]
+position = Vector2(30.840357, 75.66321)
+rotation = 0.8546024
+scale = Vector2(0.7008012, 0.7008012)
+texture = ExtResource("6_fuck")
+centered = false
+
+[node name="Zombie_football_rightleg_upper" type="Sprite2D" parent="Body/BodyCorrect" unique_id=565376017]
+position = Vector2(77.01988, 55.06321)
+rotation = 1.2933977
+scale = Vector2(0.7968012, 0.7968012)
+texture = ExtResource("7_fuck")
+centered = false
+
+[node name="Zombie_football_upperbody2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=234666239]
+position = Vector2(19.88012, -3.2169092)
+rotation = 0.037403565
+scale = Vector2(0.799, 0.799)
+texture = ExtResource("8_fuck")
+centered = false
+
+[node name="LeftArmLower" type="Node2D" parent="Body/BodyCorrect" unique_id=835468574]
+
+[node name="Zombie_football_leftarm_lower" type="Sprite2D" parent="Body/BodyCorrect/LeftArmLower" unique_id=1757699279]
+position = Vector2(1.0204755, 30.683092)
+rotation = -0.0024035664
+scale = Vector2(0.795, 0.795)
+texture = ExtResource("19_p3n1a")
+centered = false
+
+[node name="ArmDropMarker" type="Marker2D" parent="Body/BodyCorrect/LeftArmLower/Zombie_football_leftarm_lower" unique_id=1560844688]
+position = Vector2(0.40018767, -1.9622432)
+rotation = 0.18
+
+[node name="Zombie_football_upperbody" type="Sprite2D" parent="Body/BodyCorrect" unique_id=725663446]
+position = Vector2(19.4, -2.7169092)
+rotation = 0.037403565
+scale = Vector2(0.799, 0.799)
+texture = ExtResource("11_fuck")
+centered = false
+
+[node name="Zombie_football_rightarm_upper" type="Sprite2D" parent="Body/BodyCorrect" unique_id=745605989]
+position = Vector2(94.61988, 37.923447)
+rotation = -0.58960235
+scale = Vector2(0.7968012, 0.7968012)
+texture = ExtResource("14_fuck")
+centered = false
+
+[node name="Zombie_football_rightarm_lower" type="Sprite2D" parent="Body/BodyCorrect" unique_id=789823864]
+position = Vector2(96.8, 61.34333)
+rotation = -1.585
+scale = Vector2(0.793, 0.793)
+texture = ExtResource("15_fuck")
+centered = false
+
+[node name="Zombie_football_upperbody3" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1915737560]
+position = Vector2(19.4, -2.7169092)
+rotation = 0.037403565
+scale = Vector2(0.799, 0.799)
+texture = ExtResource("16_fuck")
+centered = false
+
+[node name="Head" type="Node2D" parent="Body/BodyCorrect" unique_id=445119936]
+
+[node name="Anim_head1" type="Sprite2D" parent="Body/BodyCorrect/Head" unique_id=2123331717]
+position = Vector2(40.757862, -17.176552)
+rotation = 0.3015786
+scale = Vector2(0.7968012, 0.7968012)
+texture = ExtResource("13_fuck")
+centered = false
+
+[node name="ButterMarker" type="Marker2D" parent="Body/BodyCorrect/Head/Anim_head1" unique_id=405292314]
+position = Vector2(21.687695, 15.621738)
+
+[node name="BiteParticleMarker" type="Marker2D" parent="Body/BodyCorrect/Head/Anim_head1" unique_id=514064431]
+position = Vector2(8.3347435, 42.62338)
+
+[node name="HeadDropMarker" type="Marker2D" parent="Body/BodyCorrect/Head/Anim_head1" unique_id=290186812]
+position = Vector2(25.494093, 26.251476)
+
+[node name="Anim_head2" type="Sprite2D" parent="Body/BodyCorrect/Head" unique_id=2029934254]
+position = Vector2(36.99881, 17.383686)
+rotation = 0.2495786
+scale = Vector2(0.796, 0.796)
+texture = ExtResource("17_fuck")
+centered = false
+
+[node name="Anim_hair" type="Sprite2D" parent="Body/BodyCorrect/Head" unique_id=1305143182]
+position = Vector2(37.298218, -20.834412)
+rotation = 0.293
+scale = Vector2(0.7988012, 0.8176883)
+texture = ExtResource("12_fuck")
+centered = false
+
+[node name="Zombie_football_helmet" type="Sprite2D" parent="Body/BodyCorrect/Head" unique_id=1026262381]
+visible = false
+position = Vector2(38.65786, -25.116314)
+rotation = 0.27937979
+scale = Vector2(0.7968012, 0.7968012)
+texture = ExtResource("18_fuck")
+centered = false
+
+[node name="HelmetDropMarker" type="Marker2D" parent="Body/BodyCorrect/Head/Zombie_football_helmet" unique_id=1753768892]
+position = Vector2(33, 36.5)
+
+[node name="LeftArmHand" type="Node2D" parent="Body/BodyCorrect" unique_id=2103722607]
+
+[node name="Zombie_football_leftarm_hand" type="Sprite2D" parent="Body/BodyCorrect/LeftArmHand" unique_id=310285808]
+position = Vector2(-0.6795245, 5.283091)
+rotation = 0.77960235
+scale = Vector2(0.7956024, 0.7956024)
+texture = ExtResource("28_kplug")
+centered = false
+
+[node name="Zombie_football_rightarm_hand" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1648208139]
+position = Vector2(90.7, 75.94333)
+rotation = -1.1573976
+scale = Vector2(0.7906024, 0.7906024)
+texture = ExtResource("28_3ues4")
+centered = false
+
+[node name="WaterClip" type="Marker2D" parent="Body/BodyCorrect" unique_id=775273539]
+position = Vector2(55.46273, 117.5907)

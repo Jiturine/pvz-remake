@@ -1,0 +1,372 @@
+[gd_resource type="AnimationNodeBlendTree" format=3 uid="uid://7iivly4fl7lw"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_a8a0a"]
+animation = &"Blink"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_kdq8r"]
+sync = true
+mix_mode = 1
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_meke1"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_s2usa"]
+animation = &"Blahblah"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_51t10"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_6xlvh"]
+nodes/Animation/node = SubResource("AnimationNodeAnimation_s2usa")
+nodes/Animation/position = Vector2(-180, 80)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_51t10")
+nodes/TimeScale/position = Vector2(20, 80)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0nbok"]
+animation = &"Crazy"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_441xw"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_e4us7"]
+nodes/Animation/node = SubResource("AnimationNodeAnimation_0nbok")
+nodes/Animation/position = Vector2(-180, 80)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_441xw")
+nodes/TimeScale/position = Vector2(20, 80)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_u2c6t"]
+animation = &"Enter"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_hbwha"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_rfwn3"]
+nodes/Animation/node = SubResource("AnimationNodeAnimation_u2c6t")
+nodes/Animation/position = Vector2(-180, 80)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_hbwha")
+nodes/TimeScale/position = Vector2(20, 80)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ma161"]
+animation = &"EnterHanding"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_ffbtt"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_mr4bo"]
+nodes/Animation/node = SubResource("AnimationNodeAnimation_ma161")
+nodes/Animation/position = Vector2(-180, 80)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_ffbtt")
+nodes/TimeScale/position = Vector2(20, 80)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_j0ajj"]
+animation = &"EnterUp"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_57ohj"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_fkte7"]
+nodes/Animation/node = SubResource("AnimationNodeAnimation_j0ajj")
+nodes/Animation/position = Vector2(-180, 80)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_57ohj")
+nodes/TimeScale/position = Vector2(20, 80)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7yb1x"]
+animation = &"Grab"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_608yp"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_3fnl7"]
+nodes/Animation/node = SubResource("AnimationNodeAnimation_7yb1x")
+nodes/Animation/position = Vector2(-180, 80)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_608yp")
+nodes/TimeScale/position = Vector2(20, 80)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qnfta"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_6kvt8"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_qpf4s"]
+nodes/Animation/node = SubResource("AnimationNodeAnimation_qnfta")
+nodes/Animation/position = Vector2(-180, 80)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_6kvt8")
+nodes/TimeScale/position = Vector2(20, 80)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_6d2m6"]
+animation = &"IdleHanding"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_covel"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_013jh"]
+nodes/Animation/node = SubResource("AnimationNodeAnimation_6d2m6")
+nodes/Animation/position = Vector2(-180, 80)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_covel")
+nodes/TimeScale/position = Vector2(20, 80)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_u25ls"]
+animation = &"Leave"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_c1dsj"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_47p10"]
+nodes/Animation/node = SubResource("AnimationNodeAnimation_u25ls")
+nodes/Animation/position = Vector2(-180, 80)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_c1dsj")
+nodes/TimeScale/position = Vector2(20, 80)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xuqbi"]
+animation = &"MediumTalk"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_eone0"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_ehwdu"]
+nodes/Animation/node = SubResource("AnimationNodeAnimation_xuqbi")
+nodes/Animation/position = Vector2(-180, 80)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_eone0")
+nodes/TimeScale/position = Vector2(20, 80)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_off"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_o5j3i"]
+animation = &"SmallTalk"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_knwca"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_y0pcn"]
+nodes/Animation/node = SubResource("AnimationNodeAnimation_o5j3i")
+nodes/Animation/position = Vector2(-180, 80)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_knwca")
+nodes/TimeScale/position = Vector2(20, 80)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_s1suu"]
+animation = &"TalkHanding"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_1umyr"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_mfeqe"]
+nodes/Animation/node = SubResource("AnimationNodeAnimation_s1suu")
+nodes/Animation/position = Vector2(-180, 80)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_1umyr")
+nodes/TimeScale/position = Vector2(20, 80)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_u8gne"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.IdleHanding"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_nlojt"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Idle"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_pji4i"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.SmallTalk"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_0gh5r"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.MediumTalk"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_brcxl"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Blahblah"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_xks7l"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Grab"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_f1qx2"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Crazy"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_em3bo"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Leave"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_tvaab"]
+xfade_time = 0.2
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8p86l"]
+xfade_time = 0.2
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vuf2u"]
+xfade_time = 0.2
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_iihlo"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_45drj"]
+xfade_time = 0.2
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_iaccg"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.TalkHanding"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_cf5ef"]
+xfade_time = 0.2
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_nu2li"]
+xfade_time = 0.2
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_f8cay"]
+xfade_time = 0.2
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_6efsk"]
+xfade_time = 0.2
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_1tps3"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Leave"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_682i5"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_a8a0a"]
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Enter"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_kdq8r"]
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.EnterUp"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_meke1"]
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.EnterHanding"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_end_enter"]
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Enter"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_end_enter_up"]
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.EnterUp"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_end_enter_handing"]
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.EnterHanding"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Dialogue_Idle_TalkHanding"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Dialogue_IdleHanding_SmallTalk"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Dialogue_IdleHanding_MediumTalk"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Dialogue_IdleHanding_Blahblah"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Dialogue_SmallTalk_MediumTalk"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Dialogue_SmallTalk_Blahblah"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Dialogue_SmallTalk_TalkHanding"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Dialogue_MediumTalk_SmallTalk"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Dialogue_MediumTalk_Blahblah"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Dialogue_MediumTalk_TalkHanding"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Dialogue_Blahblah_SmallTalk"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Dialogue_Blahblah_MediumTalk"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Dialogue_Blahblah_TalkHanding"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Dialogue_TalkHanding_SmallTalk"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Dialogue_TalkHanding_MediumTalk"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Dialogue_TalkHanding_Blahblah"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_rvow1"]
+states/Blahblah/node = SubResource("AnimationNodeBlendTree_6xlvh")
+states/Blahblah/position = Vector2(285, -98)
+states/Crazy/node = SubResource("AnimationNodeBlendTree_e4us7")
+states/Crazy/position = Vector2(564, -98)
+states/End/position = Vector2(609, 236)
+states/Enter/node = SubResource("AnimationNodeBlendTree_rfwn3")
+states/Enter/position = Vector2(-74, 146)
+states/EnterHanding/node = SubResource("AnimationNodeBlendTree_mr4bo")
+states/EnterHanding/position = Vector2(-54, 306)
+states/EnterUp/node = SubResource("AnimationNodeBlendTree_fkte7")
+states/EnterUp/position = Vector2(-63, 225)
+states/Grab/node = SubResource("AnimationNodeBlendTree_3fnl7")
+states/Grab/position = Vector2(424, -98)
+states/Idle/node = SubResource("AnimationNodeBlendTree_qpf4s")
+states/Idle/position = Vector2(240, 180)
+states/IdleHanding/node = SubResource("AnimationNodeBlendTree_013jh")
+states/IdleHanding/position = Vector2(240, 258)
+states/Leave/node = SubResource("AnimationNodeBlendTree_47p10")
+states/Leave/position = Vector2(454, 236)
+states/MediumTalk/node = SubResource("AnimationNodeBlendTree_ehwdu")
+states/MediumTalk/position = Vector2(128, -98)
+states/Off/node = SubResource("AnimationNodeAnimation_off")
+states/Off/position = Vector2(609, 236)
+states/SmallTalk/node = SubResource("AnimationNodeBlendTree_y0pcn")
+states/SmallTalk/position = Vector2(-32, -98)
+states/Start/position = Vector2(-247, 170)
+states/TalkHanding/node = SubResource("AnimationNodeBlendTree_mfeqe")
+states/TalkHanding/position = Vector2(240, 345)
+transitions = ["Idle", "IdleHanding", SubResource("AnimationNodeStateMachineTransition_u8gne"), "IdleHanding", "Idle", SubResource("AnimationNodeStateMachineTransition_nlojt"), "Idle", "SmallTalk", SubResource("AnimationNodeStateMachineTransition_pji4i"), "Idle", "MediumTalk", SubResource("AnimationNodeStateMachineTransition_0gh5r"), "Idle", "Blahblah", SubResource("AnimationNodeStateMachineTransition_brcxl"), "Idle", "Grab", SubResource("AnimationNodeStateMachineTransition_xks7l"), "Idle", "Crazy", SubResource("AnimationNodeStateMachineTransition_f1qx2"), "Idle", "Leave", SubResource("AnimationNodeStateMachineTransition_em3bo"), "SmallTalk", "Idle", SubResource("AnimationNodeStateMachineTransition_tvaab"), "MediumTalk", "Idle", SubResource("AnimationNodeStateMachineTransition_8p86l"), "Blahblah", "Idle", SubResource("AnimationNodeStateMachineTransition_vuf2u"), "Grab", "Idle", SubResource("AnimationNodeStateMachineTransition_iihlo"), "Crazy", "Idle", SubResource("AnimationNodeStateMachineTransition_45drj"), "IdleHanding", "TalkHanding", SubResource("AnimationNodeStateMachineTransition_iaccg"), "TalkHanding", "IdleHanding", SubResource("AnimationNodeStateMachineTransition_cf5ef"), "Enter", "Idle", SubResource("AnimationNodeStateMachineTransition_nu2li"), "EnterHanding", "IdleHanding", SubResource("AnimationNodeStateMachineTransition_f8cay"), "EnterUp", "Idle", SubResource("AnimationNodeStateMachineTransition_6efsk"), "IdleHanding", "Leave", SubResource("AnimationNodeStateMachineTransition_1tps3"), "Leave", "Off", SubResource("AnimationNodeStateMachineTransition_682i5"), "Start", "Enter", SubResource("AnimationNodeStateMachineTransition_a8a0a"), "Start", "EnterUp", SubResource("AnimationNodeStateMachineTransition_kdq8r"), "Start", "EnterHanding", SubResource("AnimationNodeStateMachineTransition_meke1"), "Off", "Enter", SubResource("AnimationNodeStateMachineTransition_end_enter"), "Off", "EnterUp", SubResource("AnimationNodeStateMachineTransition_end_enter_up"), "Off", "EnterHanding", SubResource("AnimationNodeStateMachineTransition_end_enter_handing"), "Idle", "TalkHanding", SubResource("Dialogue_Idle_TalkHanding"), "IdleHanding", "SmallTalk", SubResource("Dialogue_IdleHanding_SmallTalk"), "IdleHanding", "MediumTalk", SubResource("Dialogue_IdleHanding_MediumTalk"), "IdleHanding", "Blahblah", SubResource("Dialogue_IdleHanding_Blahblah"), "SmallTalk", "MediumTalk", SubResource("Dialogue_SmallTalk_MediumTalk"), "SmallTalk", "Blahblah", SubResource("Dialogue_SmallTalk_Blahblah"), "SmallTalk", "TalkHanding", SubResource("Dialogue_SmallTalk_TalkHanding"), "MediumTalk", "SmallTalk", SubResource("Dialogue_MediumTalk_SmallTalk"), "MediumTalk", "Blahblah", SubResource("Dialogue_MediumTalk_Blahblah"), "MediumTalk", "TalkHanding", SubResource("Dialogue_MediumTalk_TalkHanding"), "Blahblah", "SmallTalk", SubResource("Dialogue_Blahblah_SmallTalk"), "Blahblah", "MediumTalk", SubResource("Dialogue_Blahblah_MediumTalk"), "Blahblah", "TalkHanding", SubResource("Dialogue_Blahblah_TalkHanding"), "TalkHanding", "SmallTalk", SubResource("Dialogue_TalkHanding_SmallTalk"), "TalkHanding", "MediumTalk", SubResource("Dialogue_TalkHanding_MediumTalk"), "TalkHanding", "Blahblah", SubResource("Dialogue_TalkHanding_Blahblah"), "IdleHanding", "Crazy", SubResource("AnimationNodeStateMachineTransition_f1qx2"), "SmallTalk", "Crazy", SubResource("AnimationNodeStateMachineTransition_f1qx2"), "MediumTalk", "Crazy", SubResource("AnimationNodeStateMachineTransition_f1qx2"), "Blahblah", "Crazy", SubResource("AnimationNodeStateMachineTransition_f1qx2"), "TalkHanding", "Crazy", SubResource("AnimationNodeStateMachineTransition_f1qx2"), "Crazy", "SmallTalk", SubResource("AnimationNodeStateMachineTransition_pji4i"), "Crazy", "MediumTalk", SubResource("AnimationNodeStateMachineTransition_0gh5r"), "Crazy", "Blahblah", SubResource("AnimationNodeStateMachineTransition_brcxl"), "Crazy", "TalkHanding", SubResource("AnimationNodeStateMachineTransition_iaccg"), "Crazy", "Leave", SubResource("AnimationNodeStateMachineTransition_em3bo")]
+graph_offset = Vector2(-561, 68)
+
+[resource]
+graph_offset = Vector2(-252.73586, 33.07495)
+nodes/output/position = Vector2(420, 180)
+nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_rvow1")
+nodes/StateMachine/position = Vector2(-260, 80)
+nodes/Blink/node = SubResource("AnimationNodeAnimation_a8a0a")
+nodes/Blink/position = Vector2(-260, 300)
+nodes/BlinkTimeScale/node = SubResource("AnimationNodeTimeScale_meke1")
+nodes/BlinkTimeScale/position = Vector2(-60, 300)
+nodes/BlinkOneShot/node = SubResource("AnimationNodeOneShot_kdq8r")
+nodes/BlinkOneShot/position = Vector2(180, 140)
+node_connections = [&"output", 0, &"BlinkOneShot", &"BlinkTimeScale", 0, &"Blink", &"BlinkOneShot", 0, &"StateMachine", &"BlinkOneShot", 1, &"BlinkTimeScale"]

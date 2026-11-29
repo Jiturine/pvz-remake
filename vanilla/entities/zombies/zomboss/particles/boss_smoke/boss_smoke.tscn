@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://vanilla/entities/zombies/zomboss/particles/boss_smoke/boss_smoke.gd" id="script"]
+
+[ext_resource type="Texture2D" path="res://vanilla/entities/zombies/zomboss/particles/boss_smoke/ZamboniSmoke.png" id="tex0"]
+
+[sub_resource type="Gradient" id="alpha0"]
+offsets = PackedFloat32Array(0, 0.8, 1)
+colors = PackedColorArray(1, 1, 1, 1.0, 1, 1, 1, 0.6000000000000001, 1, 1, 1, 0.0)
+
+[sub_resource type="GradientTexture1D" id="ramp0"]
+gradient = SubResource("alpha0")
+
+[sub_resource type="Curve" id="scale0"]
+max_value = 1
+_data = [Vector2(0.0, 0.3), 0.0, 0.0, 1, 1, Vector2(0.2, 0.65), 0.0, 0.0, 1, 1, Vector2(0.6, 0.9), 0.0, 0.0, 1, 1, Vector2(1.0, 0.0), 0.0, 0.0, 1, 1]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="scale_tex0"]
+curve = SubResource("scale0")
+
+[sub_resource type="Curve" id="system_alpha0"]
+_data = [Vector2(0, 1), 0.0, 0.0, 1, 1, Vector2(1, 1), 0.0, 0.0, 1, 1]
+point_count = 2
+
+[sub_resource type="ParticleProcessMaterial" id="mat0"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 4.0
+direction = Vector3(0.0, 1.0, 0)
+spread = 180
+gravity = Vector3(0, -100.0, 0)
+initial_velocity_min = 10.0
+initial_velocity_max = 10.0
+angular_velocity_min = -800.0
+angular_velocity_max = 800.0
+scale_curve = SubResource("scale_tex0")
+color_ramp = SubResource("ramp0")
+anim_offset_min = 0.0
+anim_offset_max = 1.0
+
+[sub_resource type="CanvasItemMaterial" id="atlas0"]
+blend_mode = 0
+particles_animation = true
+particles_anim_h_frames = 3
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[node name="BossSmoke" type="Node2D" node_paths=PackedStringArray("emitters")]
+z_index = 2001
+script = ExtResource("script")
+emitters = [NodePath("Emitter0")]
+emission_times = Array[float]([0.2])
+system_durations = Array[float]([0.2])
+system_alpha_curves = Array[Curve]([SubResource("system_alpha0")])
+duration = 0.8
+
+[node name="Emitter0" type="GPUParticles2D" parent="."]
+emitting = false
+material = SubResource("atlas0")
+amount = 18
+lifetime = 0.6
+one_shot = false
+explosiveness = 0.0
+local_coords = false
+process_material = SubResource("mat0")
+texture = ExtResource("tex0")

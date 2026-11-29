@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://cit3yo0kawp2a"]
+
+[ext_resource type="Texture2D" uid="uid://ptkloosqoy0t" path="res://vanilla/global/ui/shovel_bank/ShovelBank.png" id="1_h7l6x"]
+[ext_resource type="Script" uid="uid://dauu1msf705p2" path="res://vanilla/global/ui/shovel_bank/shovel_bank.gd" id="1_u43u7"]
+[ext_resource type="Texture2D" uid="uid://c5ef85s64on60" path="res://vanilla/global/ui/shovel_bank/Shovel.png" id="2_u43u7"]
+[ext_resource type="PackedScene" uid="uid://bbop52um6o1is" path="res://vanilla/global/ui/hover_tooltip/hover_tooltip.tscn" id="HoverTooltipScene"]
+
+[ext_resource type="Texture2D" path="res://vanilla/cards/down_arrow.png" id="TutorialArrowTexture"]
+
+[sub_resource type="Animation" id="ArrowPoint"]
+resource_name = "point"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/path = NodePath("TutorialArrow:position")
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(19, 82), Vector2(19, 72), Vector2(19, 82)]
+}
+
+[sub_resource type="AnimationLibrary" id="ArrowAnimations"]
+_data = {
+&"point": SubResource("ArrowPoint")
+}
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_h7l6x"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u43u7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rpaf5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_q2bco"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_w75jk"]
+
+[node name="ShovelBank" type="CanvasLayer" unique_id=1417990904 node_paths=PackedStringArray("stored_shovel", "cursor_shovel", "tutorial_arrow", "tutorial_arrow_animation", "button", "background", "hover_tooltip")]
+process_mode = 3
+layer = 8
+script = ExtResource("1_u43u7")
+stored_shovel = NodePath("Background/Shovel")
+cursor_shovel = NodePath("CursorLayer/CursorShovel")
+tutorial_arrow = NodePath("Background/TutorialArrow")
+tutorial_arrow_animation = NodePath("Background/ArrowAnimation")
+button = NodePath("Background/Button")
+background = NodePath("Background")
+hover_tooltip = NodePath("Background/Tooltip")
+
+[node name="Background" type="TextureRect" parent="." unique_id=985971351]
+offset_right = 70.0
+offset_bottom = 72.0
+texture = ExtResource("1_h7l6x")
+
+[node name="Shovel" type="TextureRect" parent="Background" unique_id=267154315]
+layout_mode = 0
+offset_left = -3.5971756
+offset_top = -7.733917
+offset_right = 76.402824
+offset_bottom = 72.26608
+mouse_filter = 2
+texture = ExtResource("2_u43u7")
+
+[node name="Button" type="Button" parent="Background" unique_id=56004610]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_h7l6x")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_u43u7")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_rpaf5")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_q2bco")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_w75jk")
+
+[node name="Tooltip" parent="Background" unique_id=739467104 instance=ExtResource("HoverTooltipScene")]
+text = "挪走植物"
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+
+[node name="CursorLayer" type="CanvasLayer" parent="." unique_id=307868330]
+layer = 20
+
+[node name="CursorShovel" type="TextureRect" parent="CursorLayer" unique_id=1829215039]
+visible = false
+offset_right = 80.0
+offset_bottom = 80.0
+mouse_filter = 2
+texture = ExtResource("2_u43u7")
+
+[node name="TutorialArrow" type="TextureRect" parent="Background"]
+visible = false
+modulate = Color(1, 0.9, 0.4, 1)
+layout_mode = 0
+offset_left = 19.0
+offset_top = 82.0
+offset_right = 51.0
+offset_bottom = 108.0
+mouse_filter = 2
+texture = ExtResource("TutorialArrowTexture")
+flip_v = true
+
+[node name="ArrowAnimation" type="AnimationPlayer" parent="Background"]
+libraries/ = SubResource("ArrowAnimations")
+
+[connection signal="pressed" from="Background/Button" to="." method="_on_shovel_button_pressed"]

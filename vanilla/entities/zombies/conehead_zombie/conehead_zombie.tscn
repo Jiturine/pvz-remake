@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://dhqcjxnlff2mf"]
+
+[ext_resource type="PackedScene" uid="uid://tdfkjtgppnjc" path="res://vanilla/entities/zombies/normal_zombie_base/normal_zombie_base.tscn" id="1_63bn6"]
+[ext_resource type="Script" uid="uid://cxd3o8aff4e1" path="res://vanilla/entities/zombies/conehead_zombie/conehead_zombie.gd" id="2_63bn6"]
+[ext_resource type="Texture2D" uid="uid://dah5xhwiqac67" path="res://vanilla/entities/zombies/normal_zombie_base/images/Zombie_cone2.png" id="3_raar4"]
+[ext_resource type="Texture2D" uid="uid://ionw2mi78y6q" path="res://vanilla/entities/zombies/normal_zombie_base/images/Zombie_cone3.png" id="4_raar4"]
+[ext_resource type="Shader" uid="uid://bitoyqv4otqyw" path="res://vanilla/entities/effect_layer.gdshader" id="5_6iu63"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_raar4"]
+resource_local_to_scene = true
+shader = ExtResource("5_6iu63")
+shader_parameter/blend_multiply = Color(1, 1, 1, 1)
+shader_parameter/blend_add = Color(0, 0, 0, 0)
+shader_parameter/blend_texture_add = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_0 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_1 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_2 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_3 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_4 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_5 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_6 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_7 = Color(0, 0, 0, 0)
+shader_parameter/washed_out_strength = 0.0
+shader_parameter/washed_out_luminosity = 1.8
+shader_parameter/washed_out_saturation = 0.2
+
+[node name="Zombie" unique_id=1063608105 node_paths=PackedStringArray("cone_node", "cone_seaweed_node") instance=ExtResource("1_63bn6")]
+script = ExtResource("2_63bn6")
+cone_texture_2 = ExtResource("3_raar4")
+cone_texture_3 = ExtResource("4_raar4")
+cone_node = NodePath("Body/BodyCorrect/Head/Anim_cone")
+cone_seaweed_node = NodePath("Body/BodyCorrect/Head/Anim_cone/PoolRiseSeaweed")
+
+[node name="Body" parent="." index="3" unique_id=802648875]
+effect_material = SubResource("ShaderMaterial_raar4")
+
+[node name="Zombie_flaghand" parent="Body/BodyCorrect" parent_id_path=PackedInt32Array(1931880192) index="2" unique_id=1906779346]
+visible = false
+
+[node name="Zombie_innerarm_screendoor" parent="Body/BodyCorrect" parent_id_path=PackedInt32Array(1931880192) index="3" unique_id=967674373]
+visible = false
+
+[node name="DuckyTube" parent="Body/BodyCorrect" parent_id_path=PackedInt32Array(1931880192) index="12" unique_id=1690190269]
+visible = false
+
+[node name="Zombie_innerarm_screendoor_hand" parent="Body/BodyCorrect" parent_id_path=PackedInt32Array(1931880192) index="16" unique_id=2078368210]
+visible = false
+
+[node name="Zombie_outerarm_screendoor" parent="Body/BodyCorrect" parent_id_path=PackedInt32Array(1931880192) index="17" unique_id=271506532]
+visible = false
+
+[node name="Zombie_mustache" parent="Body/BodyCorrect/Head" parent_id_path=PackedInt32Array(1568202145) index="2" unique_id=2111858208]
+visible = false

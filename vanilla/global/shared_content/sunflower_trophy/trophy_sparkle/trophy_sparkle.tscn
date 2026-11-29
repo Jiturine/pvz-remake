@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://djp875w0yrimn"]
+
+[ext_resource type="Script" uid="uid://rl0y2xuj1pg2" path="res://vanilla/global/shared_content/sunflower_trophy/trophy_sparkle/trophy_sparkle.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://bickwcw7r0gb" path="res://vanilla/global/shared_content/sunflower_trophy/trophy_sparkle/ice_sparkles.png" id="2"]
+
+[sub_resource type="CanvasItemMaterial" id="Canvas_frames"]
+particles_animation = true
+particles_anim_h_frames = 3
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_alpha"]
+offsets = PackedFloat32Array(0, 0.2, 0.8, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture_alpha"]
+gradient = SubResource("Gradient_alpha")
+
+[sub_resource type="ParticleProcessMaterial" id="Particle_sparkle"]
+resource_local_to_scene = true
+lifetime_randomness = 0.3
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 40.0
+angular_velocity_min = -100.0
+gravity = Vector3(0, 0, 0)
+color_ramp = SubResource("GradientTexture_alpha")
+anim_offset_max = 1.0
+
+[node name="TrophySparkle" type="Node2D" unique_id=865862962 node_paths=PackedStringArray("top_emitter", "bottom_emitter")]
+script = ExtResource("1")
+top_emitter = NodePath("Top")
+bottom_emitter = NodePath("Bottom")
+
+[node name="Top" type="GPUParticles2D" parent="." unique_id=440330023]
+material = SubResource("Canvas_frames")
+emitting = false
+amount = 1
+texture = ExtResource("2")
+visibility_rect = Rect2(-64, -64, 128, 128)
+local_coords = true
+process_material = SubResource("Particle_sparkle")
+
+[node name="Bottom" type="GPUParticles2D" parent="." unique_id=428093960]
+material = SubResource("Canvas_frames")
+position = Vector2(0, 130)
+emitting = false
+amount = 2
+texture = ExtResource("2")
+lifetime = 1.5
+visibility_rect = Rect2(-64, -64, 128, 128)
+local_coords = true
+process_material = SubResource("Particle_sparkle")

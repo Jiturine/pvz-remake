@@ -1,0 +1,198 @@
+[gd_scene format=3 uid="uid://bb2vpx33okjr1"]
+
+[ext_resource type="Texture2D" uid="uid://bbfa3gwlokt11" path="res://vanilla/entities/plants/plantern/images/Plantern_stem.png" id="0_fuck"]
+[ext_resource type="Script" uid="uid://cqqq7u2d04tm4" path="res://vanilla/entities/plants/plantern/plantern.gd" id="1_5spqw"]
+[ext_resource type="Animation" uid="uid://ddx8a6gwypy4o" path="res://vanilla/entities/plants/plantern/animations/Plantern_idle.tres" id="1_anim"]
+[ext_resource type="Texture2D" uid="uid://cla83jvl4wfxe" path="res://vanilla/entities/plants/plantern/images/Plantern_body.png" id="1_fuck"]
+[ext_resource type="Animation" uid="uid://ciertrnx8ojw6" path="res://vanilla/entities/plants/plantern/animations/Plantern_blink.tres" id="2_anim"]
+[ext_resource type="Texture2D" uid="uid://c0x1pmdu0ljsu" path="res://vanilla/entities/plants/plantern/images/Plantern_eyes.png" id="2_fuck"]
+[ext_resource type="Texture2D" uid="uid://cmefnyb4fe8rw" path="res://vanilla/entities/plants/plantshadow.png" id="3_hv0uq"]
+[ext_resource type="Texture2D" uid="uid://dgfniesqou2mu" path="res://vanilla/entities/plants/plantern/images/Plantern_leaf1.png" id="4_fuck"]
+[ext_resource type="Texture2D" uid="uid://c76d6nnf45bo3" path="res://vanilla/entities/plants/plantern/images/Plantern_leaf2.png" id="5_fuck"]
+[ext_resource type="Texture2D" uid="uid://bow6jdop5pxnu" path="res://vanilla/entities/plants/plantern/images/Plantern_leaf3.png" id="6_fuck"]
+[ext_resource type="Texture2D" uid="uid://1aeq86h17154" path="res://vanilla/entities/plants/plantern/images/Plantern_leaf4.png" id="7_fuck"]
+[ext_resource type="Texture2D" uid="uid://b6tw0elhjolcg" path="res://vanilla/entities/plants/plantern/images/Plantern_leaf5.png" id="8_fuck"]
+[ext_resource type="Script" uid="uid://cj86so22qv281" path="res://vanilla/entities/effect_layer.gd" id="11_cufw4"]
+
+[ext_resource type="Shader" path="res://vanilla/entities/effect_layer.gdshader" id="effect_shader"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7rj4x"]
+_data = {
+&"Blink": ExtResource("2_anim"),
+&"Idle": ExtResource("1_anim")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hv0uq"]
+animation = &"Blink"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_hv0uq"]
+sync = true
+mix_mode = 1
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_5spqw"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_70t08"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5spqw"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_70t08"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_iire8"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_t2mcc"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_hv0uq"]
+graph_offset = Vector2(-642, -76)
+nodes/output/position = Vector2(560, 200)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_t2mcc")
+nodes/TimeScale/position = Vector2(400, 160)
+nodes/Idle/node = SubResource("AnimationNodeAnimation_5spqw")
+nodes/Idle/position = Vector2(-380, 20)
+nodes/IdleTimeSeek/node = SubResource("AnimationNodeTimeSeek_iire8")
+nodes/IdleTimeSeek/position = Vector2(-220, 20)
+nodes/IdleTimeScale/node = SubResource("AnimationNodeTimeScale_70t08")
+nodes/IdleTimeScale/position = Vector2(-60, 20)
+nodes/BlinkOneShot/node = SubResource("AnimationNodeOneShot_hv0uq")
+nodes/BlinkOneShot/position = Vector2(160, 100)
+nodes/Blink/node = SubResource("AnimationNodeAnimation_hv0uq")
+nodes/Blink/position = Vector2(-380, 260)
+nodes/BlinkTimeSeek/node = SubResource("AnimationNodeTimeSeek_70t08")
+nodes/BlinkTimeSeek/position = Vector2(-227.70001, 255.20001)
+nodes/BlinkTimeScale/node = SubResource("AnimationNodeTimeScale_5spqw")
+nodes/BlinkTimeScale/position = Vector2(-60, 260)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"BlinkOneShot", &"IdleTimeSeek", 0, &"Idle", &"IdleTimeScale", 0, &"IdleTimeSeek", &"BlinkOneShot", 0, &"IdleTimeScale", &"BlinkOneShot", 1, &"BlinkTimeScale", &"BlinkTimeSeek", 0, &"Blink", &"BlinkTimeScale", 0, &"BlinkTimeSeek"]
+
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial_1"]
+resource_local_to_scene = true
+shader = ExtResource("effect_shader")
+
+[node name="Plantern" type="Node2D" unique_id=69689588 node_paths=PackedStringArray("shine_marker", "body", "shadow", "animation_player", "animation_tree")]
+script = ExtResource("1_5spqw")
+shine_marker = NodePath("Body/BodyCorrect/Anim_face/ShineMarker")
+body = NodePath("Body")
+shadow = NodePath("Shadow")
+animation_player = NodePath("AnimationPlayer")
+animation_tree = NodePath("AnimationTree")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=723207856]
+libraries/ = SubResource("AnimationLibrary_7rj4x")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=604188684]
+deterministic = false
+tree_root = SubResource("AnimationNodeBlendTree_hv0uq")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeScale/scale = 1.0
+parameters/IdleTimeSeek/seek_request = -1.0
+parameters/IdleTimeScale/scale = 1.0
+parameters/BlinkOneShot/active = false
+parameters/BlinkOneShot/internal_active = false
+parameters/BlinkOneShot/request = 0
+parameters/BlinkTimeSeek/seek_request = -1.0
+parameters/BlinkTimeScale/scale = 1.25
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=517386007]
+texture = ExtResource("3_hv0uq")
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=1325887055]
+script = ExtResource("11_cufw4")
+effect_material = SubResource("EffectMaterial_1")
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=1806189397]
+position = Vector2(-41.373947, -74.964264)
+
+[node name="Plantern_stem" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1016658900]
+position = Vector2(24.5, 56.8)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("0_fuck")
+centered = false
+
+[node name="Anim_face" type="Sprite2D" parent="Body/BodyCorrect" unique_id=703192176]
+position = Vector2(10.5577965, -1.3311868)
+scale = Vector2(0.8092661, 0.79144496)
+texture = ExtResource("1_fuck")
+centered = false
+
+[node name="Anim_face_correct" type="Node2D" parent="Body/BodyCorrect/Anim_face" unique_id=807828600]
+position = Vector2(-13.625, 3.3749924)
+scale = Vector2(1.2499999, 1.2499999)
+
+[node name="Plantern_blink" type="Sprite2D" parent="Body/BodyCorrect/Anim_face/Anim_face_correct" unique_id=148995603]
+visible = false
+position = Vector2(42.5, 30.8)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("2_fuck")
+centered = false
+
+[node name="ShineMarker" type="Marker2D" parent="Body/BodyCorrect/Anim_face" unique_id=334709359]
+position = Vector2(38.051132, 55.13326)
+
+[node name="Plantern_leaf1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1272000147]
+position = Vector2(5.871102, 8.042204)
+rotation = 0.12332624
+scale = Vector2(0.798289, 0.798289)
+texture = ExtResource("4_fuck")
+centered = false
+
+[node name="Plantern_leaf2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1309179557]
+position = Vector2(0.7110166, 9.731187)
+rotation = 0.24238639
+scale = Vector2(0.80071104, 0.798289)
+skew = 0.0297983
+texture = ExtResource("5_fuck")
+centered = false
+
+[node name="Plantern_leaf3" type="Sprite2D" parent="Body/BodyCorrect" unique_id=709606615]
+position = Vector2(6.6444917, 16.842203)
+rotation = 0.07341778
+scale = Vector2(0.9557025, 0.7103161)
+texture = ExtResource("6_fuck")
+centered = false
+
+[node name="Plantern_leaf1_2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=512968064]
+position = Vector2(73.40229, 7.6889834)
+rotation = -3.2240245
+scale = Vector2(0.73571104, 0.73571104)
+skew = 3.141422
+texture = ExtResource("4_fuck")
+centered = false
+
+[node name="Plantern_leaf2_2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=793318417]
+position = Vector2(78.93347, 8.906865)
+rotation = -3.3560889
+scale = Vector2(0.79146355, 0.7890415)
+skew = 3.1119127
+texture = ExtResource("5_fuck")
+centered = false
+
+[node name="Plantern_leaf3_2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=392227200]
+position = Vector2(73.22432, 14.955508)
+rotation = 3.054
+scale = Vector2(0.94616604, 0.7007797)
+skew = -3.14
+texture = ExtResource("6_fuck")
+centered = false
+
+[node name="Plantern_leaf4" type="Sprite2D" parent="Body/BodyCorrect" unique_id=165769200]
+position = Vector2(26.684406, 21.07568)
+rotation = 0.14956947
+scale = Vector2(0.799, 0.799)
+texture = ExtResource("7_fuck")
+centered = false
+
+[node name="Plantern_leaf4_2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=189129269]
+position = Vector2(52.00229, 24.133476)
+rotation = -3.181139
+scale = Vector2(0.798289, 0.798289)
+skew = 3.141422
+texture = ExtResource("7_fuck")
+centered = false
+
+[node name="Plantern_leaf5" type="Sprite2D" parent="Body/BodyCorrect" unique_id=273464904]
+position = Vector2(27.384407, 24.088984)
+rotation = 0.19547792
+scale = Vector2(0.801711, 0.8126881)
+texture = ExtResource("8_fuck")
+centered = false

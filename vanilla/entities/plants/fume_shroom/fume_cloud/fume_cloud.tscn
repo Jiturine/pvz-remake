@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://datqyhfvfrhaw"]
+
+[ext_resource type="Texture2D" uid="uid://dtur3a312875n" path="res://vanilla/entities/plants/fume_shroom/fume_cloud/PuffShroom_puff1.png" id="1_3lpma"]
+[ext_resource type="Script" uid="uid://8166qw2mrdc5" path="res://vanilla/entities/plants/fume_shroom/fume_cloud/fume_cloud.gd" id="1_script"]
+[ext_resource type="Shader" uid="uid://b3m7jvbxn6gy" path="res://vanilla/entities/plants/fume_shroom/fume_cloud/fume_cloud.gdshader" id="2_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fume_cloud"]
+shader = ExtResource("2_shader")
+shader_parameter/attack_distance_px = 340.0
+
+[node name="FumeCloud" type="Node2D" unique_id=1843016229 node_paths=PackedStringArray("particles")]
+script = ExtResource("1_script")
+particles = NodePath("FumeCloud")
+
+[node name="FumeCloud" type="GPUParticles2D" parent="." unique_id=167807516]
+emitting = false
+amount = 40
+texture = ExtResource("1_3lpma")
+lifetime = 0.6
+one_shot = true
+explosiveness = 0.33333334
+use_fixed_seed = true
+seed = 1524424404
+fixed_fps = 100
+fract_delta = false
+visibility_rect = Rect2(-20, -50, 370, 100)
+local_coords = true
+process_material = SubResource("ShaderMaterial_fume_cloud")

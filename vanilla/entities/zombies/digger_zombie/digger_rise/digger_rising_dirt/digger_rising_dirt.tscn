@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://d7twuhra0ggt"]
+
+[ext_resource type="Texture2D" uid="uid://cyffsr0df6l57" path="res://vanilla/entities/zombies/digger_zombie/digger_rise/digger_rising_dirt/images/Digger_rising_dirt.png" id="1_noypl"]
+[ext_resource type="Animation" uid="uid://bal2yogb8tgyn" path="res://vanilla/entities/zombies/digger_zombie/digger_rise/digger_rising_dirt/animations/rising.tres" id="2_48ute"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fuck"]
+_data = {
+&"Rising": ExtResource("2_48ute")
+}
+
+[node name="Digger_rising_dirt" type="Node2D" unique_id=1338919815]
+
+[node name="Digger_rising_dirt" type="Sprite2D" parent="." unique_id=907556066]
+position = Vector2(0.1, 0.1)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_noypl")
+centered = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1740710412]
+callback_mode_process = 2
+speed_scale = 2.0
+libraries/ = SubResource("AnimationLibrary_fuck")

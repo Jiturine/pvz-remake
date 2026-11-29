@@ -1,0 +1,83 @@
+[gd_resource type="Resource" script_class="AdventureLevelDefinition" format=3]
+
+[ext_resource type="Script" path="res://vanilla/level/rules/lawn_battle_rule/lawn_battle_rule_config.gd" id="1_rule"]
+[ext_resource type="Script" path="res://vanilla/level/adventure/adventure_level_definition.gd" id="2_definition"]
+[ext_resource type="Script" path="res://vanilla/level/adventure/levels/adventure_04_10/adventure_04_10.gd" id="3_level"]
+[ext_resource type="Script" path="res://vanilla/level/lawn_battle/lawn_battle_config.gd" id="4_config"]
+[ext_resource type="Script" path="res://vanilla/level/rules/lawn_mower_rule/lawn_mower_rule_config.gd" id="5_mower"]
+[ext_resource type="Script" path="res://vanilla/level/rules/pool_ambush_rule/pool_ambush_rule_config.gd" id="6_ambush"]
+[ext_resource type="Script" path="res://vanilla/level/rules/storm_weather_rule/storm_weather_rule_config.gd" id="7_weather"]
+[ext_resource type="Script" path="res://vanilla/level/adventure/plant_card_reward_definition.gd" id="8_reward"]
+
+[ext_resource type="Script" path="res://vanilla/level/rules/rake_rule/rake_rule_config.gd" id="RakeConfig"]
+
+[ext_resource type="Script" path="res://vanilla/level/rules/wave_rule/wave_rule_config.gd" id="WaveConfig"]
+
+[ext_resource type="Script" path="res://vanilla/level/rules/zombie_loot_rule/zombie_loot_rule_config.gd" id="LootConfig"]
+
+[sub_resource type="Resource" id="HouseEntryRule"]
+script = ExtResource("1_rule")
+rule_id = &"vanilla:house_entry"
+
+[sub_resource type="Resource" id="WaveRule"]
+script = ExtResource("WaveConfig")
+first_wave_countdown = 2.0
+wave_num = 20
+flag_waves = Array[int]([9, 19])
+zombie_spawn_types = Array[StringName]([&"normal_zombie", &"conehead_zombie", &"buckethead_zombie", &"jack_in_the_box_zombie", &"balloon_zombie", &"digger_zombie", &"pogo_zombie"])
+zombie_spawn_rate = 3
+unlock_yeti_achievement = true
+
+[sub_resource type="Resource" id="RakeRule"]
+script = ExtResource("RakeConfig")
+active_rows = Array[int]([0, 1, 4])
+
+[sub_resource type="Resource" id="ZombieLoot"]
+script = ExtResource("LootConfig")
+plant_pool = Array[StringName]([&"sea_shroom", &"plantern", &"cactus", &"blover", &"split_pea", &"starfruit", &"pumpkin", &"magnet_shroom"])
+rule_id = &"vanilla:zombie_loot"
+
+[sub_resource type="Resource" id="Mowers"]
+script = ExtResource("5_mower")
+rule_id = &"vanilla:lawn_mowers"
+
+[sub_resource type="Resource" id="PoolAmbush"]
+script = ExtResource("6_ambush")
+rule_id = &"vanilla:pool_ambush"
+zombie_count = 3
+
+[sub_resource type="Resource" id="Weather"]
+script = ExtResource("7_weather")
+rule_id = &"vanilla:storm_weather"
+
+[sub_resource type="Resource" id="Battle"]
+script = ExtResource("4_config")
+apply_purchased_card_slots = false
+initial_sun = 0
+max_card_slot_num = 10
+field_name = &"backyard_night"
+location_title = "{player_name}的后院"
+bgm_name = &""
+mushrooms_sleep = false
+card_supply = 1
+rules = Array[ExtResource("1_rule")]([SubResource("HouseEntryRule"), SubResource("WaveRule"), SubResource("RakeRule"), SubResource("ZombieLoot"), SubResource("Mowers"), SubResource("PoolAmbush"), SubResource("Weather")])
+
+[sub_resource type="Resource" id="Reward"]
+script = ExtResource("8_reward")
+reward_id = &"cabbage_pult"
+title = "你得到一株新植物！"
+display_name = "卷心菜投手"
+drop_entity_id = &"dropped_award_card"
+card_id = &"cabbage_pult"
+description = "向敌人投掷卷心菜"
+
+[resource]
+script = ExtResource("2_definition")
+id = &"adventure_04_10"
+area = 4
+sub_level = 10
+level_number = 40
+level_script = ExtResource("3_level")
+battle_config = SubResource("Battle")
+reward = SubResource("Reward")
+

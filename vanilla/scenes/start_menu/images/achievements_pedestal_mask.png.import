@@ -1,0 +1,16 @@
+[remap]
+
+importer="bitmap"
+type="BitMap"
+uid="uid://4y1w7xo3oi77"
+path="res://.godot/imported/achievements_pedestal_mask.png-d738c2affbc73f96576682c559a55f29.res"
+
+[deps]
+
+source_file="res://vanilla/scenes/start_menu/images/achievements_pedestal_mask.png"
+dest_files=["res://.godot/imported/achievements_pedestal_mask.png-d738c2affbc73f96576682c559a55f29.res"]
+
+[params]
+
+create_from=1
+threshold=0.5

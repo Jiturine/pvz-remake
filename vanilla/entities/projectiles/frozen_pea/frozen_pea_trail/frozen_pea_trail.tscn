@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://pufr23dujwxe"]
+
+[ext_resource type="Texture2D" uid="uid://cu2bm0sxqu8gu" path="res://vanilla/entities/projectiles/frozen_pea/frozen_pea_trail/SnowFlakes.png" id="1_sqj6q"]
+[ext_resource type="Script" path="res://vanilla/entities/projectiles/frozen_pea/frozen_pea_trail/frozen_pea_trail.gd" id="2_script"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_pl4ej"]
+particles_animation = true
+particles_anim_h_frames = 3
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_tpn8n"]
+_data = [Vector2(0.80333334, 0.6041949), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_xgasd"]
+curve = SubResource("Curve_tpn8n")
+
+[sub_resource type="Curve" id="Curve_1tiho"]
+_data = [Vector2(0, 0.7976996), 0.0, 0.0, 0, 0, Vector2(0.10000001, 1), 0.0, 0.0, 0, 0, Vector2(0.6966667, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_4fc2o"]
+curve = SubResource("Curve_1tiho")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_0kqhb"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 10.0
+angle_min = -179.99998
+angle_max = 180.00002
+spread = 180.0
+initial_velocity_min = 10.0
+initial_velocity_max = 10.0
+gravity = Vector3(0, 500, 0)
+scale_min = 0.39999998
+scale_curve = SubResource("CurveTexture_4fc2o")
+alpha_curve = SubResource("CurveTexture_xgasd")
+anim_offset_max = 1.0
+
+[node name="FrozenPeaTrail" type="Node2D" unique_id=133825451 node_paths=PackedStringArray("flakes")]
+script = ExtResource("2_script")
+flakes = NodePath("Flakes")
+
+[node name="Flakes" type="GPUParticles2D" parent="." unique_id=2111447273]
+material = SubResource("CanvasItemMaterial_pl4ej")
+amount = 4
+texture = ExtResource("1_sqj6q")
+lifetime = 0.2
+local_coords = false
+draw_order = 0
+process_material = SubResource("ParticleProcessMaterial_0kqhb")

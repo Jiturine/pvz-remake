@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://bf2xjiiojyk3t"]
+
+[ext_resource type="Texture2D" uid="uid://bng00gue57obq" path="res://vanilla/entities/plants/wallnut/wallnut_eat_large/WallnutParticlesLarge.png" id="1_fu05h"]
+[ext_resource type="Script" uid="uid://dk6npojnodwu5" path="res://vanilla/entities/plants/wallnut/wallnut_eat_large/wallnut_eat_large.gd" id="1_qkjp0"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_qkjp0"]
+particles_animation = true
+particles_anim_h_frames = 5
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_fu05h"]
+_data = [Vector2(0.7966667, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_qkjp0"]
+curve = SubResource("Curve_fu05h")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fu05h"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(20, 20, 1)
+angle_min = -600.0
+angle_max = 600.0
+direction = Vector3(-0.25881905, -0.96592583, 0)
+spread = 15.0
+initial_velocity_min = 100.0
+initial_velocity_max = 120.0
+gravity = Vector3(0, 800, 0)
+damping_min = 8.0
+damping_max = 8.0
+scale_min = 0.9
+scale_max = 1.1
+alpha_curve = SubResource("CurveTexture_qkjp0")
+anim_offset_max = 1.0
+
+[node name="WallnutEatLarge" type="Node2D" unique_id=752385498 node_paths=PackedStringArray("splat_bits_particles")]
+script = ExtResource("1_qkjp0")
+splat_bits_particles = NodePath("GPUParticles2D")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=832529705]
+unique_name_in_owner = true
+material = SubResource("CanvasItemMaterial_qkjp0")
+emitting = false
+amount = 6
+texture = ExtResource("1_fu05h")
+lifetime = 0.45
+one_shot = true
+explosiveness = 0.8
+use_fixed_seed = true
+seed = 1946297807
+process_material = SubResource("ParticleProcessMaterial_fu05h")

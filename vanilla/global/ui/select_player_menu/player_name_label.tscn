@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://dd8iq8i1hcev7"]
+
+[ext_resource type="FontFile" path="res://vanilla/fonts/方正少儿.TTF" id="1_font"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_47l3b"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eakgt"]
+bg_color = Color(0.078431375, 0.7058824, 0.05882353, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0gcyh"]
+
+[node name="PlayerNameLabel" type="Control" unique_id=1884807578]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="." unique_id=1957995972]
+mouse_default_cursor_shape = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.9215686, 0.8823529, 0.7058824, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 18
+text_overrun_behavior = 3
+theme_override_styles/normal = SubResource("StyleBoxEmpty_47l3b")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_eakgt")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_0gcyh")
+toggle_mode = true

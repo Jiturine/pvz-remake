@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://2hbmuib3507v"]
+
+[ext_resource type="Script" uid="uid://dye8oxrirpi1f" path="res://vanilla/global/ui/almanac/almanac_pool_preview.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://r8ngny1m6kxi" path="res://vanilla/global/ui/almanac/images/Almanac_GroundPool.jpg" id="2_background"]
+
+[node name="AlmanacPoolPreview" type="Control" unique_id=1352658838 node_paths=PackedStringArray("background", "surface_root")]
+clip_contents = true
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 200.0
+offset_bottom = 200.0
+mouse_filter = 2
+script = ExtResource("1_script")
+background = NodePath("Background")
+surface_root = NodePath("SurfaceRoot")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1548338610]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_background")
+
+[node name="SurfaceRoot" type="Node2D" parent="." unique_id=90725511]

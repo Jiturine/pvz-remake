@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://bo8i7jwj1o5xa"]
+
+[ext_resource type="Texture2D" uid="uid://bg7ef4mj60awl" path="res://vanilla/entities/plants/tallnut/tallnut_block/Star40.png" id="1_iewu3"]
+[ext_resource type="Script" uid="uid://dsucv3yeiu2ge" path="res://vanilla/entities/plants/tallnut/tallnut_block/tallnut_block.gd" id="2_script"]
+
+[sub_resource type="Curve" id="Curve_alpha"]
+_data = [Vector2(0, 1), 0.0, -2.5, 0, 0, Vector2(0.4, 0), -2.5, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_alpha"]
+curve = SubResource("Curve_alpha")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_stars"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 50.0
+spread = 180.0
+initial_velocity_min = 100.0
+initial_velocity_max = 100.0
+angular_velocity_min = -1400.0
+angular_velocity_max = 1400.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.2
+scale_max = 0.4
+color = Color(1, 0.9, 0, 1)
+alpha_curve = SubResource("CurveTexture_alpha")
+
+[node name="TallnutBlock" type="Node2D" unique_id=1990091708 node_paths=PackedStringArray("particles")]
+script = ExtResource("2_script")
+particles = NodePath("GPUParticles2D")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=114021194]
+emitting = false
+amount = 6
+texture = ExtResource("1_iewu3")
+lifetime = 0.2
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 100
+fract_delta = false
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_stars")

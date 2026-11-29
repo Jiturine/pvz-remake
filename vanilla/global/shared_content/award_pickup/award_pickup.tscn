@@ -1,0 +1,159 @@
+[gd_scene format=3 uid="uid://c1c0k88pqnjs3"]
+
+[ext_resource type="Script" path="res://vanilla/global/shared_content/award_pickup/award_pickup.gd" id="script"]
+[ext_resource type="Shader" path="res://vanilla/global/shared_content/award_pickup/award_pickup.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://vanilla/global/shared_content/award_pickup/AwardRays1.png" id="AwardRays1"]
+[ext_resource type="Texture2D" path="res://vanilla/global/shared_content/award_pickup/AwardRays2.png" id="AwardRays2"]
+[ext_resource type="Texture2D" path="res://vanilla/global/shared_content/award_pickup/AwardGlow.png" id="AwardGlow"]
+
+[sub_resource type="CanvasItemMaterial" id="Additive"]
+blend_mode = 1
+
+[sub_resource type="ShaderMaterial" id="Rays1"]
+resource_local_to_scene = true
+shader = ExtResource("shader")
+shader_parameter/effect_kind = 0
+shader_parameter/direction_offset = 0
+shader_parameter/birth_time = 0.15
+shader_parameter/flash_lifetime = 0.4
+shader_parameter/additive_flash = false
+
+[sub_resource type="ShaderMaterial" id="Rays2"]
+resource_local_to_scene = true
+shader = ExtResource("shader")
+shader_parameter/effect_kind = 0
+shader_parameter/direction_offset = 2
+shader_parameter/birth_time = 0.15
+shader_parameter/flash_lifetime = 0.4
+shader_parameter/additive_flash = false
+
+[sub_resource type="ShaderMaterial" id="Glow"]
+resource_local_to_scene = true
+shader = ExtResource("shader")
+shader_parameter/effect_kind = 1
+shader_parameter/direction_offset = 0
+shader_parameter/birth_time = 2.7
+shader_parameter/flash_lifetime = 0.4
+shader_parameter/additive_flash = false
+
+[sub_resource type="ShaderMaterial" id="Flash1"]
+resource_local_to_scene = true
+shader = ExtResource("shader")
+shader_parameter/effect_kind = 2
+shader_parameter/direction_offset = 0
+shader_parameter/birth_time = 0
+shader_parameter/flash_lifetime = 0.3
+shader_parameter/additive_flash = true
+
+[sub_resource type="ShaderMaterial" id="Flash2"]
+resource_local_to_scene = true
+shader = ExtResource("shader")
+shader_parameter/effect_kind = 2
+shader_parameter/direction_offset = 0
+shader_parameter/birth_time = 0.8
+shader_parameter/flash_lifetime = 0.4
+shader_parameter/additive_flash = false
+
+[sub_resource type="ShaderMaterial" id="Flash3"]
+resource_local_to_scene = true
+shader = ExtResource("shader")
+shader_parameter/effect_kind = 2
+shader_parameter/direction_offset = 0
+shader_parameter/birth_time = 1.2
+shader_parameter/flash_lifetime = 0.4
+shader_parameter/additive_flash = false
+
+[sub_resource type="ShaderMaterial" id="Flash4"]
+resource_local_to_scene = true
+shader = ExtResource("shader")
+shader_parameter/effect_kind = 2
+shader_parameter/direction_offset = 0
+shader_parameter/birth_time = 1.6
+shader_parameter/flash_lifetime = 0.4
+shader_parameter/additive_flash = false
+
+[node name="AwardPickup" type="Node2D" node_paths=PackedStringArray("emitters")]
+z_index = -1
+script = ExtResource("script")
+emitters = [NodePath("Rays1"), NodePath("Rays2"), NodePath("Glow"), NodePath("Flash1"), NodePath("Flash2"), NodePath("Flash3"), NodePath("Flash4")]
+
+[node name="Rays1" type="GPUParticles2D" parent="."]
+material = SubResource("Additive")
+emitting = false
+amount = 16
+texture = ExtResource("AwardRays1")
+lifetime = 16.0
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+visibility_rect = Rect2(-4096, -4096, 8192, 8192)
+process_material = SubResource("Rays1")
+
+[node name="Rays2" type="GPUParticles2D" parent="."]
+material = SubResource("Additive")
+emitting = false
+amount = 16
+texture = ExtResource("AwardRays2")
+lifetime = 16.0
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+visibility_rect = Rect2(-4096, -4096, 8192, 8192)
+process_material = SubResource("Rays2")
+
+[node name="Glow" type="GPUParticles2D" parent="."]
+material = SubResource("Additive")
+emitting = false
+amount = 1
+texture = ExtResource("AwardGlow")
+lifetime = 16.0
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+visibility_rect = Rect2(-4096, -4096, 8192, 8192)
+process_material = SubResource("Glow")
+
+[node name="Flash1" type="GPUParticles2D" parent="."]
+material = SubResource("Additive")
+emitting = false
+amount = 1
+texture = ExtResource("AwardGlow")
+lifetime = 16.0
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+visibility_rect = Rect2(-4096, -4096, 8192, 8192)
+process_material = SubResource("Flash1")
+
+[node name="Flash2" type="GPUParticles2D" parent="."]
+emitting = false
+amount = 1
+texture = ExtResource("AwardGlow")
+lifetime = 16.0
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+visibility_rect = Rect2(-4096, -4096, 8192, 8192)
+process_material = SubResource("Flash2")
+
+[node name="Flash3" type="GPUParticles2D" parent="."]
+emitting = false
+amount = 1
+texture = ExtResource("AwardGlow")
+lifetime = 16.0
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+visibility_rect = Rect2(-4096, -4096, 8192, 8192)
+process_material = SubResource("Flash3")
+
+[node name="Flash4" type="GPUParticles2D" parent="."]
+emitting = false
+amount = 1
+texture = ExtResource("AwardGlow")
+lifetime = 16.0
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+visibility_rect = Rect2(-4096, -4096, 8192, 8192)
+process_material = SubResource("Flash4")

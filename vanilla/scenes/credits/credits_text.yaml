@@ -1,0 +1,71 @@
+# 暂停与按钮：1051中文LawnStrings；滚动名单：年度版LawnStrings第3～11组。
+# 可以添加注释；双引号内的换行转义保持与原文本一致。
+TEXT:
+  CREDITS_PAUSE_HEADER: "暂停播放播放制作名单"
+  CREDITS_PAUSE_BODY: "点击回到制作名单。 你也可以以后由菜单选项观看制作名单。"
+  CREDITS_RESUME_BUTTON: "继续播放制作名单"
+  MAIN_MENU_BUTTON: "主菜单"
+  CREDITS_REPLAY_BUTTON: "重播"
+  CREDITS_MAIN_MENU_BUTTON: "主菜单"
+SECTIONS:
+  -
+    roles:
+      - "GAME DESIGN"
+      - "PROGRAMMING"
+      - "ART"
+      - "MUSIC & SOUND"
+      - "BACKGROUND ART"
+      - "UI ART"
+      - "WRITING"
+    names:
+      - "GEORGE FAN"
+      - "TOD SEMPLE"
+      - "RICH WERNER"
+      - "LAURA SHIGIHARA"
+      - "ENRIQUE CORTS"
+      - "MATT HOLMBERG"
+      - "STEPHEN NOTLEY"
+  -
+    header: ""
+  -
+    roles:
+      - "STUDIO DIRECTOR"
+      - "QA LEAD"
+      - "QA TESTING"
+      - "POPCAP FRAMEWORK"
+      - "MARMOT SALESMAN"
+      - "SPECIAL THANKS"
+    names:
+      - "SUKHBIR SIDHU"
+      - "MIKE RACIOPPI"
+      - "SHAWN CONARD, ED MILLER, ADAM MACDONNELL"
+      - "BRIAN FIETE, CHRIS HARGROVE, DAVID PARTON"
+      - "DAVID P. WYCLIFF"
+      - "JASON KAPALKA, JOHN VECHEY, DAVE HAAS, "
+      - "DAVE ROBERTS, ED BROWN, LINDSEY KURZ, "
+      - "JEFF GATES, MYSTICSAGE, DAVE ROHRL, "
+      - "POPCAP BETA TESTERS"
+  -
+    header: ""
+  -
+    header: "GAME OF THE YEAR CONTENT"
+  -
+    header: ""
+  -
+    roles:
+      - "PROGRAMMING"
+      - "ART"
+      - "PRODUCER"
+      - "TECH WIZARDRY"
+      - "QA"
+    names:
+      - "DAVID FRANZI"
+      - "MONTE MICHAELIS"
+      - "T. CARL KWOH"
+      - "MICHAEL FROMWILLER"
+      - "BOB CHURCH"
+  -
+    header: ""
+  -
+    header: "THANK YOU FOR PLAYING!"
+GAME_NAME: "PLANTS VS. ZOMBIES"

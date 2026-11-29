@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://vanilla/scenes/store/items/images/icon_roofcleaner.png" id="1_icon"]
+
+[node name="roof_cleaner" type="Node2D"]
+
+[node name="Icon" type="Sprite2D" parent="."]
+position = Vector2(0, 28)
+texture = ExtResource("1_icon")
+centered = false

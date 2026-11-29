@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://lfmbit07f1yn"]
+
+[ext_resource type="PackedScene" path="res://vanilla/cards/imitater_card.tscn" id="1"]
+[ext_resource type="Texture2D" uid="uid://c0dhvy4pqfwb7" path="res://vanilla/entities/plants/imitater/card_portrait.png" id="2"]
+[ext_resource type="Shader" uid="uid://c0emjntm77vxd" path="res://vanilla/cards/inner_glow.gdshader" id="2_prckg"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l40ne"]
+resource_local_to_scene = true
+shader = ExtResource("2_prckg")
+shader_parameter/glow_intensity = 0.0
+shader_parameter/glow_color = Color(1, 1, 1, 1)
+shader_parameter/glow_width = 13.0
+shader_parameter/corner_radius = 3.3
+
+[node name="Card" unique_id=691406639 node_paths=PackedStringArray("portrait") instance=ExtResource("1")]
+portrait = NodePath("Background/Entity")
+
+[node name="Background" parent="." index="0" unique_id=2057968098]
+material = SubResource("ShaderMaterial_l40ne")
+offset_right = 55.0
+offset_bottom = 59.0
+
+[node name="Entity" type="TextureRect" parent="Background" index="2" unique_id=1852423492]
+layout_mode = 0
+offset_left = -5.0
+offset_top = -1.0
+offset_right = 55.0
+offset_bottom = 59.0
+mouse_filter = 2
+texture = ExtResource("2")
+expand_mode = 1

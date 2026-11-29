@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bds3hekrhusdq"]
+
+[ext_resource type="Script" uid="uid://dvr0y6c77m5u4" path="res://vanilla/scenes/start_menu/decorations/menu_decoration.gd" id="1"]
+[ext_resource type="Animation" uid="uid://taj5fpfog8g" path="res://vanilla/scenes/start_menu/decorations/animations/Cloud5_Cloud5.tres" id="2"]
+[ext_resource type="Texture2D" uid="uid://cclip1iebbvta" path="res://vanilla/scenes/start_menu/decorations/images/selectorscreen_cloud5.png" id="2_jbewv"]
+
+[sub_resource type="AnimationLibrary" id="Library"]
+_data = {
+&"Play": ExtResource("2")
+}
+
+[node name="Cloud5" type="Node2D" unique_id=567631330 node_paths=PackedStringArray("animation_player", "timer")]
+script = ExtResource("1")
+kind = 1
+animation_player = NodePath("AnimationPlayer")
+timer = NodePath("Timer")
+animation = &"Play"
+
+[node name="Cloud5" type="Sprite2D" parent="." unique_id=1209631397]
+position = Vector2(868.7, 77.5)
+rotation = 0.284
+scale = Vector2(1.247, 1.247)
+texture = ExtResource("2_jbewv")
+centered = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=215858589]
+libraries/ = SubResource("Library")
+
+[node name="Timer" type="Timer" parent="." unique_id=885366616]
+one_shot = true
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_finished"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

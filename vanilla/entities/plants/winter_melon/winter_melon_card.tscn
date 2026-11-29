@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bxi0chswlw6tl"]
+
+[ext_resource type="PackedScene" path="res://vanilla/cards/upgrade_card.tscn" id="1_tcc22"]
+[ext_resource type="Texture2D" path="res://vanilla/entities/plants/winter_melon/card_portrait.png" id="4_4wgkf"]
+
+[node name="Card" unique_id=54760021 instance=ExtResource("1_tcc22") node_paths=PackedStringArray("portrait")]
+portrait = NodePath("Background/Entity")
+
+[node name="Entity" type="TextureRect" parent="Background" index="2" unique_id=1687447591]
+layout_mode = 0
+offset_left = 4
+offset_top = 13
+offset_right = 60
+offset_bottom = 55
+mouse_filter = 2
+texture = ExtResource("4_4wgkf")
+expand_mode = 1

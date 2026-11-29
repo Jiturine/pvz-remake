@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://dnyknwh4hlt73"]
+
+[ext_resource type="Script" uid="uid://dxvo2yobrqwsq" path="res://vanilla/global/shared_content/watering_can/watering_can.gd" id="1_ar6ry"]
+[ext_resource type="Texture2D" uid="uid://6175pkbrp1ry" path="res://vanilla/global/shared_content/watering_can/images/ZenGarden_wateringcan_water8.png" id="1_oxg6y"]
+[ext_resource type="Animation" uid="uid://d2glti6ukf86w" path="res://vanilla/global/shared_content/watering_can/animations/ZenGarden_wateringcan_water.tres" id="3_adi73"]
+[ext_resource type="Texture2D" uid="uid://dw6tequxwjes7" path="res://vanilla/global/shared_content/watering_can/images/ZenGarden_wateringcan3_gold.png" id="3_ar6ry"]
+[ext_resource type="Animation" uid="uid://1ytr36ip8qw7" path="res://vanilla/global/shared_content/watering_can/animations/ZenGarden_wateringcan_water_area.tres" id="4_3j8m4"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_hsqhk"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_sncxr"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xp1ce"]
+animation = &"Water"
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_doj65"]
+graph_offset = Vector2(-543, -8)
+nodes/output/position = Vector2(360, 160)
+nodes/Water/node = SubResource("AnimationNodeAnimation_xp1ce")
+nodes/Water/position = Vector2(-80, 120)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_sncxr")
+nodes/TimeSeek/position = Vector2(60, 120)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_hsqhk")
+nodes/TimeScale/position = Vector2(200, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Water", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_sncxr"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_xp1ce"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_srjof"]
+animation = &"WaterArea"
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_yjv1m"]
+graph_offset = Vector2(-564, -24)
+nodes/output/position = Vector2(320, 140)
+nodes/WaterArea/node = SubResource("AnimationNodeAnimation_srjof")
+nodes/WaterArea/position = Vector2(-160, 100)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_xp1ce")
+nodes/TimeSeek/position = Vector2(0, 100)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_sncxr")
+nodes/TimeScale/position = Vector2(160, 100)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"WaterArea", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_o8h6k"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_hsqhk"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_sncxr"]
+states/Water/node = SubResource("AnimationNodeBlendTree_doj65")
+states/Water/position = Vector2(338, 45)
+states/WaterArea/node = SubResource("AnimationNodeBlendTree_yjv1m")
+states/WaterArea/position = Vector2(351, 139)
+transitions = ["Start", "Water", SubResource("AnimationNodeStateMachineTransition_o8h6k"), "Start", "WaterArea", SubResource("AnimationNodeStateMachineTransition_hsqhk")]
+graph_offset = Vector2(-294, -47)
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_o8h6k"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_o8h6k"]
+graph_offset = Vector2(-233, 56)
+nodes/output/position = Vector2(600, 120)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_o8h6k")
+nodes/TimeScale/position = Vector2(440, 100)
+nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_sncxr")
+nodes/StateMachine/position = Vector2(200, 100)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"StateMachine"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hsqhk"]
+_data = {
+&"Water": ExtResource("3_adi73"),
+&"WaterArea": ExtResource("4_3j8m4")
+}
+
+[node name="ZenGarden_wateringcan" type="Node2D" unique_id=2021444990 node_paths=PackedStringArray("animation_tree", "animation_player")]
+script = ExtResource("1_ar6ry")
+animation_tree = NodePath("AnimationTree")
+animation_player = NodePath("AnimationPlayer")
+
+[node name="Can" type="Sprite2D" parent="." unique_id=478872763]
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(2.9, -8.4)
+scale = Vector2(0.612, 1.143)
+texture = ExtResource("1_oxg6y")
+centered = false
+
+[node name="Water" type="Sprite2D" parent="." unique_id=1788715403]
+position = Vector2(2.9, 14.9)
+rotation = -1.756
+scale = Vector2(0.998, 0.998)
+texture = ExtResource("3_ar6ry")
+centered = false
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1820943006]
+callback_mode_method = 1
+tree_root = SubResource("AnimationNodeBlendTree_o8h6k")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeScale/scale = 1.0
+parameters/StateMachine/Water/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Water/TimeScale/scale = 1.0
+parameters/StateMachine/WaterArea/TimeSeek/seek_request = -1.0
+parameters/StateMachine/WaterArea/TimeScale/scale = 1.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=759125333]
+libraries/ = SubResource("AnimationLibrary_hsqhk")

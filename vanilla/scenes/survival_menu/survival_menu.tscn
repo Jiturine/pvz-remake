@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://cy75ppgxduwwj"]
+
+[ext_resource type="Theme" uid="uid://cui3map45lk7y" path="res://vanilla/global/ui/themes/plant_theme/plant_theme.tres" id="1_ccceg"]
+[ext_resource type="Script" uid="uid://diyi57hoxynub" path="res://vanilla/scenes/survival_menu/survival_menu.gd" id="1_y63vc"]
+[ext_resource type="Texture2D" uid="uid://bxjh6vs085rl" path="res://vanilla/scenes/survival_menu/Challenge_Background.png" id="2_s2knc"]
+[ext_resource type="PackedScene" uid="uid://c5e6qygnhwfwe" path="res://vanilla/global/ui/shared/level_window/level_window.tscn" id="3_c770j"]
+[ext_resource type="Texture2D" uid="uid://xpn1v1ug2v3p" path="res://vanilla/global/ui/almanac/images/Almanac_IndexButton.png" id="4_c770j"]
+[ext_resource type="Texture2D" uid="uid://cv2t6u401hft7" path="res://vanilla/global/ui/almanac/images/Almanac_IndexButtonHighlight.png" id="5_rcs8w"]
+[ext_resource type="Script" uid="uid://c0qtofykr6mus" path="res://vanilla/global/ui/animated_button.gd" id="6_80a4n"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gch1g"]
+texture = ExtResource("4_c770j")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t6ffa"]
+texture = ExtResource("5_rcs8w")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_iuy3i"]
+texture = ExtResource("5_rcs8w")
+
+[node name="SurvivalMenu" type="Control" unique_id=931400622 node_paths=PackedStringArray("back_button", "windows_container")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_ccceg")
+script = ExtResource("1_y63vc")
+level_window = ExtResource("3_c770j")
+back_button = NodePath("Background/BackButton/Button")
+windows_container = NodePath("Background/WindowsContainer")
+
+[node name="Background" type="TextureRect" parent="." unique_id=863027385]
+layout_mode = 0
+offset_right = 1066.0
+offset_bottom = 600.0
+mouse_filter = 2
+texture = ExtResource("2_s2knc")
+
+[node name="Title" type="Label" parent="Background" unique_id=1867184304]
+layout_mode = 0
+offset_left = 248.65637
+offset_top = 22.266663
+offset_right = 817.3436
+offset_bottom = 76.26666
+theme_override_colors/font_color = Color(0.8627451, 0.8627451, 0.8627451, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 36
+text = "生存模式"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WindowsContainer" type="GridContainer" parent="Background" unique_id=772368404]
+layout_mode = 0
+offset_left = 109.0
+offset_top = 95.0
+offset_right = 1175.0
+offset_bottom = 695.0
+mouse_filter = 2
+theme_override_constants/h_separation = 64
+theme_override_constants/v_separation = 1
+columns = 5
+
+[node name="BackButton" type="Control" parent="Background" unique_id=656113608]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+grow_vertical = 0
+
+[node name="Button" type="Button" parent="Background/BackButton" unique_id=1761078223]
+layout_mode = 0
+offset_top = -27.123108
+offset_right = 164.0
+offset_bottom = -1.1231079
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_focus_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_pressed_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_hover_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_gch1g")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_t6ffa")
+theme_override_styles/hover = SubResource("StyleBoxTexture_iuy3i")
+text = "返回菜单"
+script = ExtResource("6_80a4n")
+
+[connection signal="button_down" from="Background/BackButton/Button" to="Background/BackButton/Button" method="_on_button_down"]
+[connection signal="button_up" from="Background/BackButton/Button" to="Background/BackButton/Button" method="_on_button_up"]
+[connection signal="pressed" from="Background/BackButton/Button" to="." method="_go_back"]

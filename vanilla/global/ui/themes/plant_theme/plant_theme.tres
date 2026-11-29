@@ -1,0 +1,266 @@
+[gd_resource type="Theme" format=3 uid="uid://cui3map45lk7y"]
+
+[ext_resource type="FontFile" uid="uid://c2v6pq5tfmtye" path="res://vanilla/fonts/方正艺黑.TTF" id="1_qi0jo"]
+[ext_resource type="Texture2D" uid="uid://hgnsmgsdx7n4" path="res://vanilla/global/ui/themes/plant_theme/plant_button_hovered.png" id="2_dryxk"]
+[ext_resource type="Texture2D" uid="uid://bodbm0074b3wu" path="res://vanilla/global/ui/themes/plant_theme/plant_button_pressed.png" id="3_e1rl6"]
+[ext_resource type="Texture2D" uid="uid://bno3iv5vqnfe4" path="res://vanilla/global/ui/themes/plant_theme/plant_checkbox_checked.png" id="4_71ygk"]
+[ext_resource type="Texture2D" uid="uid://duvcwxloh7g0c" path="res://vanilla/global/ui/themes/plant_theme/plant_checkbox_unchecked.png" id="5_4yt62"]
+[ext_resource type="Texture2D" uid="uid://dpl0df1mon2u6" path="res://vanilla/global/ui/themes/plant_theme/plant_slider.png" id="6_dryxk"]
+[ext_resource type="Texture2D" uid="uid://b1fedebmwlqlh" path="res://vanilla/global/ui/themes/plant_theme/plant_slider_handle.png" id="6_e1rl6"]
+[ext_resource type="Texture2D" uid="uid://ddpcprmslyhhx" path="res://vanilla/global/ui/seed_chooser/SeedChooser_Button.png" id="7_button"]
+[ext_resource type="Texture2D" uid="uid://bbjk58deqju8p" path="res://vanilla/global/ui/themes/plant_theme/editbox.png" id="9_4yt62"]
+[ext_resource type="Texture2D" uid="uid://c5n58qp40qijo" path="res://vanilla/global/ui/themes/plant_theme/vertical_slider_slot.png" id="vertical_slot"]
+[ext_resource type="Texture2D" uid="uid://c4d2u5qbm208" path="res://vanilla/global/ui/themes/plant_theme/vertical_scrollbar_handle.png" id="vertical_thumb"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_03ylf"]
+texture = ExtResource("7_button")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+modulate_color = Color(0.45, 0.45, 0.45, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nxl22"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_asgn7"]
+texture = ExtResource("2_dryxk")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qvklm"]
+texture = ExtResource("7_button")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_w6712"]
+texture = ExtResource("3_e1rl6")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="DPITexture" id="DPITexture_3wkds"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><rect width=\"14\" height=\"14\" x=\"1\" y=\"1\" fill=\"#fff\" fill-opacity=\".37\" rx=\"2.333\"/><path fill=\"#1a1a1a\" fill-opacity=\".5\" d=\"m11.5 3.75-5.6 5.6-1.7-1.7-1.5 1.5 3.2 3.2 7.1-7.1z\"/></svg>
+"
+
+[sub_resource type="DPITexture" id="DPITexture_golwh"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><circle cx=\"8\" cy=\"8\" r=\"5.5\" fill=\"#1a1a1a\" stroke=\"#fff\" stroke-opacity=\".75\" stroke-width=\"3\"/></svg>
+"
+
+[sub_resource type="DPITexture" id="DPITexture_xts6d"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><circle cx=\"8\" cy=\"8\" r=\"7\" fill=\"#fff\" fill-opacity=\".37\"/><circle cx=\"8\" cy=\"8\" r=\"4\" fill=\"#1a1a1a\" fill-opacity=\".5\"/></svg>
+"
+
+[sub_resource type="DPITexture" id="DPITexture_q6oju"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><circle cx=\"8\" cy=\"8\" r=\"7\" fill=\"#1a1a1a\" fill-opacity=\".5\"/></svg>
+"
+
+[sub_resource type="DPITexture" id="DPITexture_x1103"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><circle cx=\"8\" cy=\"8\" r=\"7\" fill=\"#1a1a1a\" fill-opacity=\".25\"/></svg>
+"
+
+[sub_resource type="DPITexture" id="DPITexture_hxsmg"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><rect width=\"14\" height=\"14\" x=\"1\" y=\"1\" fill=\"#1a1a1a\" fill-opacity=\".25\" rx=\"2.333\"/></svg>
+"
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4cklt"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_e1rl6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_71ygk"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4yt62"]
+texture = ExtResource("6_dryxk")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qexyu"]
+texture = ExtResource("9_4yt62")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xm0s1"]
+texture = ExtResource("9_4yt62")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_al3q5"]
+texture = ExtResource("9_4yt62")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4yt62"]
+bg_color = Color(0, 0, 0, 0.23921569)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_popup_panel"]
+content_margin_left = 16.0
+content_margin_top = 14.0
+content_margin_right = 16.0
+content_margin_bottom = 14.0
+texture = ExtResource("9_4yt62")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="Gradient" id="TransparentScrollGradient"]
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="NoScrollArrow"]
+gradient = SubResource("TransparentScrollGradient")
+width = 1
+height = 1
+
+[sub_resource type="StyleBoxTexture" id="VerticalScrollThumb"]
+content_margin_left = 7.0
+content_margin_top = 12.0
+content_margin_right = 7.0
+content_margin_bottom = 12.0
+texture = ExtResource("vertical_thumb")
+texture_margin_left = 4.0
+texture_margin_top = 8.0
+texture_margin_right = 4.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="VerticalScrollThumbHover"]
+content_margin_left = 7.0
+content_margin_top = 12.0
+content_margin_right = 7.0
+content_margin_bottom = 12.0
+texture = ExtResource("vertical_thumb")
+texture_margin_left = 4.0
+texture_margin_top = 8.0
+texture_margin_right = 4.0
+texture_margin_bottom = 8.0
+modulate_color = Color(1.15, 1.15, 1.15, 1)
+
+[sub_resource type="StyleBoxTexture" id="VerticalScrollThumbPressed"]
+content_margin_left = 7.0
+content_margin_top = 12.0
+content_margin_right = 7.0
+content_margin_bottom = 12.0
+texture = ExtResource("vertical_thumb")
+texture_margin_left = 4.0
+texture_margin_top = 8.0
+texture_margin_right = 4.0
+texture_margin_bottom = 8.0
+modulate_color = Color(0.85, 0.85, 0.85, 1)
+
+[sub_resource type="StyleBoxTexture" id="VerticalScrollTrack"]
+texture = ExtResource("vertical_slot")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+
+[resource]
+default_font = ExtResource("1_qi0jo")
+/icons/button_1 = ExtResource("7_button")
+Button/fonts/font = ExtResource("1_qi0jo")
+Button/styles/disabled = SubResource("StyleBoxTexture_03ylf")
+Button/styles/focus = SubResource("StyleBoxFlat_nxl22")
+Button/styles/hover = SubResource("StyleBoxTexture_asgn7")
+Button/styles/normal = SubResource("StyleBoxTexture_qvklm")
+Button/styles/pressed = SubResource("StyleBoxTexture_w6712")
+CheckBox/colors/checkbox_checked_color = Color(1, 1, 1, 1)
+CheckBox/colors/checkbox_unchecked_color = Color(1, 1, 1, 1)
+CheckBox/colors/font_color = Color(0.875, 0.875, 0.875, 1)
+CheckBox/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
+CheckBox/colors/font_focus_color = Color(0.95, 0.95, 0.95, 1)
+CheckBox/colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
+CheckBox/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+CheckBox/colors/font_outline_color = Color(0, 0, 0, 1)
+CheckBox/colors/font_pressed_color = Color(1, 1, 1, 1)
+CheckBox/constants/check_v_offset = 0
+CheckBox/constants/h_separation = 4
+CheckBox/constants/outline_size = 0
+CheckBox/font_sizes/font_size = 16
+CheckBox/fonts/font = ExtResource("1_qi0jo")
+CheckBox/icons/checked = ExtResource("4_71ygk")
+CheckBox/icons/checked_disabled = SubResource("DPITexture_3wkds")
+CheckBox/icons/radio_checked = SubResource("DPITexture_golwh")
+CheckBox/icons/radio_checked_disabled = SubResource("DPITexture_xts6d")
+CheckBox/icons/radio_unchecked = SubResource("DPITexture_q6oju")
+CheckBox/icons/radio_unchecked_disabled = SubResource("DPITexture_x1103")
+CheckBox/icons/unchecked = ExtResource("5_4yt62")
+CheckBox/icons/unchecked_disabled = SubResource("DPITexture_hxsmg")
+CheckBox/styles/disabled = SubResource("StyleBoxEmpty_4cklt")
+CheckBox/styles/focus = SubResource("StyleBoxFlat_nxl22")
+CheckBox/styles/hover = SubResource("StyleBoxEmpty_4cklt")
+CheckBox/styles/hover_pressed = SubResource("StyleBoxEmpty_4cklt")
+CheckBox/styles/normal = SubResource("StyleBoxEmpty_4cklt")
+CheckBox/styles/pressed = SubResource("StyleBoxEmpty_4cklt")
+HSlider/icons/grabber = ExtResource("6_e1rl6")
+HSlider/icons/grabber_disabled = ExtResource("6_e1rl6")
+HSlider/icons/grabber_highlight = ExtResource("6_e1rl6")
+HSlider/styles/grabber_area = SubResource("StyleBoxEmpty_e1rl6")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxEmpty_71ygk")
+HSlider/styles/slider = SubResource("StyleBoxTexture_4yt62")
+Label/fonts/font = ExtResource("1_qi0jo")
+LineEdit/styles/focus = SubResource("StyleBoxTexture_qexyu")
+LineEdit/styles/normal = SubResource("StyleBoxTexture_xm0s1")
+LineEdit/styles/read_only = SubResource("StyleBoxTexture_al3q5")
+OptionButton/fonts/font = ExtResource("1_qi0jo")
+OptionButton/styles/disabled = SubResource("StyleBoxTexture_03ylf")
+OptionButton/styles/focus = SubResource("StyleBoxFlat_nxl22")
+OptionButton/styles/hover = SubResource("StyleBoxTexture_asgn7")
+OptionButton/styles/normal = SubResource("StyleBoxTexture_qvklm")
+OptionButton/styles/pressed = SubResource("StyleBoxTexture_w6712")
+PopupMenu/colors/font_color = Color(0.96, 0.9, 0.68, 1)
+PopupMenu/colors/font_hover_color = Color(1, 1, 0.86, 1)
+PopupMenu/font_sizes/font_size = 16
+PopupMenu/fonts/font = ExtResource("1_qi0jo")
+PopupMenu/styles/hover = SubResource("StyleBoxFlat_4yt62")
+PopupMenu/styles/panel = SubResource("StyleBoxTexture_popup_panel")
+VScrollBar/icons/decrement = SubResource("NoScrollArrow")
+VScrollBar/icons/decrement_highlight = SubResource("NoScrollArrow")
+VScrollBar/icons/decrement_pressed = SubResource("NoScrollArrow")
+VScrollBar/icons/increment = SubResource("NoScrollArrow")
+VScrollBar/icons/increment_highlight = SubResource("NoScrollArrow")
+VScrollBar/icons/increment_pressed = SubResource("NoScrollArrow")
+VScrollBar/styles/grabber = SubResource("VerticalScrollThumb")
+VScrollBar/styles/grabber_highlight = SubResource("VerticalScrollThumbHover")
+VScrollBar/styles/grabber_pressed = SubResource("VerticalScrollThumbPressed")
+VScrollBar/styles/scroll = SubResource("VerticalScrollTrack")
+VScrollBar/styles/scroll_focus = SubResource("VerticalScrollTrack")
+VSlider/icons/grabber = ExtResource("6_e1rl6")
+VSlider/icons/grabber_disabled = ExtResource("6_e1rl6")
+VSlider/icons/grabber_highlight = ExtResource("6_e1rl6")
+VSlider/styles/grabber_area = SubResource("StyleBoxEmpty_e1rl6")
+VSlider/styles/grabber_area_highlight = SubResource("StyleBoxEmpty_e1rl6")
+VSlider/styles/slider = SubResource("VerticalScrollTrack")

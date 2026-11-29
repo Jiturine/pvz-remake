@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bjv5i1c6ov4bu"]
+
+[ext_resource type="Script" uid="uid://b8vcuv8bhf3l1" path="res://vanilla/global/shared_content/crater/crater.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dla6q3153ghca" path="res://vanilla/global/shared_content/crater/crater.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://5jty271dokqp" path="res://vanilla/global/shared_content/crater/crater_fading.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://6eaaxiqiw615" path="res://vanilla/global/shared_content/crater/crater_roof_left.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://ce5yscohyosi3" path="res://vanilla/global/shared_content/crater/crater_roof_center.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://b0xnmaue1x3gu" path="res://vanilla/global/shared_content/crater/crater_water_day.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://cvrbqm5eyv37m" path="res://vanilla/global/shared_content/crater/crater_water_night.png" id="7"]
+
+[node name="Crater" type="Node2D" unique_id=789047026 node_paths=PackedStringArray("sprite")]
+z_index = -1
+z_as_relative = false
+script = ExtResource("1")
+sprite = NodePath("Sprite")
+crater_texture = ExtResource("2")
+fading_texture = ExtResource("3")
+roof_left_texture = ExtResource("4")
+roof_center_texture = ExtResource("5")
+water_day_texture = ExtResource("6")
+water_night_texture = ExtResource("7")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=875704256]
+texture = ExtResource("2")
+hframes = 2

@@ -1,0 +1,694 @@
+[gd_scene format=3 uid="uid://bgyo7unj4vy8f"]
+
+[ext_resource type="Script" uid="uid://dqpdf43t1qf6e" path="res://vanilla/entities/zombies/dolphin_rider_zombie/dolphin_rider_zombie.gd" id="1_gtqy8"]
+[ext_resource type="Animation" uid="uid://cdmivvpxsr81o" path="res://vanilla/entities/zombies/dolphin_rider_zombie/animations/Zombie_dolphinrider_death.tres" id="1_onama"]
+[ext_resource type="Animation" uid="uid://bq20cx8g0clrm" path="res://vanilla/entities/zombies/dolphin_rider_zombie/animations/Zombie_dolphinrider_dolphinjump.tres" id="2_4ecfk"]
+[ext_resource type="Animation" uid="uid://cr7t2jncp044m" path="res://vanilla/entities/zombies/dolphin_rider_zombie/animations/Zombie_dolphinrider_eat.tres" id="3_3vg01"]
+[ext_resource type="Animation" uid="uid://d0rrw0enkfb73" path="res://vanilla/entities/zombies/dolphin_rider_zombie/animations/Zombie_dolphinrider_idle.tres" id="4_jwol1"]
+[ext_resource type="Animation" uid="uid://depabhs1iilr3" path="res://vanilla/entities/zombies/dolphin_rider_zombie/animations/Zombie_dolphinrider_jumpinpool.tres" id="5_cr1o3"]
+[ext_resource type="Animation" uid="uid://052asaf4q3ue" path="res://vanilla/entities/zombies/dolphin_rider_zombie/animations/Zombie_dolphinrider_ride.tres" id="6_nmj0n"]
+[ext_resource type="Animation" uid="uid://davsohtrc5ewg" path="res://vanilla/entities/zombies/dolphin_rider_zombie/animations/Zombie_dolphinrider_swim.tres" id="7_ibgdk"]
+[ext_resource type="Animation" uid="uid://b8cx7pekhcrml" path="res://vanilla/entities/zombies/dolphin_rider_zombie/animations/Zombie_dolphinrider_walk.tres" id="8_77i6s"]
+[ext_resource type="Animation" uid="uid://mjx71of4td25" path="res://vanilla/entities/zombies/dolphin_rider_zombie/animations/Zombie_dolphinrider_walkdolphin.tres" id="9_d58u1"]
+[ext_resource type="Animation" uid="uid://btkvnlujdatmc" path="res://vanilla/entities/zombies/normal_zombie_base/animations/Zombie_mowed.tres" id="10_7uej5"]
+[ext_resource type="Texture2D" uid="uid://cmefnyb4fe8rw" path="res://vanilla/entities/plants/plantshadow.png" id="10_gr8f5"]
+[ext_resource type="Script" uid="uid://cj86so22qv281" path="res://vanilla/entities/effect_layer.gd" id="11_l3fie"]
+[ext_resource type="Texture2D" uid="uid://dfhgu37o1l2g" path="res://vanilla/entities/zombies/dolphin_rider_zombie/images/Zombie_dolphinrider_innerarm_hand.png" id="12_f57ul"]
+[ext_resource type="Texture2D" uid="uid://nejojud5urdq" path="res://vanilla/entities/zombies/dolphin_rider_zombie/images/Zombie_dolphinrider_innerarm_lower.png" id="13_eiv4i"]
+[ext_resource type="Texture2D" uid="uid://djgpy56tmtepw" path="res://vanilla/entities/zombies/dolphin_rider_zombie/images/Zombie_dolphinrider_innerarm_upper.png" id="14_t120l"]
+[ext_resource type="Texture2D" uid="uid://dcrb1kj3107wm" path="res://vanilla/entities/zombies/dolphin_rider_zombie/images/Zombie_dolphinrider_innerleg_foot.png" id="15_ihfvx"]
+[ext_resource type="Texture2D" uid="uid://dkvnauna7tdoq" path="res://vanilla/entities/zombies/dolphin_rider_zombie/images/Zombie_dolphinrider_innerleg_lower.png" id="16_2887q"]
+[ext_resource type="Texture2D" uid="uid://dcg82q20wlcdi" path="res://vanilla/entities/zombies/dolphin_rider_zombie/images/Zombie_dolphinrider_innerleg_upper.png" id="17_dw6l2"]
+[ext_resource type="Texture2D" uid="uid://n3y0xugnhj40" path="res://vanilla/entities/zombies/dolphin_rider_zombie/images/Zombie_dolphinrider_dolphinbody2.png" id="19_vq3h6"]
+[ext_resource type="Texture2D" uid="uid://b22nvufdakfmp" path="res://vanilla/entities/zombies/dolphin_rider_zombie/images/Zombie_dolphinrider_dolphinfin2.png" id="20_d6ggc"]
+[ext_resource type="Texture2D" uid="uid://b17sebdy7nl3k" path="res://vanilla/entities/zombies/dolphin_rider_zombie/images/Zombie_dolphinrider_dolphinjaw.png" id="21_0vqn0"]
+[ext_resource type="Texture2D" uid="uid://d371ipva4aqef" path="res://vanilla/entities/zombies/dolphin_rider_zombie/images/Zombie_dolphinrider_dolphininwater.png" id="21_3vg01"]
+[ext_resource type="Texture2D" uid="uid://be2hxow16hon5" path="res://vanilla/entities/zombies/dolphin_rider_zombie/images/Zombie_dolphinrider_dolphinbody1.png" id="22_sswhn"]
+[ext_resource type="Texture2D" uid="uid://dpymnlht3h7d4" path="res://vanilla/entities/zombies/dolphin_rider_zombie/images/Zombie_dolphinrider_dolphinfin1.png" id="23_6uw70"]
+[ext_resource type="Texture2D" uid="uid://celvkbibae6oe" path="res://vanilla/entities/zombies/dolphin_rider_zombie/images/Zombie_dolphinrider_body2.png" id="24_prmhg"]
+[ext_resource type="Texture2D" uid="uid://db8gh6dqr2gny" path="res://vanilla/entities/zombies/dolphin_rider_zombie/images/Zombie_dolphinrider_body1.png" id="25_bvx65"]
+[ext_resource type="Texture2D" uid="uid://exvlyot1jb76" path="res://vanilla/entities/zombies/dolphin_rider_zombie/images/Zombie_dolphinrider_outerleg_foot1.png" id="27_bpsed"]
+[ext_resource type="Texture2D" uid="uid://ir8xtxvyxmp7" path="res://vanilla/entities/zombies/dolphin_rider_zombie/images/Zombie_dolphinrider_outerleg_foot2.png" id="28_x3co6"]
+[ext_resource type="Texture2D" uid="uid://b3n2g1hq545yy" path="res://vanilla/entities/zombies/dolphin_rider_zombie/images/Zombie_dolphinrider_outerleg_lower.png" id="29_enfjn"]
+[ext_resource type="Texture2D" uid="uid://5tlg25q476ej" path="res://vanilla/entities/zombies/dolphin_rider_zombie/images/Zombie_dolphinrider_watershadow.png" id="30_cr1o3"]
+[ext_resource type="Texture2D" uid="uid://d2pia0q4jvw88" path="res://vanilla/entities/zombies/dolphin_rider_zombie/images/Zombie_dolphinrider_outerleg_upper.png" id="30_ita4j"]
+[ext_resource type="Texture2D" uid="uid://c2wxhwjgqce54" path="res://vanilla/entities/zombies/dolphin_rider_zombie/images/Zombie_dolphinrider_jaw.png" id="32_gjbbe"]
+[ext_resource type="Texture2D" uid="uid://dyqpdt4a3qdfp" path="res://vanilla/entities/zombies/dolphin_rider_zombie/images/Zombie_dolphinrider_head.png" id="33_gtpo0"]
+[ext_resource type="Texture2D" uid="uid://ci1w3jwwhwhw5" path="res://vanilla/entities/zombies/dolphin_rider_zombie/images/Zombie_dolphinrider_outerarm_hand.png" id="34_ho1t2"]
+[ext_resource type="Texture2D" uid="uid://dr36lpmhsrnfx" path="res://vanilla/entities/zombies/dolphin_rider_zombie/images/Zombie_dolphinrider_outerarm_lower.png" id="35_l83ga"]
+[ext_resource type="Texture2D" uid="uid://b2aihxlfjikcj" path="res://vanilla/entities/zombies/dolphin_rider_zombie/images/Zombie_dolphinrider_whitewater2.png" id="35_nmj0n"]
+[ext_resource type="Texture2D" uid="uid://bqyf85atqu4wj" path="res://vanilla/entities/zombies/dolphin_rider_zombie/images/Zombie_dolphinrider_outerarm_upper2.png" id="37_broken_arm"]
+[ext_resource type="Texture2D" uid="uid://60a7ngcb4div" path="res://vanilla/entities/zombies/dolphin_rider_zombie/images/Zombie_dolphinrider_outerarm_upper.png" id="39_cr1o3"]
+[ext_resource type="Shader" uid="uid://bitoyqv4otqyw" path="res://vanilla/entities/effect_layer.gdshader" id="effect_shader"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_icpo0"]
+_data = {
+&"Death": ExtResource("1_onama"),
+&"DolphinJump": ExtResource("2_4ecfk"),
+&"Eat": ExtResource("3_3vg01"),
+&"Idle": ExtResource("4_jwol1"),
+&"JumpInPool": ExtResource("5_cr1o3"),
+&"Ride": ExtResource("6_nmj0n"),
+&"Swim": ExtResource("7_ibgdk"),
+&"Walk": ExtResource("8_77i6s"),
+&"WalkDolphin": ExtResource("9_d58u1"),
+&"mowed": ExtResource("10_7uej5")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rsbk3"]
+animation = &"Death"
+advance_on_start = true
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_t6ped"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_twbru"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_t6ped"]
+graph_offset = Vector2(-510.3, -15.799988)
+nodes/Death/node = SubResource("AnimationNodeAnimation_rsbk3")
+nodes/Death/position = Vector2(-200, 120)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_twbru")
+nodes/TimeSeek/position = Vector2(-40, 120)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_t6ped")
+nodes/TimeScale/position = Vector2(120, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Death", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_a4iv1"]
+animation = &"DolphinJump"
+advance_on_start = true
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_rsbk3"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_46b03"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_vsnrq"]
+graph_offset = Vector2(-410.8, -20.899994)
+nodes/Jump/node = SubResource("AnimationNodeAnimation_a4iv1")
+nodes/Jump/position = Vector2(-200, 100)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_46b03")
+nodes/TimeSeek/position = Vector2(-20, 100)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_rsbk3")
+nodes/TimeScale/position = Vector2(140, 100)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Jump", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_kk1xc"]
+animation = &"Eat"
+advance_on_start = true
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_4pm01"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_icpo0"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_kk1xc"]
+graph_offset = Vector2(-479, 15)
+nodes/Eat/node = SubResource("AnimationNodeAnimation_kk1xc")
+nodes/Eat/position = Vector2(-200, 100)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_icpo0")
+nodes/TimeSeek/position = Vector2(-40, 100)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_4pm01")
+nodes/TimeScale/position = Vector2(120, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Eat", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_icpo0"]
+animation = &"Idle"
+advance_on_start = true
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_a4iv1"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_vsnrq"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_rsbk3"]
+graph_offset = Vector2(-667, -68)
+nodes/Idle/node = SubResource("AnimationNodeAnimation_icpo0")
+nodes/Idle/position = Vector2(-180, 100)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_vsnrq")
+nodes/TimeSeek/position = Vector2(-20, 100)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_a4iv1")
+nodes/TimeScale/position = Vector2(140, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Idle", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4pm01"]
+animation = &"JumpInPool"
+advance_on_start = true
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_icpo0"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_5qkwo"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_5ays5"]
+graph_offset = Vector2(-466, -21)
+nodes/JumpInPool/node = SubResource("AnimationNodeAnimation_4pm01")
+nodes/JumpInPool/position = Vector2(-260, 100)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_5qkwo")
+nodes/TimeSeek/position = Vector2(-80, 100)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_icpo0")
+nodes/TimeScale/position = Vector2(80, 100)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"JumpInPool", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gtqy8"]
+animation = &"mowed"
+advance_on_start = true
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_7uej5"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_gtqy8"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_hyvgm"]
+graph_offset = Vector2(-481, -9)
+nodes/Mowed/node = SubResource("AnimationNodeAnimation_gtqy8")
+nodes/Mowed/position = Vector2(-180, 120)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_gtqy8")
+nodes/TimeSeek/position = Vector2(-40, 120)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_7uej5")
+nodes/TimeScale/position = Vector2(120, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Mowed", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5ays5"]
+animation = &"Ride"
+advance_on_start = true
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_vsnrq"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_rsbk3"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_46b03"]
+graph_offset = Vector2(-596, -79)
+nodes/Ride/node = SubResource("AnimationNodeAnimation_5ays5")
+nodes/Ride/position = Vector2(-220, 120)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_rsbk3")
+nodes/TimeSeek/position = Vector2(-40, 120)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_vsnrq")
+nodes/TimeScale/position = Vector2(140, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Ride", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vsnrq"]
+animation = &"Swim"
+advance_on_start = true
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_46b03"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_t6ped"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_a4iv1"]
+graph_offset = Vector2(-450, -68)
+nodes/Swim/node = SubResource("AnimationNodeAnimation_vsnrq")
+nodes/Swim/position = Vector2(-220, 140)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_t6ped")
+nodes/TimeSeek/position = Vector2(-40, 120)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_46b03")
+nodes/TimeScale/position = Vector2(120, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Swim", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_4ecfk"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_3vg01"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jwol1"]
+animation = &"Walk"
+advance_on_start = true
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_cr1o3"]
+graph_offset = Vector2(-698, -43)
+nodes/output/position = Vector2(420, 120)
+nodes/Walk/node = SubResource("AnimationNodeAnimation_jwol1")
+nodes/Walk/position = Vector2(-100, 100)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_3vg01")
+nodes/TimeSeek/position = Vector2(80, 100)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_4ecfk")
+nodes/TimeScale/position = Vector2(240, 100)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Walk", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5qkwo"]
+animation = &"WalkDolphin"
+advance_on_start = true
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_5qkwo"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_5ays5"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_5qkwo"]
+graph_offset = Vector2(-683, -26)
+nodes/DolphinSwim/node = SubResource("AnimationNodeAnimation_5qkwo")
+nodes/DolphinSwim/position = Vector2(-300, 120)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_5ays5")
+nodes/TimeSeek/position = Vector2(-80, 140)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_5qkwo")
+nodes/TimeScale/position = Vector2(100, 140)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"DolphinSwim", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_kk1xc"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_rsbk3"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.WalkDolphin"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_46b03"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.JumpInPool"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_t6ped"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Ride"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_icpo0"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.DolphinJump"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vsnrq"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Swim"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_twbru"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Eat"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_yvepj"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Swim"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5qkwo"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Death"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5ays5"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Death"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_hyvgm"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Walk"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_onama"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Mowed"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4ecfk"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Mowed"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_3vg01"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Mowed"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_5qkwo"]
+states/Death/node = SubResource("AnimationNodeBlendTree_t6ped")
+states/Death/position = Vector2(297, 334)
+states/DolphinJump/node = SubResource("AnimationNodeBlendTree_vsnrq")
+states/DolphinJump/position = Vector2(494, 198)
+states/Eat/node = SubResource("AnimationNodeBlendTree_kk1xc")
+states/Eat/position = Vector2(166, 252)
+states/Idle/node = SubResource("AnimationNodeBlendTree_rsbk3")
+states/Idle/position = Vector2(321, 100)
+states/JumpInPool/node = SubResource("AnimationNodeBlendTree_5ays5")
+states/JumpInPool/position = Vector2(685, 100)
+states/Mowed/node = SubResource("AnimationNodeBlendTree_hyvgm")
+states/Mowed/position = Vector2(661, 309)
+states/Ride/node = SubResource("AnimationNodeBlendTree_46b03")
+states/Ride/position = Vector2(685, 205)
+states/Swim/node = SubResource("AnimationNodeBlendTree_a4iv1")
+states/Swim/position = Vector2(297, 191)
+states/Walk/node = SubResource("AnimationNodeBlendTree_cr1o3")
+states/Walk/position = Vector2(468, 309)
+states/WalkDolphin/node = SubResource("AnimationNodeBlendTree_5qkwo")
+states/WalkDolphin/position = Vector2(480, 100)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_kk1xc"), "Idle", "WalkDolphin", SubResource("AnimationNodeStateMachineTransition_rsbk3"), "WalkDolphin", "JumpInPool", SubResource("AnimationNodeStateMachineTransition_46b03"), "JumpInPool", "Ride", SubResource("AnimationNodeStateMachineTransition_t6ped"), "Ride", "DolphinJump", SubResource("AnimationNodeStateMachineTransition_icpo0"), "DolphinJump", "Swim", SubResource("AnimationNodeStateMachineTransition_vsnrq"), "Swim", "Eat", SubResource("AnimationNodeStateMachineTransition_twbru"), "Eat", "Swim", SubResource("AnimationNodeStateMachineTransition_yvepj"), "Swim", "Death", SubResource("AnimationNodeStateMachineTransition_5qkwo"), "Eat", "Death", SubResource("AnimationNodeStateMachineTransition_5ays5"), "Swim", "Walk", SubResource("AnimationNodeStateMachineTransition_hyvgm"), "Idle", "Mowed", SubResource("AnimationNodeStateMachineTransition_onama"), "WalkDolphin", "Mowed", SubResource("AnimationNodeStateMachineTransition_4ecfk"), "Walk", "Mowed", SubResource("AnimationNodeStateMachineTransition_3vg01")]
+graph_offset = Vector2(-169, -20)
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_5ays5"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_esrrv"]
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_5ays5")
+nodes/TimeScale/position = Vector2(140, 120)
+nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_5qkwo")
+nodes/StateMachine/position = Vector2(-120, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"StateMachine"]
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial_1"]
+resource_local_to_scene = true
+shader = ExtResource("effect_shader")
+shader_parameter/blend_multiply = Color(1, 1, 1, 1)
+shader_parameter/blend_add = Color(0, 0, 0, 0)
+shader_parameter/blend_texture_add = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_0 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_1 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_2 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_3 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_4 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_5 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_6 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_7 = Color(0, 0, 0, 0)
+shader_parameter/washed_out_strength = 0.0
+shader_parameter/washed_out_luminosity = 1.8
+shader_parameter/washed_out_saturation = 0.2
+
+[node name="Zombie_dolphinrider" type="Node2D" unique_id=520458314 node_paths=PackedStringArray("head_group", "head_sprite", "outer_arm_group", "outer_arm_upper_sprite", "outer_arm_lower_sprite", "ground_node", "bite_particle_marker", "head_drop_marker", "arm_drop_marker", "water_clip", "butter_marker", "body", "shadow", "animation_player", "animation_tree")]
+script = ExtResource("1_gtqy8")
+head_group = NodePath("Body/BodyCorrect/Head")
+head_sprite = NodePath("Body/BodyCorrect/Head/Anim_head1")
+outer_arm_group = NodePath("Body/BodyCorrect/OuterArm")
+outer_arm_upper_sprite = NodePath("Body/BodyCorrect/Zombie_dolphinrider_outerarm_upper")
+outer_arm_upper_texture_with_bone = ExtResource("37_broken_arm")
+outer_arm_lower_sprite = NodePath("Body/BodyCorrect/OuterArm/Zombie_outerarm_lower")
+ground_node = NodePath("Body/BodyCorrect/_ground")
+bite_particle_marker = NodePath("Body/BodyCorrect/Head/Anim_head1/BiteParticleMarker")
+head_drop_marker = NodePath("Body/BodyCorrect/Head/Anim_head1/HeadDropMarker")
+arm_drop_marker = NodePath("Body/BodyCorrect/OuterArm/Zombie_outerarm_lower/ArmDropMarker")
+water_clip = NodePath("Body/BodyCorrect/WaterClip")
+butter_marker = NodePath("Body/BodyCorrect/Head/Anim_head1/ButterMarker")
+body = NodePath("Body")
+shadow = NodePath("Shadow")
+animation_player = NodePath("AnimationPlayer")
+animation_tree = NodePath("AnimationTree")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=36576743]
+libraries/ = SubResource("AnimationLibrary_icpo0")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1840135944]
+active = false
+deterministic = false
+callback_mode_method = 1
+tree_root = SubResource("AnimationNodeBlendTree_esrrv")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeScale/scale = 1.0
+parameters/StateMachine/Death/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Death/TimeScale/scale = 1.0
+parameters/StateMachine/DolphinJump/TimeSeek/seek_request = -1.0
+parameters/StateMachine/DolphinJump/TimeScale/scale = 0.8333333333333334
+parameters/StateMachine/Eat/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Eat/TimeScale/scale = 3.0
+parameters/StateMachine/Idle/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Idle/TimeScale/scale = 1.0
+parameters/StateMachine/JumpInPool/TimeSeek/seek_request = -1.0
+parameters/StateMachine/JumpInPool/TimeScale/scale = 1.3333333333333333
+parameters/StateMachine/Mowed/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Mowed/TimeScale/scale = 0.6666666666666666
+parameters/StateMachine/Ride/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Ride/TimeScale/scale = 1.0
+parameters/StateMachine/Swim/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Swim/TimeScale/scale = 1.0
+parameters/StateMachine/Walk/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Walk/TimeScale/scale = 1.0
+parameters/StateMachine/WalkDolphin/TimeSeek/seek_request = -1.0
+parameters/StateMachine/WalkDolphin/TimeScale/scale = 1.0
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1368084912]
+texture = ExtResource("10_gr8f5")
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=2020220555 node_paths=PackedStringArray("color_excluded_roots", "clip_excluded_roots")]
+script = ExtResource("11_l3fie")
+effect_material = SubResource("EffectMaterial_1")
+color_excluded_roots = [NodePath("BodyCorrect/Zombie_dolphinrider_whitewater"), NodePath("BodyCorrect/Zombie_dolphinrider_dolphininwater")]
+clip_excluded_roots = [NodePath("BodyCorrect/Zombie_dolphinrider_whitewater"), NodePath("BodyCorrect/Zombie_dolphinrider_dolphininwater")]
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=288462905]
+position = Vector2(-48.33398, -130.93283)
+scale = Vector2(1.001, 1)
+
+[node name="_ground" type="Sprite2D" parent="Body/BodyCorrect" unique_id=256775002]
+position = Vector2(1.5, 110.1)
+centered = false
+
+[node name="Zombie_dolphinrider_innerarm_hand" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1056705569]
+visible = false
+position = Vector2(21.1, 68.7)
+rotation = 1.346
+scale = Vector2(0.769, 0.769)
+texture = ExtResource("12_f57ul")
+centered = false
+
+[node name="Zombie_dolphinrider_innerarm_lower" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1772718941]
+position = Vector2(32.4, 68)
+rotation = 0.361
+scale = Vector2(0.778, 0.461)
+skew = -0.161
+texture = ExtResource("13_eiv4i")
+centered = false
+
+[node name="Zombie_dolphinrider_innerarm_upper" type="Sprite2D" parent="Body/BodyCorrect" unique_id=73292540]
+position = Vector2(22.7, 54.5)
+rotation = -0.3
+scale = Vector2(0.777, 1.012)
+skew = -0.108
+texture = ExtResource("14_t120l")
+centered = false
+
+[node name="Zombie_dolphinrider_innerleg_foot" type="Sprite2D" parent="Body/BodyCorrect" unique_id=2074341819]
+visible = false
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(-111, 165.1)
+rotation = -1.223
+scale = Vector2(0.78, 0.78)
+texture = ExtResource("15_ihfvx")
+centered = false
+
+[node name="Zombie_dolphinrider_innerleg_lower" type="Sprite2D" parent="Body/BodyCorrect" unique_id=554139193]
+visible = false
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(-118.2, 171.2)
+rotation = -2.423
+scale = Vector2(0.778, 0.9)
+texture = ExtResource("16_2887q")
+centered = false
+
+[node name="Zombie_dolphinrider_innerleg_upper" type="Sprite2D" parent="Body/BodyCorrect" unique_id=804521204]
+visible = false
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(-132.4, 126.3)
+rotation = 0.023
+scale = Vector2(0.783, 0.783)
+texture = ExtResource("17_dw6l2")
+centered = false
+
+[node name="Zombie_dolphinrider_dolphininwater" type="Sprite2D" parent="Body/BodyCorrect" unique_id=435850925]
+visible = false
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(-74.7, 30.2)
+rotation = 0.141
+scale = Vector2(0.638, 0.638)
+texture = ExtResource("21_3vg01")
+centered = false
+
+[node name="Layer 185" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1228249765]
+visible = false
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(-88.7, 150.4)
+rotation = -0.384
+scale = Vector2(0.83, 0.795)
+texture = ExtResource("19_vq3h6")
+centered = false
+
+[node name="Layer 1852" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1722536411]
+visible = false
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(-109.6, 180.4)
+rotation = -0.384
+scale = Vector2(0.795, 0.795)
+texture = ExtResource("20_d6ggc")
+centered = false
+
+[node name="Layer 1853" type="Sprite2D" parent="Body/BodyCorrect" unique_id=852060202]
+visible = false
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(-128.1, 191.1)
+rotation = -0.384
+scale = Vector2(0.795, 0.795)
+texture = ExtResource("21_0vqn0")
+centered = false
+
+[node name="Layer 1854" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1027109800]
+visible = false
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(-154.2, 148.3)
+rotation = -0.384
+scale = Vector2(0.795, 0.795)
+texture = ExtResource("22_sswhn")
+centered = false
+
+[node name="Layer 1855" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1034321872]
+visible = false
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(-105.9, 175.4)
+rotation = -0.384
+scale = Vector2(0.795, 0.795)
+texture = ExtResource("23_6uw70")
+centered = false
+
+[node name="Zombie_dolphinrider_body2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=720293612]
+visible = false
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(-130.8, 129.8)
+rotation = -0.042
+scale = Vector2(0.791, 0.791)
+texture = ExtResource("24_prmhg")
+centered = false
+
+[node name="Zombie_dolphinrider_body1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=768893705]
+position = Vector2(25.9, 41.1)
+rotation = 0.035
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("25_bvx65")
+centered = false
+
+[node name="Zombie_dolphinrider_watershadow" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1008120485]
+position = Vector2(39.9, 75.8)
+scale = Vector2(0.52, 0.7)
+texture = ExtResource("30_cr1o3")
+centered = false
+
+[node name="Zombie_dolphinrider_outerleg_foot1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=452877569]
+visible = false
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(-104.3, 164)
+rotation = -1.15
+scale = Vector2(0.78, 0.78)
+texture = ExtResource("27_bpsed")
+centered = false
+
+[node name="Zombie_dolphinrider_outerleg_foot2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1471461756]
+visible = false
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(-112.8, 172.3)
+rotation = -0.838
+scale = Vector2(0.773, 0.773)
+texture = ExtResource("28_x3co6")
+centered = false
+
+[node name="Zombie_dolphinrider_outerleg_lower" type="Sprite2D" parent="Body/BodyCorrect" unique_id=428280882]
+visible = false
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(-116.9, 167.1)
+rotation = -1.714
+scale = Vector2(0.787, 0.78)
+skew = 0.136
+texture = ExtResource("29_enfjn")
+centered = false
+
+[node name="Zombie_dolphinrider_outerleg_upper" type="Sprite2D" parent="Body/BodyCorrect" unique_id=2061200988]
+visible = false
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(-123, 135.9)
+rotation = -0.182
+scale = Vector2(0.783, 0.895)
+texture = ExtResource("30_ita4j")
+centered = false
+
+[node name="Zombie_dolphinrider_whitewater" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1893247685]
+position = Vector2(29.5, 70.7)
+rotation = 0.04
+scale = Vector2(0.332, 0.7)
+texture = ExtResource("35_nmj0n")
+centered = false
+
+[node name="Head" type="Node2D" parent="Body/BodyCorrect" unique_id=1722359822]
+
+[node name="Anim_head2" type="Sprite2D" parent="Body/BodyCorrect/Head" unique_id=2047600699]
+visible = false
+position = Vector2(8.1, 48.5)
+rotation = 0.017
+scale = Vector2(0.799, 0.799)
+texture = ExtResource("32_gjbbe")
+centered = false
+
+[node name="Anim_head1" type="Sprite2D" parent="Body/BodyCorrect/Head" unique_id=670121651]
+visible = false
+position = Vector2(4.2, 20.6)
+rotation = 0.124
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("33_gtpo0")
+centered = false
+
+[node name="ButterMarker" type="Marker2D" parent="Body/BodyCorrect/Head/Anim_head1" unique_id=457799346]
+position = Vector2(18.708437, 12.561702)
+
+[node name="BiteParticleMarker" type="Marker2D" parent="Body/BodyCorrect/Head/Anim_head1" unique_id=206619194]
+position = Vector2(8.3347435, 42.62338)
+
+[node name="HeadDropMarker" type="Marker2D" parent="Body/BodyCorrect/Head/Anim_head1" unique_id=802335145]
+position = Vector2(24.5, 26.932516)
+
+[node name="Zombie_dolphinrider_dolphinbody2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=2127927756]
+visible = false
+position = Vector2(-50.7, 157.8)
+rotation = -7.735
+scale = Vector2(0.894, 0.78)
+skew = 0.084
+texture = ExtResource("19_vq3h6")
+centered = false
+
+[node name="Zombie_dolphinrider_dolphinfin2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=250326459]
+visible = false
+position = Vector2(-34, 190.4)
+rotation = -8.456
+scale = Vector2(0.79, 0.79)
+texture = ExtResource("20_d6ggc")
+centered = false
+
+[node name="Zombie_dolphinrider_dolphinjaw" type="Sprite2D" parent="Body/BodyCorrect" unique_id=324113390]
+visible = false
+position = Vector2(-40.5, 210.7)
+rotation = -7.43
+scale = Vector2(0.788, 0.788)
+texture = ExtResource("21_0vqn0")
+centered = false
+
+[node name="Zombie_dolphinrider_dolphinbody1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=96386477]
+visible = false
+position = Vector2(-87.6, 207.3)
+rotation = -7.638
+scale = Vector2(0.788, 0.788)
+texture = ExtResource("22_sswhn")
+centered = false
+
+[node name="Zombie_dolphinrider_dolphinfin1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=42116358]
+visible = false
+position = Vector2(-35.5, 184.8)
+rotation = -8.334
+scale = Vector2(0.787, 0.787)
+texture = ExtResource("23_6uw70")
+centered = false
+
+[node name="OuterArm" type="Node2D" parent="Body/BodyCorrect" unique_id=1858378718]
+
+[node name="Zombie_outerarm_hand" type="Sprite2D" parent="Body/BodyCorrect/OuterArm" unique_id=425392769]
+visible = false
+position = Vector2(44.6, 70.8)
+rotation = 1.197
+scale = Vector2(0.764, 0.764)
+texture = ExtResource("34_ho1t2")
+centered = false
+
+[node name="Zombie_outerarm_lower" type="Sprite2D" parent="Body/BodyCorrect/OuterArm" unique_id=35086151]
+visible = false
+position = Vector2(57.9, 67)
+rotation = 0.82
+scale = Vector2(0.769, 0.769)
+texture = ExtResource("35_l83ga")
+centered = false
+
+[node name="ArmDropMarker" type="Marker2D" parent="Body/BodyCorrect/OuterArm/Zombie_outerarm_lower" unique_id=435909604]
+position = Vector2(-1.3848337, 25.87792)
+
+[node name="Zombie_dolphinrider_outerarm_upper" type="Sprite2D" parent="Body/BodyCorrect" unique_id=791106878]
+position = Vector2(46.5, 49.3)
+rotation = 0.358
+scale = Vector2(0.775, 0.775)
+texture = ExtResource("39_cr1o3")
+centered = false
+
+[node name="WaterClip" type="Marker2D" parent="Body/BodyCorrect" unique_id=3979595]
+position = Vector2(46.30923, 131.0)

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://075sflurfedk"]
+
+[ext_resource type="PackedScene" path="res://vanilla/cards/normal_card.tscn" id="1_i1buf"]
+[ext_resource type="Texture2D" path="res://vanilla/entities/plants/split_pea/card_portrait.png" id="2_aqdc1"]
+
+[node name="Card" unique_id=54760021 instance=ExtResource("1_i1buf") node_paths=PackedStringArray("portrait")]
+portrait = NodePath("Background/Entity")
+
+[node name="Entity" type="TextureRect" parent="Background" index="2" unique_id=759922231]
+layout_mode = 0
+offset_left = 3
+offset_top = 4
+offset_right = 57
+offset_bottom = 58
+mouse_filter = 2
+texture = ExtResource("2_aqdc1")
+expand_mode = 1

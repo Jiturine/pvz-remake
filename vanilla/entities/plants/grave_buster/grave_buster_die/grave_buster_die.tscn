@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://dqpk0473k8owp"]
+
+[ext_resource type="Texture2D" uid="uid://h2ml011okg8c" path="res://vanilla/entities/plants/grave_buster/grave_buster_die/dirtsmall.png" id="1_sttj2"]
+[ext_resource type="Script" path="res://vanilla/entities/plants/grave_buster/grave_buster_die/grave_buster_die.gd" id="2_script"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_sttj2"]
+particles_animation = true
+particles_anim_h_frames = 8
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_die_alpha"]
+offsets = PackedFloat32Array(0, 0.7, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_die_alpha"]
+gradient = SubResource("Gradient_die_alpha")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_die"]
+resource_local_to_scene = true
+lifetime_randomness = 0.25
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(35, 0, 0)
+angle_max = 360.0
+direction = Vector3(0, -1, 0)
+spread = 40.0
+initial_velocity_min = 50.0
+initial_velocity_max = 400.0
+gravity = Vector3(0, 500, 0)
+angular_velocity_min = -720.0
+angular_velocity_max = 720.0
+damping_min = 270.0
+damping_max = 270.0
+scale_min = 0.7
+scale_max = 0.9
+color_ramp = SubResource("GradientTexture1D_die_alpha")
+anim_offset_max = 1.0
+
+[node name="GraveBusterDie" type="Node2D" unique_id=1413261558 node_paths=PackedStringArray("particles")]
+z_as_relative = false
+script = ExtResource("2_script")
+particles = NodePath("GPUParticles2D")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=826523332]
+position = Vector2(0, -14)
+material = SubResource("CanvasItemMaterial_sttj2")
+emitting = false
+amount = 20
+texture = ExtResource("1_sttj2")
+lifetime = 0.4
+one_shot = true
+explosiveness = 1.0
+local_coords = false
+fixed_fps = 100
+fract_delta = false
+visibility_rect = Rect2(-100, -130, 200, 230)
+process_material = SubResource("ParticleProcessMaterial_die")

@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://dglvqbx1hybm1"]
+
+[ext_resource type="Animation" uid="uid://cw2vv4tuh4e6t" path="res://vanilla/entities/plants/pumpkin/animations/idle.tres" id="1_myvop"]
+[ext_resource type="Script" uid="uid://d0rtnq08107pm" path="res://vanilla/entities/plants/pumpkin/pumpkin.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://by5rd5qojl1am" path="res://vanilla/entities/plants/pumpkin/images/Pumpkin_back.png" id="2_d7jc5"]
+[ext_resource type="Script" uid="uid://cj86so22qv281" path="res://vanilla/entities/effect_layer.gd" id="2_guq76"]
+[ext_resource type="Texture2D" uid="uid://6lhgicdu3ib0" path="res://vanilla/entities/plants/pumpkin/images/Pumpkin_front.png" id="3_guq76"]
+[ext_resource type="Texture2D" uid="uid://b22dqk285jmdu" path="res://vanilla/entities/plants/pumpkin/images/pumpkin_damage1.png" id="4_damage1"]
+[ext_resource type="Texture2D" uid="uid://dnmn52203e30h" path="res://vanilla/entities/plants/pumpkin/images/Pumpkin_damage3.png" id="5_damage3"]
+[ext_resource type="Texture2D" uid="uid://cmefnyb4fe8rw" path="res://vanilla/entities/plants/plantshadow.png" id="6_shadow"]
+
+[ext_resource type="Shader" path="res://vanilla/entities/effect_layer.gdshader" id="effect_shader"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fuck"]
+_data = {
+&"Idle": ExtResource("1_myvop")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_l458q"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_3vrxf"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_l458q"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_l458q"]
+graph_offset = Vector2(0, 65.45453)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_3vrxf")
+nodes/TimeScale/position = Vector2(140, 140)
+nodes/Idle/node = SubResource("AnimationNodeAnimation_l458q")
+nodes/Idle/position = Vector2(-220, 140)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_l458q")
+nodes/TimeSeek/position = Vector2(-60, 140)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"TimeSeek", &"TimeSeek", 0, &"Idle"]
+
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial_1"]
+resource_local_to_scene = true
+shader = ExtResource("effect_shader")
+
+[node name="Pumpkin" type="Node2D" unique_id=829334608 node_paths=PackedStringArray("back_sprite", "front_sprite", "body", "shadow", "animation_player", "animation_tree")]
+script = ExtResource("1_script")
+back_sprite = NodePath("Body/BodyCorrect/Pumpkin_back")
+front_sprite = NodePath("Body/BodyCorrect/Pumpkin_front")
+cracked_1_texture = ExtResource("4_damage1")
+cracked_2_texture = ExtResource("5_damage3")
+body = NodePath("Body")
+shadow = NodePath("Shadow")
+animation_player = NodePath("AnimationPlayer")
+animation_tree = NodePath("AnimationTree")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=649819985]
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("6_shadow")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=596435961]
+libraries/ = SubResource("AnimationLibrary_fuck")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=655029152]
+tree_root = SubResource("AnimationNodeBlendTree_l458q")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeScale/scale = 1.0
+parameters/TimeSeek/seek_request = -1.0
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=886750720]
+script = ExtResource("2_guq76")
+effect_material = SubResource("EffectMaterial_1")
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=808855435]
+position = Vector2(-41.25682, -62.674316)
+
+[node name="Pumpkin_back" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1319259062]
+z_index = -1
+position = Vector2(-5.659442, 11.219349)
+scale = Vector2(0.7863916, 0.8112075)
+texture = ExtResource("2_d7jc5")
+centered = false
+
+[node name="Pumpkin_front" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1153324413]
+z_index = 1
+position = Vector2(-6.159442, 11.219349)
+scale = Vector2(0.7863916, 0.8112075)
+texture = ExtResource("3_guq76")
+centered = false

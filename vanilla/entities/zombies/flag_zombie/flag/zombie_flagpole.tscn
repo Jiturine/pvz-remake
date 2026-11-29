@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://4cpdjy4cev7v"]
+
+[ext_resource type="Script" uid="uid://c7d4fgxst66wl" path="res://vanilla/entities/zombies/flag_zombie/flag/zombie_flagpole.gd" id="1_gbc7n"]
+[ext_resource type="Texture2D" uid="uid://di1vg4xn1srqo" path="res://vanilla/entities/zombies/flag_zombie/flag/images/Zombie_flagpole.png" id="1_tteuo"]
+[ext_resource type="Texture2D" uid="uid://cnenwcqwroccu" path="res://vanilla/entities/zombies/flag_zombie/flag/images/Zombie_flag3.png" id="2_6w6nd"]
+[ext_resource type="Texture2D" uid="uid://dcfwklm7rh5cw" path="res://vanilla/entities/zombies/flag_zombie/flag/images/Zombie_flag1.png" id="2_gbc7n"]
+[ext_resource type="Animation" uid="uid://oe3xt5itb2ay" path="res://vanilla/entities/zombies/flag_zombie/flag/animations/flag.tres" id="3_6w6nd"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tteuo"]
+_data = {
+&"flag": ExtResource("3_6w6nd")
+}
+
+[node name="Zombie_flagpole" type="Node2D" unique_id=1299015436 node_paths=PackedStringArray("flag_sprite", "animation_player")]
+scale = Vector2(1.1, 1.1)
+script = ExtResource("1_gbc7n")
+broken_flag_texture = ExtResource("2_6w6nd")
+flag_sprite = NodePath("Zombie_flag")
+animation_player = NodePath("AnimationPlayer")
+
+[node name="Zombie_flagpole" type="Sprite2D" parent="." unique_id=45897930]
+position = Vector2(-57.8, -22)
+rotation = -0.583
+scale = Vector2(0.998, 0.998)
+texture = ExtResource("1_tteuo")
+centered = false
+
+[node name="FlagDropMarker" type="Marker2D" parent="Zombie_flagpole"]
+position = Vector2(43, 55)
+
+[node name="Zombie_flag" type="Sprite2D" parent="." unique_id=1864505563]
+position = Vector2(-31.6, -7.8)
+rotation = -0.613
+scale = Vector2(0.898, 0.898)
+texture = ExtResource("2_gbc7n")
+centered = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1930211563]
+libraries/ = SubResource("AnimationLibrary_tteuo")

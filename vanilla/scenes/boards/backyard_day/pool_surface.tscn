@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://cyu7o7ax3wawu"]
+
+[ext_resource type="Shader" uid="uid://ca01aiasjujqr" path="res://vanilla/scenes/boards/backyard_day/pool_surface.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" uid="uid://drdy4tujqqej6" path="res://vanilla/scenes/boards/backyard_day/pool_base.jpg" id="2_base"]
+[ext_resource type="Texture2D" uid="uid://c8yvyot5ypyxs" path="res://vanilla/scenes/boards/backyard_day/pool_base_.png" id="3_base_mask"]
+[ext_resource type="Texture2D" uid="uid://b165f41tiju48" path="res://vanilla/scenes/boards/backyard_day/pool_shading.jpg" id="4_shading"]
+[ext_resource type="Texture2D" uid="uid://bbf6b1pjxbs61" path="res://vanilla/scenes/boards/backyard_day/pool_shading_.jpg" id="5_shading_mask"]
+[ext_resource type="Texture2D" uid="uid://cyivx8sd05xdp" path="res://vanilla/scenes/boards/backyard_day/pool_caustic_effect.jpg" id="6_caustic"]
+[ext_resource type="PackedScene" uid="uid://cbastmiwabkmm" path="res://vanilla/scenes/boards/backyard_day/pool_sparkly/pool_sparkly.tscn" id="7_sparkly"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pool"]
+shader = ExtResource("1_shader")
+shader_parameter/base_texture = ExtResource("2_base")
+shader_parameter/base_mask = ExtResource("3_base_mask")
+shader_parameter/shading_texture = ExtResource("4_shading")
+shader_parameter/shading_mask = ExtResource("5_shading_mask")
+shader_parameter/caustic_texture = ExtResource("6_caustic")
+shader_parameter/speed_scale = 1.0
+
+[node name="PoolSurface" type="Node2D" unique_id=764841239]
+
+[node name="Water" type="Sprite2D" parent="." unique_id=1821592799]
+material = SubResource("ShaderMaterial_pool")
+texture = ExtResource("2_base")
+centered = false
+
+[node name="PoolSparkly" parent="." unique_id=446702355 instance=ExtResource("7_sparkly")]
+position = Vector2(415, 17)

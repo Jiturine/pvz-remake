@@ -1,0 +1,16 @@
+[remap]
+
+importer="bitmap"
+type="BitMap"
+uid="uid://c7me853rijoi8"
+path="res://.godot/imported/almanac_mask.png-abcc365d41db1f3cad1f2ae7c7932feb.res"
+
+[deps]
+
+source_file="res://vanilla/scenes/start_menu/images/almanac_mask.png"
+dest_files=["res://.godot/imported/almanac_mask.png-abcc365d41db1f3cad1f2ae7c7932feb.res"]
+
+[params]
+
+create_from=1
+threshold=0.5

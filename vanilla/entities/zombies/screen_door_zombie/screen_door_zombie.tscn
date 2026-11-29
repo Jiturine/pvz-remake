@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://c5mnkmq5xy2q0"]
+
+[ext_resource type="PackedScene" uid="uid://tdfkjtgppnjc" path="res://vanilla/entities/zombies/normal_zombie_base/normal_zombie_base.tscn" id="1_3n4hy"]
+[ext_resource type="Script" uid="uid://h21vrv3ajich" path="res://vanilla/entities/zombies/screen_door_zombie/screen_door_zombie.gd" id="3_script"]
+[ext_resource type="Texture2D" path="res://vanilla/entities/zombies/normal_zombie_base/images/Zombie_screendoor1.png" id="door1"]
+[ext_resource type="Texture2D" uid="uid://cif5iv33dadr6" path="res://vanilla/entities/zombies/normal_zombie_base/images/Zombie_screendoor2.png" id="4_door2"]
+[ext_resource type="Texture2D" uid="uid://ruyjjftj6ajd" path="res://vanilla/entities/zombies/normal_zombie_base/images/Zombie_screendoor3.png" id="5_door3"]
+[ext_resource type="Script" uid="uid://cj86so22qv281" path="res://vanilla/entities/effect_layer.gd" id="6_effect_layer"]
+
+[ext_resource type="Shader" path="res://vanilla/entities/effect_layer.gdshader" id="effect_shader"]
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial_1"]
+resource_local_to_scene = true
+shader = ExtResource("effect_shader")
+
+[node name="Zombie" unique_id=1063608105 node_paths=PackedStringArray("screen_door_node", "shield_effect_layer", "normal_inner_arm", "door_inner_arm", "door_inner_hand", "door_outer_arm") instance=ExtResource("1_3n4hy")]
+script = ExtResource("3_script")
+screen_door_node = NodePath("Body/BodyCorrect/Anim_screendoor")
+shield_effect_layer = NodePath("ShieldEffectLayer")
+screen_door_texture_2 = ExtResource("4_door2")
+screen_door_texture_1 = ExtResource("door1")
+screen_door_texture_3 = ExtResource("5_door3")
+normal_inner_arm = NodePath("Body/BodyCorrect/NormalInnerArm")
+door_inner_arm = NodePath("Body/BodyCorrect/Zombie_innerarm_screendoor")
+door_inner_hand = NodePath("Body/BodyCorrect/Zombie_innerarm_screendoor_hand")
+door_outer_arm = NodePath("Body/BodyCorrect/Zombie_outerarm_screendoor")
+
+[node name="NormalInnerArm" parent="Body/BodyCorrect" parent_id_path=PackedInt32Array(1931880192) index="1" unique_id=19675794]
+visible = false
+
+[node name="Zombie_flaghand" parent="Body/BodyCorrect" parent_id_path=PackedInt32Array(1931880192) index="2" unique_id=1906779346]
+visible = false
+
+[node name="DuckyTube" parent="Body/BodyCorrect" parent_id_path=PackedInt32Array(1931880192) index="12" unique_id=1690190269]
+visible = false
+
+[node name="Anim_screendoor" parent="Body/BodyCorrect" parent_id_path=PackedInt32Array(1931880192) index="15" unique_id=1605081788]
+visible = true
+z_index = 1
+
+[node name="Zombie_outerarm_screendoor" parent="Body/BodyCorrect" parent_id_path=PackedInt32Array(1931880192) index="17" unique_id=271506532]
+z_index = 2
+
+[node name="Anim_tongue" parent="Body/BodyCorrect/Head/Face" parent_id_path=PackedInt32Array(792918280) index="1" unique_id=1131343722]
+visible = false
+
+[node name="Zombie_mustache" parent="Body/BodyCorrect/Head" parent_id_path=PackedInt32Array(1568202145) index="3" unique_id=2111858208]
+visible = false
+
+[node name="Anim_cone" parent="Body/BodyCorrect/Head" parent_id_path=PackedInt32Array(1568202145) index="5" unique_id=1070507665]
+visible = false
+
+[node name="Anim_bucket" parent="Body/BodyCorrect/Head" parent_id_path=PackedInt32Array(1568202145) index="6" unique_id=1380449300]
+visible = false
+
+[node name="OuterArmLower" parent="Body/BodyCorrect" parent_id_path=PackedInt32Array(1931880192) index="20" unique_id=962438910]
+visible = false
+
+[node name="ShieldEffectLayer" type="Node2D" parent="." index="4" unique_id=1617790658 node_paths=PackedStringArray("visual_root")]
+script = ExtResource("6_effect_layer")
+effect_material = SubResource("EffectMaterial_1")
+visual_root = NodePath("../Body/BodyCorrect/Anim_screendoor")

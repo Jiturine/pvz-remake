@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LawnBattleLevelDefinition" format=3]
+
+[ext_resource type="Script" path="res://vanilla/level/lawn_battle/lawn_battle_level_definition.gd" id="1"]
+[ext_resource type="Script" path="res://vanilla/level/classic_level/test_level.gd" id="2"]
+[ext_resource type="Resource" path="res://vanilla/level/classic_level/test_level_config.tres" id="3"]
+
+[resource]
+script = ExtResource("1")
+id = &"test_level"
+display_name = "测试关卡"
+level_script = ExtResource("2")
+battle_config = ExtResource("3")

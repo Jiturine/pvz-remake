@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://vanilla/global/ui/themes/plant_theme/plant_theme.tres" id="1_theme"]
+
+[node name="Message" type="Label"]
+theme = ExtResource("1_theme")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+autowrap_mode = 3

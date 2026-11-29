@@ -1,0 +1,140 @@
+[gd_scene format=3 uid="uid://dxj8nqb8nptbp"]
+
+[ext_resource type="Script" uid="uid://cd0wpompldn6f" path="res://vanilla/entities/zombies/catapult_zombie/catapult_explosion/catapult_explosion.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://maaefhu8wmis" path="res://vanilla/entities/zombies/catapult_zombie/catapult_explosion/ExplosionCloud.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://nuinvc2gpgqo" path="res://vanilla/entities/zombies/catapult_zombie/catapult_explosion/Zomboss_particles.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://cuxgp2lqleyv4" path="res://vanilla/entities/zombies/catapult_zombie/catapult_explosion/Zombie_catapult_manhole.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://byi8l45c1uxb6" path="res://vanilla/entities/zombies/catapult_zombie/catapult_explosion/Zombie_catapult_pole_damage.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://dpqx3v3slnecj" path="res://vanilla/entities/zombies/catapult_zombie/catapult_explosion/Zombie_catapult_basketball.png" id="6"]
+
+[sub_resource type="ParticleProcessMaterial" id="CloudMaterial"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 35.0
+direction = Vector3(0, -1, 0)
+spread = 180.0
+initial_velocity_min = 50.0
+initial_velocity_max = 250.0
+angular_velocity_min = -200.0
+angular_velocity_max = 200.0
+damping_min = 120.0
+damping_max = 180.0
+scale_min = 0.5
+scale_max = 0.8
+gravity = Vector3(0, 0, 0)
+
+[sub_resource type="ParticleProcessMaterial" id="BigCloudMaterial"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 40.0
+direction = Vector3(0, -1, 0)
+spread = 180.0
+initial_velocity_min = 50.0
+initial_velocity_max = 120.0
+angular_velocity_min = -200.0
+angular_velocity_max = 200.0
+damping_min = 80.0
+damping_max = 140.0
+scale_min = 1.2
+scale_max = 1.6
+gravity = Vector3(0, 0, 0)
+
+[sub_resource type="CanvasItemMaterial" id="PartsAtlas"]
+particles_animation = true
+particles_anim_h_frames = 5
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="ParticleProcessMaterial" id="AtlasPartsMaterial"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(35, 15, 1)
+direction = Vector3(0.25881905, -0.96592583, 0)
+spread = 35.0
+initial_velocity_min = 300.0
+initial_velocity_max = 420.0
+angular_velocity_min = -720.0
+angular_velocity_max = 720.0
+gravity = Vector3(0, 650, 0)
+scale_min = 0.4
+scale_max = 0.8
+anim_offset_max = 1.0
+
+[sub_resource type="ParticleProcessMaterial" id="PartsMaterial"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(35, 15, 1)
+direction = Vector3(0.25881905, -0.96592583, 0)
+spread = 35.0
+initial_velocity_min = 300.0
+initial_velocity_max = 420.0
+angular_velocity_min = -720.0
+angular_velocity_max = 720.0
+gravity = Vector3(0, 650, 0)
+scale_min = 0.4
+scale_max = 0.8
+
+[node name="CatapultExplosion" type="Node2D" unique_id=1979773676 node_paths=PackedStringArray("particles")]
+z_index = 2001
+z_as_relative = false
+script = ExtResource("1")
+particles = [NodePath("SmallClouds"), NodePath("BigClouds"), NodePath("Parts"), NodePath("Manhole"), NodePath("Pole"), NodePath("Basketballs")]
+
+[node name="SmallClouds" type="GPUParticles2D" parent="." unique_id=996109438]
+emitting = false
+amount = 14
+texture = ExtResource("2")
+lifetime = 0.6
+one_shot = true
+explosiveness = 0.9
+process_material = SubResource("CloudMaterial")
+
+[node name="BigClouds" type="GPUParticles2D" parent="." unique_id=2063409553]
+emitting = false
+amount = 14
+texture = ExtResource("2")
+lifetime = 0.6
+one_shot = true
+explosiveness = 0.9
+process_material = SubResource("BigCloudMaterial")
+
+[node name="Parts" type="GPUParticles2D" parent="." unique_id=1463101929]
+material = SubResource("PartsAtlas")
+emitting = false
+amount = 6
+texture = ExtResource("3")
+lifetime = 0.8
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("AtlasPartsMaterial")
+
+[node name="Manhole" type="GPUParticles2D" parent="." unique_id=1716233699]
+emitting = false
+amount = 1
+texture = ExtResource("4")
+lifetime = 0.8
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("PartsMaterial")
+
+[node name="Pole" type="GPUParticles2D" parent="." unique_id=1020623437]
+emitting = false
+amount = 1
+texture = ExtResource("5")
+lifetime = 0.8
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("PartsMaterial")
+
+[node name="Basketballs" type="GPUParticles2D" parent="." unique_id=1577068582]
+emitting = false
+amount = 3
+texture = ExtResource("6")
+lifetime = 0.8
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("PartsMaterial")

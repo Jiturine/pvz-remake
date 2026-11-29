@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://r2q1mlem3yrg"]
+
+[ext_resource type="Texture2D" uid="uid://c3qhd4x13ksbc" path="res://vanilla/global/credits/credits_flower_petals/images/Credits_flower_petal1.png" id="0_fuck"]
+[ext_resource type="Texture2D" uid="uid://dwom3m8a4jetr" path="res://vanilla/global/credits/credits_flower_petals/images/Credits_flower_petal2.png" id="1_fuck"]
+[ext_resource type="Texture2D" uid="uid://cso4yw2u4qoh6" path="res://vanilla/global/credits/credits_flower_petals/images/Credits_flower_petal3.png" id="2_fuck"]
+[ext_resource type="Texture2D" uid="uid://bsq7i2hiu55d4" path="res://vanilla/global/credits/credits_flower_petals/images/Credits_flower_petal4.png" id="3_fuck"]
+[ext_resource type="Texture2D" uid="uid://bbvvyxlieoubs" path="res://vanilla/global/credits/credits_flower_petals/images/Credits_flower_petal5.png" id="4_fuck"]
+[ext_resource type="Texture2D" uid="uid://xroxek5g4c36" path="res://vanilla/global/credits/credits_flower_petals/images/Credits_flower_petal6.png" id="5_fuck"]
+[ext_resource type="Texture2D" uid="uid://dqmce0smldbkb" path="res://vanilla/global/credits/credits_flower_petals/images/Credits_flower_petal7.png" id="6_fuck"]
+[ext_resource type="Texture2D" uid="uid://eqx2kheeoyup" path="res://vanilla/global/credits/credits_flower_petals/images/Credits_flower_petal8.png" id="7_fuck"]
+[ext_resource type="Animation" uid="uid://bv3qsbtphf31v" path="res://vanilla/global/credits/credits_flower_petals/animations/FlowerPetals.tres" id="9_qm6ad"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fuck"]
+_data = {
+&"FlowerPetals": ExtResource("9_qm6ad")
+}
+
+[node name="Credits_Flower_petals" type="Node2D" unique_id=865895768]
+
+[node name="Petal1" type="Sprite2D" parent="." unique_id=1412706425]
+visible = false
+position = Vector2(228.7, 71.1)
+texture = ExtResource("0_fuck")
+centered = false
+
+[node name="Petal2" type="Sprite2D" parent="." unique_id=590167541]
+visible = false
+position = Vector2(204.9, 128.1)
+texture = ExtResource("1_fuck")
+centered = false
+
+[node name="Petal3" type="Sprite2D" parent="." unique_id=829644019]
+visible = false
+position = Vector2(128.9, 180.2)
+texture = ExtResource("2_fuck")
+centered = false
+
+[node name="Petal4" type="Sprite2D" parent="." unique_id=1147338230]
+visible = false
+position = Vector2(38.9, 152.2)
+texture = ExtResource("3_fuck")
+centered = false
+
+[node name="Petal5" type="Sprite2D" parent="." unique_id=250748545]
+visible = false
+position = Vector2(16, 77.4)
+texture = ExtResource("4_fuck")
+centered = false
+
+[node name="Petal6" type="Sprite2D" parent="." unique_id=91233821]
+visible = false
+position = Vector2(44.7, 19.8)
+texture = ExtResource("5_fuck")
+centered = false
+
+[node name="Petal7" type="Sprite2D" parent="." unique_id=59952856]
+visible = false
+position = Vector2(126.8, 16)
+texture = ExtResource("6_fuck")
+centered = false
+
+[node name="Petal8" type="Sprite2D" parent="." unique_id=1787085153]
+visible = false
+position = Vector2(194.8, 28)
+texture = ExtResource("7_fuck")
+centered = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=672410136]
+libraries/ = SubResource("AnimationLibrary_fuck")

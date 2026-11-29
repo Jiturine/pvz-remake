@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://vanilla/entities/plants/twin_sunflower/twin_sunflower_card.tscn" id="1_card"]
+
+[node name="twin_sunflower" type="Node2D"]
+
+[node name="Card" parent="." instance=ExtResource("1_card")]
+process_mode = 4
+show_cost = false
+card_id = &"twin_sunflower"
+card_entity = &"twin_sunflower"
+upgrade_from = &"sunflower"
+

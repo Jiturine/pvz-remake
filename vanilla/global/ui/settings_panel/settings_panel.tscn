@@ -1,0 +1,262 @@
+[gd_scene format=3 uid="uid://c574dr285qhdk"]
+
+[ext_resource type="Texture2D" uid="uid://cxo30i3dxsl7i" path="res://vanilla/global/ui/settings_panel/Challenge_Background.png" id="1_yx17a"]
+[ext_resource type="Script" uid="uid://c2kasn70awftx" path="res://vanilla/global/ui/settings_panel/settings_panel.gd" id="2_script"]
+[ext_resource type="FontFile" uid="uid://c2v6pq5tfmtye" path="res://vanilla/fonts/方正艺黑.TTF" id="3_cfyho"]
+[ext_resource type="Texture2D" uid="uid://ognpwwtqimyn" path="res://vanilla/global/ui/settings_panel/SeedChooser_Button2.png" id="4_xmnvg"]
+[ext_resource type="Texture2D" uid="uid://c44p34hirr2pp" path="res://vanilla/global/ui/settings_panel/SeedChooser_Button2_Glow.png" id="5_3tf70"]
+[ext_resource type="PackedScene" uid="uid://bfstkf3myxa2j" path="res://vanilla/global/ui/settings_panel/widgets/checkbox_row.tscn" id="6_3tf70"]
+[ext_resource type="PackedScene" uid="uid://0gc6cja0fmbe" path="res://vanilla/global/ui/settings_panel/widgets/mod_option_button.tscn" id="7_7ilb1"]
+[ext_resource type="PackedScene" uid="uid://clna1w8lv5cq2" path="res://vanilla/global/ui/settings_panel/widgets/slider_row.tscn" id="7_hjp5v"]
+[ext_resource type="PackedScene" uid="uid://j852bqbj8ovv" path="res://vanilla/global/ui/settings_panel/widgets/options_row.tscn" id="8_xlfnj"]
+[ext_resource type="PackedScene" uid="uid://c7dg8kor48ewc" path="res://vanilla/global/ui/settings_panel/widgets/text_row.tscn" id="9_rnddt"]
+[ext_resource type="PackedScene" uid="uid://cr5kyc100ifq1" path="res://vanilla/global/ui/settings_panel/widgets/input_row.tscn" id="10_input"]
+[ext_resource type="Texture2D" uid="uid://by6f7dtj7xwyl" path="res://vanilla/global/ui/almanac/images/Almanac_CloseButton.png" id="14_7fami"]
+[ext_resource type="Script" uid="uid://c0qtofykr6mus" path="res://vanilla/global/ui/animated_button.gd" id="15_h4ief"]
+[ext_resource type="Texture2D" uid="uid://cirk7fooo1xk7" path="res://vanilla/global/ui/almanac/images/Almanac_CloseButtonHighlight.png" id="15_pn6wx"]
+[ext_resource type="PackedScene" path="res://vanilla/global/ui/settings_panel/widgets/message.tscn" id="MessageScene"]
+[ext_resource type="Theme" uid="uid://cui3map45lk7y" path="res://vanilla/global/ui/themes/plant_theme/plant_theme.tres" id="PlantTheme"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xmnvg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3tf70"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hjp5v"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xlfnj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rnddt"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pn6wx"]
+texture = ExtResource("14_7fami")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1wuhv"]
+texture = ExtResource("15_pn6wx")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_75glg"]
+texture = ExtResource("15_pn6wx")
+
+[node name="SettingsPanel" type="CanvasLayer" unique_id=781083313 node_paths=PackedStringArray("content", "gameplay_tab", "video_tab", "audio_tab", "control_tab", "mod_tab")]
+process_mode = 3
+layer = 60
+script = ExtResource("2_script")
+content = NodePath("Background/MainPanel/ContentScrollBar/Content")
+gameplay_tab = NodePath("Background/MainPanel/TabContainer/GameplayTab")
+video_tab = NodePath("Background/MainPanel/TabContainer/VideoTab")
+audio_tab = NodePath("Background/MainPanel/TabContainer/AudioTab")
+control_tab = NodePath("Background/MainPanel/TabContainer/ControlTab")
+mod_tab = NodePath("Background/MainPanel/TabContainer/ModTab")
+checkbox_row_scene = ExtResource("6_3tf70")
+slider_row_scene = ExtResource("7_hjp5v")
+options_row_scene = ExtResource("8_xlfnj")
+text_row_scene = ExtResource("9_rnddt")
+input_row_scene = ExtResource("10_input")
+mod_option_button_scene = ExtResource("7_7ilb1")
+message_scene = ExtResource("MessageScene")
+
+[node name="Background" type="TextureRect" parent="." unique_id=880033448]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("PlantTheme")
+texture = ExtResource("1_yx17a")
+
+[node name="Title" type="Label" parent="Background" unique_id=73949211]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -48.45697
+offset_top = 29.523941
+offset_right = 48.45697
+offset_bottom = 68.38516
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("3_cfyho")
+theme_override_font_sizes/font_size = 30
+text = "设置"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MainPanel" type="VBoxContainer" parent="Background" unique_id=1152740754]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 54.845974
+offset_top = 84.89857
+offset_right = -54.845947
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 15
+
+[node name="TabContainer" type="HBoxContainer" parent="Background/MainPanel" unique_id=446986364]
+layout_mode = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="GameplayTab" type="TextureButton" parent="Background/MainPanel/TabContainer" unique_id=1098569645]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+toggle_mode = true
+texture_normal = ExtResource("4_xmnvg")
+texture_pressed = ExtResource("5_3tf70")
+texture_hover = ExtResource("5_3tf70")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="Background/MainPanel/TabContainer/GameplayTab" unique_id=1738833113]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_cfyho")
+text = "游戏设置"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VideoTab" type="TextureButton" parent="Background/MainPanel/TabContainer" unique_id=1166069110]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+toggle_mode = true
+texture_normal = ExtResource("4_xmnvg")
+texture_pressed = ExtResource("5_3tf70")
+texture_hover = ExtResource("5_3tf70")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="Background/MainPanel/TabContainer/VideoTab" unique_id=2024358630]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_cfyho")
+text = "视频设置"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AudioTab" type="TextureButton" parent="Background/MainPanel/TabContainer" unique_id=1582529557]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+toggle_mode = true
+texture_normal = ExtResource("4_xmnvg")
+texture_pressed = ExtResource("5_3tf70")
+texture_hover = ExtResource("5_3tf70")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="Background/MainPanel/TabContainer/AudioTab" unique_id=1643713808]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_cfyho")
+text = "音频设置"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ControlTab" type="TextureButton" parent="Background/MainPanel/TabContainer" unique_id=2044885847]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+toggle_mode = true
+texture_normal = ExtResource("4_xmnvg")
+texture_pressed = ExtResource("5_3tf70")
+texture_hover = ExtResource("5_3tf70")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="Background/MainPanel/TabContainer/ControlTab" unique_id=62701859]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_cfyho")
+text = "操作设置"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ModTab" type="TextureButton" parent="Background/MainPanel/TabContainer" unique_id=956241819]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+toggle_mode = true
+texture_normal = ExtResource("4_xmnvg")
+texture_pressed = ExtResource("5_3tf70")
+texture_hover = ExtResource("5_3tf70")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="Background/MainPanel/TabContainer/ModTab" unique_id=1264910059]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_cfyho")
+text = "模组设置"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ContentScrollBar" type="VScrollBar" parent="Background/MainPanel" unique_id=1528588018]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+theme_override_styles/scroll = SubResource("StyleBoxEmpty_xmnvg")
+theme_override_styles/scroll_focus = SubResource("StyleBoxEmpty_3tf70")
+theme_override_styles/grabber = SubResource("StyleBoxEmpty_hjp5v")
+theme_override_styles/grabber_highlight = SubResource("StyleBoxEmpty_xlfnj")
+theme_override_styles/grabber_pressed = SubResource("StyleBoxEmpty_rnddt")
+
+[node name="Content" type="VBoxContainer" parent="Background/MainPanel/ContentScrollBar" unique_id=1348265458]
+layout_mode = 0
+offset_right = 500.0
+offset_bottom = 40.0
+
+[node name="CloseButton" type="Control" parent="Background" unique_id=2073292144]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_default_cursor_shape = 2
+
+[node name="Button" type="Button" parent="Background/CloseButton" unique_id=1054531519]
+layout_mode = 1
+offset_left = -90.19269
+offset_top = -27.123108
+offset_right = -1.192688
+offset_bottom = -1.1231079
+mouse_default_cursor_shape = 2
+theme = ExtResource("PlantTheme")
+theme_override_colors/font_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_focus_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_pressed_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_hover_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.16470589, 0.19215687, 0.35686275, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_pn6wx")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_1wuhv")
+theme_override_styles/hover = SubResource("StyleBoxTexture_75glg")
+text = "关闭   "
+script = ExtResource("15_h4ief")
+
+[connection signal="pressed" from="Background/MainPanel/TabContainer/GameplayTab" to="." method="_on_gameplay_tab_pressed"]
+[connection signal="pressed" from="Background/MainPanel/TabContainer/VideoTab" to="." method="_on_video_tab_pressed"]
+[connection signal="pressed" from="Background/MainPanel/TabContainer/AudioTab" to="." method="_on_audio_tab_pressed"]
+[connection signal="pressed" from="Background/MainPanel/TabContainer/ControlTab" to="." method="_on_control_tab_pressed"]
+[connection signal="pressed" from="Background/MainPanel/TabContainer/ModTab" to="." method="_on_mod_tab_pressed"]
+[connection signal="button_down" from="Background/CloseButton/Button" to="Background/CloseButton/Button" method="_on_button_down"]
+[connection signal="button_up" from="Background/CloseButton/Button" to="Background/CloseButton/Button" method="_on_button_up"]
+[connection signal="pressed" from="Background/CloseButton/Button" to="." method="_on_close_button_pressed"]

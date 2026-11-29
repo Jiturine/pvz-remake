@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://mbfgm62ert5k"]
+
+[ext_resource type="PackedScene" uid="uid://tdfkjtgppnjc" path="res://vanilla/entities/zombies/normal_zombie_base/normal_zombie_base.tscn" id="1_a83ad"]
+[ext_resource type="Shader" uid="uid://bitoyqv4otqyw" path="res://vanilla/entities/effect_layer.gdshader" id="2_a83ad"]
+[ext_resource type="PackedScene" uid="uid://4cpdjy4cev7v" path="res://vanilla/entities/zombies/flag_zombie/flag/zombie_flagpole.tscn" id="2_vbvni"]
+[ext_resource type="Script" uid="uid://de3rjtl6cmjb6" path="res://vanilla/entities/zombies/flag_zombie/flag_zombie.gd" id="3_flag"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hmukr"]
+resource_local_to_scene = true
+shader = ExtResource("2_a83ad")
+shader_parameter/blend_multiply = Color(1, 1, 1, 1)
+shader_parameter/blend_add = Color(0, 0, 0, 0)
+shader_parameter/blend_texture_add = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_0 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_1 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_2 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_3 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_4 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_5 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_6 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_7 = Color(0, 0, 0, 0)
+shader_parameter/washed_out_strength = 0.0
+shader_parameter/washed_out_luminosity = 1.8
+shader_parameter/washed_out_saturation = 0.2
+
+[node name="Zombie" unique_id=1063608105 node_paths=PackedStringArray("flag_pole", "flag_drop_marker", "flag_hand", "flag_arm", "normal_inner_arm") instance=ExtResource("1_a83ad")]
+script = ExtResource("3_flag")
+flag_pole = NodePath("Body/BodyCorrect/Zombie_flaghand/Zombie_flagpole")
+flag_drop_marker = NodePath("Body/BodyCorrect/Zombie_flaghand/Zombie_flagpole/Zombie_flagpole/FlagDropMarker")
+flag_hand = NodePath("Body/BodyCorrect/Zombie_flaghand")
+flag_arm = NodePath("Body/BodyCorrect/Zombie_innerarm_screendoor")
+normal_inner_arm = NodePath("Body/BodyCorrect/NormalInnerArm")
+
+[node name="Body" parent="." index="3" unique_id=802648875]
+effect_material = SubResource("ShaderMaterial_hmukr")
+
+[node name="NormalInnerArm" parent="Body/BodyCorrect" parent_id_path=PackedInt32Array(1931880192) index="1" unique_id=19675794]
+visible = false
+
+[node name="Zombie_flagpole" parent="Body/BodyCorrect/Zombie_flaghand" parent_id_path=PackedInt32Array(1906779346) index="0" unique_id=1299015436 instance=ExtResource("2_vbvni")]
+position = Vector2(27.744194, -46.230076)
+rotation = 0.33045754
+
+[node name="DuckyTube" parent="Body/BodyCorrect" parent_id_path=PackedInt32Array(1931880192) index="12" unique_id=1690190269]
+visible = false
+
+[node name="Zombie_innerarm_screendoor_hand" parent="Body/BodyCorrect" parent_id_path=PackedInt32Array(1931880192) index="16" unique_id=2078368210]
+visible = false
+
+[node name="Zombie_outerarm_screendoor" parent="Body/BodyCorrect" parent_id_path=PackedInt32Array(1931880192) index="17" unique_id=271506532]
+visible = false
+
+[node name="Anim_cone" parent="Body/BodyCorrect/Head" parent_id_path=PackedInt32Array(1568202145) index="4" unique_id=1070507665]
+visible = false

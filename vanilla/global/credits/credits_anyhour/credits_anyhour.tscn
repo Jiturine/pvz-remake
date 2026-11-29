@@ -1,0 +1,425 @@
+[gd_scene format=3 uid="uid://ppg5xdra3svw"]
+
+[ext_resource type="Texture2D" uid="uid://bb80mwixmnp0e" path="res://vanilla/global/credits/credits_anyhour/images/Background1.png" id="1_pkeoc"]
+[ext_resource type="Texture2D" uid="uid://qdsbucveolww" path="res://vanilla/global/credits/credits_anyhour/images/Plantshadow.png" id="2_w5sqm"]
+[ext_resource type="Animation" uid="uid://p0sapwrr7xfd" path="res://vanilla/global/credits/credits_anyhour/animations/AnyHour.tres" id="3_iiclm"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fuck"]
+_data = {
+&"AnyHour": ExtResource("3_iiclm")
+}
+
+[node name="Credits_AnyHour" type="Node2D" unique_id=214974012]
+
+[node name="Background2" type="Sprite2D" parent="." unique_id=601699970]
+visible = false
+centered = false
+
+[node name="Background1" type="Sprite2D" parent="." unique_id=425986863]
+position = Vector2(-219.8, 0)
+texture = ExtResource("1_pkeoc")
+centered = false
+
+[node name="Attacher__Plants2" type="Sprite2D" parent="." unique_id=1292975937]
+visible = false
+centered = false
+
+[node name="Attacher__Plants22" type="Sprite2D" parent="." unique_id=676770313]
+visible = false
+centered = false
+
+[node name="Attacher__Plants23" type="Sprite2D" parent="." unique_id=289728886]
+visible = false
+centered = false
+
+[node name="Attacher__Plants24" type="Sprite2D" parent="." unique_id=847118746]
+visible = false
+centered = false
+
+[node name="Attacher__Plants25" type="Sprite2D" parent="." unique_id=2036286950]
+visible = false
+centered = false
+
+[node name="Attacher__Plants26" type="Sprite2D" parent="." unique_id=728585463]
+visible = false
+centered = false
+
+[node name="Attacher__Plants27" type="Sprite2D" parent="." unique_id=1455475135]
+visible = false
+centered = false
+
+[node name="Attacher__Plants28" type="Sprite2D" parent="." unique_id=970139382]
+visible = false
+centered = false
+
+[node name="Attacher__Plants29" type="Sprite2D" parent="." unique_id=2029420758]
+visible = false
+centered = false
+
+[node name="Attacher__Plants210" type="Sprite2D" parent="." unique_id=1301196474]
+visible = false
+centered = false
+
+[node name="Attacher__Plants211" type="Sprite2D" parent="." unique_id=1901102812]
+visible = false
+centered = false
+
+[node name="Attacher__Plants212" type="Sprite2D" parent="." unique_id=206408127]
+visible = false
+centered = false
+
+[node name="Attacher__Plants213" type="Sprite2D" parent="." unique_id=2142368021]
+visible = false
+centered = false
+
+[node name="Attacher__Plants214" type="Sprite2D" parent="." unique_id=1842463601]
+visible = false
+centered = false
+
+[node name="Attacher__Plants215" type="Sprite2D" parent="." unique_id=1803396502]
+visible = false
+centered = false
+
+[node name="Attacher__Plants216" type="Sprite2D" parent="." unique_id=1285333002]
+visible = false
+centered = false
+
+[node name="Attacher__Plants217" type="Sprite2D" parent="." unique_id=296356565]
+visible = false
+centered = false
+
+[node name="Attacher__Plants218" type="Sprite2D" parent="." unique_id=268149887]
+visible = false
+centered = false
+
+[node name="Attacher__Plants219" type="Sprite2D" parent="." unique_id=1059722194]
+visible = false
+centered = false
+
+[node name="Attacher__Plants220" type="Sprite2D" parent="." unique_id=1235027998]
+visible = false
+centered = false
+
+[node name="Attacher__Plants221" type="Sprite2D" parent="." unique_id=1176437083]
+visible = false
+centered = false
+
+[node name="Attacher__Plants222" type="Sprite2D" parent="." unique_id=1745024787]
+visible = false
+centered = false
+
+[node name="Attacher__Plants223" type="Sprite2D" parent="." unique_id=1713784552]
+visible = false
+centered = false
+
+[node name="Attacher__Plants224" type="Sprite2D" parent="." unique_id=907546210]
+visible = false
+centered = false
+
+[node name="Attacher__Plants225" type="Sprite2D" parent="." unique_id=185212703]
+visible = false
+centered = false
+
+[node name="Attacher__Plants226" type="Sprite2D" parent="." unique_id=337119243]
+visible = false
+centered = false
+
+[node name="Attacher__Plants227" type="Sprite2D" parent="." unique_id=747133110]
+visible = false
+centered = false
+
+[node name="Attacher__Plants228" type="Sprite2D" parent="." unique_id=1717793692]
+visible = false
+centered = false
+
+[node name="Attacher__Plants229" type="Sprite2D" parent="." unique_id=1332899958]
+visible = false
+centered = false
+
+[node name="Attacher__Plants230" type="Sprite2D" parent="." unique_id=204620973]
+visible = false
+centered = false
+
+[node name="Attacher__Plants231" type="Sprite2D" parent="." unique_id=1608303695]
+visible = false
+centered = false
+
+[node name="Attacher__Plants232" type="Sprite2D" parent="." unique_id=254548252]
+visible = false
+centered = false
+
+[node name="Attacher__Plants233" type="Sprite2D" parent="." unique_id=352645258]
+visible = false
+centered = false
+
+[node name="Attacher__Plants234" type="Sprite2D" parent="." unique_id=1737003991]
+visible = false
+centered = false
+
+[node name="Attacher__Plants235" type="Sprite2D" parent="." unique_id=636542028]
+visible = false
+centered = false
+
+[node name="Attacher__Plants236" type="Sprite2D" parent="." unique_id=367621152]
+visible = false
+centered = false
+
+[node name="Attacher__Plants237" type="Sprite2D" parent="." unique_id=2131806470]
+visible = false
+centered = false
+
+[node name="Attacher__Plants238" type="Sprite2D" parent="." unique_id=1496273387]
+visible = false
+centered = false
+
+[node name="Attacher__Plants239" type="Sprite2D" parent="." unique_id=587994681]
+visible = false
+centered = false
+
+[node name="Attacher__Plants240" type="Sprite2D" parent="." unique_id=599172289]
+visible = false
+centered = false
+
+[node name="Attacher__Plants241" type="Sprite2D" parent="." unique_id=252949417]
+visible = false
+centered = false
+
+[node name="Attacher__Plants242" type="Sprite2D" parent="." unique_id=1558126278]
+visible = false
+centered = false
+
+[node name="Attacher__Plants243" type="Sprite2D" parent="." unique_id=1694626298]
+visible = false
+centered = false
+
+[node name="Attacher__Plants244" type="Sprite2D" parent="." unique_id=980908652]
+visible = false
+centered = false
+
+[node name="Attacher__Plants1" type="Sprite2D" parent="." unique_id=744032694]
+position = Vector2(425.7, 130)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("2_w5sqm")
+centered = false
+
+[node name="Attacher__Plants12" type="Sprite2D" parent="." unique_id=1327926290]
+position = Vector2(436.4, 80)
+scale = Vector2(1.001, 1.001)
+centered = false
+
+[node name="Attacher__Plants13" type="Sprite2D" parent="." unique_id=242804691]
+position = Vector2(424.8, 230)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("2_w5sqm")
+centered = false
+
+[node name="Attacher__Plants14" type="Sprite2D" parent="." unique_id=464744016]
+position = Vector2(436.4, 180)
+scale = Vector2(1.001, 1.001)
+centered = false
+
+[node name="Attacher__Plants15" type="Sprite2D" parent="." unique_id=531515961]
+position = Vector2(426.8, 330)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("2_w5sqm")
+centered = false
+
+[node name="Attacher__Plants16" type="Sprite2D" parent="." unique_id=2063182895]
+position = Vector2(438.4, 280)
+scale = Vector2(1.001, 1.001)
+centered = false
+
+[node name="Attacher__Plants17" type="Sprite2D" parent="." unique_id=1308841025]
+position = Vector2(426.8, 430)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("2_w5sqm")
+centered = false
+
+[node name="Attacher__Plants18" type="Sprite2D" parent="." unique_id=1216236408]
+position = Vector2(438.4, 380)
+scale = Vector2(1.001, 1.001)
+centered = false
+
+[node name="Attacher__Plants19" type="Sprite2D" parent="." unique_id=2094848998]
+position = Vector2(426.8, 530)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("2_w5sqm")
+centered = false
+
+[node name="Attacher__Plants110" type="Sprite2D" parent="." unique_id=377057786]
+position = Vector2(438.4, 480)
+scale = Vector2(1.001, 1.001)
+centered = false
+
+[node name="Attacher__Plants111" type="Sprite2D" parent="." unique_id=543804598]
+position = Vector2(349, 132)
+texture = ExtResource("2_w5sqm")
+centered = false
+
+[node name="Attacher__Plants112" type="Sprite2D" parent="." unique_id=638548388]
+position = Vector2(269, 132)
+texture = ExtResource("2_w5sqm")
+centered = false
+
+[node name="Attacher__Plants113" type="Sprite2D" parent="." unique_id=1003192373]
+position = Vector2(189, 132)
+texture = ExtResource("2_w5sqm")
+centered = false
+
+[node name="Attacher__Plants114" type="Sprite2D" parent="." unique_id=692522289]
+position = Vector2(109, 132)
+texture = ExtResource("2_w5sqm")
+centered = false
+
+[node name="Attacher__Plants115" type="Sprite2D" parent="." unique_id=691181294]
+position = Vector2(29, 129)
+texture = ExtResource("2_w5sqm")
+centered = false
+
+[node name="Attacher__Plants116" type="Sprite2D" parent="." unique_id=455874895]
+position = Vector2(269, 232)
+texture = ExtResource("2_w5sqm")
+centered = false
+
+[node name="Attacher__Plants117" type="Sprite2D" parent="." unique_id=1262640069]
+position = Vector2(189, 232)
+texture = ExtResource("2_w5sqm")
+centered = false
+
+[node name="Attacher__Plants118" type="Sprite2D" parent="." unique_id=2072450170]
+position = Vector2(29, 229)
+texture = ExtResource("2_w5sqm")
+centered = false
+
+[node name="Attacher__Plants119" type="Sprite2D" parent="." unique_id=1069108749]
+position = Vector2(269, 332)
+texture = ExtResource("2_w5sqm")
+centered = false
+
+[node name="Attacher__Plants120" type="Sprite2D" parent="." unique_id=2139358898]
+position = Vector2(109, 332)
+texture = ExtResource("2_w5sqm")
+centered = false
+
+[node name="Attacher__Plants121" type="Sprite2D" parent="." unique_id=1814932714]
+position = Vector2(29, 329)
+texture = ExtResource("2_w5sqm")
+centered = false
+
+[node name="Attacher__Plants122" type="Sprite2D" parent="." unique_id=1862127554]
+position = Vector2(269, 432)
+texture = ExtResource("2_w5sqm")
+centered = false
+
+[node name="Attacher__Plants123" type="Sprite2D" parent="." unique_id=491605898]
+position = Vector2(189, 432)
+texture = ExtResource("2_w5sqm")
+centered = false
+
+[node name="Attacher__Plants124" type="Sprite2D" parent="." unique_id=1788864777]
+position = Vector2(29, 429)
+texture = ExtResource("2_w5sqm")
+centered = false
+
+[node name="Attacher__Plants125" type="Sprite2D" parent="." unique_id=332691813]
+position = Vector2(269, 532)
+texture = ExtResource("2_w5sqm")
+centered = false
+
+[node name="Attacher__Plants126" type="Sprite2D" parent="." unique_id=584377735]
+position = Vector2(109, 532)
+texture = ExtResource("2_w5sqm")
+centered = false
+
+[node name="Attacher__Plants127" type="Sprite2D" parent="." unique_id=577799604]
+position = Vector2(29, 529)
+texture = ExtResource("2_w5sqm")
+centered = false
+
+[node name="Attacher__Plants128" type="Sprite2D" parent="." unique_id=1356021854]
+position = Vector2(352, 80)
+scale = Vector2(1.001, 1.001)
+centered = false
+
+[node name="Attacher__Plants129" type="Sprite2D" parent="." unique_id=1377854990]
+position = Vector2(273, 180)
+scale = Vector2(1.001, 1.001)
+centered = false
+
+[node name="Attacher__Plants130" type="Sprite2D" parent="." unique_id=1218250856]
+position = Vector2(112, 280)
+scale = Vector2(1.001, 1.001)
+centered = false
+
+[node name="Attacher__Plants131" type="Sprite2D" parent="." unique_id=345824122]
+position = Vector2(272, 480)
+scale = Vector2(1.001, 1.001)
+centered = false
+
+[node name="Attacher__Plants132" type="Sprite2D" parent="." unique_id=465458611]
+position = Vector2(273.4, 80)
+scale = Vector2(1.001, 1.001)
+centered = false
+
+[node name="Attacher__Plants133" type="Sprite2D" parent="." unique_id=219707333]
+position = Vector2(193.4, 80)
+scale = Vector2(1.001, 1.001)
+centered = false
+
+[node name="Attacher__Plants134" type="Sprite2D" parent="." unique_id=1823511808]
+position = Vector2(112.4, 80)
+scale = Vector2(1.001, 1.001)
+centered = false
+
+[node name="Attacher__Plants135" type="Sprite2D" parent="." unique_id=1505258379]
+position = Vector2(192, 180)
+scale = Vector2(1.001, 1.001)
+centered = false
+
+[node name="Attacher__Plants136" type="Sprite2D" parent="." unique_id=16903252]
+position = Vector2(272, 280)
+scale = Vector2(1.001, 1.001)
+centered = false
+
+[node name="Attacher__Plants137" type="Sprite2D" parent="." unique_id=1490188584]
+position = Vector2(274, 380)
+scale = Vector2(1.001, 1.001)
+centered = false
+
+[node name="Attacher__Plants138" type="Sprite2D" parent="." unique_id=128486291]
+position = Vector2(192, 380)
+scale = Vector2(1.001, 1.001)
+centered = false
+
+[node name="Attacher__Plants139" type="Sprite2D" parent="." unique_id=134152980]
+position = Vector2(113, 480)
+scale = Vector2(1.001, 1.001)
+centered = false
+
+[node name="Attacher__Plants140" type="Sprite2D" parent="." unique_id=864289405]
+position = Vector2(30.4, 80)
+scale = Vector2(1.001, 1.001)
+centered = false
+
+[node name="Attacher__Plants141" type="Sprite2D" parent="." unique_id=566480774]
+position = Vector2(32, 180)
+scale = Vector2(1.001, 1.001)
+centered = false
+
+[node name="Attacher__Plants142" type="Sprite2D" parent="." unique_id=859665148]
+position = Vector2(32, 280)
+scale = Vector2(1.001, 1.001)
+centered = false
+
+[node name="Attacher__Plants143" type="Sprite2D" parent="." unique_id=1973618659]
+position = Vector2(32, 380)
+scale = Vector2(1.001, 1.001)
+centered = false
+
+[node name="Attacher__Plants144" type="Sprite2D" parent="." unique_id=558494204]
+position = Vector2(32, 480)
+scale = Vector2(1.001, 1.001)
+centered = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1128539697]
+libraries/ = SubResource("AnimationLibrary_fuck")

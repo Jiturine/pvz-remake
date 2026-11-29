@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dwnuxs8mmhf36"]
+
+[ext_resource type="Script" uid="uid://c5r3g5ekhy1m3" path="res://vanilla/entities/projectiles/spike/spike.gd" id="1_qq0ty"]
+[ext_resource type="Texture2D" uid="uid://cqhntajnouumx" path="res://vanilla/entities/projectiles/projectile_shadow.png" id="2_aoucm"]
+[ext_resource type="Texture2D" uid="uid://b4r62xwgrf4l4" path="res://vanilla/entities/projectiles/spike/ProjectileCactus.png" id="2_dmkm1"]
+
+[node name="Spike" type="Node2D" unique_id=1673426936]
+script = ExtResource("1_qq0ty")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1683259269]
+texture = ExtResource("2_aoucm")
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=729753644]
+
+[node name="Sprite2D" type="Sprite2D" parent="Body" unique_id=1223390660]
+texture = ExtResource("2_dmkm1")

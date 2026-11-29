@@ -1,0 +1,139 @@
+[gd_scene format=3 uid="uid://b1u4u4alxuwe"]
+
+[ext_resource type="Script" uid="uid://cpf4dwsvbajqw" path="res://vanilla/entities/plants/squash/squash_dust/squash_dust.gd" id="1_wvw85"]
+[ext_resource type="Texture2D" uid="uid://yonp2e4h0n2m" path="res://vanilla/entities/plants/squash/squash_dust/Dust_puffs.png" id="2_78hlx"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_78hlx"]
+particles_animation = true
+particles_anim_h_frames = 3
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_initial_alpha"]
+colors = PackedColorArray(1, 1, 1, 0.3, 1, 1, 1, 0.8)
+
+[sub_resource type="GradientTexture1D" id="Initial_alpha_texture"]
+gradient = SubResource("Gradient_initial_alpha")
+
+[sub_resource type="Gradient" id="Gradient_fade"]
+offsets = PackedFloat32Array(0, 0.666667, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="Fade_texture"]
+gradient = SubResource("Gradient_fade")
+
+[sub_resource type="Curve" id="Curve_x_left"]
+_limits = [-6.666667, 0.0, 0.0, 1.0]
+_data = [Vector2(0, -6.666667), 0.0, 0.0, 1, 1, Vector2(1, 0), 0.0, 0.0, 1, 1]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_y"]
+_limits = [-2.0, 0.0, 0.0, 1.0]
+_data = [Vector2(0, -2), 0.0, 0.0, 1, 1, Vector2(0.666667, 0), 0.0, 0.0, 1, 1, Vector2(1, 0), 0.0, 0.0, 1, 1]
+point_count = 3
+
+[sub_resource type="CurveXYZTexture" id="Velocity_left"]
+curve_x = SubResource("Curve_x_left")
+curve_y = SubResource("Curve_y")
+
+[sub_resource type="Curve" id="Curve_scale"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 1, 1, Vector2(1, 1.771429), 0.0, 0.0, 1, 1]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="Scale_texture"]
+curve = SubResource("Curve_scale")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_left"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape_offset = Vector3(-15, 2, 0)
+emission_shape = 3
+emission_box_extents = Vector3(20, 2, 0)
+angle_max = 360.0
+spread = 0.0
+angular_velocity_min = -200.0
+angular_velocity_max = 200.0
+directional_velocity_min = 10.0
+directional_velocity_max = 40.0
+directional_velocity_curve = SubResource("Velocity_left")
+gravity = Vector3(0, 0, 0)
+scale_min = 0.2
+scale_max = 0.3
+scale_curve = SubResource("Scale_texture")
+color_ramp = SubResource("Fade_texture")
+color_initial_ramp = SubResource("Initial_alpha_texture")
+anim_offset_max = 1.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_orp8h"]
+particles_animation = true
+particles_anim_h_frames = 3
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_x_right"]
+_limits = [0.0, 6.666667, 0.0, 1.0]
+_data = [Vector2(0, 6.666667), 0.0, 0.0, 1, 1, Vector2(1, 0), 0.0, 0.0, 1, 1]
+point_count = 2
+
+[sub_resource type="CurveXYZTexture" id="Velocity_right"]
+curve_x = SubResource("Curve_x_right")
+curve_y = SubResource("Curve_y")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_right"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape_offset = Vector3(15, 2, 0)
+emission_shape = 3
+emission_box_extents = Vector3(20, 2, 0)
+angle_max = 360.0
+spread = 0.0
+angular_velocity_min = -200.0
+angular_velocity_max = 200.0
+directional_velocity_min = 10.0
+directional_velocity_max = 40.0
+directional_velocity_curve = SubResource("Velocity_right")
+gravity = Vector3(0, 0, 0)
+scale_min = 0.2
+scale_max = 0.3
+scale_curve = SubResource("Scale_texture")
+color_ramp = SubResource("Fade_texture")
+color_initial_ramp = SubResource("Initial_alpha_texture")
+anim_offset_max = 1.0
+
+[node name="SquashDust" type="Node2D" unique_id=775777682 node_paths=PackedStringArray("left_particles", "right_particles")]
+script = ExtResource("1_wvw85")
+left_particles = NodePath("DustLLeft")
+right_particles = NodePath("DustLRight")
+
+[node name="DustLLeft" type="GPUParticles2D" parent="." unique_id=1209123414]
+material = SubResource("CanvasItemMaterial_78hlx")
+emitting = false
+amount = 12
+texture = ExtResource("2_78hlx")
+lifetime = 0.3
+one_shot = true
+explosiveness = 1.0
+use_fixed_seed = true
+seed = 3829551256
+fixed_fps = 100
+fract_delta = false
+visibility_rect = Rect2(-90, -50, 180, 100)
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_left")
+
+[node name="DustLRight" type="GPUParticles2D" parent="." unique_id=1696537671]
+material = SubResource("CanvasItemMaterial_orp8h")
+emitting = false
+amount = 12
+texture = ExtResource("2_78hlx")
+lifetime = 0.3
+one_shot = true
+explosiveness = 1.0
+use_fixed_seed = true
+seed = 3451949431
+fixed_fps = 100
+fract_delta = false
+visibility_rect = Rect2(-90, -50, 180, 100)
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_right")

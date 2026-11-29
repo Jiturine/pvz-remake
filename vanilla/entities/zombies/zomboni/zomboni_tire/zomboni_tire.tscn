@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://bn5gcskp4dg7d"]
+
+[ext_resource type="Script" uid="uid://dju6ectmcajq4" path="res://vanilla/entities/zombies/zomboni/zomboni_tire/zomboni_tire.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dn0yvxmjmdlyr" path="res://vanilla/entities/zombies/zomboni/zomboni_tire/dirtsmall.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://bwmskr3itejr3" path="res://vanilla/entities/zombies/zomboni/zomboni_tire/ZamboniSmoke.png" id="3"]
+
+[sub_resource type="CanvasItemMaterial" id="DirtAtlas"]
+particles_animation = true
+particles_anim_h_frames = 8
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="ParticleProcessMaterial" id="DirtMaterial"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+spread = 40.0
+initial_velocity_min = 50.0
+initial_velocity_max = 200.0
+angular_velocity_min = -720.0
+angular_velocity_max = 720.0
+gravity = Vector3(0, 500, 0)
+scale_min = 0.5
+scale_max = 0.6
+anim_offset_max = 1.0
+
+[sub_resource type="CanvasItemMaterial" id="SmokeAtlas"]
+particles_animation = true
+particles_anim_h_frames = 3
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="ParticleProcessMaterial" id="SmokeMaterial"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 10.0
+spread = 180.0
+initial_velocity_min = 20.0
+initial_velocity_max = 80.0
+angular_velocity_min = -100.0
+angular_velocity_max = 100.0
+gravity = Vector3(0, 0, 0)
+damping_min = 20.0
+damping_max = 80.0
+scale_max = 2.0
+anim_offset_max = 1.0
+
+[node name="ZomboniTire" type="Node2D" unique_id=1426379653 node_paths=PackedStringArray("dirt", "smoke")]
+script = ExtResource("1")
+dirt = NodePath("Dirt")
+smoke = NodePath("Smoke")
+
+[node name="Dirt" type="GPUParticles2D" parent="." unique_id=1221882685]
+material = SubResource("DirtAtlas")
+emitting = false
+amount = 10
+texture = ExtResource("2")
+lifetime = 0.4
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("DirtMaterial")
+
+[node name="Smoke" type="GPUParticles2D" parent="." unique_id=866266219]
+material = SubResource("SmokeAtlas")
+emitting = false
+texture = ExtResource("3")
+lifetime = 0.6
+one_shot = true
+explosiveness = 0.8
+process_material = SubResource("SmokeMaterial")

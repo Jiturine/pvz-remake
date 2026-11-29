@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://vanilla/global/ui/hammer_cursor/hammer_cursor.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://vanilla/global/shared_content/hammer/hammer.tscn" id="2_hammer"]
+
+[node name="HammerCursor" type="CanvasLayer" node_paths=PackedStringArray("hammer")]
+layer = 20
+script = ExtResource("1_script")
+hammer = NodePath("Hammer")
+
+[node name="Hammer" parent="." instance=ExtResource("2_hammer")]

@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://ox3du2rksib3"]
+
+[ext_resource type="Texture2D" uid="uid://dombax7ol31k2" path="res://vanilla/global/credits/credits_discolights/images/Spotlight.png" id="0_fuck"]
+[ext_resource type="Animation" uid="uid://b6n21tmdwfy30" path="res://vanilla/global/credits/credits_discolights/animations/DiscoLights.tres" id="2_q56qg"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fuck"]
+_data = {
+&"DiscoLights": ExtResource("2_q56qg")
+}
+
+[node name="Credits_DiscoLights" type="Node2D" unique_id=1594479195]
+
+[node name="Spot1" type="Sprite2D" parent="." unique_id=57943724]
+position = Vector2(530.3, -137)
+scale = Vector2(3.802, 4.381)
+texture = ExtResource("0_fuck")
+centered = false
+
+[node name="Spot2" type="Sprite2D" parent="." unique_id=509515071]
+visible = false
+centered = false
+
+[node name="Spot3" type="Sprite2D" parent="." unique_id=122399587]
+visible = false
+centered = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=602315988]
+libraries/ = SubResource("AnimationLibrary_fuck")

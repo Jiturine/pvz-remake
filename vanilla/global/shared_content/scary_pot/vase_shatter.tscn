@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://7iqu38rg1mjv"]
+
+[ext_resource type="Script" uid="uid://c35piirn5krv0" path="res://vanilla/global/shared_content/scary_pot/vase_shatter.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://0yc7eba5odpo" path="res://vanilla/global/shared_content/scary_pot/vase_chunks.png" id="2_chunks"]
+[ext_resource type="Shader" uid="uid://clo485175losc" path="res://vanilla/global/shared_content/scary_pot/vase_shatter.gdshader" id="3_motion"]
+
+[sub_resource type="AtlasTexture" id="Row0"]
+atlas = ExtResource("2_chunks")
+region = Rect2(0, 0, 288, 32)
+
+[sub_resource type="AtlasTexture" id="Row1"]
+atlas = ExtResource("2_chunks")
+region = Rect2(0, 32, 288, 32)
+
+[sub_resource type="AtlasTexture" id="Row2"]
+atlas = ExtResource("2_chunks")
+region = Rect2(0, 64, 288, 32)
+
+[sub_resource type="CanvasItemMaterial" id="Frames"]
+particles_animation = true
+particles_anim_h_frames = 9
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="ShaderMaterial" id="Motion"]
+resource_local_to_scene = true
+shader = ExtResource("3_motion")
+shader_parameter/ground_y = 40.0
+shader_parameter/ground_jitter = Vector2(-6.5, 6.5)
+shader_parameter/emission_min = Vector2(-25, -35)
+shader_parameter/emission_max = Vector2(25, 35)
+shader_parameter/launch_speed = Vector2(40, 80)
+shader_parameter/gravity = 700.0
+shader_parameter/bounce = 0.4
+shader_parameter/spin_speed = 1120.0
+
+[node name="VaseShatter" type="Node2D" unique_id=1558705775 node_paths=PackedStringArray("particles")]
+z_index = 100
+script = ExtResource("1_script")
+particles = NodePath("Chunks")
+row_textures = Array[Texture2D]([SubResource("Row0"), SubResource("Row1"), SubResource("Row2")])
+
+[node name="Chunks" type="GPUParticles2D" parent="." unique_id=186284129]
+material = SubResource("Frames")
+emitting = false
+amount = 16
+texture = SubResource("Row0")
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 100
+visibility_rect = Rect2(-160, -160, 360, 600)
+local_coords = true
+process_material = SubResource("Motion")

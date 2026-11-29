@@ -1,0 +1,240 @@
+[gd_scene format=3 uid="uid://clm0yxd3terqv"]
+
+[ext_resource type="Animation" uid="uid://btey3u1215boc" path="res://vanilla/global/shared_content/garden_sprout/animations/ZenGarden_sprout_flower.tres" id="1_k068l"]
+[ext_resource type="Animation" uid="uid://dco2asuj2rdli" path="res://vanilla/global/shared_content/garden_sprout/animations/ZenGarden_sprout_idle.tres" id="2_tbdbj"]
+[ext_resource type="Animation" uid="uid://bexfn3e7jk3o2" path="res://vanilla/global/shared_content/garden_sprout/animations/ZenGarden_sprout_idle_noflower.tres" id="3_c1dnb"]
+[ext_resource type="Animation" uid="uid://dkjhk5i6xjysu" path="res://vanilla/global/shared_content/garden_sprout/animations/ZenGarden_sprout_sprout.tres" id="4_wwp1i"]
+[ext_resource type="Texture2D" uid="uid://bhwjfj65pddmq" path="res://vanilla/global/shared_content/garden_sprout/images/PotatoMine_rock3.png" id="5_s1atp"]
+[ext_resource type="Texture2D" uid="uid://bv1obw5c00ak4" path="res://vanilla/global/shared_content/garden_sprout/images/sprout_body.png" id="6_6nkjj"]
+[ext_resource type="Texture2D" uid="uid://bmmhacsrkyltm" path="res://vanilla/global/shared_content/garden_sprout/images/PotatoMine_rock1.png" id="7_53lvf"]
+[ext_resource type="Texture2D" uid="uid://n3xu6wsf8n8u" path="res://vanilla/global/shared_content/garden_sprout/images/sprout_petal.png" id="8_vgvra"]
+[ext_resource type="Script" uid="uid://cj86so22qv281" path="res://vanilla/entities/effect_layer.gd" id="9_6fkdt"]
+[ext_resource type="Script" path="res://vanilla/global/shared_content/garden_sprout/garden_sprout.gd" id="sprout_script"]
+
+[ext_resource type="Shader" path="res://vanilla/entities/effect_layer.gdshader" id="effect_shader"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ppjoa"]
+_data = {
+&"Flower": ExtResource("1_k068l"),
+&"Idle": ExtResource("2_tbdbj"),
+&"IdleNoFlower": ExtResource("3_c1dnb"),
+&"Sprout": ExtResource("4_wwp1i")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tbdbj"]
+animation = &"Flower"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_c1dnb"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_wwp1i"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_k068l"]
+graph_offset = Vector2(-357.33334, 48.666668)
+nodes/output/position = Vector2(346.66666, 146.66667)
+nodes/Flower/node = SubResource("AnimationNodeAnimation_tbdbj")
+nodes/Flower/position = Vector2(-160, 120)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_wwp1i")
+nodes/TimeSeek/position = Vector2(0, 133.33333)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_c1dnb")
+nodes/TimeScale/position = Vector2(173.33333, 146.66667)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Flower", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_s1atp"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_6nkjj"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_53lvf"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_ghi8e"]
+graph_offset = Vector2(-358, 37.333332)
+nodes/Idle/node = SubResource("AnimationNodeAnimation_s1atp")
+nodes/Idle/position = Vector2(-146.66667, 106.666664)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_53lvf")
+nodes/TimeSeek/position = Vector2(0, 106.666664)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_6nkjj")
+nodes/TimeScale/position = Vector2(146.66667, 93.333336)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Idle", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_k068l"]
+animation = &"IdleNoFlower"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_tbdbj"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_c1dnb"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_tbdbj"]
+graph_offset = Vector2(-438.66666, 51.333332)
+nodes/IdleNoFlower/node = SubResource("AnimationNodeAnimation_k068l")
+nodes/IdleNoFlower/position = Vector2(-196.02002, 158.91335)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_c1dnb")
+nodes/TimeSeek/position = Vector2(-13.333333, 146.66667)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_tbdbj")
+nodes/TimeScale/position = Vector2(146.66667, 133.33333)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"IdleNoFlower", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wwp1i"]
+animation = &"Sprout"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_s1atp"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_6nkjj"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_c1dnb"]
+graph_offset = Vector2(-208.60014, 56.913086)
+nodes/output/position = Vector2(426.66666, 146.66667)
+nodes/Sprout/node = SubResource("AnimationNodeAnimation_wwp1i")
+nodes/Sprout/position = Vector2(-53.333332, 160)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_6nkjj")
+nodes/TimeSeek/position = Vector2(93.333336, 146.66667)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_s1atp")
+nodes/TimeScale/position = Vector2(253.33333, 146.66667)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Sprout", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wwp1i"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_s1atp"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_k068l"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vgvra"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_1xduj"]
+states/Flower/node = SubResource("AnimationNodeBlendTree_k068l")
+states/Flower/position = Vector2(343, 48.333332)
+states/Idle/node = SubResource("AnimationNodeBlendTree_ghi8e")
+states/Idle/position = Vector2(531, 56)
+states/IdleNoFlower/node = SubResource("AnimationNodeBlendTree_tbdbj")
+states/IdleNoFlower/position = Vector2(522, 150)
+states/Sprout/node = SubResource("AnimationNodeBlendTree_c1dnb")
+states/Sprout/position = Vector2(343.33334, 149.22221)
+states/Start/position = Vector2(198, 95)
+transitions = ["Flower", "Idle", SubResource("AnimationNodeStateMachineTransition_wwp1i"), "Start", "Sprout", SubResource("AnimationNodeStateMachineTransition_s1atp"), "Sprout", "IdleNoFlower", SubResource("AnimationNodeStateMachineTransition_k068l"), "Start", "Flower", SubResource("AnimationNodeStateMachineTransition_vgvra")]
+graph_offset = Vector2(-56, -29)
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_ea44d"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_0g6oy"]
+graph_offset = Vector2(-425.23087, 54.71815)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_ea44d")
+nodes/TimeScale/position = Vector2(140, 120)
+nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_1xduj")
+nodes/StateMachine/position = Vector2(-100, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"StateMachine"]
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial_1"]
+resource_local_to_scene = true
+shader = ExtResource("effect_shader")
+
+[node name="ZenGarden_sprout" type="Node2D" unique_id=606051353 node_paths=PackedStringArray("animation_tree")]
+script = ExtResource("sprout_script")
+animation_tree = NodePath("AnimationTree")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=297124323]
+libraries/ = SubResource("AnimationLibrary_ppjoa")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1192316491]
+deterministic = false
+tree_root = SubResource("AnimationNodeBlendTree_0g6oy")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeScale/scale = 1.0
+parameters/StateMachine/Flower/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Flower/TimeScale/scale = 1.0
+parameters/StateMachine/Idle/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Idle/TimeScale/scale = 1.0
+parameters/StateMachine/IdleNoFlower/TimeSeek/seek_request = -1.0
+parameters/StateMachine/IdleNoFlower/TimeScale/scale = 1.0
+parameters/StateMachine/Sprout/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Sprout/TimeScale/scale = 1.0
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=196036069]
+script = ExtResource("9_6fkdt")
+effect_material = SubResource("EffectMaterial_1")
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=1703040692]
+position = Vector2(-39.42198, -69.16246)
+
+[node name="Rock" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1557117623]
+position = Vector2(40, 64.8)
+rotation = 0.262
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("5_s1atp")
+centered = false
+
+[node name="Sprout" type="Sprite2D" parent="Body/BodyCorrect" unique_id=92866598]
+position = Vector2(30.328735, 48.95939)
+scale = Vector2(0.8, 0.6902184)
+skew = -0.12591949
+texture = ExtResource("6_6nkjj")
+centered = false
+
+[node name="Layer 26" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1425845699]
+visible = false
+centered = false
+
+[node name="Layer 27" type="Sprite2D" parent="Body/BodyCorrect" unique_id=408590060]
+visible = false
+centered = false
+
+[node name="Rock1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1191565687]
+position = Vector2(33.8, 71.8)
+rotation = -2.093
+scale = Vector2(0.424, 0.424)
+texture = ExtResource("5_s1atp")
+centered = false
+
+[node name="Rock2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1142190117]
+position = Vector2(40.9, 64.7)
+scale = Vector2(0.382, 0.359)
+texture = ExtResource("5_s1atp")
+centered = false
+
+[node name="Rock3" type="Sprite2D" parent="Body/BodyCorrect" unique_id=302876637]
+position = Vector2(36, 66.3)
+rotation = 0.262
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("5_s1atp")
+centered = false
+
+[node name="Rock4" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1497228946]
+position = Vector2(41.3, 67.1)
+rotation = 0.262
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("5_s1atp")
+centered = false
+
+[node name="Rock5" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1818690158]
+position = Vector2(37, 71.1)
+rotation = -1.831
+scale = Vector2(0.555, 0.555)
+texture = ExtResource("7_53lvf")
+centered = false
+
+[node name="Sprout_petal" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1549351517]
+position = Vector2(35.86935, 38.88314)
+rotation = 1.3427242
+scale = Vector2(0.7284751, 0.7866437)
+skew = 0.1057509
+texture = ExtResource("8_vgvra")
+centered = false
+
+[node name="Sprout_petal1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=603045040]
+position = Vector2(42.62184, 40.995018)
+rotation = 2.3760116
+scale = Vector2(0.72279316, 0.8153563)
+skew = -3.2292566
+texture = ExtResource("8_vgvra")
+centered = false
+
+[node name="Sprout_petal2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=530841588]
+position = Vector2(25.904982, 46.159386)
+rotation = 0.07915704
+scale = Vector2(0.80847514, 0.73143685)
+skew = -0.07200758
+texture = ExtResource("8_vgvra")
+centered = false

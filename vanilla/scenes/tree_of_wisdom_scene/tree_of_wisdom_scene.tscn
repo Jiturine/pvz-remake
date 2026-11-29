@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://xnwau1yrwx3"]
+
+[ext_resource type="Texture2D" uid="uid://da57557t5k1sq" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_background.png" id="1_j2at2"]
+[ext_resource type="PackedScene" uid="uid://bb4y2ienpo6q0" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom_clouds/tree_of_wisdom_clouds.tscn" id="2_hee30"]
+[ext_resource type="PackedScene" uid="uid://cfqbdn6n6gkme" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom/tree_of_wisdom.tscn" id="2_qmdsb"]
+[ext_resource type="Script" uid="uid://cq8bt8208pscr" path="res://vanilla/scenes/tree_of_wisdom_scene/tree_of_wisdom_scene.gd" id="4_script"]
+[ext_resource type="FontFile" uid="uid://c2v6pq5tfmtye" path="res://vanilla/fonts/方正艺黑.TTF" id="5_65rmi"]
+[ext_resource type="Texture2D" uid="uid://6qomx0lgimjh" path="res://vanilla/global/credits/credits_we_are_the_undead/images/Store_SpeechBubble2.png" id="5_wisdom_bubble"]
+[ext_resource type="FontFile" uid="uid://blfi3fw45scas" path="res://vanilla/fonts/方正卡通.TTF" id="6_mvxyo"]
+
+[sub_resource type="StyleBoxEmpty" id="InteractionEmpty"]
+
+[node name="TreeOfWisdomScene" type="Node2D" unique_id=1431504392 node_paths=PackedStringArray("interaction_button", "clouds", "height_label", "wisdom_label", "tree", "wisdom_bubble", "wisdom_timer")]
+script = ExtResource("4_script")
+interaction_button = NodePath("TreeOfWisdom/InteractionButton")
+clouds = NodePath("TreeOfWisdomClouds")
+height_label = NodePath("TreeHUD/HeightLabel")
+wisdom_label = NodePath("TreeHUD/WisdomBubble/WisdomLabel")
+tree = NodePath("TreeOfWisdom")
+wisdom_bubble = NodePath("TreeHUD/WisdomBubble")
+wisdom_timer = NodePath("WisdomTimer")
+
+[node name="CanvasLayerBackground" type="CanvasLayer" parent="." unique_id=1919261978]
+layer = -1
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayerBackground" unique_id=727513684]
+texture = ExtResource("1_j2at2")
+centered = false
+
+[node name="TreeOfWisdomClouds" parent="." unique_id=1143189439 instance=ExtResource("2_hee30")]
+position = Vector2(133, 0)
+
+[node name="TreeOfWisdom" parent="." unique_id=982212152 instance=ExtResource("2_qmdsb")]
+position = Vector2(133, 22)
+
+[node name="InteractionButton" type="Button" parent="TreeOfWisdom" unique_id=1110910448]
+offset_left = 260.0
+offset_top = 130.0
+offset_right = 540.0
+offset_bottom = 470.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("InteractionEmpty")
+theme_override_styles/pressed = SubResource("InteractionEmpty")
+theme_override_styles/hover = SubResource("InteractionEmpty")
+theme_override_styles/hover_pressed = SubResource("InteractionEmpty")
+theme_override_styles/disabled = SubResource("InteractionEmpty")
+theme_override_styles/focus = SubResource("InteractionEmpty")
+action_mode = 0
+flat = true
+
+[node name="TreeHUD" type="CanvasLayer" parent="." unique_id=85131447]
+
+[node name="HeightLabel" type="Label" parent="TreeHUD" unique_id=1363721106]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 428.86438
+offset_top = 22.5
+offset_right = -428.86438
+offset_bottom = 45.5
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("5_65rmi")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WisdomBubble" type="TextureRect" parent="TreeHUD" unique_id=1725807858]
+visible = false
+offset_left = 678.0
+offset_right = 958.0
+offset_bottom = 183.0
+mouse_filter = 2
+texture = ExtResource("5_wisdom_bubble")
+
+[node name="WisdomLabel" type="Label" parent="TreeHUD/WisdomBubble" unique_id=1070266632]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 6.0
+offset_right = 258.0
+offset_bottom = 150.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("6_mvxyo")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="WisdomTimer" type="Timer" parent="." unique_id=1366042010]
+wait_time = 10.0
+one_shot = true
+
+[connection signal="pressed" from="TreeOfWisdom/InteractionButton" to="." method="_on_tree_clicked"]

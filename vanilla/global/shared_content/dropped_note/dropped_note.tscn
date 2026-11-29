@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://vanilla/global/shared_content/dropped_note/dropped_note.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://vanilla/global/shared_content/dropped_note/ZombieNoteSmall.png" id="2_note"]
+[ext_resource type="Texture2D" path="res://vanilla/global/shared_content/dropped_card/DownArrow.png" id="3_arrow"]
+[ext_resource type="Texture2D" path="res://vanilla/global/shared_content/dropped_shovel/AwardPickupGlow.png" id="4_glow"]
+
+[node name="DroppedNote" type="Node2D" node_paths=PackedStringArray("button", "pickup_glow", "pickup_arrow")]
+z_index = 90
+script = ExtResource("1_script")
+button = NodePath("Button")
+pickup_glow = NodePath("PickupGlow")
+pickup_arrow = NodePath("PickupArrow")
+
+[node name="PickupGlow" type="Sprite2D" parent="."]
+texture = ExtResource("4_glow")
+
+[node name="Note" type="Sprite2D" parent="."]
+texture = ExtResource("2_note")
+
+[node name="PickupArrow" type="Sprite2D" parent="."]
+position = Vector2(0, -58)
+texture = ExtResource("3_arrow")
+
+[node name="Button" type="Button" parent="."]
+offset_left = -39.0
+offset_top = -26.0
+offset_right = 39.0
+offset_bottom = 26.0
+mouse_default_cursor_shape = 2
+flat = true

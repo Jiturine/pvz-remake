@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://ddci3v2aatq3j"]
+
+[ext_resource type="Script" uid="uid://bmgqvj24v6aj" path="res://vanilla/entities/projectiles/puff/puff_splat/puff_splat.gd" id="1_7esv7"]
+[ext_resource type="Texture2D" uid="uid://cu4l5vk5jq4n" path="res://vanilla/entities/projectiles/puff/puff_splat/PuffShroom_puff2.png" id="2_x43xk"]
+
+[sub_resource type="Curve" id="Curve_1chne"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.8, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_vp1gu"]
+curve = SubResource("Curve_1chne")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_xsb8q"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 10.0
+angle_min = -199.99998
+angle_max = 200.00002
+direction = Vector3(0, -1, 0)
+spread = 180.0
+initial_velocity_min = 50.0
+initial_velocity_max = 100.0
+gravity = Vector3(0, 300, 0)
+damping_min = 10.0
+damping_max = 10.0
+scale_min = 0.59999996
+scale_max = 0.79999995
+alpha_curve = SubResource("CurveTexture_vp1gu")
+
+[node name="PuffSplat" type="Node2D" unique_id=391466167 node_paths=PackedStringArray("splat_bits_particles")]
+z_index = 2000
+z_as_relative = false
+script = ExtResource("1_7esv7")
+splat_bits_particles = NodePath("PuffSplatBits")
+
+[node name="PuffSplatBits" type="GPUParticles2D" parent="." unique_id=478672473]
+emitting = false
+amount = 10
+texture = ExtResource("2_x43xk")
+lifetime = 0.2
+one_shot = true
+explosiveness = 1.0
+use_fixed_seed = true
+seed = 874594012
+draw_order = 0
+process_material = SubResource("ParticleProcessMaterial_xsb8q")

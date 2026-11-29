@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://2cp08g5jtghq"]
+
+[ext_resource type="PackedScene" path="res://vanilla/cards/upgrade_card.tscn" id="1_p01cy"]
+[ext_resource type="Texture2D" path="res://vanilla/entities/plants/gloom_shroom/card_portrait.png" id="4_u4iag"]
+
+[node name="Card" unique_id=54760021 instance=ExtResource("1_p01cy") node_paths=PackedStringArray("portrait")]
+portrait = NodePath("Background/Entity")
+
+[node name="Entity" type="TextureRect" parent="Background" index="2" unique_id=1065922966]
+layout_mode = 0
+offset_left = -2
+offset_top = 6
+offset_right = 52
+offset_bottom = 60
+mouse_filter = 2
+texture = ExtResource("4_u4iag")
+expand_mode = 1

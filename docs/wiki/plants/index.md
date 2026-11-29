@@ -1,0 +1,55 @@
+# 植物
+
+按游戏内图鉴顺序列出各植物的行为、组件与主要参数。
+
+| 植物 |
+| --- |
+| [豌豆射手](./peashooter.md) |
+| [向日葵](./sunflower.md) |
+| [樱桃炸弹](./cherry-bomb.md) |
+| [坚果墙](./wallnut.md) |
+| [土豆雷](./potato-mine.md) |
+| [寒冰射手](./snow-pea.md) |
+| [大嘴花](./chomper.md) |
+| [双发射手](./repeater.md) |
+| [小喷菇](./puff-shroom.md) |
+| [阳光菇](./sun-shroom.md) |
+| [大喷菇](./fume-shroom.md) |
+| [墓碑吞噬者](./grave-buster.md) |
+| [魅惑菇](./hypno-shroom.md) |
+| [胆小菇](./scaredy-shroom.md) |
+| [寒冰菇](./ice-shroom.md) |
+| [毁灭菇](./doom-shroom.md) |
+| [睡莲](./lily-pad.md) |
+| [窝瓜](./squash.md) |
+| [三线射手](./threepeater.md) |
+| [缠绕海草](./tangle-kelp.md) |
+| [火爆辣椒](./jalapeno.md) |
+| [地刺](./spikeweed.md) |
+| [火炬树桩](./torchwood.md) |
+| [高坚果](./tallnut.md) |
+| [海蘑菇](./sea-shroom.md) |
+| [路灯花](./plantern.md) |
+| [仙人掌](./cactus.md) |
+| [三叶草](./blover.md) |
+| [裂荚射手](./split-pea.md) |
+| [杨桃](./starfruit.md) |
+| [南瓜头](./pumpkin.md) |
+| [磁力菇](./magnet-shroom.md) |
+| [卷心菜投手](./cabbage-pult.md) |
+| [花盆](./flower-pot.md) |
+| [玉米投手](./kernel-pult.md) |
+| [咖啡豆](./coffee-bean.md) |
+| [大蒜](./garlic.md) |
+| [叶子保护伞](./umbrella-leaf.md) |
+| [金盏花](./marigold.md) |
+| [西瓜投手](./melon-pult.md) |
+| [机枪射手](./gatling-pea.md) |
+| [双子向日葵](./twin-sunflower.md) |
+| [忧郁菇](./gloom-shroom.md) |
+| [香蒲](./cattail.md) |
+| [冰瓜投手](./winter-melon.md) |
+| [吸金磁](./gold-magnet.md) |
+| [地刺王](./spikerock.md) |
+| [玉米加农炮](./cob-cannon.md) |
+| [模仿者](./imitater.md) |

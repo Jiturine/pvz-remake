@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://dptqv6t824mug"]
+
+[ext_resource type="Script" path="res://vanilla/global/shared_content/rain/rain_storm.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://frg6le8vm830" path="res://vanilla/global/shared_content/rain/Rain.png" id="2_rain"]
+[ext_resource type="Shader" uid="uid://hojth8li4r2u" path="res://vanilla/global/shared_content/rain/storm_weather.gdshader" id="3_shader"]
+[ext_resource type="Shader" uid="uid://ctaea8u4bpyd5" path="res://vanilla/global/shared_content/rain/rain_curtain.gdshader" id="4_curtain"]
+
+[sub_resource type="ShaderMaterial" id="NearRainMaterial"]
+resource_local_to_scene = true
+shader = ExtResource("4_curtain")
+shader_parameter/rain_texture = ExtResource("2_rain")
+shader_parameter/tile_size = Vector2(100, 100)
+shader_parameter/velocity = Vector2(-100, 500)
+shader_parameter/elapsed = 0.0
+
+[sub_resource type="ShaderMaterial" id="FarRainMaterial"]
+resource_local_to_scene = true
+shader = ExtResource("4_curtain")
+shader_parameter/rain_texture = ExtResource("2_rain")
+shader_parameter/tile_size = Vector2(150, 150)
+shader_parameter/velocity = Vector2(-93.1677, 454.54544)
+shader_parameter/elapsed = 0.0
+
+[sub_resource type="ShaderMaterial" id="WeatherMaterial"]
+resource_local_to_scene = true
+shader = ExtResource("3_shader")
+shader_parameter/darkness = 1.0
+shader_parameter/whiteness = 0.0
+
+[node name="RainStorm" type="Node2D" unique_id=1342363245 node_paths=PackedStringArray("near_rain", "far_rain", "storm_overlay")]
+script = ExtResource("1_script")
+near_rain = NodePath("RainCurtain/Near")
+far_rain = NodePath("RainCurtain/Far")
+storm_overlay = NodePath("StormPostProcess/Overlay")
+
+[node name="RainCurtain" type="CanvasLayer" parent="." unique_id=1418669683]
+layer = -3
+
+[node name="Near" type="ColorRect" parent="RainCurtain" unique_id=2089560126]
+material = SubResource("NearRainMaterial")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Far" type="ColorRect" parent="RainCurtain" unique_id=2012967877]
+material = SubResource("FarRainMaterial")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="StormPostProcess" type="CanvasLayer" parent="." unique_id=1936193904]
+layer = -2
+
+[node name="Capture" type="BackBufferCopy" parent="StormPostProcess" unique_id=1516706559]
+copy_mode = 2
+
+[node name="Overlay" type="ColorRect" parent="StormPostProcess" unique_id=1215135619]
+material = SubResource("WeatherMaterial")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="FlashInput" type="CanvasLayer" parent="." unique_id=1077243736]
+layer = 99
+
+[node name="Capture" type="BackBufferCopy" parent="FlashInput" unique_id=2002014835]
+copy_mode = 2

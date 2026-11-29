@@ -1,0 +1,302 @@
+[gd_scene format=3 uid="uid://boy6q31w0wo47"]
+
+[ext_resource type="Texture2D" uid="uid://cx4fjtcriujks" path="res://vanilla/global/credits/credits_crazydave/images/Crazydave_zombie_body.png" id="1_uh56x"]
+[ext_resource type="Texture2D" uid="uid://dgdkehjv4u2ni" path="res://vanilla/global/credits/credits_crazydave/images/Crazydave_zombie_upperleg1.png" id="2_hs3uq"]
+[ext_resource type="Texture2D" uid="uid://bijpdosivgv7d" path="res://vanilla/global/credits/credits_crazydave/images/Crazydave_zombie_upperleg2.png" id="3_ssdx4"]
+[ext_resource type="Texture2D" uid="uid://di1nuth2vwpjo" path="res://vanilla/global/credits/credits_crazydave/images/Crazydave_zombie_lowerleg1.png" id="4_dcmd4"]
+[ext_resource type="Texture2D" uid="uid://du4bb0tesrjot" path="res://vanilla/global/credits/credits_crazydave/images/Crazydave_zombie_foot1.png" id="5_ak8qp"]
+[ext_resource type="Texture2D" uid="uid://ww0u0c2janrv" path="res://vanilla/global/credits/credits_crazydave/images/Crazydave_zombie_lowerleg2.png" id="6_1nwdx"]
+[ext_resource type="Texture2D" uid="uid://bdts6p8yi5ftc" path="res://vanilla/global/credits/credits_crazydave/images/Crazydave_zombie_foot2.png" id="7_ie1no"]
+[ext_resource type="Texture2D" uid="uid://dkrtm8u00wgga" path="res://vanilla/global/credits/credits_crazydave/images/Crazydave_zombie_arm1.png" id="8_r8seh"]
+[ext_resource type="Texture2D" uid="uid://cu5bnr16mh4nl" path="res://vanilla/global/credits/credits_crazydave/images/Crazydave_zombie_arm2.png" id="9_cpuap"]
+[ext_resource type="Texture2D" uid="uid://q73svlcj2hd5" path="res://vanilla/global/credits/credits_crazydave/images/Crazydave_zombie_head2.png" id="10_pdovo"]
+[ext_resource type="Texture2D" uid="uid://cva0fywc0id1o" path="res://vanilla/global/credits/credits_crazydave/images/Crazydave_zombie_head1.png" id="11_2jf7k"]
+[ext_resource type="Texture2D" uid="uid://cci8h4w1agyaw" path="res://vanilla/global/credits/credits_crazydave/images/Crazydave_innerpants.png" id="12_c18ol"]
+[ext_resource type="Texture2D" uid="uid://dk1he8u55ebxb" path="res://vanilla/global/credits/credits_crazydave/images/Crazydave_foot2.png" id="13_i7dtc"]
+[ext_resource type="Texture2D" uid="uid://du72q15w6d6u5" path="res://vanilla/global/credits/credits_crazydave/images/Crazydave_foot1.png" id="14_rao1j"]
+[ext_resource type="Texture2D" uid="uid://csb7qh27ba0q" path="res://vanilla/global/credits/credits_crazydave/images/Crazydave_body2.png" id="15_0nw3h"]
+[ext_resource type="Texture2D" uid="uid://dujh450en5cmq" path="res://vanilla/global/credits/credits_crazydave/images/Crazydave_zombie_grabhand.png" id="16_cygfe"]
+[ext_resource type="Texture2D" uid="uid://2li3ybllcw7j" path="res://vanilla/global/credits/credits_crazydave/images/Crazydave_body1.png" id="17_gmre7"]
+[ext_resource type="Texture2D" uid="uid://s8kndo7aqxm6" path="res://vanilla/global/credits/credits_crazydave/images/Crazydave_head.png" id="18_gnjee"]
+[ext_resource type="Texture2D" uid="uid://6m7m7hn7gl2i" path="res://vanilla/global/credits/credits_crazydave/images/Crazydave_beard.png" id="19_gd3uf"]
+[ext_resource type="Texture2D" uid="uid://i4ydktv5duiv" path="res://vanilla/global/credits/credits_crazydave/images/Crazydave_mouth2.png" id="20_7yrpy"]
+[ext_resource type="Texture2D" uid="uid://ult3phauw1ti" path="res://vanilla/global/credits/credits_crazydave/images/Crazydave_eye.png" id="21_jxkya"]
+[ext_resource type="Texture2D" uid="uid://buqd7xgckiw1w" path="res://vanilla/global/credits/credits_crazydave/images/Crazydave_eyebrow.png" id="22_1li13"]
+[ext_resource type="Texture2D" uid="uid://baef8eoltog4o" path="res://vanilla/global/credits/credits_crazydave/images/Crazydave_pot.png" id="23_npr0u"]
+[ext_resource type="Texture2D" uid="uid://bc3vp3wm0mao2" path="res://vanilla/global/credits/credits_crazydave/images/Crazydave_innerarm.png" id="24_q1n1w"]
+[ext_resource type="Texture2D" uid="uid://dsma7ejiakg76" path="res://vanilla/global/credits/credits_crazydave/images/Crazydave_innerhand.png" id="25_gjqow"]
+[ext_resource type="Texture2D" uid="uid://xi8oyk7cl8gp" path="res://vanilla/global/credits/credits_crazydave/images/Crazydave_innerfinger1.png" id="26_yhvpc"]
+[ext_resource type="Texture2D" uid="uid://bf3q484etriig" path="res://vanilla/global/credits/credits_crazydave/images/Crazydave_innerfinger2.png" id="27_jdjv3"]
+[ext_resource type="Texture2D" uid="uid://b8n5wwr7y34da" path="res://vanilla/global/credits/credits_crazydave/images/Crazydave_innerfinger3.png" id="28_3fapo"]
+[ext_resource type="Texture2D" uid="uid://3guuy25rmmod" path="res://vanilla/global/credits/credits_crazydave/images/Crazydave_innerfinger4.png" id="29_2qnib"]
+[ext_resource type="Texture2D" uid="uid://bxoi7pl5675bp" path="res://vanilla/global/credits/credits_crazydave/images/Crazydave_outerarm.png" id="30_4hykg"]
+[ext_resource type="Texture2D" uid="uid://bygy6qsf4eyb5" path="res://vanilla/global/credits/credits_crazydave/images/Crazydave_outerhand.png" id="31_gsddh"]
+[ext_resource type="Texture2D" uid="uid://dwgxjv8iu2c1g" path="res://vanilla/global/credits/credits_crazydave/images/Crazydave_outerfinger1.png" id="32_w7phj"]
+[ext_resource type="Texture2D" uid="uid://cufkttt45gsdn" path="res://vanilla/global/credits/credits_crazydave/images/Crazydave_outerfinger2.png" id="33_8fma0"]
+[ext_resource type="Texture2D" uid="uid://bwuvodurpxbks" path="res://vanilla/global/credits/credits_crazydave/images/Crazydave_outerfinger3.png" id="34_whegy"]
+[ext_resource type="Texture2D" uid="uid://7ssb5bh3x88l" path="res://vanilla/global/credits/credits_crazydave/images/Crazydave_outerfinger4.png" id="35_cvptk"]
+[ext_resource type="Animation" uid="uid://dg4eoy2kx24m5" path="res://vanilla/global/credits/credits_crazydave/animations/CrazyDave.tres" id="36_wfr4l"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fuck"]
+_data = {
+&"CrazyDave": ExtResource("36_wfr4l")
+}
+
+[node name="Credits_CrazyDave" type="Node2D" unique_id=1786620187]
+
+[node name="Rope" type="Sprite2D" parent="." unique_id=928893247]
+visible = false
+centered = false
+
+[node name="Zombie_body" type="Sprite2D" parent="." unique_id=666509500]
+position = Vector2(83.6, -223.2)
+scale = Vector2(0.228, 0.228)
+texture = ExtResource("1_uh56x")
+centered = false
+
+[node name="Zombie_upperleg1" type="Sprite2D" parent="." unique_id=2105890459]
+position = Vector2(69.3, -197)
+scale = Vector2(0.228, 0.228)
+texture = ExtResource("2_hs3uq")
+centered = false
+
+[node name="Zombie_upperleg2" type="Sprite2D" parent="." unique_id=497387994]
+position = Vector2(107.3, -200.6)
+scale = Vector2(0.228, 0.228)
+texture = ExtResource("3_ssdx4")
+centered = false
+
+[node name="Zombie_lowerleg1" type="Sprite2D" parent="." unique_id=931512136]
+position = Vector2(67.2, -189.4)
+scale = Vector2(0.228, 0.228)
+texture = ExtResource("4_dcmd4")
+centered = false
+
+[node name="Zombie_foot1" type="Sprite2D" parent="." unique_id=1914885432]
+position = Vector2(46.5, -176.9)
+scale = Vector2(0.228, 0.228)
+texture = ExtResource("5_ak8qp")
+centered = false
+
+[node name="Zombie_lowerleg2" type="Sprite2D" parent="." unique_id=87460833]
+position = Vector2(114.3, -193.6)
+scale = Vector2(0.228, 0.228)
+texture = ExtResource("6_1nwdx")
+centered = false
+
+[node name="Zombie_foot2" type="Sprite2D" parent="." unique_id=241177096]
+position = Vector2(121, -174)
+scale = Vector2(0.228, 0.228)
+texture = ExtResource("7_ie1no")
+centered = false
+
+[node name="Zombie_arm1" type="Sprite2D" parent="." unique_id=1903858289]
+position = Vector2(60, -170)
+rotation = -1.497
+scale = Vector2(0.225, 0.236)
+skew = 0.152
+texture = ExtResource("8_r8seh")
+centered = false
+
+[node name="Zombie_arm2" type="Sprite2D" parent="." unique_id=960465752]
+position = Vector2(134.9, -219.8)
+rotation = 1.452
+scale = Vector2(0.224, 0.233)
+skew = 0.047
+texture = ExtResource("9_cpuap")
+centered = false
+
+[node name="Zombie_head2" type="Sprite2D" parent="." unique_id=589043967]
+position = Vector2(91.8, -210.1)
+scale = Vector2(0.228, 0.228)
+texture = ExtResource("10_pdovo")
+centered = false
+
+[node name="Zombie_head1" type="Sprite2D" parent="." unique_id=399969229]
+position = Vector2(82.3, -244.4)
+scale = Vector2(0.228, 0.228)
+texture = ExtResource("11_2jf7k")
+centered = false
+
+[node name="Dave_innerpants" type="Sprite2D" parent="." unique_id=1915537954]
+position = Vector2(70.3, -175.2)
+scale = Vector2(0.229, 0.229)
+skew = 3.142
+texture = ExtResource("12_c18ol")
+centered = false
+
+[node name="Dave_foot2" type="Sprite2D" parent="." unique_id=2033304990]
+position = Vector2(97, -169.1)
+scale = Vector2(0.229, 0.229)
+skew = 3.142
+texture = ExtResource("13_i7dtc")
+centered = false
+
+[node name="Dave_foot1" type="Sprite2D" parent="." unique_id=1665964144]
+position = Vector2(68.2, -169.9)
+scale = Vector2(0.229, 0.229)
+skew = 3.142
+texture = ExtResource("14_rao1j")
+centered = false
+
+[node name="Dave_body2" type="Sprite2D" parent="." unique_id=632515864]
+position = Vector2(70.4, -98.9)
+scale = Vector2(0.229, 0.229)
+skew = 3.142
+texture = ExtResource("15_0nw3h")
+centered = false
+
+[node name="Grabhand1" type="Sprite2D" parent="." unique_id=242058374]
+position = Vector2(66.4, -163.2)
+rotation = -0.904
+scale = Vector2(0.26, 0.251)
+texture = ExtResource("16_cygfe")
+centered = false
+
+[node name="Grabhand2" type="Sprite2D" parent="." unique_id=332579119]
+position = Vector2(129.9, -169.6)
+rotation = -2.716
+scale = Vector2(0.24, 0.26)
+skew = 3.093
+texture = ExtResource("16_cygfe")
+centered = false
+
+[node name="Dave_body1" type="Sprite2D" parent="." unique_id=662560306]
+position = Vector2(62.5, -34.3)
+scale = Vector2(0.229, 0.229)
+skew = 3.142
+texture = ExtResource("17_gmre7")
+centered = false
+
+[node name="Dave_head" type="Sprite2D" parent="." unique_id=1399795777]
+position = Vector2(78.2, -9.5)
+scale = Vector2(0.229, 0.229)
+skew = 3.142
+texture = ExtResource("18_gnjee")
+centered = false
+
+[node name="Dave_beard" type="Sprite2D" parent="." unique_id=108908762]
+position = Vector2(94.1, -30.7)
+rotation = -0.049
+scale = Vector2(0.229, 0.229)
+skew = 3.142
+texture = ExtResource("19_gd3uf")
+centered = false
+
+[node name="Dave_mouths" type="Sprite2D" parent="." unique_id=645652776]
+position = Vector2(100.6, -33.6)
+scale = Vector2(0.229, 0.229)
+skew = 3.142
+texture = ExtResource("20_7yrpy")
+centered = false
+
+[node name="Dave_eye" type="Sprite2D" parent="." unique_id=1964287251]
+position = Vector2(107.6, -22.7)
+rotation = 0.058
+scale = Vector2(0.229, 0.229)
+skew = -3.142
+texture = ExtResource("21_jxkya")
+centered = false
+
+[node name="Dave_eyebrow" type="Sprite2D" parent="." unique_id=1367850756]
+position = Vector2(108.2, -19.5)
+rotation = -0.035
+scale = Vector2(0.229, 0.229)
+skew = 3.142
+texture = ExtResource("22_1li13")
+centered = false
+
+[node name="Dave_pot" type="Sprite2D" parent="." unique_id=177757435]
+position = Vector2(76.3, -6.9)
+rotation = 0.044
+scale = Vector2(0.237, 0.229)
+skew = -3.142
+texture = ExtResource("23_npr0u")
+centered = false
+
+[node name="Dave_innerarm" type="Sprite2D" parent="." unique_id=2116816668]
+position = Vector2(125.8, -79.2)
+scale = Vector2(0.229, 0.229)
+skew = 3.142
+texture = ExtResource("24_q1n1w")
+centered = false
+
+[node name="Dave_innerhand" type="Sprite2D" parent="." unique_id=1282682341]
+position = Vector2(116.8, -84.3)
+scale = Vector2(0.212, 0.212)
+skew = 3.142
+texture = ExtResource("25_gjqow")
+centered = false
+
+[node name="Dave_innerfinger1" type="Sprite2D" parent="." unique_id=402669825]
+position = Vector2(111.3, -84.5)
+scale = Vector2(0.212, 0.212)
+skew = 3.142
+texture = ExtResource("26_yhvpc")
+centered = false
+
+[node name="Dave_innerfinger2" type="Sprite2D" parent="." unique_id=1349812192]
+position = Vector2(114.5, -89.4)
+scale = Vector2(0.212, 0.212)
+skew = 3.142
+texture = ExtResource("27_jdjv3")
+centered = false
+
+[node name="Dave_innerfinger3" type="Sprite2D" parent="." unique_id=1620014498]
+position = Vector2(118.1, -92.4)
+scale = Vector2(0.212, 0.212)
+skew = 3.142
+texture = ExtResource("28_3fapo")
+centered = false
+
+[node name="Dave_innerfinger4" type="Sprite2D" parent="." unique_id=1456712193]
+position = Vector2(122.6, -94.9)
+scale = Vector2(0.212, 0.212)
+skew = 3.142
+texture = ExtResource("29_2qnib")
+centered = false
+
+[node name="Dave_outerarm" type="Sprite2D" parent="." unique_id=153153892]
+position = Vector2(75.6, -83.7)
+scale = Vector2(0.229, 0.229)
+skew = 3.142
+texture = ExtResource("30_4hykg")
+centered = false
+
+[node name="Dave_outerhand" type="Sprite2D" parent="." unique_id=542740485]
+position = Vector2(92.6, -73.1)
+scale = Vector2(0.249, 0.249)
+skew = 3.142
+texture = ExtResource("31_gsddh")
+centered = false
+
+[node name="Dave_outerfinger1" type="Sprite2D" parent="." unique_id=1371329440]
+position = Vector2(93.5, -66.9)
+scale = Vector2(0.249, 0.249)
+skew = 3.142
+texture = ExtResource("32_w7phj")
+centered = false
+
+[node name="Dave_outerfinger2" type="Sprite2D" parent="." unique_id=1787674695]
+position = Vector2(98.3, -72.5)
+scale = Vector2(0.249, 0.249)
+skew = 3.142
+texture = ExtResource("33_8fma0")
+centered = false
+
+[node name="Dave_outerfinger3" type="Sprite2D" parent="." unique_id=68971767]
+position = Vector2(100.2, -76.1)
+scale = Vector2(0.249, 0.249)
+skew = 3.142
+texture = ExtResource("34_whegy")
+centered = false
+
+[node name="Dave_outerfinger4" type="Sprite2D" parent="." unique_id=230670067]
+position = Vector2(102.8, -80.8)
+scale = Vector2(0.249, 0.249)
+skew = 3.142
+texture = ExtResource("35_cvptk")
+centered = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2095119393]
+libraries/ = SubResource("AnimationLibrary_fuck")

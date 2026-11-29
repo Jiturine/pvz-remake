@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://ckowc20tpcmye"]
+
+[ext_resource type="PackedScene" path="res://vanilla/cards/normal_card.tscn" id="1_w88t8"]
+[ext_resource type="Texture2D" path="res://vanilla/entities/plants/marigold/card_portrait.png" id="2_hyaam"]
+
+[node name="Card" unique_id=54760021 instance=ExtResource("1_w88t8") node_paths=PackedStringArray("portrait")]
+portrait = NodePath("Background/Entity")
+
+[node name="Entity" type="TextureRect" parent="Background" index="2" unique_id=673770308]
+layout_mode = 0
+offset_left = -5
+offset_top = -1
+offset_right = 55
+offset_bottom = 59
+mouse_filter = 2
+texture = ExtResource("2_hyaam")
+expand_mode = 1

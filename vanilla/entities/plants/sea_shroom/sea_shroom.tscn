@@ -1,0 +1,300 @@
+[gd_scene format=3 uid="uid://dh5s0vwfuxdy0"]
+
+[ext_resource type="Texture2D" uid="uid://bon7f8emvu2j6" path="res://vanilla/entities/plants/sea_shroom/images/SeaShroom_tentacles.png" id="0_fuck"]
+[ext_resource type="Script" uid="uid://bki233rkheuk6" path="res://vanilla/entities/plants/sea_shroom/sea_shroom.gd" id="1_3imgj"]
+[ext_resource type="Animation" uid="uid://b8b1bmtjl5vuk" path="res://vanilla/entities/plants/sea_shroom/animations/SeaShroom_blink.tres" id="1_anim"]
+[ext_resource type="Texture2D" uid="uid://cbim2bjhjusyw" path="res://vanilla/entities/plants/sea_shroom/images/SeaShroom_body.png" id="1_fuck"]
+[ext_resource type="Animation" uid="uid://cw2y4nkdkx0wy" path="res://vanilla/entities/plants/sea_shroom/animations/SeaShroom_sleep.tres" id="2_anim"]
+[ext_resource type="Texture2D" uid="uid://s3362tf6i3s3" path="res://vanilla/entities/plants/sea_shroom/images/SeaShroom_blink1.png" id="2_fuck"]
+[ext_resource type="Animation" uid="uid://beca31s4vrrio" path="res://vanilla/entities/plants/sea_shroom/animations/SeaShroom_idle.tres" id="3_anim"]
+[ext_resource type="Animation" uid="uid://drgjb6bthjrgu" path="res://vanilla/entities/plants/sea_shroom/animations/SeaShroom_idle_aquarium.tres" id="4_anim"]
+[ext_resource type="Animation" uid="uid://cq4xojasuxi6r" path="res://vanilla/entities/plants/sea_shroom/animations/SeaShroom_shooting.tres" id="5_anim"]
+[ext_resource type="Texture2D" uid="uid://ci31kcc51xhd1" path="res://vanilla/entities/plants/sea_shroom/images/SeaShroom_foam.png" id="5_fuck"]
+[ext_resource type="Texture2D" uid="uid://2a5qmnj1sscu" path="res://vanilla/entities/plants/sea_shroom/images/SeaShroom_head.png" id="6_fuck"]
+[ext_resource type="Texture2D" uid="uid://bqr1rfd5nt17v" path="res://vanilla/entities/plants/sea_shroom/images/SeaShroom_mouth.png" id="7_fuck"]
+[ext_resource type="Script" uid="uid://cj86so22qv281" path="res://vanilla/entities/effect_layer.gd" id="7_wn5vs"]
+[ext_resource type="Texture2D" uid="uid://ds574cd8ckkj2" path="res://vanilla/entities/plants/sea_shroom/images/SeaShroom_lips.png" id="8_fuck"]
+
+[ext_resource type="Shader" path="res://vanilla/entities/effect_layer.gdshader" id="effect_shader"]
+
+[sub_resource type="Animation" id="Animation_3imgj"]
+resource_name = "wakeup"
+length = 0.7
+step = 0.083333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.175, 0.35, 0.525, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 0.8), Vector2(1, 1), Vector2(1, 1.2), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5cfko"]
+_data = {
+&"Blink": ExtResource("1_anim"),
+&"Idle": ExtResource("3_anim"),
+&"IdleAquarium": ExtResource("4_anim"),
+&"Shooting": ExtResource("5_anim"),
+&"Sleep": ExtResource("2_anim"),
+&"wakeup": SubResource("Animation_3imgj")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wn5vs"]
+animation = &"Blink"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_wn5vs"]
+sync = true
+mix_mode = 1
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_tiwih"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_5cfko"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tiwih"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_5cfko"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_ir7aq"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5cfko"]
+animation = &"Sleep"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_ir7aq"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_gehti"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_hyt75"]
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_hyt75"]
+sync = true
+xfade_time = 0.2
+input_0/name = "idle"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = false
+input_1/name = "sleep"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = false
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gehti"]
+animation = &"wakeup"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_tiwih"]
+sync = true
+mix_mode = 1
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_wn5vs"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_3imgj"]
+graph_offset = Vector2(-128.0857, 229.65988)
+nodes/output/position = Vector2(1080, 460)
+nodes/Idle/node = SubResource("AnimationNodeAnimation_tiwih")
+nodes/Idle/position = Vector2(-220, 80)
+nodes/IdleTimeSeek/node = SubResource("AnimationNodeTimeSeek_ir7aq")
+nodes/IdleTimeSeek/position = Vector2(-80, 80)
+nodes/IdleTimeScale/node = SubResource("AnimationNodeTimeScale_5cfko")
+nodes/IdleTimeScale/position = Vector2(80, 80)
+nodes/BlinkOneShot/node = SubResource("AnimationNodeOneShot_wn5vs")
+nodes/BlinkOneShot/position = Vector2(260, 120)
+nodes/Blink/node = SubResource("AnimationNodeAnimation_wn5vs")
+nodes/Blink/position = Vector2(-240, 260)
+nodes/BlinkTimeSeek/node = SubResource("AnimationNodeTimeSeek_5cfko")
+nodes/BlinkTimeSeek/position = Vector2(-100, 260)
+nodes/BlinkTimeScale/node = SubResource("AnimationNodeTimeScale_tiwih")
+nodes/BlinkTimeScale/position = Vector2(80, 260)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_hyt75")
+nodes/TimeScale/position = Vector2(900, 440)
+nodes/Sleep/node = SubResource("AnimationNodeAnimation_5cfko")
+nodes/Sleep/position = Vector2(-40, 480)
+nodes/SleepTimeSeek/node = SubResource("AnimationNodeTimeSeek_gehti")
+nodes/SleepTimeSeek/position = Vector2(120, 480)
+nodes/SleepTimeScale/node = SubResource("AnimationNodeTimeScale_ir7aq")
+nodes/SleepTimeScale/position = Vector2(300, 480)
+nodes/Transition/node = SubResource("AnimationNodeTransition_hyt75")
+nodes/Transition/position = Vector2(480, 300)
+nodes/WakeupOneShot/node = SubResource("AnimationNodeOneShot_tiwih")
+nodes/WakeupOneShot/position = Vector2(689.7599, 462.2064)
+nodes/Wakeup/node = SubResource("AnimationNodeAnimation_gehti")
+nodes/Wakeup/position = Vector2(280, 680)
+nodes/WakeupTimeSeek/node = SubResource("AnimationNodeTimeSeek_wn5vs")
+nodes/WakeupTimeSeek/position = Vector2(440, 660)
+node_connections = [&"output", 0, &"TimeScale", &"IdleTimeSeek", 0, &"Idle", &"IdleTimeScale", 0, &"IdleTimeSeek", &"BlinkOneShot", 0, &"IdleTimeScale", &"BlinkOneShot", 1, &"BlinkTimeScale", &"BlinkTimeSeek", 0, &"Blink", &"BlinkTimeScale", 0, &"BlinkTimeSeek", &"TimeScale", 0, &"WakeupOneShot", &"SleepTimeSeek", 0, &"Sleep", &"SleepTimeScale", 0, &"SleepTimeSeek", &"Transition", 0, &"BlinkOneShot", &"Transition", 1, &"SleepTimeScale", &"WakeupOneShot", 0, &"Transition", &"WakeupOneShot", 1, &"WakeupTimeSeek", &"WakeupTimeSeek", 0, &"Wakeup"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ir7aq"]
+animation = &"Shooting"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_gehti"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_hyt75"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_wn5vs"]
+graph_offset = Vector2(-441, -49)
+nodes/Shooting/node = SubResource("AnimationNodeAnimation_ir7aq")
+nodes/Shooting/position = Vector2(-220, 120)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_hyt75")
+nodes/TimeSeek/position = Vector2(-40, 120)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_gehti")
+nodes/TimeScale/position = Vector2(140, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Shooting", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_hyt75"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wn5vs"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Shooting"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_tiwih"]
+xfade_time = 0.2
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeAnimation" id="AquariumAnimation"]
+animation = &"IdleAquarium"
+
+[sub_resource type="AnimationNodeTimeSeek" id="AquariumSeek"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AquariumTree"]
+nodes/Animation/node = SubResource("AquariumAnimation")
+nodes/TimeSeek/node = SubResource("AquariumSeek")
+node_connections = [&"output", 0, &"TimeSeek", &"TimeSeek", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_fau46"]
+states/IdleAquarium/node = SubResource("AquariumTree")
+states/Idle/node = SubResource("AnimationNodeBlendTree_3imgj")
+states/Idle/position = Vector2(356, 196)
+states/Shooting/node = SubResource("AnimationNodeBlendTree_wn5vs")
+states/Shooting/position = Vector2(356, 295)
+states/Start/position = Vector2(203, 196)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_hyt75"), "Idle", "Shooting", SubResource("AnimationNodeStateMachineTransition_wn5vs"), "Shooting", "Idle", SubResource("AnimationNodeStateMachineTransition_tiwih")]
+graph_offset = Vector2(-275, 33)
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_3imgj"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_fau46"]
+graph_offset = Vector2(-295.4, 11.300018)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_3imgj")
+nodes/TimeScale/position = Vector2(120, 120)
+nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_fau46")
+nodes/StateMachine/position = Vector2(-120, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"StateMachine"]
+
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial_1"]
+resource_local_to_scene = true
+shader = ExtResource("effect_shader")
+
+[node name="SeaShroom" type="Node2D" unique_id=14813237 node_paths=PackedStringArray("body", "shadow", "animation_player", "animation_tree", "projectile_marker")]
+script = ExtResource("1_3imgj")
+body = NodePath("Body")
+shadow = NodePath("Shadow")
+animation_player = NodePath("AnimationPlayer")
+animation_tree = NodePath("AnimationTree")
+projectile_marker = NodePath("Body/BodyCorrect/SeaShroom_lips/ProjectileMarker")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2128707249]
+libraries/ = SubResource("AnimationLibrary_5cfko")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=780268581]
+deterministic = false
+tree_root = SubResource("AnimationNodeBlendTree_fau46")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeScale/scale = 1.0
+parameters/StateMachine/Idle/IdleTimeSeek/seek_request = -1.0
+parameters/StateMachine/Idle/IdleTimeScale/scale = 1.0
+parameters/StateMachine/Idle/BlinkOneShot/active = false
+parameters/StateMachine/Idle/BlinkOneShot/internal_active = false
+parameters/StateMachine/Idle/BlinkOneShot/request = 0
+parameters/StateMachine/Idle/BlinkTimeSeek/seek_request = -1.0
+parameters/StateMachine/Idle/BlinkTimeScale/scale = 1.25
+parameters/StateMachine/Idle/TimeScale/scale = 1.0
+parameters/StateMachine/Idle/SleepTimeSeek/seek_request = -1.0
+parameters/StateMachine/Idle/SleepTimeScale/scale = 1.0
+parameters/StateMachine/Idle/Transition/current_state = "idle"
+parameters/StateMachine/Idle/Transition/transition_request = ""
+parameters/StateMachine/Idle/Transition/current_index = 0
+parameters/StateMachine/Idle/WakeupOneShot/active = false
+parameters/StateMachine/Idle/WakeupOneShot/internal_active = false
+parameters/StateMachine/Idle/WakeupOneShot/request = 0
+parameters/StateMachine/Idle/WakeupTimeSeek/seek_request = -1.0
+parameters/StateMachine/Shooting/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Shooting/TimeScale/scale = 2.9200000000000017
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=427903270]
+script = ExtResource("7_wn5vs")
+effect_material = SubResource("EffectMaterial_1")
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=1631360204]
+position = Vector2(-41.547363, -52.428818)
+
+[node name="Anim_shooting" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1078071969]
+visible = false
+centered = false
+
+[node name="SeaShroom_tentacles" type="Sprite2D" parent="Body/BodyCorrect" unique_id=322255430]
+position = Vector2(18.674217, 52.05346)
+scale = Vector2(0.6662389, 0.76038384)
+texture = ExtResource("0_fuck")
+centered = false
+
+[node name="Anim_face" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1760213217]
+position = Vector2(24.206919, 33.63962)
+scale = Vector2(0.72725785, 0.71281135)
+texture = ExtResource("1_fuck")
+centered = false
+
+[node name="Anim_face_correct" type="Node2D" parent="Body/BodyCorrect/Anim_face" unique_id=458491088]
+position = Vector2(-32.520325, -48.571434)
+scale = Vector2(1.3550136, 1.4285715)
+
+[node name="SeaShroom_blink2" type="Sprite2D" parent="Body/BodyCorrect/Anim_face/Anim_face_correct" unique_id=1042377153]
+visible = false
+centered = false
+
+[node name="SeaShroom_blink" type="Sprite2D" parent="Body/BodyCorrect" unique_id=195365706]
+visible = false
+position = Vector2(40.925594, 38.376774)
+scale = Vector2(0.74553555, 0.67644083)
+texture = ExtResource("2_fuck")
+centered = false
+
+[node name="Anim_waterline" type="Sprite2D" parent="Body/BodyCorrect" unique_id=613653735]
+position = Vector2(28.706919, 51)
+scale = Vector2(0.76818866, 0.773)
+texture = ExtResource("5_fuck")
+centered = false
+
+[node name="SeaShroom_head" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1311899364]
+position = Vector2(21.513838, 20.025784)
+scale = Vector2(0.6831194, 0.72401893)
+texture = ExtResource("6_fuck")
+centered = false
+
+[node name="SeahShroom_mouth" type="Sprite2D" parent="Body/BodyCorrect" unique_id=709537487]
+position = Vector2(51.9, 41.89308)
+rotation = -0.01841515
+scale = Vector2(0.7005346, 0.7)
+skew = 0.01841515
+texture = ExtResource("7_fuck")
+centered = false
+
+[node name="SeaShroom_lips" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1154007129]
+position = Vector2(56, 39.479244)
+rotation = -0.005138383
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("8_fuck")
+centered = false
+
+[node name="ProjectileMarker" type="Marker2D" parent="Body/BodyCorrect/SeaShroom_lips" unique_id=2090588642]
+position = Vector2(3.368105, 8.583048)

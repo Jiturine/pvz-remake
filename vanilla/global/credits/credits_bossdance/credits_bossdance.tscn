@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://bluhuq7emid0t"]
+
+[ext_resource type="Texture2D" uid="uid://dhp135jaejrot" path="res://vanilla/global/credits/credits_bossdance/images/Zombie_boss_foot.png" id="1_q5dse"]
+[ext_resource type="Texture2D" uid="uid://cx8th7cl45pp0" path="res://vanilla/global/credits/credits_bossdance/images/Zombie_boss_legbits.png" id="2_o2y4k"]
+[ext_resource type="Texture2D" uid="uid://dtum2oh1ucfmt" path="res://vanilla/global/credits/credits_bossdance/images/Zombie_boss_innerleg_upper.png" id="3_yn7vr"]
+[ext_resource type="Texture2D" uid="uid://uux2kmc3x02d" path="res://vanilla/global/credits/credits_bossdance/images/Zombie_boss_leg_lower.png" id="4_gafog"]
+[ext_resource type="Texture2D" uid="uid://cy64cm7xanf5l" path="res://vanilla/global/credits/credits_bossdance/images/Zombie_boss_lowerbody.png" id="5_xhvk6"]
+[ext_resource type="Texture2D" uid="uid://c88d5m1qei2or" path="res://vanilla/global/credits/credits_bossdance/images/Zombie_boss_outerleg_upper.png" id="6_124ab"]
+[ext_resource type="Animation" uid="uid://ruq3jywtwv0g" path="res://vanilla/global/credits/credits_bossdance/animations/BossDance.tres" id="7_jtpp4"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fuck"]
+_data = {
+&"BossDance": ExtResource("7_jtpp4")
+}
+
+[node name="Credits_Bossdance" type="Node2D" unique_id=1963411981]
+
+[node name="Anim_dance" type="Sprite2D" parent="." unique_id=311098757]
+position = Vector2(28.8, 65.5)
+rotation = -0.293
+scale = Vector2(0.999, 0.999)
+centered = false
+
+[node name="Boss_innerleg_foot" type="Sprite2D" parent="." unique_id=128017604]
+position = Vector2(85.5, 1.2)
+rotation = 0.223
+scale = Vector2(0.649, 0.649)
+texture = ExtResource("1_q5dse")
+centered = false
+
+[node name="Boss_innerleg_bits" type="Sprite2D" parent="." unique_id=2031636234]
+position = Vector2(166.2, -103.3)
+rotation = 0.084
+scale = Vector2(0.799, 0.799)
+texture = ExtResource("2_o2y4k")
+centered = false
+
+[node name="Boss_innerleg_upper" type="Sprite2D" parent="." unique_id=1337293978]
+position = Vector2(199.3, -231.4)
+rotation = 0.403
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("3_yn7vr")
+centered = false
+
+[node name="Boss_innerleg_lower" type="Sprite2D" parent="." unique_id=760786343]
+position = Vector2(129.2, -92.6)
+rotation = -0.031
+scale = Vector2(0.649, 0.649)
+texture = ExtResource("4_gafog")
+centered = false
+
+[node name="Boss_body2" type="Sprite2D" parent="." unique_id=409791685]
+position = Vector2(189.1, -264.7)
+rotation = 0.084
+scale = Vector2(0.798, 0.798)
+texture = ExtResource("5_xhvk6")
+centered = false
+
+[node name="Boss_outerleg_foot" type="Sprite2D" parent="." unique_id=1109854447]
+position = Vector2(124.5, 147.2)
+rotation = -0.051
+scale = Vector2(0.797, 0.797)
+texture = ExtResource("1_q5dse")
+centered = false
+
+[node name="Boss_outerleg_bits" type="Sprite2D" parent="." unique_id=1782710225]
+position = Vector2(273.8, -30.4)
+rotation = 0.183
+scale = Vector2(0.997, 0.997)
+texture = ExtResource("2_o2y4k")
+centered = false
+
+[node name="Boss_outerleg_upper" type="Sprite2D" parent="." unique_id=456084226]
+position = Vector2(315.2, -206.1)
+rotation = 0.297
+scale = Vector2(0.797, 0.888)
+texture = ExtResource("6_124ab")
+centered = false
+
+[node name="Boss_outerleg_lower" type="Sprite2D" parent="." unique_id=700743472]
+position = Vector2(235.5, -38.1)
+rotation = 0.183
+scale = Vector2(0.798, 0.798)
+texture = ExtResource("4_gafog")
+centered = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=99177516]
+libraries/ = SubResource("AnimationLibrary_fuck")

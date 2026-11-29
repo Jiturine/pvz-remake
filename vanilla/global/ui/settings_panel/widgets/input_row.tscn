@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://cr5kyc100ifq1"]
+
+[ext_resource type="FontFile" uid="uid://c2v6pq5tfmtye" path="res://vanilla/fonts/方正艺黑.TTF" id="1_font"]
+[ext_resource type="Theme" uid="uid://cui3map45lk7y" path="res://vanilla/global/ui/themes/plant_theme/plant_theme.tres" id="1_jmdjc"]
+
+[ext_resource type="PackedScene" path="res://vanilla/global/ui/hover_tooltip/hover_tooltip.tscn" id="HoverTooltip"]
+
+[node name="InputRow" type="HBoxContainer" unique_id=1778828897]
+theme = ExtResource("1_jmdjc")
+
+[node name="Label" type="Label" parent="." unique_id=940270138]
+mouse_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_font")
+text = "设置"
+
+[node name="BindButton" type="Button" parent="." unique_id=2145271836]
+mouse_default_cursor_shape = 2
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "未绑定"
+
+[node name="ResetButton" type="Button" parent="." unique_id=835129160]
+mouse_default_cursor_shape = 2
+layout_mode = 2
+text = "重置"
+
+[node name="Tooltip" parent="Label" instance=ExtResource("HoverTooltip")]
+visible = false
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0

@@ -1,0 +1,16 @@
+[remap]
+
+importer="bitmap"
+type="BitMap"
+uid="uid://bkmuqq4sxxnla"
+path="res://.godot/imported/btn_dialog_back_mask.png-bf4503605a2c4fc0e6767b3391c8d907.res"
+
+[deps]
+
+source_file="res://vanilla/global/ui/options_menu/images/btn_dialog_back_mask.png"
+dest_files=["res://.godot/imported/btn_dialog_back_mask.png-bf4503605a2c4fc0e6767b3391c8d907.res"]
+
+[params]
+
+create_from=1
+threshold=0.5

@@ -1,0 +1,153 @@
+[gd_scene format=3 uid="uid://ce21uejov2jkm"]
+
+[ext_resource type="Texture2D" uid="uid://cuhv8vtqpff03" path="res://vanilla/global/credits/credits_zombie_screendoor/images/Zombie_innerarm_hand.png" id="1_cuaal"]
+[ext_resource type="Texture2D" uid="uid://tegyt43j07r2" path="res://vanilla/global/credits/credits_zombie_screendoor/images/Zombie_innerarm_lower.png" id="2_ukya5"]
+[ext_resource type="Texture2D" uid="uid://bwexju020jtpw" path="res://vanilla/global/credits/credits_zombie_screendoor/images/Zombie_innerarm_upper.png" id="3_qdq3f"]
+[ext_resource type="Texture2D" uid="uid://niid0tqqxw6e" path="res://vanilla/global/credits/credits_zombie_screendoor/images/Zombie_innerarm_screendoor.png" id="4_f0gw2"]
+[ext_resource type="Texture2D" uid="uid://cjhhjiy7eay0g" path="res://vanilla/global/credits/credits_zombie_screendoor/images/Zombie_neck.png" id="5_yivaa"]
+[ext_resource type="Texture2D" uid="uid://bo0jjsn1piwm0" path="res://vanilla/global/credits/credits_zombie_screendoor/images/Zombie_head.png" id="6_48msc"]
+[ext_resource type="Texture2D" uid="uid://borrjhf78modk" path="res://vanilla/global/credits/credits_zombie_screendoor/images/Zombie_innerleg_upper.png" id="7_c337t"]
+[ext_resource type="Texture2D" uid="uid://bbggn7qfaum5j" path="res://vanilla/global/credits/credits_zombie_screendoor/images/Zombie_innerleg_lower.png" id="8_qlhkq"]
+[ext_resource type="Texture2D" uid="uid://ctbu6dwnsu5f2" path="res://vanilla/global/credits/credits_zombie_screendoor/images/Zombie_innerleg_foot.png" id="9_kx4k8"]
+[ext_resource type="Texture2D" uid="uid://dgq24er5c710d" path="res://vanilla/global/credits/credits_zombie_screendoor/images/Zombie_outerleg_upper.png" id="10_tpfwq"]
+[ext_resource type="Texture2D" uid="uid://dydj2xerd8562" path="res://vanilla/global/credits/credits_zombie_screendoor/images/Zombie_outerleg_foot.png" id="11_0dm12"]
+[ext_resource type="Texture2D" uid="uid://x4lmnxgysc7q" path="res://vanilla/global/credits/credits_zombie_screendoor/images/Zombie_outerleg_lower.png" id="12_x8uh5"]
+[ext_resource type="Texture2D" uid="uid://dntscpdbheo72" path="res://vanilla/global/credits/credits_zombie_screendoor/images/Zombie_body.png" id="13_mghll"]
+[ext_resource type="Texture2D" uid="uid://qprinajrtic8" path="res://vanilla/global/credits/credits_zombie_screendoor/images/Zombie_tie.png" id="14_7px3x"]
+[ext_resource type="Texture2D" uid="uid://dck0jmfirkega" path="res://vanilla/global/credits/credits_zombie_screendoor/images/Zombie_jaw.png" id="15_csx3b"]
+[ext_resource type="Texture2D" uid="uid://dlc0jvt7drxlb" path="res://vanilla/global/credits/credits_zombie_screendoor/images/Zombie_screendoor1.png" id="16_ds8wj"]
+[ext_resource type="Texture2D" uid="uid://c4y8jlp0cujpk" path="res://vanilla/global/credits/credits_zombie_screendoor/images/Zombie_innerarm_screendoor_hand.png" id="17_k47ll"]
+[ext_resource type="Texture2D" uid="uid://b0xepifa23mov" path="res://vanilla/global/credits/credits_zombie_screendoor/images/Zombie_outerarm_screendoor.png" id="18_c3iqk"]
+[ext_resource type="Texture2D" uid="uid://cirfhc2xsqo3b" path="res://vanilla/global/credits/credits_zombie_screendoor/images/Zombie_hair.png" id="19_r281x"]
+[ext_resource type="Animation" uid="uid://cvwu58x3w77cn" path="res://vanilla/global/credits/credits_zombie_screendoor/animations/ScreenDoor.tres" id="20_3lkfg"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fuck"]
+_data = {
+&"ScreenDoor": ExtResource("20_3lkfg")
+}
+
+[node name="Zombie_credits_screendoor" type="Node2D" unique_id=1874812016]
+
+[node name="Anim_idle" type="Sprite2D" parent="." unique_id=1060892874]
+centered = false
+
+[node name="Anim_innerarm3" type="Sprite2D" parent="." unique_id=1663830639]
+position = Vector2(24.4, 81.2)
+rotation = -0.101
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_cuaal")
+centered = false
+
+[node name="Anim_innerarm2" type="Sprite2D" parent="." unique_id=1697345816]
+position = Vector2(23.8, 67.1)
+rotation = -0.101
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("2_ukya5")
+centered = false
+
+[node name="Anim_innerarm1" type="Sprite2D" parent="." unique_id=2064200792]
+position = Vector2(23.9, 47.1)
+rotation = -0.101
+texture = ExtResource("3_qdq3f")
+centered = false
+
+[node name="Zombie_innerarm_screendoor" type="Sprite2D" parent="." unique_id=1370411787]
+position = Vector2(1, 48.4)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("4_f0gw2")
+centered = false
+
+[node name="Zombie_neck" type="Sprite2D" parent="." unique_id=1804488905]
+position = Vector2(29.4, 34)
+rotation = 0.002
+scale = Vector2(0.838, 0.798)
+texture = ExtResource("5_yivaa")
+centered = false
+
+[node name="Anim_head1" type="Sprite2D" parent="." unique_id=300168784]
+position = Vector2(6.7, 8.8)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("6_48msc")
+centered = false
+
+[node name="Zombie_innerleg_upper" type="Sprite2D" parent="." unique_id=1000935419]
+position = Vector2(44.1, 76.8)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("7_c337t")
+centered = false
+
+[node name="Zombie_innerleg_lower" type="Sprite2D" parent="." unique_id=837204815]
+position = Vector2(31.6, 90.3)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("8_qlhkq")
+centered = false
+
+[node name="Zombie_innerleg_foot" type="Sprite2D" parent="." unique_id=1579442313]
+position = Vector2(35.3, 105.8)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("9_kx4k8")
+centered = false
+
+[node name="Zombie_outerleg_upper" type="Sprite2D" parent="." unique_id=1322501603]
+position = Vector2(54.8, 67.8)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("10_tpfwq")
+centered = false
+
+[node name="Zombie_outerleg_foot" type="Sprite2D" parent="." unique_id=1959381420]
+position = Vector2(44.6, 109.3)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("11_0dm12")
+centered = false
+
+[node name="Zombie_outerleg_lower" type="Sprite2D" parent="." unique_id=1336795589]
+position = Vector2(60.4, 93.6)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("12_x8uh5")
+centered = false
+
+[node name="Zombie_body" type="Sprite2D" parent="." unique_id=1607419860]
+position = Vector2(28.9, 33.8)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("13_mghll")
+centered = false
+
+[node name="Zombie_tie" type="Sprite2D" parent="." unique_id=376089638]
+position = Vector2(23.8, 50.9)
+rotation = -0.148
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("14_7px3x")
+centered = false
+
+[node name="Anim_head2" type="Sprite2D" parent="." unique_id=482389525]
+position = Vector2(13.5, 40.6)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("15_csx3b")
+centered = false
+
+[node name="Anim_screendoor" type="Sprite2D" parent="." unique_id=1218714098]
+position = Vector2(-2.2, 32.2)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("16_ds8wj")
+centered = false
+
+[node name="Zombie_innerarm_screendoor_hand" type="Sprite2D" parent="." unique_id=1481105749]
+position = Vector2(-2.7, 48.6)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("17_k47ll")
+centered = false
+
+[node name="Zombie_outerarm_screendoor" type="Sprite2D" parent="." unique_id=1928181171]
+position = Vector2(33, 44)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("18_c3iqk")
+centered = false
+
+[node name="Anim_hair" type="Sprite2D" parent="." unique_id=2017630827]
+position = Vector2(2.6, 6.2)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("19_r281x")
+centered = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=399612317]
+libraries/ = SubResource("AnimationLibrary_fuck")

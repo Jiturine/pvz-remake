@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://kt65w1ahmer1"]
+
+[ext_resource type="Script" uid="uid://b6dfltlc65ijv" path="res://vanilla/entities/zombies/backup_dancer/dancer_rise/dancer_rise.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bkrwd2eu2lfim" path="res://vanilla/entities/zombies/backup_dancer/dancer_rise/dirtsmall.png" id="2_small"]
+[ext_resource type="Texture2D" uid="uid://c6x7jlciqjx8f" path="res://vanilla/entities/zombies/backup_dancer/dancer_rise/dirtbig_dark.png" id="3_big"]
+
+[sub_resource type="CanvasItemMaterial" id="SmallCanvas"]
+particles_animation = true
+particles_anim_h_frames = 8
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="SmallAlpha"]
+_data = [Vector2(0.7, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="SmallAlphaTexture"]
+curve = SubResource("SmallAlpha")
+
+[sub_resource type="ParticleProcessMaterial" id="SmallProcess"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(25, 15, 1)
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, -1, 0)
+spread = 60.0
+initial_velocity_min = 100.0
+initial_velocity_max = 200.0
+gravity = Vector3(0, 500, 0)
+damping_min = 200.0
+damping_max = 200.0
+angular_velocity_min = -1720.0
+angular_velocity_max = 1720.0
+lifetime_randomness = 0.25
+scale_min = 0.7
+scale_max = 0.9
+alpha_curve = SubResource("SmallAlphaTexture")
+anim_offset_max = 1.0
+
+[sub_resource type="Curve" id="SplashRate"]
+_data = [Vector2(0, 0), 0.0, 0.0, 1, 1, Vector2(0.4, 0.5), 0.0, 0.0, 1, 1, Vector2(0.5, 1), 0.0, 0.0, 1, 1, Vector2(0.7, 1), 0.0, 0.0, 1, 1, Vector2(0.9, 0), 0.0, 0.0, 1, 1]
+point_count = 5
+
+[sub_resource type="CanvasItemMaterial" id="BigCanvas"]
+particles_animation = true
+particles_anim_h_frames = 4
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="BigAlpha"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.97, 1), 0.0, -33.3333, 0, 0, Vector2(1, 0), -33.3333, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="BigAlphaTexture"]
+curve = SubResource("BigAlpha")
+
+[sub_resource type="Curve" id="BigScale"]
+_data = [Vector2(0, 0), 0.0, 8.0, 0, 0, Vector2(0.1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="BigScaleTexture"]
+curve = SubResource("BigScale")
+
+[sub_resource type="ParticleProcessMaterial" id="BigProcess"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(20, 3, 1)
+direction = Vector3(0, 1, 0)
+spread = 75.0
+initial_velocity_min = 24.0
+initial_velocity_max = 36.0
+gravity = Vector3(0, 0, 0)
+damping_min = 24.0
+damping_max = 36.0
+scale_min = 0.7
+scale_max = 0.9
+scale_curve = SubResource("BigScaleTexture")
+alpha_curve = SubResource("BigAlphaTexture")
+anim_offset_max = 1.0
+
+[node name="DancerRise" type="Node2D" unique_id=690364960 node_paths=PackedStringArray("dirt_splash", "dirt_clumps")]
+script = ExtResource("1_script")
+dirt_splash = NodePath("DirtSplash")
+dirt_clumps = NodePath("DirtClumps")
+splash_spawn_ratio = SubResource("SplashRate")
+
+[node name="DirtSplash" type="GPUParticles2D" parent="." unique_id=1258048954]
+material = SubResource("SmallCanvas")
+position = Vector2(0, -15)
+emitting = false
+amount = 20
+texture = ExtResource("2_small")
+lifetime = 0.4
+fixed_fps = 100
+process_material = SubResource("SmallProcess")
+
+[node name="DirtClumps" type="GPUParticles2D" parent="." unique_id=1339994501]
+material = SubResource("BigCanvas")
+position = Vector2(5, -15)
+emitting = false
+fixed_fps = 100
+amount = 10
+texture = ExtResource("3_big")
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+draw_order = 0
+process_material = SubResource("BigProcess")

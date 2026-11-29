@@ -1,0 +1,221 @@
+[gd_scene format=3 uid="uid://dxch723co52i1"]
+
+[node name="Credits_ZombieArmy1" type="Node2D" unique_id=1860331963]
+
+[node name="Attacher__ZombieArmy" type="Sprite2D" parent="." unique_id=1592650887]
+position = Vector2(125.3, 147.3)
+centered = false
+
+[node name="Attacher__ZombieArmy2" type="Sprite2D" parent="." unique_id=866554870]
+position = Vector2(90.3, 200.3)
+centered = false
+
+[node name="Attacher__ZombieArmy3" type="Sprite2D" parent="." unique_id=2141536029]
+position = Vector2(116.3, 229.4)
+rotation = 3.142
+skew = -3.142
+centered = false
+
+[node name="Attacher__ZombieArmy4" type="Sprite2D" parent="." unique_id=1748505847]
+position = Vector2(306.2, 215.3)
+rotation = 3.142
+skew = -3.142
+centered = false
+
+[node name="Attacher__ZombieArmy5" type="Sprite2D" parent="." unique_id=305030836]
+position = Vector2(358.2, 252.4)
+rotation = 3.142
+skew = -3.142
+centered = false
+
+[node name="Attacher__ZombieArmy6" type="Sprite2D" parent="." unique_id=308110144]
+position = Vector2(513.3, 208.5)
+centered = false
+
+[node name="Attacher__ZombieArmy7" type="Sprite2D" parent="." unique_id=1047605723]
+position = Vector2(724.2, 161.3)
+rotation = 3.142
+skew = -3.142
+centered = false
+
+[node name="Attacher__ZombieArmy8" type="Sprite2D" parent="." unique_id=488503760]
+position = Vector2(668.2, 221.4)
+rotation = 3.142
+skew = -3.142
+centered = false
+
+[node name="Attacher__ZombieArmy9" type="Sprite2D" parent="." unique_id=999355916]
+position = Vector2(725.3, 164.3)
+centered = false
+
+[node name="Attacher__ZombieArmy10" type="Sprite2D" parent="." unique_id=1583669558]
+position = Vector2(702.3, 204.4)
+centered = false
+
+[node name="Attacher__ZombieArmy11" type="Sprite2D" parent="." unique_id=623411516]
+position = Vector2(421.3, 265.4)
+centered = false
+
+[node name="Attacher__ZombieArmy12" type="Sprite2D" parent="." unique_id=1972984581]
+position = Vector2(159.3, 284.4)
+centered = false
+
+[node name="Attacher__ZombieArmy13" type="Sprite2D" parent="." unique_id=2073035646]
+position = Vector2(59.3, 240.3)
+rotation = 3.142
+skew = -3.142
+centered = false
+
+[node name="Attacher__ZombieArmy14" type="Sprite2D" parent="." unique_id=967603962]
+position = Vector2(568.3, 292.4)
+centered = false
+
+[node name="Attacher__ZombieArmy15" type="Sprite2D" parent="." unique_id=593129161]
+position = Vector2(668.3, 267.3)
+centered = false
+
+[node name="Attacher__ZombieArmy16" type="Sprite2D" parent="." unique_id=642377945]
+position = Vector2(684.2, 348.4)
+rotation = 3.142
+skew = -3.142
+centered = false
+
+[node name="Attacher__ZombieArmy17" type="Sprite2D" parent="." unique_id=1802794167]
+position = Vector2(777.2, 334.3)
+rotation = 3.142
+skew = -3.142
+centered = false
+
+[node name="Attacher__ZombieArmy18" type="Sprite2D" parent="." unique_id=262289186]
+position = Vector2(747.3, 368.3)
+centered = false
+
+[node name="Attacher__ZombieArmy19" type="Sprite2D" parent="." unique_id=2019546137]
+position = Vector2(553.3, 278.5)
+rotation = 3.142
+skew = -3.142
+centered = false
+
+[node name="Attacher__ZombieArmy20" type="Sprite2D" parent="." unique_id=542176486]
+position = Vector2(421.2, 348.4)
+rotation = 3.142
+skew = -3.142
+centered = false
+
+[node name="Attacher__ZombieArmy21" type="Sprite2D" parent="." unique_id=1433778138]
+position = Vector2(252.3, 337.3)
+rotation = 3.142
+skew = -3.142
+centered = false
+
+[node name="Attacher__ZombieArmy22" type="Sprite2D" parent="." unique_id=675334882]
+position = Vector2(233.3, 356.4)
+centered = false
+
+[node name="Attacher__ZombieArmy23" type="Sprite2D" parent="." unique_id=748757940]
+position = Vector2(94.3, 298.3)
+centered = false
+
+[node name="Attacher__ZombieArmy24" type="Sprite2D" parent="." unique_id=900797994]
+position = Vector2(-1.4, 312.3)
+centered = false
+
+[node name="Attacher__ZombieArmy25" type="Sprite2D" parent="." unique_id=1831023358]
+position = Vector2(462.4, 338.3)
+centered = false
+
+[node name="Attacher__ZombieArmy26" type="Sprite2D" parent="." unique_id=1208910756]
+position = Vector2(417.3, 379.4)
+centered = false
+
+[node name="Attacher__ZombieArmy27" type="Sprite2D" parent="." unique_id=2069993886]
+position = Vector2(716.2, 385.4)
+rotation = 3.142
+skew = -3.142
+centered = false
+
+[node name="Attacher__ZombieArmy28" type="Sprite2D" parent="." unique_id=328030831]
+position = Vector2(747.3, 438.3)
+centered = false
+
+[node name="Attacher__ZombieArmy29" type="Sprite2D" parent="." unique_id=1407555799]
+position = Vector2(680.2, 459.3)
+rotation = 3.142
+skew = -3.142
+centered = false
+
+[node name="Attacher__ZombieArmy30" type="Sprite2D" parent="." unique_id=2055576629]
+position = Vector2(525.3, 345.3)
+centered = false
+
+[node name="Attacher__ZombieArmy31" type="Sprite2D" parent="." unique_id=317554443]
+position = Vector2(506.3, 419.3)
+centered = false
+
+[node name="Attacher__ZombieArmy32" type="Sprite2D" parent="." unique_id=222088368]
+position = Vector2(470.3, 462.4)
+centered = false
+
+[node name="Attacher__ZombieArmy33" type="Sprite2D" parent="." unique_id=1163020254]
+position = Vector2(357.2, 391.3)
+rotation = 3.142
+skew = -3.142
+centered = false
+
+[node name="Attacher__ZombieArmy34" type="Sprite2D" parent="." unique_id=509162665]
+position = Vector2(289.2, 424.4)
+rotation = 3.142
+skew = -3.142
+centered = false
+
+[node name="Attacher__ZombieArmy35" type="Sprite2D" parent="." unique_id=1262264983]
+position = Vector2(41.3, 378.3)
+rotation = 3.142
+skew = -3.142
+centered = false
+
+[node name="Attacher__ZombieArmy36" type="Sprite2D" parent="." unique_id=1795544186]
+position = Vector2(134.3, 365.3)
+rotation = 3.142
+skew = -3.142
+centered = false
+
+[node name="Attacher__ZombieArmy37" type="Sprite2D" parent="." unique_id=1203819287]
+position = Vector2(16.4, 448.4)
+centered = false
+
+[node name="Attacher__ZombieArmy38" type="Sprite2D" parent="." unique_id=633322499]
+position = Vector2(347.4, 456.3)
+centered = false
+
+[node name="Attacher__ZombieArmy39" type="Sprite2D" parent="." unique_id=1425378029]
+position = Vector2(409.3, 470.3)
+centered = false
+
+[node name="Attacher__ZombieArmy40" type="Sprite2D" parent="." unique_id=199433950]
+position = Vector2(707.3, 472.3)
+centered = false
+
+[node name="Attacher__ZombieArmy41" type="Sprite2D" parent="." unique_id=1167174121]
+position = Vector2(109.3, 387.3)
+centered = false
+
+[node name="Attacher__ZombieArmy42" type="Sprite2D" parent="." unique_id=1091058199]
+position = Vector2(125.3, 477.3)
+centered = false
+
+[node name="Attacher__ZombieArmy43" type="Sprite2D" parent="." unique_id=273887530]
+position = Vector2(648.3, 467.3)
+centered = false
+
+[node name="Attacher__ZombieArmy44" type="Sprite2D" parent="." unique_id=107442093]
+position = Vector2(53.3, 467.3)
+rotation = 3.142
+skew = -3.142
+centered = false
+
+[node name="Attacher__ZombieArmy45" type="Sprite2D" parent="." unique_id=1575688997]
+position = Vector2(349.2, 472.2)
+rotation = 3.142
+skew = -3.142
+centered = false

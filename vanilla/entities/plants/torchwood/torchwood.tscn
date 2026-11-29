@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://dunoegdiyf337"]
+
+[ext_resource type="Script" uid="uid://bkjmeedhsqaxh" path="res://vanilla/entities/plants/torchwood/torchwood.gd" id="1_77lgw"]
+[ext_resource type="Texture2D" uid="uid://bjtu7uj80tdcx" path="res://vanilla/entities/plants/torchwood/images/Torchwood_spark.png" id="2_gi7jy"]
+[ext_resource type="Texture2D" uid="uid://d114dkgs2n0ph" path="res://vanilla/entities/plants/torchwood/images/Torchwood_fire1c.png" id="3_8lvcr"]
+[ext_resource type="Texture2D" uid="uid://clygdv5t2rqb3" path="res://vanilla/entities/plants/torchwood/images/Torchwood_body.png" id="4_47vcs"]
+[ext_resource type="Texture2D" uid="uid://f1armgen7woc" path="res://vanilla/entities/plants/torchwood/images/Torchwood_mouth.png" id="5_1ctni"]
+[ext_resource type="Script" uid="uid://cj86so22qv281" path="res://vanilla/entities/effect_layer.gd" id="5_8lvcr"]
+[ext_resource type="Animation" uid="uid://dg4i443tweyw4" path="res://vanilla/entities/plants/torchwood/animations/Torchwood_blink.tres" id="7_r2sfd"]
+[ext_resource type="Animation" uid="uid://desau4i213pts" path="res://vanilla/entities/plants/torchwood/animations/Torchwood_idle.tres" id="8_wgfrh"]
+[ext_resource type="Texture2D" uid="uid://cmefnyb4fe8rw" path="res://vanilla/entities/plants/plantshadow.png" id="9_8lvcr"]
+
+[ext_resource type="Shader" path="res://vanilla/entities/effect_layer.gdshader" id="effect_shader"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8lvcr"]
+animation = &"Blink"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_8lvcr"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_47vcs"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_exgyf"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_47vcs"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_1ctni"]
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_wkbhx"]
+sync = true
+mix_mode = 1
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_splmp"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_8lvcr"]
+graph_offset = Vector2(-617.1714, 55.94957)
+nodes/output/position = Vector2(520, 240)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_splmp")
+nodes/TimeScale/position = Vector2(360, 220)
+nodes/Idle/node = SubResource("AnimationNodeAnimation_exgyf")
+nodes/Idle/position = Vector2(-320, 100)
+nodes/IdleTimeSeek/node = SubResource("AnimationNodeTimeSeek_1ctni")
+nodes/IdleTimeSeek/position = Vector2(-160, 100)
+nodes/IdleTimeScale/node = SubResource("AnimationNodeTimeScale_47vcs")
+nodes/IdleTimeScale/position = Vector2(20, 100)
+nodes/OneShot/node = SubResource("AnimationNodeOneShot_wkbhx")
+nodes/OneShot/position = Vector2(200, 180)
+nodes/Blink/node = SubResource("AnimationNodeAnimation_8lvcr")
+nodes/Blink/position = Vector2(-340, 300)
+nodes/BlinkTimeSeek/node = SubResource("AnimationNodeTimeSeek_47vcs")
+nodes/BlinkTimeSeek/position = Vector2(-180, 300)
+nodes/BlinkTimeScale/node = SubResource("AnimationNodeTimeScale_8lvcr")
+nodes/BlinkTimeScale/position = Vector2(0, 300)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"OneShot", &"IdleTimeSeek", 0, &"Idle", &"IdleTimeScale", 0, &"IdleTimeSeek", &"OneShot", 0, &"IdleTimeScale", &"OneShot", 1, &"BlinkTimeScale", &"BlinkTimeSeek", 0, &"Blink", &"BlinkTimeScale", 0, &"BlinkTimeSeek"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ksguv"]
+_data = {
+&"Blink": ExtResource("7_r2sfd"),
+&"Idle": ExtResource("8_wgfrh")
+}
+
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial_1"]
+resource_local_to_scene = true
+shader = ExtResource("effect_shader")
+
+[node name="Torchwood" type="Node2D" unique_id=1941142968 node_paths=PackedStringArray("body", "shadow", "animation_player", "animation_tree")]
+script = ExtResource("1_77lgw")
+body = NodePath("Body")
+shadow = NodePath("Shadow")
+animation_player = NodePath("AnimationPlayer")
+animation_tree = NodePath("AnimationTree")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1262090520]
+deterministic = false
+tree_root = SubResource("AnimationNodeBlendTree_8lvcr")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeScale/scale = 1.0
+parameters/IdleTimeSeek/seek_request = -1.0
+parameters/IdleTimeScale/scale = 1.0
+parameters/OneShot/active = false
+parameters/OneShot/internal_active = false
+parameters/OneShot/request = 0
+parameters/BlinkTimeSeek/seek_request = -1.0
+parameters/BlinkTimeScale/scale = 1.25
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=826053843]
+libraries/ = SubResource("AnimationLibrary_ksguv")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1079563128]
+texture = ExtResource("9_8lvcr")
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=619468355]
+script = ExtResource("5_8lvcr")
+effect_material = SubResource("EffectMaterial_1")
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=450522386]
+position = Vector2(-41.35826, -68.28104)
+
+[node name="Layer 35" type="Sprite2D" parent="Body/BodyCorrect" unique_id=285274364]
+visible = false
+self_modulate = Color(1, 1, 1, 0.01999998)
+position = Vector2(39.7, -7.3)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_gi7jy")
+centered = false
+
+[node name="Layer 33" type="Sprite2D" parent="Body/BodyCorrect" unique_id=579616408]
+self_modulate = Color(1, 1, 1, 0.5298114)
+position = Vector2(55.1, 13.005781)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_gi7jy")
+centered = false
+
+[node name="Layer 34" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1102514518]
+visible = false
+self_modulate = Color(1, 1, 1, 0.01999998)
+position = Vector2(49.1, -2.9)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_gi7jy")
+centered = false
+
+[node name="Torchwood_fire1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1188366467]
+position = Vector2(18.077122, -5.3)
+scale = Vector2(0.71407664, 0.9211332)
+texture = ExtResource("3_8lvcr")
+centered = false
+
+[node name="Anim_face" type="Sprite2D" parent="Body/BodyCorrect" unique_id=136992476]
+position = Vector2(6.687618, 29.449528)
+scale = Vector2(0.72824764, 0.6943809)
+texture = ExtResource("4_47vcs")
+centered = false
+
+[node name="Anim_face_correct" type="Node2D" parent="Body/BodyCorrect/Anim_face" unique_id=1635055290]
+position = Vector2(-9.722221, -38.61111)
+scale = Vector2(1.388889, 1.388889)
+
+[node name="Torchwood_blink" type="Sprite2D" parent="Body/BodyCorrect/Anim_face/Anim_face_correct" unique_id=1633265678]
+visible = false
+centered = false
+
+[node name="Torchwood_mouth" type="Sprite2D" parent="Body/BodyCorrect" unique_id=403680549]
+position = Vector2(22.475235, 43)
+rotation = -0.007
+scale = Vector2(0.7654953, 0.8624859)
+skew = 0.007
+texture = ExtResource("5_1ctni")
+centered = false

@@ -1,0 +1,23 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Shader" path="res://vanilla/scenes/boards/backyard_night/pool_surface_night.gdshader" id="2_shader"]
+[ext_resource type="Texture2D" path="res://vanilla/scenes/boards/backyard_night/pool_base_night.png" id="3_base"]
+[ext_resource type="Texture2D" path="res://vanilla/scenes/boards/backyard_day/pool_base_.png" id="4_base_mask"]
+[ext_resource type="Texture2D" path="res://vanilla/scenes/boards/backyard_night/pool_shading_night.jpg" id="5_shading"]
+[ext_resource type="Texture2D" path="res://vanilla/scenes/boards/backyard_day/pool_shading_.jpg" id="6_shading_mask"]
+[ext_resource type="Texture2D" path="res://vanilla/scenes/boards/backyard_day/pool_caustic_effect.jpg" id="7_caustic"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_night"]
+shader = ExtResource("2_shader")
+shader_parameter/base_texture = ExtResource("3_base")
+shader_parameter/base_mask = ExtResource("4_base_mask")
+shader_parameter/shading_texture = ExtResource("5_shading")
+shader_parameter/shading_mask = ExtResource("6_shading_mask")
+shader_parameter/caustic_texture = ExtResource("7_caustic")
+
+[node name="PoolSurfaceNight" type="Node2D"]
+
+[node name="Water" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_night")
+texture = ExtResource("3_base")
+centered = false

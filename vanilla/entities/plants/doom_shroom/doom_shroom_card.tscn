@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://b86up5jjbi16y"]
+
+[ext_resource type="PackedScene" path="res://vanilla/cards/normal_card.tscn" id="1_lnuu8"]
+[ext_resource type="Texture2D" path="res://vanilla/entities/plants/doom_shroom/card_portrait.png" id="2_6rbet"]
+
+[node name="Card" unique_id=54760021 instance=ExtResource("1_lnuu8") node_paths=PackedStringArray("portrait")]
+portrait = NodePath("Background/Entity")
+
+[node name="Entity" type="TextureRect" parent="Background" index="2" unique_id=1055026587]
+layout_mode = 0
+offset_left = 0
+offset_top = 5
+offset_right = 48
+offset_bottom = 53
+mouse_filter = 2
+texture = ExtResource("2_6rbet")
+expand_mode = 1

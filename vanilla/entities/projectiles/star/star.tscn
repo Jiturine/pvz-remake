@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cmiq1ogfcfot8"]
+
+[ext_resource type="Script" uid="uid://c8fntst8bho8y" path="res://vanilla/entities/projectiles/star/star.gd" id="1_a0wpa"]
+[ext_resource type="Texture2D" uid="uid://dwu3es5ig6q5t" path="res://vanilla/entities/projectiles/star/Projectile_star.png" id="1_vdkaq"]
+[ext_resource type="Texture2D" uid="uid://cqhntajnouumx" path="res://vanilla/entities/projectiles/projectile_shadow.png" id="2_8b0s4"]
+
+[node name="Star" type="Node2D" unique_id=790883041 node_paths=PackedStringArray("body")]
+script = ExtResource("1_a0wpa")
+body = NodePath("Body")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1266858804]
+texture = ExtResource("2_8b0s4")
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=2035832474]
+
+[node name="Sprite2D" type="Sprite2D" parent="Body" unique_id=2044070751]
+texture = ExtResource("1_vdkaq")

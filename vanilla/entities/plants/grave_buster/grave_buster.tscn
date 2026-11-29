@@ -1,0 +1,203 @@
+[gd_scene format=3 uid="uid://30cfybavv3ba"]
+
+[ext_resource type="Animation" uid="uid://d1o4b4n8x5up4" path="res://vanilla/entities/plants/grave_buster/animations/Gravebuster_idle.tres" id="1_hadqq"]
+[ext_resource type="Animation" uid="uid://qdiflnecxy3x" path="res://vanilla/entities/plants/grave_buster/animations/Gravebuster_land.tres" id="2_cif6f"]
+[ext_resource type="Texture2D" uid="uid://c7cbd7o1aesh1" path="res://vanilla/entities/plants/grave_buster/images/Gravebuster_tooth1.png" id="3_up7rj"]
+[ext_resource type="Texture2D" uid="uid://cla2do5ladl4x" path="res://vanilla/entities/plants/grave_buster/images/Gravebuster_tooth2.png" id="4_12mss"]
+[ext_resource type="Texture2D" uid="uid://cejt0ncf2vrl3" path="res://vanilla/entities/plants/grave_buster/images/Gravebuster_tooth3.png" id="5_qpgh5"]
+[ext_resource type="Texture2D" uid="uid://bq343s5utaxhi" path="res://vanilla/entities/plants/grave_buster/images/Gravebuster_tooth6.png" id="6_usp44"]
+[ext_resource type="Texture2D" uid="uid://bkh18kj7pewej" path="res://vanilla/entities/plants/grave_buster/images/Gravebuster_tooth5.png" id="7_3d0g3"]
+[ext_resource type="Texture2D" uid="uid://vdagf5vx4d02" path="res://vanilla/entities/plants/grave_buster/images/Gravebuster_tooth4.png" id="8_dyxf7"]
+[ext_resource type="Texture2D" uid="uid://chh4g63poapq6" path="res://vanilla/entities/plants/grave_buster/images/Gravebuster_vines.png" id="9_tc46w"]
+[ext_resource type="Texture2D" uid="uid://cny60airecqbl" path="res://vanilla/entities/plants/grave_buster/images/Gravebuster_head.png" id="10_0c3x3"]
+[ext_resource type="Texture2D" uid="uid://phlfpf37admb" path="res://vanilla/entities/plants/grave_buster/images/Gravebuster_eyebrows.png" id="11_mtjdf"]
+[ext_resource type="Texture2D" uid="uid://bg03r201egnpw" path="res://vanilla/entities/plants/grave_buster/images/Gravebuster_leaf1.png" id="12_ip0k6"]
+[ext_resource type="Texture2D" uid="uid://dtyrjw0vw6ft6" path="res://vanilla/entities/plants/grave_buster/images/Gravebuster_leaf2.png" id="13_0e8v6"]
+[ext_resource type="Script" uid="uid://btc6qhecowcl0" path="res://vanilla/entities/plants/grave_buster/grave_buster.gd" id="14_script"]
+[ext_resource type="Script" uid="uid://cj86so22qv281" path="res://vanilla/entities/effect_layer.gd" id="15_effect"]
+
+[ext_resource type="Shader" path="res://vanilla/entities/effect_layer.gdshader" id="effect_shader"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_h7p78"]
+_data = {
+&"Idle": ExtResource("1_hadqq"),
+&"Land": ExtResource("2_cif6f")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_cif6f"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_up7rj"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_12mss"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_sjohv"]
+graph_offset = Vector2(-411.054, -68.87073)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_up7rj")
+nodes/TimeScale/position = Vector2(160, 120)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_12mss")
+nodes/TimeSeek/position = Vector2(20, 120)
+nodes/Idle/node = SubResource("AnimationNodeAnimation_cif6f")
+nodes/Idle/position = Vector2(-140, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"TimeSeek", &"TimeSeek", 0, &"Idle"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hadqq"]
+animation = &"Land"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_cif6f"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_up7rj"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_peuei"]
+graph_offset = Vector2(-487.1686, -4.984131)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_cif6f")
+nodes/TimeScale/position = Vector2(120, 140)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_up7rj")
+nodes/TimeSeek/position = Vector2(-40, 140)
+nodes/Land/node = SubResource("AnimationNodeAnimation_hadqq")
+nodes/Land/position = Vector2(-220, 140)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"TimeSeek", &"TimeSeek", 0, &"Land"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_mj516"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_hadqq"]
+xfade_time = 0.1
+switch_mode = 2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Eating"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_l3eh3"]
+states/Idle/node = SubResource("AnimationNodeBlendTree_sjohv")
+states/Idle/position = Vector2(458, 109)
+states/Land/node = SubResource("AnimationNodeBlendTree_peuei")
+states/Land/position = Vector2(333, 110)
+transitions = ["Start", "Land", SubResource("AnimationNodeStateMachineTransition_mj516"), "Land", "Idle", SubResource("AnimationNodeStateMachineTransition_hadqq")]
+graph_offset = Vector2(-138, 30)
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_gd6lc"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_h7p78"]
+graph_offset = Vector2(-218.2, 72.53333)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_gd6lc")
+nodes/TimeScale/position = Vector2(120, 120)
+nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_l3eh3")
+nodes/StateMachine/position = Vector2(-120, 100)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"StateMachine"]
+
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial_1"]
+resource_local_to_scene = true
+shader = ExtResource("effect_shader")
+
+[node name="Gravebuster" type="Node2D" unique_id=731547590 node_paths=PackedStringArray("body", "animation_player", "animation_tree")]
+script = ExtResource("14_script")
+body = NodePath("Body")
+animation_player = NodePath("AnimationPlayer")
+animation_tree = NodePath("AnimationTree")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=170143861]
+libraries/ = SubResource("AnimationLibrary_h7p78")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=140437707]
+deterministic = false
+callback_mode_method = 1
+tree_root = SubResource("AnimationNodeBlendTree_h7p78")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeScale/scale = 1.0
+parameters/StateMachine/Idle/TimeScale/scale = 1.0
+parameters/StateMachine/Idle/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Land/TimeScale/scale = 1.0
+parameters/StateMachine/Land/TimeSeek/seek_request = -1.0
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=267616183]
+script = ExtResource("15_effect")
+effect_material = SubResource("EffectMaterial_1")
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=590332283]
+position = Vector2(-39.25531, -70.79976)
+
+[node name="Gravebuster_tooth1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=2120618295]
+position = Vector2(7.3, 49)
+texture = ExtResource("3_up7rj")
+centered = false
+
+[node name="Gravebuster_tooth2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1948825844]
+position = Vector2(12, 45)
+texture = ExtResource("4_12mss")
+centered = false
+
+[node name="Gravebuster_tooth3" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1497261413]
+position = Vector2(26.6, 45.6)
+texture = ExtResource("5_qpgh5")
+centered = false
+
+[node name="Gravebuster_tooth6" type="Sprite2D" parent="Body/BodyCorrect" unique_id=676675327]
+position = Vector2(59, 48.3)
+texture = ExtResource("6_usp44")
+centered = false
+
+[node name="Gravebuster_tooth5" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1657986170]
+position = Vector2(49, 44.2)
+texture = ExtResource("7_3d0g3")
+centered = false
+
+[node name="Gravebuster_tooth4" type="Sprite2D" parent="Body/BodyCorrect" unique_id=181565101]
+position = Vector2(37.9, 44.5)
+texture = ExtResource("8_dyxf7")
+centered = false
+
+[node name="Gravebuster_vines" type="Sprite2D" parent="Body/BodyCorrect" unique_id=559033164]
+position = Vector2(-1.8, 5.5)
+texture = ExtResource("9_tc46w")
+centered = false
+
+[node name="Gravebuster_head" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1060125397]
+position = Vector2(3, 13.5)
+texture = ExtResource("10_0c3x3")
+centered = false
+
+[node name="Gravebuster_eyebrows" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1410386729]
+position = Vector2(12.1, 16.2)
+scale = Vector2(1, 0.844)
+texture = ExtResource("11_mtjdf")
+centered = false
+
+[node name="Gravebuster_leaf1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1207466391]
+position = Vector2(-9.1, 12.7)
+rotation = 0.154
+scale = Vector2(0.999, 0.999)
+texture = ExtResource("12_ip0k6")
+centered = false
+
+[node name="Gravebuster_leaf2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1272332175]
+position = Vector2(84.4, 18.1)
+rotation = 1.096
+scale = Vector2(0.945, 1.028)
+skew = 0.049
+texture = ExtResource("13_0e8v6")
+centered = false
+
+[node name="Gravebuster_leaf3" type="Sprite2D" parent="Body/BodyCorrect" unique_id=996404538]
+position = Vector2(62.8, 4)
+rotation = 0.164
+scale = Vector2(1.019, 0.951)
+skew = 0.068
+texture = ExtResource("13_0e8v6")
+centered = false
+
+[node name="Gravebuster_leaf4" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1416043837]
+position = Vector2(29.6, 0.3)
+rotation = -0.227
+scale = Vector2(0.995, 0.912)
+skew = -0.154
+texture = ExtResource("13_0e8v6")
+centered = false
+
+[node name="Gravebuster_leaf5" type="Sprite2D" parent="Body/BodyCorrect" unique_id=344889458]
+position = Vector2(6.8, 13.3)
+rotation = -1.574
+scale = Vector2(0.938, 1.034)
+texture = ExtResource("13_0e8v6")
+centered = false

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://kigno3ccbdxe"]
+
+[ext_resource type="PackedScene" path="res://vanilla/cards/normal_card.tscn" id="1_invae"]
+[ext_resource type="Texture2D" uid="uid://lfpka51g7s6n" path="res://vanilla/entities/plants/cherry_bomb/card_portrait.png" id="2_tihal"]
+
+[node name="Card" unique_id=54760021 instance=ExtResource("1_invae") node_paths=PackedStringArray("portrait")]
+portrait = NodePath("Background/Entity")
+
+[node name="Entity" type="TextureRect" parent="Background" index="2" unique_id=1157808678]
+layout_mode = 0
+offset_left = -5.0
+offset_top = -1.0
+offset_right = 55.0
+offset_bottom = 59.0
+mouse_filter = 2
+texture = ExtResource("2_tihal")
+expand_mode = 1

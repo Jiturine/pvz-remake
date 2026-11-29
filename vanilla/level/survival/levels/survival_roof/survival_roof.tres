@@ -1,0 +1,62 @@
+[gd_resource type="Resource" script_class="SurvivalLevelDefinition" format=3 uid="uid://bh8bitkda5ngp"]
+
+[ext_resource type="Script" uid="uid://uaw65vp4vox2" path="res://vanilla/level/survival/survival_level_definition.gd" id="1"]
+[ext_resource type="Script" uid="uid://2bijloi40106" path="res://vanilla/level/survival/survival_level.gd" id="2"]
+[ext_resource type="Script" uid="uid://rvv8ll8g0sbp" path="res://vanilla/level/rules/wave_rule/zombie_spawn_definition.gd" id="3_3l13x"]
+[ext_resource type="Texture2D" uid="uid://blrivg5rr6pqm" path="res://vanilla/level/survival/Survival_Thumbnails.jpg" id="3_thumbnail"]
+[ext_resource type="Resource" uid="uid://vf8gth3t1ska" path="res://vanilla/level/rules/wave_rule/classic_wave_spawns.tres" id="4_586pn"]
+[ext_resource type="Script" uid="uid://cgh7qtk8xqbn1" path="res://vanilla/level/lawn_battle/lawn_battle_config.gd" id="BattleConfig"]
+[ext_resource type="Script" uid="uid://cgfm6vlbtti7j" path="res://vanilla/level/rules/lawn_battle_rule/lawn_battle_rule_config.gd" id="ConfigLawnBattleRuleConfig"]
+[ext_resource type="Script" uid="uid://dnf0eguttyklh" path="res://vanilla/level/rules/lawn_mower_rule/lawn_mower_rule_config.gd" id="ConfigLawnMowerRuleConfig"]
+[ext_resource type="Script" uid="uid://cbvkrstfccr0m" path="res://vanilla/level/rules/rake_rule/rake_rule_config.gd" id="ConfigRakeRuleConfig"]
+[ext_resource type="Script" uid="uid://cqm77hegamqql" path="res://vanilla/level/rules/roof_ambush_rule/roof_ambush_rule_config.gd" id="ConfigRoofAmbushRuleConfig"]
+[ext_resource type="Script" uid="uid://d2f8i04r6cfc7" path="res://vanilla/level/rules/sky_sun_rule/sky_sun_rule_config.gd" id="ConfigSkySunRuleConfig"]
+[ext_resource type="Script" path="res://vanilla/level/rules/wave_rule/survival_wave_rule_config.gd" id="ConfigWaveRuleConfig"]
+[ext_resource type="Script" uid="uid://dv8h6olghk6pe" path="res://vanilla/level/rules/zombie_loot_rule/zombie_loot_rule_config.gd" id="ConfigZombieLootRuleConfig"]
+
+[sub_resource type="Resource" id="Rule1"]
+script = ExtResource("ConfigLawnBattleRuleConfig")
+rule_id = &"vanilla:house_entry"
+
+[sub_resource type="Resource" id="Rule2"]
+script = ExtResource("ConfigWaveRuleConfig")
+
+[sub_resource type="Resource" id="Rule3"]
+script = ExtResource("ConfigZombieLootRuleConfig")
+plant_pool = Array[StringName]([&"cabbage_pult", &"kernel_pult", &"coffee_bean", &"garlic", &"umbrella_leaf", &"melon_pult"])
+
+[sub_resource type="Resource" id="Rule4"]
+script = ExtResource("ConfigLawnMowerRuleConfig")
+
+[sub_resource type="Resource" id="Rule5"]
+script = ExtResource("ConfigRakeRuleConfig")
+
+[sub_resource type="Resource" id="Rule6"]
+script = ExtResource("ConfigSkySunRuleConfig")
+
+[sub_resource type="Resource" id="Rule7"]
+script = ExtResource("ConfigRoofAmbushRuleConfig")
+
+[sub_resource type="Resource" id="Battle"]
+script = ExtResource("BattleConfig")
+initial_sun = 50
+max_card_slot_num = 6
+field_name = &"roof_day"
+location_title = "{player_name}的屋顶"
+bgm_name = &"graze_the_roof"
+rules = Array[ExtResource("ConfigLawnBattleRuleConfig")]([SubResource("Rule1"), SubResource("Rule2"), SubResource("Rule3"), SubResource("Rule4"), SubResource("Rule5"), SubResource("Rule6"), SubResource("Rule7")])
+
+[sub_resource type="AtlasTexture" id="Thumbnail"]
+atlas = ExtResource("3_thumbnail")
+region = Rect2(320, 0, 80, 65)
+
+[resource]
+script = ExtResource("1")
+thumbnail = SubResource("Thumbnail")
+required_trophies = 2
+first_round_zombies = Array[StringName]([&"normal_zombie", &"conehead_zombie"])
+candidate_pool = Array[StringName]([&"normal_zombie", &"conehead_zombie", &"pole_vaulting_zombie", &"buckethead_zombie", &"newspaper_zombie", &"screen_door_zombie", &"football_zombie"])
+battle_config = SubResource("Battle")
+id = &"survival_roof"
+display_name = "生存模式：屋顶"
+level_script = ExtResource("2")

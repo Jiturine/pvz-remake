@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://vg6uijdjgj8f"]
+
+[ext_resource type="Script" uid="uid://0lhjmfnmth43" path="res://vanilla/global/ui/game_menu_button/game_menu_button.gd" id="1_a0nif"]
+[ext_resource type="Texture2D" uid="uid://n7iyel81qrs3" path="res://vanilla/global/ui/shared/button_BG.png" id="1_q8hot"]
+[ext_resource type="Script" uid="uid://c0qtofykr6mus" path="res://vanilla/global/ui/animated_button.gd" id="2_a0nif"]
+[ext_resource type="FontFile" uid="uid://c2v6pq5tfmtye" path="res://vanilla/fonts/方正艺黑.TTF" id="4_lpawt"]
+
+[sub_resource type="Animation" id="Animation_lpawt"]
+resource_name = "enter"
+length = 0.5
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ButtonAnchor:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(-50, -0.25, 0, 0.25, 0, 0, -0.083333336, -8.333334, 0, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_83241"]
+_data = {
+&"enter": SubResource("Animation_lpawt")
+}
+
+[node name="GameMenuButton" type="CanvasLayer" unique_id=962689438 node_paths=PackedStringArray("button", "label", "animation_player")]
+script = ExtResource("1_a0nif")
+button = NodePath("ButtonAnchor/TextureButton")
+label = NodePath("ButtonAnchor/TextureButton/Label")
+animation_player = NodePath("AnimationPlayer")
+
+[node name="ButtonAnchor" type="Control" parent="." unique_id=1422394200]
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -120.0
+offset_top = -50.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="TextureButton" type="TextureButton" parent="ButtonAnchor" unique_id=1220622211]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("1_q8hot")
+texture_pressed = ExtResource("1_q8hot")
+texture_hover = ExtResource("1_q8hot")
+script = ExtResource("2_a0nif")
+
+[node name="Label" type="Label" parent="ButtonAnchor/TextureButton" unique_id=241561229]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0.8392157, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.3764706)
+theme_override_fonts/font = ExtResource("4_lpawt")
+theme_override_font_sizes/font_size = 20
+text = "菜单"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1199775698]
+libraries/ = SubResource("AnimationLibrary_83241")
+
+[connection signal="button_down" from="ButtonAnchor/TextureButton" to="ButtonAnchor/TextureButton" method="_on_button_down"]
+[connection signal="button_up" from="ButtonAnchor/TextureButton" to="ButtonAnchor/TextureButton" method="_on_button_up"]
+[connection signal="pressed" from="ButtonAnchor/TextureButton" to="." method="_on_pressed"]

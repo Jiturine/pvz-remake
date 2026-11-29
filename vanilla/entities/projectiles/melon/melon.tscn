@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://caxbp4ilcks45"]
+
+[ext_resource type="Script" uid="uid://c82y2a1auhr1k" path="res://vanilla/entities/projectiles/melon/melon.gd" id="1_7otca"]
+[ext_resource type="Texture2D" uid="uid://cqhntajnouumx" path="res://vanilla/entities/projectiles/projectile_shadow.png" id="1_hbmun"]
+[ext_resource type="Texture2D" uid="uid://xeyelrdulojo" path="res://vanilla/entities/projectiles/melon/Melonpult_melon.png" id="2_qcw82"]
+
+[node name="Melon" type="Node2D" unique_id=891756895 node_paths=PackedStringArray("body", "shadow")]
+script = ExtResource("1_7otca")
+shadow = NodePath("Shadow")
+body = NodePath("Body")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1561874643]
+texture = ExtResource("1_hbmun")
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=1224639408]
+
+[node name="Sprite2D" type="Sprite2D" parent="Body" unique_id=86318831]
+texture = ExtResource("2_qcw82")

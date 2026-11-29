@@ -1,0 +1,167 @@
+[gd_scene format=3 uid="uid://cnmoir5q8dvp8"]
+
+[ext_resource type="Texture2D" uid="uid://6yy6qtefggu5" path="res://vanilla/entities/plants/spikeweed/images/Caltrop_body.png" id="1_l1dmd"]
+[ext_resource type="Texture2D" uid="uid://4b3kgfv8bua3" path="res://vanilla/entities/plants/spikeweed/images/Caltrop_horn1.png" id="2_ty4vj"]
+[ext_resource type="Texture2D" uid="uid://c6rfiumnsje41" path="res://vanilla/entities/plants/spikeweed/images/Caltrop_horn2.png" id="3_4vqk2"]
+[ext_resource type="Script" uid="uid://cj86so22qv281" path="res://vanilla/entities/effect_layer.gd" id="4_57quv"]
+[ext_resource type="Texture2D" uid="uid://dmslbbp34howj" path="res://vanilla/entities/plants/spikeweed/images/Caltrop_horn3.png" id="4_c6tbc"]
+[ext_resource type="Texture2D" uid="uid://d2kgt3gqfb8qu" path="res://vanilla/entities/plants/spikeweed/images/Caltrop_horn4.png" id="5_16akh"]
+[ext_resource type="Script" uid="uid://eukija61psh0" path="res://vanilla/entities/plants/spikeweed/spikeweed.gd" id="5_script"]
+[ext_resource type="Texture2D" uid="uid://y0pf5tgr4sku" path="res://vanilla/entities/plants/spikeweed/images/Caltrop_blink1.png" id="6_hq0pk"]
+[ext_resource type="Animation" uid="uid://bprikgnn3gus8" path="res://vanilla/entities/plants/spikeweed/animations/Caltrop_attack.tres" id="8_r4da4"]
+[ext_resource type="Animation" uid="uid://cgf2wu0s5wxw3" path="res://vanilla/entities/plants/spikeweed/animations/Caltrop_idle.tres" id="9_38nnx"]
+[ext_resource type="Animation" uid="uid://btrdvgcjy7kaj" path="res://vanilla/entities/plants/spikeweed/animations/Caltrop_blink.tres" id="11_3dcio"]
+
+[ext_resource type="Shader" path="res://vanilla/entities/effect_layer.gdshader" id="effect_shader"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rlm6x"]
+animation = &"Attack"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_rlm6x"]
+sync = true
+fadein_time = 0.2
+fadeout_time = 0.2
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_rlm6x"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_57quv"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_57quv"]
+animation = &"Blink"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_l1dmd"]
+sync = true
+mix_mode = 1
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_ty4vj"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_4vqk2"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_c6tbc"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_16akh"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_hq0pk"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_t3o0u"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_rlm6x"]
+nodes/output/position = Vector2(800, 400)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_t3o0u")
+nodes/TimeScale/position = Vector2(620, 400)
+nodes/Idle/node = SubResource("AnimationNodeAnimation_c6tbc")
+nodes/Idle/position = Vector2(-249.97928, 208.85368)
+nodes/Blink/node = SubResource("AnimationNodeAnimation_57quv")
+nodes/Blink/position = Vector2(-260, 380)
+nodes/Attack/node = SubResource("AnimationNodeAnimation_rlm6x")
+nodes/Attack/position = Vector2(-184.53032, 570.01697)
+nodes/IdleTimeSeek/node = SubResource("AnimationNodeTimeSeek_hq0pk")
+nodes/IdleTimeSeek/position = Vector2(-80, 200)
+nodes/BlinkTimeSeek/node = SubResource("AnimationNodeTimeSeek_4vqk2")
+nodes/BlinkTimeSeek/position = Vector2(-120, 380)
+nodes/BlinkTimeScale/node = SubResource("AnimationNodeTimeScale_ty4vj")
+nodes/BlinkTimeScale/position = Vector2(40, 380)
+nodes/IdleTimeScale/node = SubResource("AnimationNodeTimeScale_16akh")
+nodes/IdleTimeScale/position = Vector2(80, 200)
+nodes/BlinkOneShot/node = SubResource("AnimationNodeOneShot_l1dmd")
+nodes/BlinkOneShot/position = Vector2(260, 240)
+nodes/AttackOneShot/node = SubResource("AnimationNodeOneShot_rlm6x")
+nodes/AttackOneShot/position = Vector2(420, 420)
+nodes/AttackTimeSeek/node = SubResource("AnimationNodeTimeSeek_57quv")
+nodes/AttackTimeSeek/position = Vector2(-20, 560)
+nodes/AttackTimeScale/node = SubResource("AnimationNodeTimeScale_rlm6x")
+nodes/AttackTimeScale/position = Vector2(160, 560)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"AttackOneShot", &"IdleTimeSeek", 0, &"Idle", &"BlinkTimeSeek", 0, &"Blink", &"BlinkTimeScale", 0, &"BlinkTimeSeek", &"IdleTimeScale", 0, &"IdleTimeSeek", &"BlinkOneShot", 0, &"IdleTimeScale", &"BlinkOneShot", 1, &"BlinkTimeScale", &"AttackOneShot", 0, &"BlinkOneShot", &"AttackOneShot", 1, &"AttackTimeScale", &"AttackTimeSeek", 0, &"Attack", &"AttackTimeScale", 0, &"AttackTimeSeek"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xp7s3"]
+_data = {
+&"Attack": ExtResource("8_r4da4"),
+&"Blink": ExtResource("11_3dcio"),
+&"Idle": ExtResource("9_38nnx")
+}
+
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial_1"]
+resource_local_to_scene = true
+shader = ExtResource("effect_shader")
+
+[node name="Caltrop" type="Node2D" unique_id=1520877074 node_paths=PackedStringArray("body", "shadow", "animation_player", "animation_tree")]
+script = ExtResource("5_script")
+body = NodePath("Body")
+shadow = NodePath("Shadow")
+animation_player = NodePath("AnimationPlayer")
+animation_tree = NodePath("AnimationTree")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=554573967]
+visible = false
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1771159581]
+deterministic = false
+tree_root = SubResource("AnimationNodeBlendTree_rlm6x")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeScale/scale = 1.0
+parameters/IdleTimeSeek/seek_request = -1.0
+parameters/BlinkTimeSeek/seek_request = -1.0
+parameters/BlinkTimeScale/scale = 1.25
+parameters/IdleTimeScale/scale = 1.0
+parameters/BlinkOneShot/active = false
+parameters/BlinkOneShot/internal_active = false
+parameters/BlinkOneShot/request = 0
+parameters/AttackOneShot/active = false
+parameters/AttackOneShot/internal_active = false
+parameters/AttackOneShot/request = 0
+parameters/AttackTimeSeek/seek_request = -1.0
+parameters/AttackTimeScale/scale = 1.5
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=208836161]
+libraries/ = SubResource("AnimationLibrary_xp7s3")
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=638284475]
+script = ExtResource("4_57quv")
+effect_material = SubResource("EffectMaterial_1")
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=1673500634]
+position = Vector2(-38.28711, -48.516754)
+
+[node name="Anim_face" type="Sprite2D" parent="Body/BodyCorrect" unique_id=629233306]
+position = Vector2(-0.5, 44.5)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_l1dmd")
+centered = false
+
+[node name="Anim_face_correct" type="Node2D" parent="Body/BodyCorrect/Anim_face" unique_id=641632847]
+position = Vector2(0.625, -55.624992)
+scale = Vector2(1.2499999, 1.2499999)
+
+[node name="Anim_blink" type="Sprite2D" parent="Body/BodyCorrect/Anim_face/Anim_face_correct" unique_id=79175453]
+visible = false
+position = Vector2(19.4, 60.6)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("6_hq0pk")
+centered = false
+
+[node name="Caltrop_horn1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=731675877]
+position = Vector2(8.1, 45.5)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("2_ty4vj")
+centered = false
+
+[node name="Caltrop_horn2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=620877427]
+position = Vector2(24, 41.4)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("3_4vqk2")
+centered = false
+
+[node name="Caltrop_horn3" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1793814968]
+position = Vector2(45.4, 43)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("4_c6tbc")
+centered = false
+
+[node name="Caltrop_horn4" type="Sprite2D" parent="Body/BodyCorrect" unique_id=2036232123]
+position = Vector2(56.5, 49.8)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("5_16akh")
+centered = false

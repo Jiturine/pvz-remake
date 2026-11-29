@@ -1,0 +1,125 @@
+[gd_scene format=3 uid="uid://dxhekb8sa0kpm"]
+
+[ext_resource type="Texture2D" uid="uid://dijttpjqdqe3x" path="res://vanilla/entities/zombies/digger_zombie/digger_tunnel/dirtbig.png" id="big"]
+[ext_resource type="Script" uid="uid://dwpen0axvm5o6" path="res://vanilla/entities/zombies/digger_zombie/digger_tunnel/digger_tunnel.gd" id="script"]
+[ext_resource type="Texture2D" uid="uid://bbuhv2ie5vkyl" path="res://vanilla/entities/zombies/digger_zombie/digger_tunnel/dirtsmall.png" id="small"]
+
+[sub_resource type="Curve" id="GroundRate"]
+_limits = [0.0, 8.0, 0.0, 1.0]
+_data = [Vector2(0, 2), 0.0, 0.0, 1, 1, Vector2(0.125, 4), 0.0, 0.0, 1, 1, Vector2(0.25, 6), 0.0, 0.0, 1, 1, Vector2(0.375, 2), 0.0, 0.0, 1, 1, Vector2(0.5, 0), 0.0, 0.0, 1, 1, Vector2(0.625, 8), 0.0, 0.0, 1, 1, Vector2(0.75, 2), 0.0, 0.0, 1, 1, Vector2(0.875, 6), 0.0, 0.0, 1, 1, Vector2(1, 4), 0.0, 0.0, 1, 1]
+point_count = 9
+
+[sub_resource type="CanvasItemMaterial" id="SmallAtlas"]
+particles_animation = true
+particles_anim_h_frames = 8
+particles_anim_v_frames = 2
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Fade"]
+offsets = PackedFloat32Array(0, 0.7, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="FadeTexture"]
+gradient = SubResource("Fade")
+
+[sub_resource type="Curve" id="TossedDamping"]
+_data = [Vector2(0, 0.75), 0.0, 0.0, 1, 1, Vector2(0.125, 0.508663), 0.0, 0.0, 1, 1, Vector2(0.25, 0.312636), 0.0, 0.0, 1, 1, Vector2(0.375, 0.204409), 0.0, 0.0, 1, 1, Vector2(0.5, 0.248479), 0.0, 0.0, 1, 1, Vector2(0.625, 0.367764), 0.0, 0.0, 1, 1, Vector2(0.75, 0.49521), 0.0, 0.0, 1, 1, Vector2(0.875, 0.615428), 0.0, 0.0, 1, 1, Vector2(1, 0.725322), 0.0, 0.0, 1, 1]
+point_count = 9
+
+[sub_resource type="CurveTexture" id="TossedDampingTexture"]
+curve = SubResource("TossedDamping")
+
+[sub_resource type="ParticleProcessMaterial" id="TossedMotion"]
+resource_local_to_scene = true
+lifetime_randomness = 0.2
+particle_flag_disable_z = true
+emission_shape_offset = Vector3(-12.5, 0, 0)
+emission_shape = 3
+emission_box_extents = Vector3(22.5, 0, 0)
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0.382683, -0.92388, 0)
+spread = 17.5
+initial_velocity_min = 150.0
+initial_velocity_max = 300.0
+angular_velocity_min = -720.0
+angular_velocity_max = 720.0
+gravity = Vector3(0, 1000, 0)
+damping_min = 600.0
+damping_max = 600.0
+damping_curve = SubResource("TossedDampingTexture")
+scale_min = 0.5
+scale_max = 0.8
+color_ramp = SubResource("FadeTexture")
+anim_offset_max = 0.499999
+
+[sub_resource type="CanvasItemMaterial" id="BigAtlas"]
+particles_animation = true
+particles_anim_h_frames = 4
+particles_anim_v_frames = 2
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="GroundVelocityX"]
+_limits = [-1.0, 0.0, 0.0, 1.0]
+_data = [Vector2(0, -1), 0.0, 0.0, 1, 1, Vector2(1, 0), 0.0, 0.0, 1, 1]
+point_count = 2
+
+[sub_resource type="CurveXYZTexture" id="GroundVelocityTexture"]
+curve_x = SubResource("GroundVelocityX")
+
+[sub_resource type="Curve" id="GroundScale"]
+_data = [Vector2(0, 0), 0.0, 0.0, 1, 1, Vector2(0.1, 1), 0.0, 0.0, 1, 1, Vector2(1, 1), 0.0, 0.0, 1, 1]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="GroundScaleTexture"]
+curve = SubResource("GroundScale")
+
+[sub_resource type="ParticleProcessMaterial" id="GroundMotion"]
+resource_local_to_scene = true
+lifetime_randomness = 0.25
+particle_flag_disable_z = true
+emission_shape_offset = Vector3(-25, 17, 0)
+emission_shape = 3
+emission_box_extents = Vector3(15, 3, 0)
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(-1, 0, 0)
+spread = 0.0
+angular_velocity_min = -700.0
+angular_velocity_max = -100.0
+directional_velocity_min = 1.0
+directional_velocity_max = 1.0
+directional_velocity_curve = SubResource("GroundVelocityTexture")
+gravity = Vector3(0, 0, 0)
+scale_min = 0.3
+scale_max = 0.5
+scale_curve = SubResource("GroundScaleTexture")
+color_ramp = SubResource("FadeTexture")
+anim_offset_max = 0.499999
+
+[node name="DiggerTunnel" type="Node2D" unique_id=429934272 node_paths=PackedStringArray("dirt_splash", "dirt_clumps")]
+script = ExtResource("script")
+dirt_splash = NodePath("DirtSplash")
+dirt_clumps = NodePath("DirtClumps")
+ground_spawn_rate = SubResource("GroundRate")
+
+[node name="DirtSplash" type="GPUParticles2D" parent="." unique_id=1606207102]
+material = SubResource("SmallAtlas")
+emitting = false
+amount = 10
+texture = ExtResource("small")
+lifetime = 0.5
+fixed_fps = 100
+visibility_rect = Rect2(-200, -200, 400, 400)
+local_coords = true
+process_material = SubResource("TossedMotion")
+
+[node name="DirtClumps" type="GPUParticles2D" parent="." unique_id=661573088]
+material = SubResource("BigAtlas")
+emitting = false
+amount_ratio = 0.8
+texture = ExtResource("big")
+lifetime = 0.8
+fixed_fps = 100
+visibility_rect = Rect2(-200, -200, 400, 400)
+process_material = SubResource("GroundMotion")

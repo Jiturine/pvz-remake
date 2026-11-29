@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="AdventureLevelDefinition" format=3 uid="uid://meeawuyg1h32"]
+
+[ext_resource type="Script" uid="uid://cgfm6vlbtti7j" path="res://vanilla/level/rules/lawn_battle_rule/lawn_battle_rule_config.gd" id="1_rule"]
+[ext_resource type="Script" uid="uid://ifufflu851sl" path="res://vanilla/level/adventure/adventure_level_definition.gd" id="2_definition"]
+[ext_resource type="Script" uid="uid://rvv8ll8g0sbp" path="res://vanilla/level/rules/wave_rule/zombie_spawn_definition.gd" id="3_g0ldc"]
+[ext_resource type="Script" uid="uid://cp6v666ca7dsd" path="res://vanilla/level/adventure/levels/adventure_01_04/adventure_01_04.gd" id="3_level"]
+[ext_resource type="Resource" uid="uid://vf8gth3t1ska" path="res://vanilla/level/rules/wave_rule/classic_wave_spawns.tres" id="4_afeqw"]
+[ext_resource type="Script" uid="uid://cgh7qtk8xqbn1" path="res://vanilla/level/lawn_battle/lawn_battle_config.gd" id="4_config"]
+[ext_resource type="Script" uid="uid://d2f8i04r6cfc7" path="res://vanilla/level/rules/sky_sun_rule/sky_sun_rule_config.gd" id="5_sun"]
+[ext_resource type="Script" uid="uid://dnf0eguttyklh" path="res://vanilla/level/rules/lawn_mower_rule/lawn_mower_rule_config.gd" id="6_mower"]
+[ext_resource type="Script" uid="uid://dhxc4lkphmpvu" path="res://vanilla/level/adventure/item_reward_definition.gd" id="7_reward"]
+[ext_resource type="Texture2D" uid="uid://ef5l6o58cc23" path="res://vanilla/global/shared_content/dropped_shovel/ShovelHiRes.png" id="8_shovel"]
+[ext_resource type="Script" uid="uid://cbvkrstfccr0m" path="res://vanilla/level/rules/rake_rule/rake_rule_config.gd" id="RakeConfig"]
+[ext_resource type="Script" uid="uid://boaqaortm4guy" path="res://vanilla/level/rules/wave_rule/wave_rule_config.gd" id="WaveConfig"]
+
+[sub_resource type="Resource" id="HouseEntryRule"]
+script = ExtResource("1_rule")
+rule_id = &"vanilla:house_entry"
+
+[sub_resource type="Resource" id="WaveRule"]
+script = ExtResource("WaveConfig")
+wave_num = 10
+flag_waves = Array[int]([9])
+zombie_spawn_types = Array[StringName]([&"normal_zombie", &"conehead_zombie"])
+unlock_yeti_achievement = true
+
+[sub_resource type="Resource" id="RakeRule"]
+script = ExtResource("RakeConfig")
+
+[sub_resource type="Resource" id="SkySun"]
+script = ExtResource("5_sun")
+rule_id = &"vanilla:sky_sun"
+
+[sub_resource type="Resource" id="Mowers"]
+script = ExtResource("6_mower")
+rule_id = &"vanilla:lawn_mowers"
+
+[sub_resource type="Resource" id="Battle"]
+script = ExtResource("4_config")
+initial_sun = 50
+max_card_slot_num = 4
+bgm_name = &"grasswalk"
+rules = Array[ExtResource("1_rule")]([SubResource("HouseEntryRule"), SubResource("WaveRule"), SubResource("RakeRule"), SubResource("SkySun"), SubResource("Mowers")])
+
+[sub_resource type="Resource" id="Reward"]
+script = ExtResource("7_reward")
+detail_texture = ExtResource("8_shovel")
+reward_id = &"shovel"
+drop_entity_id = &"dropped_shovel"
+title = "你得到一把铁铲！"
+display_name = "铁铲"
+description = "让你挖出一株植物，腾出空间给其他植物"
+
+[resource]
+script = ExtResource("2_definition")
+level_number = 4
+sub_level = 4
+reward = SubResource("Reward")
+battle_config = SubResource("Battle")
+id = &"adventure_01_04"
+level_script = ExtResource("3_level")

@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://c7dg8kor48ewc"]
+
+[ext_resource type="Theme" uid="uid://cui3map45lk7y" path="res://vanilla/global/ui/themes/plant_theme/plant_theme.tres" id="1_i66gg"]
+[ext_resource type="FontFile" uid="uid://c2v6pq5tfmtye" path="res://vanilla/fonts/方正艺黑.TTF" id="1_muan0"]
+
+[ext_resource type="PackedScene" path="res://vanilla/global/ui/hover_tooltip/hover_tooltip.tscn" id="HoverTooltip"]
+
+[node name="TextRow" type="HBoxContainer" unique_id=54139017]
+theme = ExtResource("1_i66gg")
+
+[node name="Label" type="Label" parent="." unique_id=1769583943]
+mouse_filter = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_muan0")
+text = "设置"
+
+[node name="LineEdit" type="LineEdit" parent="." unique_id=362856775]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 10
+
+[node name="Tooltip" parent="Label" instance=ExtResource("HoverTooltip")]
+visible = false
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0

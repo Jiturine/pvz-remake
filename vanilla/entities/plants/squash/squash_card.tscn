@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cx3f70lkm5q7a"]
+
+[ext_resource type="PackedScene" path="res://vanilla/cards/normal_card.tscn" id="1_dw6gp"]
+[ext_resource type="Texture2D" path="res://vanilla/entities/plants/squash/card_portrait.png" id="2_ypijl"]
+
+[node name="Card" unique_id=54760021 instance=ExtResource("1_dw6gp") node_paths=PackedStringArray("portrait")]
+portrait = NodePath("Background/Entity")
+
+[node name="Entity" type="TextureRect" parent="Background" index="2" unique_id=2144443736]
+layout_mode = 0
+offset_left = 0
+offset_top = 5
+offset_right = 48
+offset_bottom = 53
+mouse_filter = 2
+texture = ExtResource("2_ypijl")
+expand_mode = 1

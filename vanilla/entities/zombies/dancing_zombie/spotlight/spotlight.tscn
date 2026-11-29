@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bey7oqkkpto4"]
+
+[ext_resource type="Texture2D" uid="uid://cvl5s1ebml0lu" path="res://vanilla/entities/zombies/dancing_zombie/spotlight/spotlight2.png" id="1_6j1kw"]
+[ext_resource type="Texture2D" uid="uid://oemyhiifmtyo" path="res://vanilla/entities/zombies/dancing_zombie/spotlight/spotlight.png" id="2_4qikt"]
+[ext_resource type="Script" path="res://vanilla/entities/zombies/dancing_zombie/spotlight/dancer_spotlight.gd" id="3_script"]
+
+[node name="Spotlight" type="Node2D" unique_id=1470811843 node_paths=PackedStringArray("bottom", "beam")]
+script = ExtResource("3_script")
+bottom = NodePath("SpotlightBottom")
+beam = NodePath("Spotlight")
+
+[node name="SpotlightBottom" type="Sprite2D" parent="." unique_id=871782877]
+z_index = -1
+position = Vector2(-6.0802917, -8.193649)
+scale = Vector2(4, 4)
+texture = ExtResource("1_6j1kw")
+
+[node name="Spotlight" type="Sprite2D" parent="." unique_id=717236510]
+z_index = 1
+position = Vector2(5.164917, -275.99948)
+scale = Vector2(4, 4)
+texture = ExtResource("2_4qikt")

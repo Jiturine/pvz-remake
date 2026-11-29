@@ -1,0 +1,163 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://vanilla/entities/zombies/zombie_rise/zombie_rise.gd" id="1_script"]
+[ext_resource type="Script" path="res://vanilla/entities/effect_layer.gd" id="2_effect"]
+[ext_resource type="Texture2D" path="res://vanilla/entities/zombies/zombie_rise/ZombieArm.png" id="3_arm"]
+[ext_resource type="Texture2D" path="res://vanilla/entities/zombies/zombie_rise/dirtsmall.png" id="4_small"]
+[ext_resource type="Texture2D" path="res://vanilla/entities/zombies/zombie_rise/dirtbig.png" id="5_big"]
+
+[ext_resource type="Shader" path="res://vanilla/entities/effect_layer.gdshader" id="effect_shader"]
+
+[sub_resource type="AtlasTexture" id="SmallAtlas"]
+atlas = ExtResource("4_small")
+region = Rect2(0, 40, 320, 40)
+
+[sub_resource type="AtlasTexture" id="BigAtlas"]
+atlas = ExtResource("5_big")
+region = Rect2(0, 80, 320, 80)
+
+[sub_resource type="Animation" id="Animation_rise"]
+resource_name = "rise"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ArmLayer/Arm:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.23, 0.27, 0.96, 1.08),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(10, 20), Vector2(10, -25), Vector2(10, -15), Vector2(10, -13), Vector2(10, 5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ArmLayer/Arm:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.08, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rise"]
+_data = {
+&"rise": SubResource("Animation_rise")
+}
+
+[sub_resource type="CanvasItemMaterial" id="SmallCanvas"]
+particles_animation = true
+particles_anim_h_frames = 8
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="SmallAlpha"]
+_data = [Vector2(0.7, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="SmallAlphaTexture"]
+curve = SubResource("SmallAlpha")
+
+[sub_resource type="ParticleProcessMaterial" id="SmallProcess"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(25, 15, 1)
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, -1, 0)
+spread = 60.0
+initial_velocity_min = 100.0
+initial_velocity_max = 200.0
+gravity = Vector3(0, 500, 0)
+damping_min = 2.0
+damping_max = 2.0
+scale_min = 0.7
+scale_max = 0.9
+alpha_curve = SubResource("SmallAlphaTexture")
+anim_offset_max = 1.0
+
+[sub_resource type="CanvasItemMaterial" id="BigCanvas"]
+particles_animation = true
+particles_anim_h_frames = 4
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="BigAlpha"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.97, 1), 0.0, -33.3333, 0, 0, Vector2(1, 0), -33.3333, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="BigAlphaTexture"]
+curve = SubResource("BigAlpha")
+
+[sub_resource type="Curve" id="BigScale"]
+_data = [Vector2(0, 0), 0.0, 8.0, 0, 0, Vector2(0.1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="BigScaleTexture"]
+curve = SubResource("BigScale")
+
+[sub_resource type="ParticleProcessMaterial" id="BigProcess"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(20, 3, 1)
+direction = Vector3(0, 1, 0)
+spread = 75.0
+initial_velocity_min = 20.0
+initial_velocity_max = 50.0
+damping_min = 20.0
+damping_max = 30.0
+scale_min = 0.7
+scale_max = 0.9
+scale_curve = SubResource("BigScaleTexture")
+alpha_curve = SubResource("BigAlphaTexture")
+anim_offset_max = 1.0
+gravity = Vector3(0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial_1"]
+resource_local_to_scene = true
+shader = ExtResource("effect_shader")
+
+[node name="ZombieRise" type="Node2D" node_paths=PackedStringArray("arm_layer", "arm_animation_player", "dirt_splash", "dirt_clumps")]
+script = ExtResource("1_script")
+arm_layer = NodePath("ArmLayer")
+arm_animation_player = NodePath("AnimationPlayer")
+dirt_splash = NodePath("DirtSplash")
+dirt_clumps = NodePath("DirtClumps")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries/ = SubResource("AnimationLibrary_rise")
+
+[node name="ArmLayer" type="Node2D" parent="." node_paths=PackedStringArray("visual_root")]
+script = ExtResource("2_effect")
+effect_material = SubResource("EffectMaterial_1")
+visual_root = NodePath("Arm")
+
+[node name="Arm" type="Sprite2D" parent="ArmLayer"]
+rotation = 3.4906585
+texture = ExtResource("3_arm")
+
+[node name="DirtSplash" type="GPUParticles2D" parent="."]
+material = SubResource("SmallCanvas")
+position = Vector2(0, -15)
+emitting = false
+amount = 50
+texture = SubResource("SmallAtlas")
+lifetime = 0.4
+randomness = 0.25
+process_material = SubResource("SmallProcess")
+
+[node name="DirtClumps" type="GPUParticles2D" parent="."]
+material = SubResource("BigCanvas")
+position = Vector2(5, -15)
+emitting = false
+amount = 6
+texture = SubResource("BigAtlas")
+lifetime = 2.0
+explosiveness = 1.0
+process_material = SubResource("BigProcess")

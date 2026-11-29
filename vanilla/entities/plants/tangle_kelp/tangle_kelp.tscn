@@ -1,0 +1,277 @@
+[gd_scene format=3 uid="uid://blurnsjik66f"]
+
+[ext_resource type="Animation" uid="uid://b0wfwdjkb5d8m" path="res://vanilla/entities/plants/tangle_kelp/animations/Tanglekelp_blink.tres" id="1_gajgx"]
+[ext_resource type="Animation" uid="uid://mp7625ipfpk7" path="res://vanilla/entities/plants/tangle_kelp/animations/Tanglekelp_idle.tres" id="3_doyt5"]
+[ext_resource type="Animation" uid="uid://c2l4b24x248wf" path="res://vanilla/entities/plants/tangle_kelp/animations/Tanglekelp_idle_aquarium.tres" id="4_5el6k"]
+[ext_resource type="Texture2D" uid="uid://lxjqgd7ikbv0" path="res://vanilla/entities/plants/tangle_kelp/images/Tanglekelp_body.png" id="5_m7tsn"]
+[ext_resource type="Script" uid="uid://cj86so22qv281" path="res://vanilla/entities/effect_layer.gd" id="5_qj28w"]
+[ext_resource type="Script" uid="uid://cyiyqe54c523l" path="res://vanilla/entities/plants/tangle_kelp/tangle_kelp.gd" id="6_script"]
+[ext_resource type="Texture2D" uid="uid://ctsl6588e627j" path="res://vanilla/entities/plants/tangle_kelp/images/Tanglekelp_blink1.png" id="8_m7tsn"]
+[ext_resource type="Texture2D" uid="uid://dnvulovlvjsrq" path="res://vanilla/entities/plants/tangle_kelp/images/Tanglekelp_whitewater1.png" id="8_qj28w"]
+[ext_resource type="Texture2D" uid="uid://dkbxl6iuy6rsy" path="res://vanilla/entities/plants/tangle_kelp/images/Tanglekelp_arm1.png" id="8_y08jn"]
+[ext_resource type="Texture2D" uid="uid://c4wbh1nnw8lj2" path="res://vanilla/entities/plants/tangle_kelp/images/Tanglekelp_arm2.png" id="9_5cxjv"]
+[ext_resource type="Texture2D" uid="uid://d4b8b3540pgvt" path="res://vanilla/entities/plants/tangle_kelp/images/Tanglekelp_arm3.png" id="10_xf32g"]
+[ext_resource type="Texture2D" uid="uid://bifjy1v0nc2j5" path="res://vanilla/entities/plants/tangle_kelp/images/Tanglekelp_arm4.png" id="11_tvomr"]
+[ext_resource type="Texture2D" uid="uid://b86gdltwte8o4" path="res://vanilla/entities/plants/tangle_kelp/images/Tanglekelp_arm5.png" id="12_q2qij"]
+[ext_resource type="Texture2D" uid="uid://cfkiyu85ug7px" path="res://vanilla/entities/plants/tangle_kelp/images/Tanglekelp_arm6.png" id="13_inhuw"]
+[ext_resource type="Texture2D" uid="uid://r4mlnlae55fi" path="res://vanilla/entities/plants/tangle_kelp/images/Tanglekelp_arm7.png" id="14_iarvb"]
+[ext_resource type="Texture2D" uid="uid://b52wuin6v6xci" path="res://vanilla/entities/plants/tangle_kelp/images/Tanglekelp_arm 8.png" id="15_6bnl3"]
+[ext_resource type="Shader" uid="uid://bitoyqv4otqyw" path="res://vanilla/entities/effect_layer.gdshader" id="effect_shader"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4lh6p"]
+_data = {
+&"Blink": ExtResource("1_gajgx"),
+&"Idle": ExtResource("3_doyt5"),
+&"IdleAquarium": ExtResource("4_5el6k")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qj28w"]
+animation = &"Blink"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_doyt5"]
+sync = true
+mix_mode = 1
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_5el6k"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_m7tsn"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_w10as"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_er8y1"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_y08jn"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_5cxjv"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_ltf15"]
+graph_offset = Vector2(-342.86707, 63.936768)
+nodes/output/position = Vector2(540, 160)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_5cxjv")
+nodes/TimeScale/position = Vector2(380, 140)
+nodes/Idle/node = SubResource("AnimationNodeAnimation_w10as")
+nodes/Idle/position = Vector2(-340, 40)
+nodes/IdleTimeSeek/node = SubResource("AnimationNodeTimeSeek_y08jn")
+nodes/IdleTimeSeek/position = Vector2(-180, 40)
+nodes/IdleTimeScale/node = SubResource("AnimationNodeTimeScale_er8y1")
+nodes/IdleTimeScale/position = Vector2(0, 40)
+nodes/BlinkOneShot/node = SubResource("AnimationNodeOneShot_doyt5")
+nodes/BlinkOneShot/position = Vector2(200, 100)
+nodes/Blink/node = SubResource("AnimationNodeAnimation_qj28w")
+nodes/Blink/position = Vector2(-340, 240)
+nodes/BlinkTimeSeek/node = SubResource("AnimationNodeTimeSeek_m7tsn")
+nodes/BlinkTimeSeek/position = Vector2(-180, 240)
+nodes/BlinkTimeScale/node = SubResource("AnimationNodeTimeScale_5el6k")
+nodes/BlinkTimeScale/position = Vector2(0, 240)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"BlinkOneShot", &"IdleTimeSeek", 0, &"Idle", &"IdleTimeScale", 0, &"IdleTimeSeek", &"BlinkOneShot", 0, &"IdleTimeScale", &"BlinkOneShot", 1, &"BlinkTimeScale", &"BlinkTimeSeek", 0, &"Blink", &"BlinkTimeScale", 0, &"BlinkTimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gajgx"]
+animation = &"Blink"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_ltf15"]
+sync = true
+mix_mode = 1
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_ltf15"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_gajgx"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ltf15"]
+animation = &"IdleAquarium"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_qj28w"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_doyt5"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_doyt5"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_gajgx"]
+graph_offset = Vector2(-445.88434, 29.148758)
+nodes/output/position = Vector2(880, 180)
+nodes/IdleAquarium/node = SubResource("AnimationNodeAnimation_ltf15")
+nodes/IdleAquarium/position = Vector2(-120, 60)
+nodes/IdleAquariumTimeSeek/node = SubResource("AnimationNodeTimeSeek_doyt5")
+nodes/IdleAquariumTimeSeek/position = Vector2(60, 60)
+nodes/IdleAquariumTimeScale/node = SubResource("AnimationNodeTimeScale_qj28w")
+nodes/IdleAquariumTimeScale/position = Vector2(280, 60)
+nodes/BlinkOneShot/node = SubResource("AnimationNodeOneShot_ltf15")
+nodes/BlinkOneShot/position = Vector2(520, 120)
+nodes/Blink/node = SubResource("AnimationNodeAnimation_gajgx")
+nodes/Blink/position = Vector2(0, 260)
+nodes/BlinkTimeSeek/node = SubResource("AnimationNodeTimeSeek_gajgx")
+nodes/BlinkTimeSeek/position = Vector2(160, 260)
+nodes/BlinkTimeScale/node = SubResource("AnimationNodeTimeScale_ltf15")
+nodes/BlinkTimeScale/position = Vector2(340, 260)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_doyt5")
+nodes/TimeScale/position = Vector2(700, 160)
+node_connections = [&"output", 0, &"TimeScale", &"IdleAquariumTimeSeek", 0, &"IdleAquarium", &"IdleAquariumTimeScale", 0, &"IdleAquariumTimeSeek", &"BlinkOneShot", 0, &"IdleAquariumTimeScale", &"BlinkOneShot", 1, &"BlinkTimeScale", &"BlinkTimeSeek", 0, &"Blink", &"BlinkTimeScale", 0, &"BlinkTimeSeek", &"TimeScale", 0, &"BlinkOneShot"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qj28w"]
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.IdleAquarium"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_doyt5"]
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Idle"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_5el6k"]
+states/Idle/node = SubResource("AnimationNodeBlendTree_ltf15")
+states/Idle/position = Vector2(360, 73)
+states/IdleAquarium/node = SubResource("AnimationNodeBlendTree_gajgx")
+states/IdleAquarium/position = Vector2(384, 175)
+transitions = ["Start", "IdleAquarium", SubResource("AnimationNodeStateMachineTransition_qj28w"), "Start", "Idle", SubResource("AnimationNodeStateMachineTransition_doyt5")]
+graph_offset = Vector2(33, 10)
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_gajgx"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_kybhd"]
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_gajgx")
+nodes/TimeScale/position = Vector2(140, 120)
+nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_5el6k")
+nodes/StateMachine/position = Vector2(-100, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"StateMachine"]
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial_1"]
+resource_local_to_scene = true
+shader = ExtResource("effect_shader")
+shader_parameter/blend_multiply = Color(1, 1, 1, 1)
+shader_parameter/blend_add = Color(0, 0, 0, 0)
+shader_parameter/blend_texture_add = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_0 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_1 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_2 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_3 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_4 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_5 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_6 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_7 = Color(0, 0, 0, 0)
+shader_parameter/washed_out_strength = 0.0
+shader_parameter/washed_out_luminosity = 1.8
+shader_parameter/washed_out_saturation = 0.2
+
+[node name="Tanglekelp" type="Node2D" unique_id=1855127239 node_paths=PackedStringArray("body", "animation_player", "animation_tree")]
+script = ExtResource("6_script")
+body = NodePath("Body")
+animation_player = NodePath("AnimationPlayer")
+animation_tree = NodePath("AnimationTree")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=782173086]
+libraries/ = SubResource("AnimationLibrary_4lh6p")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=592256521]
+deterministic = false
+tree_root = SubResource("AnimationNodeBlendTree_kybhd")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeScale/scale = 1.0
+parameters/StateMachine/Idle/TimeScale/scale = 1.0
+parameters/StateMachine/Idle/IdleTimeSeek/seek_request = -1.0
+parameters/StateMachine/Idle/IdleTimeScale/scale = 1.0
+parameters/StateMachine/Idle/BlinkOneShot/active = false
+parameters/StateMachine/Idle/BlinkOneShot/internal_active = false
+parameters/StateMachine/Idle/BlinkOneShot/request = 0
+parameters/StateMachine/Idle/BlinkTimeSeek/seek_request = -1.0
+parameters/StateMachine/Idle/BlinkTimeScale/scale = 1.25
+parameters/StateMachine/IdleAquarium/IdleAquariumTimeSeek/seek_request = -1.0
+parameters/StateMachine/IdleAquarium/IdleAquariumTimeScale/scale = 1.0
+parameters/StateMachine/IdleAquarium/BlinkOneShot/active = false
+parameters/StateMachine/IdleAquarium/BlinkOneShot/internal_active = false
+parameters/StateMachine/IdleAquarium/BlinkOneShot/request = 0
+parameters/StateMachine/IdleAquarium/BlinkTimeSeek/seek_request = -1.0
+parameters/StateMachine/IdleAquarium/BlinkTimeScale/scale = 1.25
+parameters/StateMachine/IdleAquarium/TimeScale/scale = 1.0
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=604873968]
+script = ExtResource("5_qj28w")
+effect_material = SubResource("EffectMaterial_1")
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=1524572287]
+position = Vector2(-42.760254, -60.635437)
+
+[node name="Anim_face" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1286150876]
+position = Vector2(2.3, 13.13531)
+scale = Vector2(0.8, 0.7805292)
+texture = ExtResource("5_m7tsn")
+centered = false
+
+[node name="Anim_face_correct" type="Node2D" parent="Body/BodyCorrect/Anim_face" unique_id=182001173]
+position = Vector2(-2.875, -14.499996)
+scale = Vector2(1.2499999, 1.2499999)
+
+[node name="Anim_blink1" type="Sprite2D" parent="Body/BodyCorrect/Anim_face/Anim_face_correct" unique_id=1284955512]
+visible = false
+position = Vector2(21.7, 42.8)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("8_m7tsn")
+centered = false
+
+[node name="Anim_waterline" type="Sprite2D" parent="Body/BodyCorrect" unique_id=641985899]
+position = Vector2(2.88823, 54.823452)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("8_qj28w")
+centered = false
+
+[node name="Tanglekelp_arm1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=366411192]
+position = Vector2(-5.7117696, 25.26478)
+rotation = 0.04646814
+scale = Vector2(0.80411774, 0.789823)
+skew = -0.04646814
+texture = ExtResource("8_y08jn")
+centered = false
+
+[node name="Tanglekelp_arm2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1357574354]
+position = Vector2(12.576461, 22.68239)
+rotation = 0.047880527
+scale = Vector2(0.803, 0.7889407)
+skew = -0.082
+texture = ExtResource("9_5cxjv")
+centered = false
+
+[node name="Tanglekelp_arm3" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1341200459]
+position = Vector2(14.6, 11.929469)
+rotation = 0.056056634
+scale = Vector2(0.8101177, 0.7874115)
+skew = -0.056056634
+texture = ExtResource("10_xf32g")
+centered = false
+
+[node name="Tanglekelp_arm4" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1077369132]
+position = Vector2(16.66469, 6.3294687)
+rotation = 0.052821234
+scale = Vector2(0.8021177, 0.7872938)
+skew = -0.01793982
+texture = ExtResource("11_tvomr")
+centered = false
+
+[node name="Tanglekelp_arm5" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1302225416]
+position = Vector2(40.54708, 7.53531)
+rotation = -0.06440796
+scale = Vector2(0.8021177, 0.7889407)
+skew = 0.030880528
+texture = ExtResource("12_q2qij")
+centered = false
+
+[node name="Tanglekelp_arm6" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1466718597]
+position = Vector2(51.22354, 15.83531)
+rotation = -0.050054863
+scale = Vector2(0.808, 0.789823)
+skew = 0.08058584
+texture = ExtResource("13_inhuw")
+centered = false
+
+[node name="Tanglekelp_arm7" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1422537439]
+position = Vector2(63.5, 19.24124)
+rotation = 0.17623362
+scale = Vector2(0.81276464, 0.79905844)
+skew = -0.17623362
+texture = ExtResource("14_iarvb")
+centered = false
+
+[node name="Tanglekelp_arm8" type="Sprite2D" parent="Body/BodyCorrect" unique_id=311958013]
+position = Vector2(66.2, 30.02354)
+rotation = -0.15964425
+scale = Vector2(0.811, 0.79905844)
+skew = 0.15964425
+texture = ExtResource("15_6bnl3")
+centered = false

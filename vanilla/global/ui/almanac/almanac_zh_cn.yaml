@@ -1,0 +1,1405 @@
+provider_id: "vanilla"
+entries:
+  -
+	entry_id: "vanilla:peashooter"
+	entry_type: "plant"
+	display_name: "豌豆射手"
+	tags:
+	  - "远程"
+	  - "射手"
+	  - "豌豆"
+	card_id: "peashooter"
+	summary: |-
+	  [color=#28325a]豌豆射手，你的第一道防线。它们通过发射豌豆来攻击僵尸。[/color]
+	traits: |-
+	  [color=#8f431b]伤害：[/color][color=#cc241d]中等[/color]
+	story: |-
+	  [color=#8f431b]一棵植物，怎么能如此快地生长，并发射如此多的豌豆呢？豌豆射手：“努力工作，奉献自己，再加上一份阳光，高纤维和氧化碳均衡搭配，这种健康早餐让一切成为可能。”[/color]
+	entity_id: "peashooter"
+	preview_offset:
+	  - 0.18176
+	  - -7.35586
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+  -
+	entry_id: "vanilla:sunflower"
+	entry_type: "plant"
+	display_name: "向日葵"
+	tags:
+	  - "生产"
+	  - "阳光"
+	  - "经济"
+	order: 1
+	card_id: "sunflower"
+	summary: |-
+	  [color=#28325a]向日葵，为你生产额外阳光的经济作物。尝试尽可能多的种植吧！[/color]
+	traits: |-
+	  [color=#8f431b]阳光产量：[/color][color=#cc241d]中等[/color]
+	story: |-
+	  [color=#8f431b]向日葵情不自禁地和着节拍起舞。是什么节拍呢？嗨，是大地自己用来提神的爵士节拍，这种频率的节拍，只有向日葵才能听到。[/color]
+	entity_id: "sunflower"
+	preview_offset:
+	  - -0.79404
+	  - -7.84416
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+  -
+	entry_id: "vanilla:cherry_bomb"
+	entry_type: "plant"
+	display_name: "樱桃炸弹"
+	tags:
+	  - "一次性"
+	  - "爆炸"
+	  - "范围伤害"
+	order: 2
+	card_id: "cherry_bomb"
+	summary: |-
+	  [color=#28325a]樱桃炸弹，能以炸掉一定区域内所有僵尸。他们一种下就会立刻引爆，所有请把他们种在僵尸们的身边。[/color]
+	traits: |-
+	  [color=#8f431b]伤害：[/color][color=#cc241d]巨大
+	  [/color][color=#8f431b]范围：[/color][color=#cc241d]一个中等区域内的所有僵尸
+	  [/color][color=#8f431b]使用方法：[/color][color=#cc241d]单独使用，立即爆炸[/color]
+	story: |-
+	  [color=#8f431b]“我要‘爆’开了，”樱桃一号说。“不，我们是要‘炸’开了！”它哥哥樱桃二号说。经过激烈的商议之后，它们才统一达成“爆炸”这个说法。[/color]
+	entity_id: "cherry_bomb"
+	preview_offset:
+	  - -0.1217
+	  - -15.2268
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+  -
+	entry_id: "vanilla:wallnut"
+	entry_type: "plant"
+	display_name: "坚果墙"
+	tags:
+	  - "防御"
+	  - "坚果"
+	  - "高生命"
+	order: 3
+	card_id: "wallnut"
+	summary: |-
+	  [color=#28325a]坚果墙拥有足以让你保护其它植物的坚硬外壳。[/color]
+	traits: |-
+	  [color=#8f431b]韧性：[/color][color=#cc241d]高[/color]
+	story: |-
+	  [color=#8f431b]坚果墙：“人们想知道，经常被僵尸啃的感觉怎样？他们不知道，我有限的感官，只能让我感到一种麻麻的感觉，像是，令人放松的背部按摩。”[/color]
+	entity_id: "wallnut"
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+  -
+	entry_id: "vanilla:potato_mine"
+	entry_type: "plant"
+	display_name: "土豆雷"
+	tags: null
+	order: 4
+	card_id: "potato_mine"
+	summary: |-
+	  [color=#28325a]土豆雷具有强大的威力；但是他们需要点时间来武装自己。你应把他们种在僵尸前进的路上，当他们一被接触就会爆炸。[/color]
+	traits: |-
+	  [color=#8f431b]伤害：[/color][color=#cc241d]巨大
+	  [/color][color=#8f431b]范围：[/color][color=#cc241d]一个小区域内的所有僵尸
+	  [/color][color=#8f431b]使用方法：[/color][color=#cc241d]单独使用，需要一定准备时间才能起作用。[/color]
+	story: |-
+	  [color=#8f431b]一些人说土豆雷很懒，因为他总是把所有事情留到最后。土豆雷才没空理他们，他正忙着考虑他的投资战略呢。[/color]
+	entity_id: "potato_mine"
+	preview_offset:
+	  - 0.86282
+	  - -9.4736
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+  -
+	entry_id: "vanilla:snow_pea"
+	entry_type: "plant"
+	display_name: "寒冰射手"
+	tags: null
+	order: 5
+	card_id: "snow_pea"
+	summary: |-
+	  [color=#28325a]寒冰射手会发射寒冰豌豆，来攻击敌人，并具有减速效果。[/color]
+	traits: |-
+	  [color=#8f431b]伤害：[/color][color=#cc241d]中等，带有减速效果[/color]
+	story: |-
+	  [color=#8f431b]人们经常告诉寒冰射手他是多么“冷酷”，或者告诫他要“冷静”。他们叫他要“保持镇静”寒冰射手只是转转他的眼睛，其实他都听见了。[/color]
+	entity_id: "snow_pea"
+	preview_offset:
+	  - -2.03549
+	  - -8.09586
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+  -
+	entry_id: "vanilla:chomper"
+	entry_type: "plant"
+	display_name: "大嘴花"
+	tags: null
+	order: 6
+	card_id: "chomper"
+	summary: |-
+	  [color=#28325a]大嘴花可以一口吞掉一整只僵尸，但是他们消化僵尸的时候很脆弱。[/color]
+	traits: |-
+	  [color=#8f431b]伤害：[/color][color=#cc241d]巨大
+	  [/color][color=#8f431b]范围：[/color][color=#cc241d]非常近
+	  [/color][color=#8f431b]特点：[/color][color=#cc241d]消化时间很长[/color]
+	story: |-
+	  [color=#8f431b]大嘴花几乎可以到“恐怖小店”表演它的绝技了，不过它的经济人榨取了它太多的钱，所以他没去成。尽管如此，大嘴花没有怨言，只说了句这只是交易的一部分。[/color]
+	entity_id: "chomper"
+	preview_offset:
+	  - -12.9011
+	  - 1.81207
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+  -
+	entry_id: "vanilla:repeater"
+	entry_type: "plant"
+	display_name: "双发射手"
+	tags: null
+	order: 7
+	card_id: "repeater"
+	summary: |-
+	  [color=#28325a]双发射手可以一次发射两颗豌豆[/color]
+	traits: |-
+	  [color=#8f431b]伤害：[/color][color=#cc241d]中等(每颗)
+	  [/color][color=#8f431b]发射速度：[/color][color=#cc241d]两倍[/color]
+	story: |-
+	  [color=#8f431b]双发射手很凶悍，他是在街头混大的。他不在乎任何人的看法，无论是植物还是僵尸，他打出豌豆，是为了让别人离他远点。其实呢，双发射手一直暗暗地渴望着爱情。[/color]
+	entity_id: "repeater"
+	preview_offset:
+	  - 0.18176
+	  - -7.72452
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+  -
+	entry_id: "vanilla:puff_shroom"
+	entry_type: "plant"
+	display_name: "小喷菇"
+	tags: null
+	order: 8
+	card_id: "puff_shroom"
+	summary: |-
+	  [color=#28325a]小喷菇是免费的，不过射程很近。[/color]
+	traits: |-
+	  [color=#8f431b]伤害：[/color][color=#cc241d]中等
+	  [/color][color=#8f431b]范围：[/color][color=#cc241d]近
+	  [/color][color=#8832aa]白天要睡觉[/color]
+	story: |-
+	  [color=#8f431b]小喷菇：“我也是最近才知道僵尸的存在，和很多蘑菇一样，我只是把他们想象成童话和电影里的怪物。不过这次的经历已经让我大开眼界了。[/color]
+	entity_id: "puff_shroom"
+	preview_offset:
+	  - -1.73597
+	  - -11.21421
+	preview_background: "global/ui/almanac/backgrounds/night.tscn"
+  -
+	entry_id: "vanilla:sun_shroom"
+	entry_type: "plant"
+	display_name: "阳光菇"
+	tags: null
+	order: 9
+	card_id: "sun_shroom"
+	summary: |-
+	  [color=#28325a]阳光菇开始提供少量阳光，稍后提供正常数量阳光。[/color]
+	traits: |-
+	  [color=#8f431b]生产阳光：[/color][color=#cc241d]开始低，之后正常
+	  [/color][color=#8832aa]白天睡觉[/color]
+	story: |-
+	  [color=#8f431b]阳光菇讨厌阳光。恨到当它内部产生点阳光时，就尽可能快的吐出来。它就是不能忍受这个。对它来说，阳光令人厌恶。[/color]
+	entity_id: "sun_shroom"
+	preview_offset:
+	  - -0.82687
+	  - -14.01504
+	preview_background: "global/ui/almanac/backgrounds/night.tscn"
+  -
+	entry_id: "vanilla:fume_shroom"
+	entry_type: "plant"
+	display_name: "大喷菇"
+	tags: null
+	order: 10
+	card_id: "fume_shroom"
+	summary: |-
+	  [color=#28325a]大喷菇喷出的臭气可以穿透铁丝网门。[/color]
+	traits: |-
+	  [color=#8f431b]伤害：[/color][color=#cc241d]普通，可穿透铁丝网门
+	  [/color][color=#8f431b]范围：[/color][color=#cc241d]臭气中的所有僵尸
+	  [/color][color=#8832aa]白天睡觉[/color]
+	story: |-
+	  [color=#8f431b]“我以前那份没前途的工作，是为一个面包房生产酵母孢，”大喷菇说。“然后小喷菇，上帝保佑它，告诉了我这个喷杀僵尸的机会。现在我真觉得自己完全不同了。”[/color]
+	entity_id: "fume_shroom"
+	preview_offset:
+	  - -1.45332
+	  - -10.0613
+	preview_background: "global/ui/almanac/backgrounds/night.tscn"
+  -
+	entry_id: "vanilla:grave_buster"
+	entry_type: "plant"
+	display_name: "墓碑吞噬者"
+	tags: null
+	order: 11
+	card_id: "grave_buster"
+	summary: |-
+	  [color=#28325a]墓碑吞噬者用来吃掉墓碑。[/color]
+	traits: |-
+	  [color=#8f431b]使用方法：[/color][color=#cc241d]单次使用，只对墓碑生效。
+	  [/color][color=#8f431b]特点：[/color][color=#cc241d]吞噬墓碑。[/color]
+	story: |-
+	  [color=#8f431b]尽管墓碑吞噬者的外表十分吓人，但他想要所有人都知道，其实他喜欢小猫咪，而且利用业余时间，在一家僵尸康复中心做志愿者。“我只是在做正确的事情，”他说。[/color]
+	entity_id: "grave_buster"
+	preview_background: "global/ui/almanac/backgrounds/night.tscn"
+  -
+	entry_id: "vanilla:hypno_shroom"
+	entry_type: "plant"
+	display_name: "魅惑菇"
+	tags: null
+	order: 12
+	card_id: "hypno_shroom"
+	summary: |-
+	  [color=#28325a]当僵尸吃下魅惑菇后，他将会掉转方向为你作战。[/color]
+	traits: |-
+	  [color=#8f431b]使用方法：[/color][color=#cc241d]单独使用，接触生效。
+	  [/color][color=#8f431b]特点：[/color][color=#cc241d]让一只僵尸为你作战。
+	  [/color][color=#8832aa]白天睡觉[/color]
+	story: |-
+	  [color=#8f431b]魅惑菇声称：“僵尸们是我们的朋友，他们被严重误解了，僵尸们在我们的生态环境里扮演着重要角色。我们可以也应当更努力地让他们学会用我们的方式来思考。”[/color]
+	entity_id: "hypno_shroom"
+	preview_offset:
+	  - -3.66585
+	  - -4.01657
+	preview_background: "global/ui/almanac/backgrounds/night.tscn"
+  -
+	entry_id: "vanilla:scaredy_shroom"
+	entry_type: "plant"
+	display_name: "胆小菇"
+	tags: null
+	order: 13
+	card_id: "scaredy_shroom"
+	summary: |-
+	  [color=#28325a]胆小菇是一种远程射手，敌人接近后会躲起来。[/color]
+	traits: |-
+	  [color=#8f431b]伤害：[/color][color=#cc241d]普通
+	  [/color][color=#8f431b]特点：[/color][color=#cc241d]敌人接近后就停止攻击
+	  [/color][color=#8832aa]白天睡觉[/color]
+	story: |-
+	  [color=#8f431b]“谁在那？”胆小菇低声说，声音细微难辨。“走开！我不想见任何人。除非……除非你是马戏团的人。”[/color]
+	entity_id: "scaredy_shroom"
+	preview_offset:
+	  - -7.34826
+	  - -16.061
+	preview_background: "global/ui/almanac/backgrounds/night.tscn"
+  -
+	entry_id: "vanilla:ice_shroom"
+	entry_type: "plant"
+	display_name: "寒冰菇"
+	tags: null
+	order: 14
+	card_id: "ice_shroom"
+	summary: |-
+	  [color=#28325a]寒冰菇，能短暂的冻结屏幕上所有僵尸。[/color]
+	traits: |-
+	  [color=#8f431b]伤害：[/color][color=#cc241d]非常低，冻结僵尸
+	  [/color][color=#8f431b]范围：[/color][color=#cc241d]屏幕上的所有僵尸
+	  [/color][color=#8f431b]用法：[/color][color=#cc241d]单独使用，立即生效
+	  [/color][color=#8832aa]白天睡觉[/color]
+	story: |-
+	  [color=#8f431b]寒冰菇皱着眉头，倒不是因为它不高兴或不满意，只是因为，它儿时因受创伤而遗留下了面瘫。[/color]
+	entity_id: "ice_shroom"
+	preview_offset:
+	  - -2.87583
+	  - -10.4083
+	preview_background: "global/ui/almanac/backgrounds/night.tscn"
+  -
+	entry_id: "vanilla:doom_shroom"
+	entry_type: "plant"
+	display_name: "毁灭菇"
+	tags: null
+	order: 15
+	card_id: "doom_shroom"
+	summary: |-
+	  [color=#28325a]毁灭菇可以摧毁大范围的僵尸，并留下一个不能种植物的大弹坑。[/color]
+	traits: |-
+	  [color=#8f431b]伤害：[/color][color=#cc241d]极高
+	  [/color][color=#8f431b]范围：[/color][color=#cc241d]大范围内的所有僵尸
+	  [/color][color=#8f431b]用法：[/color][color=#cc241d]单独使用，立即生效
+	  [/color][color=#8f431b]特点：[/color][color=#cc241d]留下一个弹坑
+	  [/color][color=#8832aa]白天睡觉[/color]
+	story: |-
+	  [color=#8f431b]“你很幸运，我是和你一伙的，”毁灭菇说，“我能摧毁任何你所珍视的东西，小菜一碟。”[/color]
+	entity_id: "doom_shroom"
+	preview_offset:
+	  - -3.84812
+	  - -6.08158
+	preview_background: "global/ui/almanac/backgrounds/night.tscn"
+  -
+	entry_id: "vanilla:lilypad"
+	entry_type: "plant"
+	display_name: "睡莲"
+	tags: null
+	order: 16
+	card_id: "lilypad"
+	summary: |-
+	  [color=#28325a]睡莲可以让你种植非水生植物在它上面。[/color]
+	traits: |-
+	  [color=#8f431b]特点：[/color][color=#cc241d]非水生植物可以种植在它上面。
+	  [/color][color=#0ba1db]必须种植在水面[/color]
+	story: |-
+	  [color=#8f431b]睡莲从不抱怨，它也从来不想知道发生了什么事。在它身上种植物，它也不会说什么。难道，它有什么惊奇想法或者可怕的秘密？没人知道。睡莲把这些都埋藏在心底。[/color]
+	entity_id: "lilypad"
+	preview_background: "global/ui/almanac/backgrounds/pool_day.tscn"
+  -
+	entry_id: "vanilla:squash"
+	entry_type: "plant"
+	display_name: "窝瓜"
+	tags: null
+	order: 17
+	card_id: "squash"
+	summary: |-
+	  [color=#28325a]窝瓜会压扁第一个接近它的僵尸。[/color]
+	traits: |-
+	  [color=#8f431b]伤害：[/color][color=#cc241d]极高
+	  [/color][color=#8f431b]范围：[/color][color=#cc241d]短，覆盖所有它压到的僵尸。
+	  [/color][color=#8f431b]用法：[/color][color=#cc241d]单独使用[/color]
+	story: |-
+	  [color=#8f431b]“我准备好了！”窝瓜大吼道，“干吧！算我一份；没人比我厉害，我就是你要的人！来啊！还等什么？要的就是这个。”[/color]
+	entity_id: "squash"
+	preview_offset:
+	  - -2.3783
+	  - -6.02447
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+  -
+	entry_id: "vanilla:threepeater"
+	entry_type: "plant"
+	display_name: "三线射手"
+	tags: null
+	order: 18
+	card_id: "threepeater"
+	summary: |-
+	  [color=#28325a]三线射手可以在三条线上同时射出豌豆。[/color]
+	traits: |-
+	  [color=#8f431b]伤害：[/color][color=#cc241d]普通(每颗)
+	  [/color][color=#8f431b]范围：[/color][color=#cc241d]三线[/color]
+	story: |-
+	  [color=#8f431b]三线射手喜欢读书、下棋和在公园里傻坐着，他也喜欢演出，特别是现代爵士乐。“我正在寻找我生命中的另一半，”他说。三线射手最爱的数字是5。[/color]
+	entity_id: "threepeater"
+	preview_offset:
+	  - 0.18176
+	  - -8.08544
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+  -
+	entry_id: "vanilla:tangle_kelp"
+	entry_type: "plant"
+	display_name: "缠绕海草"
+	tags: null
+	order: 19
+	card_id: "tangle_kelp"
+	summary: |-
+	  [color=#28325a]缠绕水草是一种可以把接近他的僵尸拉进水中的水生植物。[/color]
+	traits: |-
+	  [color=#8f431b]伤害：[/color][color=#cc241d]极高
+	  [/color][color=#8f431b]用法：[/color][color=#cc241d]单独使用，接触后生效
+	  [/color][color=#0ba1db]必须种在水中[/color]
+	story: |-
+	  [color=#8f431b]“我是完全隐形的”缠绕水草琢磨着，“我就藏匿在水面下，没人会看到我。”他的朋友告诉他，他们可以清楚地看到他。不过，缠绕水草仍保留了自己的看法。[/color]
+	entity_id: "tangle_kelp"
+	preview_background: "global/ui/almanac/backgrounds/pool_day.tscn"
+  -
+	entry_id: "vanilla:jalapeno"
+	entry_type: "plant"
+	display_name: "火爆辣椒"
+	tags: null
+	order: 20
+	card_id: "jalapeno"
+	summary: |-
+	  [color=#28325a]火爆辣椒可以摧毁一整条线上的敌人。[/color]
+	traits: |-
+	  [color=#8f431b]伤害：[/color][color=#cc241d]极高
+	  [/color][color=#8f431b]范围：[/color][color=#cc241d]整条线上的僵尸
+	  [/color][color=#8f431b]用法：[/color][color=#cc241d]单独使用，立即生效[/color]
+	story: |-
+	  [color=#8f431b]“嘎嘎嘎嘎！”火爆辣椒说："他现在不会爆炸，还不到时候"。不过快了，喔！快了快了，快来了。他知道，他感受到了，它一生都是在等待这一刻！[/color]
+	entity_id: "jalapeno"
+	preview_offset:
+	  - 0.18176
+	  - -4.24856
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+  -
+	entry_id: "vanilla:spikeweed"
+	entry_type: "plant"
+	display_name: "地刺"
+	tags: null
+	order: 21
+	card_id: "spikeweed"
+	summary: |-
+	  [color=#28325a]地刺可以扎破轮胎，并对踩到他的僵尸造成伤害[/color]
+	traits: |-
+	  [color=#8f431b]伤害：[/color][color=#cc241d]普通
+	  [/color][color=#8f431b]范围：[/color][color=#cc241d]所有踩到它的僵尸
+	  [/color][color=#8f431b]特点：[/color][color=#cc241d]不会被僵尸吃掉[/color]
+	story: |-
+	  [color=#8f431b]地刺痴迷冰球，它买了包厢的季票。他一直关注着它喜欢的球员，它也始终如一的在赛后清理冰球场。但只有一个问题：它害怕冰球。[/color]
+	entity_id: "spikeweed"
+	preview_offset:
+	  - -4.53113
+	  - -12.5685
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+  -
+	entry_id: "vanilla:torchwood"
+	entry_type: "plant"
+	display_name: "火炬树桩"
+	tags:
+	  - "辅助"
+	  - "豌豆"
+	  - "弹射物转换"
+	order: 22
+	card_id: "torchwood"
+	summary: |-
+	  [color=#28325a]火炬树桩可以把穿过他的豌豆变成火球，可以造成两倍伤害。[/color]
+	traits: |-
+	  [color=#8f431b]特点：[/color][color=#cc241d]让穿过他的火球造成两倍伤害。火球也会对附近僵尸造成溅射伤害[/color]
+	story: |-
+	  [color=#8f431b]每个人都喜欢和拥戴火炬树桩，他们喜欢他的诚实和坚贞的友谊，以及增强豌豆伤害的能力。但它也有“不能说的秘密”：它不识字！[/color]
+	entity_id: "torchwood"
+	preview_offset:
+	  - -1.45998
+	  - -7.80426
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+  -
+	entry_id: "vanilla:tallnut"
+	entry_type: "plant"
+	display_name: "高坚果"
+	tags: null
+	order: 23
+	card_id: "tallnut"
+	summary: |-
+	  [color=#28325a]高坚果是重型壁垒植物，而且不会被跨过。[/color]
+	traits: |-
+	  [color=#8f431b]韧性：[/color][color=#cc241d]非常高
+	  [/color][color=#8f431b]特殊：[/color][color=#cc241d]不会被跨过或越过[/color]
+	story: |-
+	  [color=#8f431b]人们都想知道，坚果墙和高坚果是否在竞争。高坚果以男中音的声调大声笑了。“我们之间怎么会存在竞争关系？我们是哥们儿。你知道坚果墙为我做了什么吗…”高坚果的声音越来越小，它狡黠地笑着。[/color]
+	entity_id: "tallnut"
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+  -
+	entry_id: "vanilla:sea_shroom"
+	entry_type: "plant"
+	display_name: "海蘑菇"
+	tags: null
+	order: 24
+	card_id: "sea_shroom"
+	summary: |-
+	  [color=#28325a]海蘑菇，能够发射短程孢子的水生植物。[/color]
+	traits: |-
+	  [color=#8f431b]伤害：[/color][color=#cc241d]普通
+	  [/color][color=#8f431b]射程：[/color][color=#cc241d]短
+	  [/color][color=#0ba1db]必须种在水上
+	  [/color][color=#8832aa]白天睡觉[/color]
+	story: |-
+	  [color=#8f431b]海蘑菇从来目睹过大海，大海仅在它的名字里。它总听到有关于大海的传闻。只是没有合适的时间，总有一天……是的，它会亲眼遥望大海的。[/color]
+	entity_id: "sea_shroom"
+	preview_background: "global/ui/almanac/backgrounds/pool_night.tscn"
+  -
+	entry_id: "vanilla:plantern"
+	entry_type: "plant"
+	display_name: "路灯花"
+	tags: null
+	order: 25
+	card_id: "plantern"
+	summary: |-
+	  [color=#28325a]路灯花；能照亮一片区域，让你看清战场迷雾。[/color]
+	traits: |-
+	  [color=#8f431b]范围：[/color][color=#cc241d]一片圆形区域
+	  [/color][color=#8f431b]特点：[/color][color=#cc241d]使你看清战场迷雾[/color]
+	story: |-
+	  [color=#8f431b]路灯花抵触科学，它只会埋头蛮干。其他植物吃的是光，挤出的是氧气。路灯花吃的是黑暗，挤出的却是光。对于它如何能产生光这件事，路灯花持谨慎态度。“我不会说这是“巫术”，我也不会使用“黑暗力量”，我只是……我想我说得够多的了。”[/color]
+	entity_id: "plantern"
+	preview_offset:
+	  - -1.44429
+	  - -1.12103
+	preview_background: "global/ui/almanac/backgrounds/night.tscn"
+  -
+	entry_id: "vanilla:cactus"
+	entry_type: "plant"
+	display_name: "仙人掌"
+	tags: null
+	order: 26
+	card_id: "cactus"
+	summary: |-
+	  [color=#28325a]仙人掌发射的穿刺弹可以用来打击地面和空中目标。[/color]
+	traits: |-
+	  [color=#8f431b]伤害：[/color][color=#cc241d]中等
+	  [/color][color=#8f431b]范围：[/color][color=#cc241d]地面和空中[/color]
+	story: |-
+	  [color=#8f431b]确实，仙人掌非常“刺儿”，但是她的刺下，隐藏藏着颗温柔的心，充满着爱和善良。她只是想拥抱别人，和被别人拥抱。大多数人都做不到这点，但是仙人掌她并不介意。她注视着一只铠甲鼠良久，这次好像真的可以抱抱了。[/color]
+	entity_id: "cactus"
+	preview_offset:
+	  - -6.19991
+	  - -9.08297
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+  -
+	entry_id: "vanilla:blover"
+	entry_type: "plant"
+	display_name: "三叶草"
+	tags: null
+	order: 27
+	card_id: "blover"
+	summary: |-
+	  [color=#28325a]三叶草，能吹走所有的气球僵尸，也可以把雾吹散。[/color]
+	traits: |-
+	  [color=#8f431b]使用方法：[/color][color=#cc241d]单独使用，立即生效。
+	  [/color][color=#8f431b]特点：[/color][color=#cc241d]吹走屏幕上所有的气球僵尸。[/color]
+	story: |-
+	  [color=#8f431b]当三叶草五岁生日的时候，他得到了一个闪亮的生日蛋糕。他许好愿，然后深吸一口气却只吹灭了60%的蜡烛。然而他没有放弃，小时候的那次失败促使他更加努力直到现在。[/color]
+	entity_id: "blover"
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+  -
+	entry_id: "vanilla:split_pea"
+	entry_type: "plant"
+	display_name: "裂荚射手"
+	tags: null
+	order: 28
+	card_id: "split_pea"
+	summary: |-
+	  [color=#28325a]裂荚射手，可以向前后两个方向发射豌豆。[/color]
+	traits: |-
+	  [color=#8f431b]伤害：[/color][color=#cc241d]中等
+	  [/color][color=#8f431b]范围：[/color][color=#cc241d]前面和后面
+	  [/color][color=#8f431b]发射速度：[/color][color=#cc241d]前面为正常速度，后面为两倍速度。[/color]
+	story: |-
+	  [color=#8f431b]裂荚射手：“没错，我就是双子座。我知道这的确令人匪夷所思。不过，有两个头，或者实际上，长着一个头和一个类似头的东西，在背上，对我这条线上的防守帮助很大。[/color]
+	entity_id: "split_pea"
+	preview_offset:
+	  - -1.16701
+	  - -8.78914
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+  -
+	entry_id: "vanilla:starfruit"
+	entry_type: "plant"
+	display_name: "杨桃"
+	tags: null
+	order: 29
+	card_id: "starfruit"
+	summary: |-
+	  [color=#28325a]杨桃可以向五个方向发射小杨桃。[/color]
+	traits: |-
+	  [color=#8f431b]伤害：[/color][color=#cc241d]中等
+	  [/color][color=#8f431b]范围：[/color][color=#cc241d]五个方向[/color]
+	story: |-
+	  [color=#8f431b]杨桃：“嘿，哥们，有一天我去看牙医，他说我有四个牙洞。我一数，我就只有一颗牙齿！一颗牙齿长了四个牙洞？怎么会这样啊？”[/color]
+	entity_id: "starfruit"
+	preview_offset:
+	  - 0.94398
+	  - -7.79263
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+  -
+	entry_id: "vanilla:pumpkin"
+	entry_type: "plant"
+	display_name: "南瓜头"
+	tags: null
+	order: 30
+	card_id: "pumpkin"
+	summary: |-
+	  [color=#28325a]南瓜头，可以用它的外壳保护着其它的植物。[/color]
+	traits: |-
+	  [color=#8f431b]韧性：[/color][color=#cc241d]高
+	  [/color][color=#8f431b]特点：[/color][color=#cc241d]可以种在其他植物上[/color]
+	story: |-
+	  [color=#8f431b]南瓜头最近都没有关于它表哥“刃菲尔德”的消息，刃菲尔德是个大明星，是一种叫什么运动来着？的体育明星？佩格跳跳球大师？总之南瓜头搞不懂是什么运动，它只想做好他自己的本职工作。[/color]
+	entity_id: "pumpkin"
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+  -
+	entry_id: "vanilla:magnet_shroom"
+	entry_type: "plant"
+	display_name: "磁力菇"
+	tags: null
+	order: 31
+	card_id: "magnet_shroom"
+	summary: |-
+	  [color=#28325a]磁力菇可以用磁力吸取僵尸的头盔等其它金属物品。[/color]
+	traits: |-
+	  [color=#8f431b]范围：[/color][color=#cc241d]靠近的僵尸
+	  [/color][color=#8f431b]特点：[/color][color=#cc241d]移除僵尸们所有的金属物品
+	  [/color][color=#8832aa]白天睡觉[/color]
+	story: |-
+	  [color=#8f431b]磁力是一种强大的力量；非常强大，强大到有时都吓到磁力菇自己了。能力越大，责任越大，他不知道自己能否肩负得起这重担。[/color]
+	entity_id: "magnet_shroom"
+	preview_offset:
+	  - 0.27183
+	  - -6.24297
+	preview_background: "global/ui/almanac/backgrounds/night.tscn"
+  -
+	entry_id: "vanilla:flower_pot"
+	entry_type: "plant"
+	display_name: "花盆"
+	tags: null
+	order: 33
+	card_id: "flower_pot"
+	summary: |-
+	  [color=#28325a]花盆可以让你在屋顶上种植植物。[/color]
+	traits: |-
+	  [color=#8f431b]特点：[/color][color=#cc241d]允许你在屋顶上种植植物[/color]
+	story: |-
+	  [color=#8f431b]“我是一个让植物栽种的花盆，但我也是一棵植物。是不是很意外？”[/color]
+	entity_id: "flower_pot"
+	preview_offset:
+	  - -2.72695
+	  - -8.74529
+	preview_background: "global/ui/almanac/backgrounds/roof.tscn"
+  -
+	entry_id: "vanilla:cabbage_pult"
+	entry_type: "plant"
+	display_name: "卷心菜投手"
+	tags: null
+	order: 32
+	card_id: "cabbage_pult"
+	summary: |-
+	  [color=#28325a]卷心菜投手可以投掷卷心菜。[/color]
+	traits: |-
+	  [color=#8f431b]伤害：[/color][color=#cc241d]中等
+	  [/color][color=#8f431b]范围：[/color][color=#cc241d]抛掷[/color]
+	story: |-
+	  [color=#8f431b]卷心菜投手用卷心菜砸僵尸干得很好，它以此赚钱，毕竟，它擅长这个。只是首先他不明白僵尸们是怎么爬上屋顶的。[/color]
+	entity_id: "cabbage_pult"
+	preview_offset:
+	  - -1.1069
+	  - -12.3376
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+  -
+	entry_id: "vanilla:kernel_pult"
+	entry_type: "plant"
+	display_name: "玉米投手"
+	tags: null
+	order: 34
+	card_id: "kernel_pult"
+	summary: |-
+	  [color=#28325a]玉米投手，可以投掷玉米粒和黄油。[/color]
+	traits: |-
+	  [color=#8f431b]伤害：[/color][color=#cc241d]少量(玉米粒)，中等(黄油)
+	  [/color][color=#8f431b]范围：[/color][color=#cc241d]抛掷
+	  [/color][color=#8f431b]特点：[/color][color=#cc241d]黄油可以暂时固定住僵尸[/color]
+	story: |-
+	  [color=#8f431b]玉米投手是投手兄弟中的老大；他们三兄弟当中，只有玉米记得其它人的生日，只不过它记得不太准而已。[/color]
+	entity_id: "kernel_pult"
+	preview_offset:
+	  - 1.75286
+	  - -9.53265
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+  -
+	entry_id: "vanilla:coffee_bean"
+	entry_type: "plant"
+	display_name: "咖啡豆"
+	tags: null
+	order: 35
+	card_id: "coffee_bean"
+	summary: |-
+	  [color=#28325a]咖啡豆，可以唤醒睡眠中的蘑菇们。[/color]
+	traits: |-
+	  [color=#8f431b]使用方法：[/color][color=#cc241d]单独使用，立即生效。
+	  [/color][color=#8f431b]特点：[/color][color=#cc241d]可以种在其他植物上，用来唤醒蘑菇们。[/color]
+	story: |-
+	  [color=#8f431b]咖啡豆：“嘿，伙计们！嘿，怎么回事？是谁？嘿！你瞧见那个玩意了没？什么东西？哇，“是狮子”！嗯，咖啡豆深信这样可以让自己兴奋。[/color]
+	entity_id: "coffee_bean"
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+  -
+	entry_id: "vanilla:garlic"
+	entry_type: "plant"
+	display_name: "大蒜"
+	tags: null
+	order: 36
+	card_id: "garlic"
+	summary: |-
+	  [color=#28325a]大蒜可以让僵尸改变前进的路线。[/color]
+	traits: |-
+	  [color=#8f431b]范围：[/color][color=#cc241d]近距离接触
+	  [/color][color=#8f431b]特点：[/color][color=#cc241d]改变僵尸的前进路线[/color]
+	story: |-
+	  [color=#8f431b]路线转向；这不仅仅是大蒜的专业，更是它的热情所在。他在布鲁塞尔大学里，获得了转向学的博士学位。它能把路线向量和反击阵列，扯上一整天。它甚至会把家里的东西，搬到大街上去。不知道为什么，它老婆还可以忍受这些？[/color]
+	entity_id: "garlic"
+	preview_offset:
+	  - -1.63963
+	  - -8.6574
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+  -
+	entry_id: "vanilla:umbrella_leaf"
+	entry_type: "plant"
+	display_name: "叶子保护伞"
+	tags: null
+	order: 37
+	card_id: "umbrella_leaf"
+	summary: |-
+	  [color=#28325a]叶子保护伞保护着邻近的植物不被蹦极僵尸和投石车僵尸所伤害。[/color]
+	traits: |-
+	  [color=#8f431b]特点：[/color][color=#cc241d]保护邻近的植物，不被蹦极僵尸和投石车僵尸所伤害[/color]
+	story: |-
+	  [color=#8f431b]叶子保护伞：“砰！你喜欢这样不，我还可以做给你瞧。砰！哇！我快速向上张开我的叶子，来保护我的邻居。耶！就是这样。没错，就是这样，相信我。[/color]
+	entity_id: "umbrella_leaf"
+	preview_offset:
+	  - -3.44679
+	  - -8.53642
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+  -
+	entry_id: "vanilla:marigold"
+	entry_type: "plant"
+	display_name: "金盏花"
+	tags: null
+	order: 38
+	card_id: "marigold"
+	summary: |-
+	  [color=#28325a]金盏花可以提供金币和银币。[/color]
+	traits: |-
+	  [color=#8f431b]特点：[/color][color=#cc241d]提供金币和银币[/color]
+	story: |-
+	  [color=#8f431b]金盏花耗费了许多时间；来考虑是吐出一枚金币，还是吐出一枚银币。她权衡着各个角度，不停地思索着。她做了坚实的研究，并且，继续出版她当前的研究成果。这就是成功者们，总是最先进的原因。[/color]
+	entity_id: "marigold"
+	preview_offset:
+	  - -0.48357
+	  - -5.39922
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+  -
+	entry_id: "vanilla:melon_pult"
+	entry_type: "plant"
+	display_name: "西瓜投手"
+	tags: null
+	order: 39
+	card_id: "melon_pult"
+	summary: |-
+	  [color=#28325a]西瓜投手可以对成群的僵尸造成巨大伤害。[/color]
+	traits: |-
+	  [color=#8f431b]伤害：[/color][color=#cc241d]大
+	  [/color][color=#8f431b]范围：[/color][color=#cc241d]抛掷
+	  [/color][color=#8f431b]特点：[/color][color=#cc241d]西瓜可以对目标附近的僵尸造成伤害[/color]
+	story: |-
+	  [color=#8f431b]低调从来不是西瓜投手的风格，“太阳——赐予我——力量，我可是草地上最能打的人”，他说“我不是吹牛，瞅瞅那些统计数据，你就会明白了。”[/color]
+	entity_id: "melon_pult"
+	preview_offset:
+	  - -0.75384
+	  - -10.8644
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+  -
+	entry_id: "vanilla:gatling_pea"
+	entry_type: "plant"
+	display_name: "机枪射手"
+	tags: null
+	order: 40
+	card_id: "gatling_pea"
+	summary: |-
+	  [color=#28325a]机枪射手一次可以发射四颗豌豆。[/color]
+	traits: |-
+	  [color=#8f431b]伤害：[/color][color=#cc241d]普通（每颗豌豆）
+	  [/color][color=#8f431b]发射速度：[/color][color=#cc241d]四倍
+	  [/color][color=#8f431b]特点：[/color][color=#cc241d]只能种植在双发射手上[/color]
+	story: |-
+	  [color=#8f431b]当机枪射手宣布他要参军的时候，他的父母很为他担心。他拒绝让步：“生活本就危险。”此时他的眼睛里，正闪烁着钢铁般的信念。[/color]
+	entity_id: "gatling_pea"
+	preview_offset:
+	  - -0.82617
+	  - -7.23575
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+  -
+	entry_id: "vanilla:twin_sunflower"
+	entry_type: "plant"
+	display_name: "双子向日葵"
+	tags: null
+	order: 41
+	card_id: "twin_sunflower"
+	summary: |-
+	  [color=#28325a]双子向日葵提供两倍的阳光产量。[/color]
+	traits: |-
+	  [color=#8f431b]阳光产量：[/color][color=#cc241d]双倍
+	  [/color][color=#8f431b]特点：[/color][color=#cc241d]只能种植在向日葵上[/color]
+	story: |-
+	  [color=#8f431b]这是一个疯狂的夜晚。禁忌的科学技术让双子向日葵来到这个世界；电闪雷鸣、狂风怒吼，都无法阻止它顽强地活着。[/color]
+	entity_id: "twin_sunflower"
+	preview_offset:
+	  - -2.16152
+	  - -5.35683
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+  -
+	entry_id: "vanilla:gloom_shroom"
+	entry_type: "plant"
+	display_name: "忧郁菇"
+	tags: null
+	order: 42
+	card_id: "gloom_shroom"
+	summary: |-
+	  [color=#28325a]忧郁菇围绕自身释放大量烟雾。[/color]
+	traits: |-
+	  [color=#8f431b]范围：[/color][color=#cc241d]周围所有僵尸
+	  [/color][color=#8f431b]特点：[/color][color=#cc241d]只能种植在大喷菇上；[/color][color=#8832aa]白天睡觉[/color]
+	story: |-
+	  [color=#8f431b]“我一直喜欢释放大量烟雾，”忧郁菇说，“有人觉得这又粗鲁又难闻。可你们更想被僵尸吃掉脑子吗？”[/color]
+	entity_id: "gloom_shroom"
+	preview_offset:
+	  - -2.57153
+	  - -10.5017
+	preview_background: "global/ui/almanac/backgrounds/night.tscn"
+  -
+	entry_id: "vanilla:cattail"
+	entry_type: "plant"
+	display_name: "香蒲"
+	tags: null
+	order: 43
+	card_id: "cattail"
+	summary: |-
+	  [color=#28325a]香蒲可以攻击任何一行的僵尸，也能攻击气球僵尸。[/color]
+	traits: |-
+	  [color=#8f431b]范围：[/color][color=#cc241d]全场
+	  [/color][color=#8f431b]特点：[/color][color=#cc241d]只能种植在睡莲上[/color]
+	story: |-
+	  [color=#8f431b]“嗷！”香蒲说，“因为名字里有猫、长得也像猫，你就期待我喵喵叫？我可拒绝被随便归类。”[/color]
+	entity_id: "cattail"
+	preview_background: "global/ui/almanac/backgrounds/pool_day.tscn"
+  -
+	entry_id: "vanilla:winter_melon"
+	entry_type: "plant"
+	display_name: "冰瓜投手"
+	tags: null
+	order: 44
+	card_id: "winter_melon"
+	summary: |-
+	  [color=#28325a]冰瓜投手能造成范围伤害并让僵尸减速。[/color]
+	traits: |-
+	  [color=#8f431b]伤害：[/color][color=#cc241d]非常高
+	  [/color][color=#8f431b]范围：[/color][color=#cc241d]抛掷并溅射
+	  [/color][color=#8f431b]特点：[/color][color=#cc241d]只能种植在西瓜投手上[/color]
+	story: |-
+	  [color=#8f431b]冰瓜投手努力让紧绷的神经冷静下来。他听见僵尸正在接近。他能做到吗？有人能做到吗？[/color]
+	entity_id: "winter_melon"
+	preview_offset:
+	  - -0.69121
+	  - -11.057
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+  -
+	entry_id: "vanilla:gold_magnet"
+	entry_type: "plant"
+	display_name: "吸金磁"
+	tags: null
+	order: 45
+	card_id: "gold_magnet"
+	summary: |-
+	  [color=#28325a]吸金磁可以为你收集硬币和钻石。[/color]
+	traits: |-
+	  [color=#8f431b]特点：[/color][color=#cc241d]只能种植在磁力菇上[/color]
+	story: |-
+	  [color=#8f431b]“我曾经也是公司副总裁啊！”吸金磁抱怨道，“现在却只能待在草地上担心僵尸。哦，等等——那里有枚硬币！”[/color]
+	entity_id: "gold_magnet"
+	preview_offset:
+	  - 0.18176
+	  - -3.86232
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+  -
+	entry_id: "vanilla:spikerock"
+	entry_type: "plant"
+	display_name: "地刺王"
+	tags: null
+	order: 46
+	card_id: "spikerock"
+	summary: |-
+	  [color=#28325a]地刺王可以扎破多个轮胎，并伤害踩在它身上的僵尸。[/color]
+	traits: |-
+	  [color=#8f431b]特点：[/color][color=#cc241d]非常耐用；只能种植在地刺上[/color]
+	story: |-
+	  [color=#8f431b]地刺王刚从欧洲旅行回来。他认识了许多有趣的人，也第一次见到那么大的博物馆和那么多画作，这着实开阔了他的眼界。[/color]
+	entity_id: "spikerock"
+	preview_offset:
+	  - -2.3876
+	  - -14.9374
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+  -
+	entry_id: "vanilla:cob_cannon"
+	entry_type: "plant"
+	display_name: "玉米加农炮"
+	tags: null
+	order: 47
+	card_id: "cob_cannon"
+	summary: |-
+	  [color=#28325a]点击玉米加农炮，可以向指定位置发射致命的玉米炮弹。[/color]
+	traits: |-
+	  [color=#8f431b]伤害：[/color][color=#cc241d]极高
+	  [/color][color=#8f431b]特点：[/color][color=#cc241d]只能种植在同一行两个相邻的玉米投手上[/color]
+	story: |-
+	  [color=#8f431b]玉米加农炮究竟是怎样的植物？他曾在名校学习，也供职于著名事务所；如今，他一次开火就能炸倒大片僵尸。[/color]
+	entity_id: "cob_cannon"
+	preview_offset:
+	  - -43.4928
+	  - -3.8602
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+  -
+	entry_id: "vanilla:normal_zombie"
+	story: |-
+	  [color=#8f431b]这种僵尸酷爱脑子，贪婪而不知足。脑子、脑子、脑子，——夜以继日地追求着。恶臭难闻的脑子？腐烂的脑子？我想这都没关系，僵尸不介意。[/color]
+	traits: |-
+	  [color=#8f431b]韧性：[/color][color=#cc241d]低[/color]
+	window_scene: "entities/zombies/normal_zombie/normal_zombie_window.tscn"
+	entry_type: "zombie"
+	display_name: "普通僵尸"
+	aliases:
+	  - "基础僵尸"
+	tags:
+	  - "僵尸"
+	  - "基础"
+	  - "啃食"
+	summary: |-
+	  [color=#28325a]普通僵尸[/color]
+	entity_id: "normal_zombie"
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+	preview_offset:
+	  - 13.7
+	  - 21.0331
+  -
+	entry_id: "vanilla:conehead_zombie"
+	story: |-
+	  [color=#8f431b]和其他僵尸一样，路障头僵尸盲目地向前。但某些事物却使他停下脚步，捡起一个交通路障，并固实在自己的脑袋上。是的，他很喜欢参加聚会。[/color]
+	traits: |-
+	  [color=#8f431b]韧性：[/color][color=#cc241d]中[/color]
+	window_scene: "entities/zombies/conehead_zombie/conehead_zombie_window.tscn"
+	entry_type: "zombie"
+	display_name: "路障僵尸"
+	aliases:
+	  - "锥桶僵尸"
+	tags:
+	  - "僵尸"
+	  - "护甲"
+	  - "路障"
+	order: 2
+	summary: |-
+	  [color=#28325a]他的路障头盔，使他两倍坚韧于普通僵尸。[/color]
+	entity_id: "conehead_zombie"
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+	preview_offset:
+	  - 13.7
+	  - 21.0331
+  -
+	entry_id: "vanilla:pole_vaulting_zombie"
+	story: |-
+	  [color=#8f431b]一些僵尸渴望走得更远、得到更多，这也促使他们由普通成为非凡。那就是撑杆僵尸。[/color]
+	traits: |-
+	  [color=#8f431b]韧性：[/color][color=#cc241d]中
+	  [/color][color=#8f431b]速度：[/color][color=#cc241d]快，而后慢(跳跃后)
+	  [/color][color=#8f431b]特点：[/color][color=#cc241d]跃过他所碰到的第一株植物[/color]
+	window_scene: "entities/zombies/pole_vaulting_zombie/pole_vaulting_zombie_window.tscn"
+	entry_type: "zombie"
+	display_name: "撑杆僵尸"
+	aliases:
+	  - "撑杆跳僵尸"
+	tags:
+	  - "僵尸"
+	  - "跳跃"
+	  - "撑杆"
+	order: 3
+	summary: |-
+	  [color=#28325a]撑杆僵尸运用标杆高高地跃过障碍物。[/color]
+	entity_id: "pole_vaulting_zombie"
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+	preview_offset:
+	  - 19.9672
+	  - 20.8984
+  -
+	entry_id: "vanilla:flag_zombie"
+	story: |-
+	  [color=#8f431b]无需置疑；摇旗僵尸喜爱脑子，但在私下里他也迷恋旗帜。或许是因为旗帜上也画有脑子吧，这很难说。[/color]
+	traits: |-
+	  [color=#8f431b]韧性：[/color][color=#cc241d]低[/color]
+	summary: |-
+	  [color=#28325a]摇旗僵尸标志着即将来袭的一大堆僵尸“流”。[/color]
+	entry_type: "zombie"
+	display_name: "旗帜僵尸"
+	order: 1
+	window_scene: "entities/zombies/flag_zombie/flag_zombie_window.tscn"
+	entity_id: "flag_zombie"
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+	preview_offset:
+	  - 13.7
+	  - 21.0331
+  -
+	entry_id: "vanilla:buckethead_zombie"
+	story: |-
+	  [color=#8f431b]铁桶头僵尸经常戴着水桶，在冷漠的世界里显得独一无二。但事实上，他只是忘记了，那铁桶还在他头上而已。[/color]
+	traits: |-
+	  [color=#8f431b]韧性：[/color][color=#cc241d]高
+	  [/color][color=#8f431b]弱点：[/color][color=#cc241d]磁力菇[/color]
+	summary: |-
+	  [color=#28325a]他的铁桶头盔，能极大程度的承受伤害。[/color]
+	entry_type: "zombie"
+	display_name: "铁桶僵尸"
+	order: 4
+	window_scene: "entities/zombies/buckethead_zombie/buckethead_zombie_window.tscn"
+	entity_id: "buckethead_zombie"
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+	preview_offset:
+	  - 13.7
+	  - 21.0331
+  -
+	entry_id: "vanilla:newspaper_zombie"
+	story: |-
+	  [color=#8f431b]读报僵尸，他正痴迷于完成他的数独难题。难怪他这么反常。[/color]
+	traits: |-
+	  [color=#8f431b]韧性：[/color][color=#cc241d]低
+	  [/color][color=#8f431b]报纸韧性：[/color][color=#cc241d]低
+	  [/color][color=#8f431b]速度：[/color][color=#cc241d]正常，而后快(失去报纸后)[/color]
+	summary: |-
+	  [color=#28325a]他的报纸只能提供有限的防御。[/color]
+	entry_type: "zombie"
+	display_name: "读报僵尸"
+	order: 5
+	window_scene: "entities/zombies/newspaper_zombie/newspaper_zombie_window.tscn"
+	entity_id: "newspaper_zombie"
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+	preview_offset:
+	  - 13.7
+	  - 21.0331
+  -
+	entry_id: "vanilla:screen_door_zombie"
+	story: |-
+	  [color=#8f431b]铁栅门僵尸上次拜访过的房主防守并不专业，在吃掉那房主的脑子后拿走了他家的铁栅门。[/color]
+	traits: |-
+	  [color=#8f431b]韧性：[/color][color=#cc241d]低
+	  [/color][color=#8f431b]铁栅门韧性：[/color][color=#cc241d]高
+	  [/color][color=#8f431b]弱点：[/color][color=#cc241d]大喷菇和磁力菇[/color]
+	summary: |-
+	  [color=#28325a]他的铁栅门是有效的盾牌。[/color]
+	entry_type: "zombie"
+	display_name: "铁栅门僵尸"
+	order: 6
+	window_scene: "entities/zombies/screen_door_zombie/screen_door_zombie_window.tscn"
+	entity_id: "screen_door_zombie"
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+	preview_offset:
+	  - 13.7
+	  - 21.0331
+  -
+	entry_id: "vanilla:football_zombie"
+	story: |-
+	  [color=#8f431b]在球场上，橄榄球僵尸表现出110%的激情，他进攻防守样样在行。虽然他完全不知道橄榄球是什么。[/color]
+	traits: |-
+	  [color=#8f431b]韧性：[/color][color=#cc241d]极高
+	  [/color][color=#8f431b]速度：[/color][color=#cc241d]快
+	  [/color][color=#8f431b]弱点：[/color][color=#cc241d]磁力菇[/color]
+	summary: |-
+	  [color=#28325a]橄榄球僵尸的表演秀。[/color]
+	entry_type: "zombie"
+	display_name: "橄榄球僵尸"
+	order: 7
+	window_scene: "entities/zombies/football_zombie/football_zombie_window.tscn"
+	entity_id: "football_zombie"
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+	preview_offset:
+	  - 3.69996
+	  - 5.03311
+  -
+	entry_id: "vanilla:dancing_zombie"
+	story: |-
+	  [color=#8f431b]舞王僵尸的最新唱片“哇脑乳阿卜阿卜”在僵尸界的人气正急速飙升。[/color]
+	traits: |-
+	  [color=#8f431b]韧性：[/color][color=#cc241d]中
+	  [/color][color=#8f431b]特点：[/color][color=#cc241d]召唤伴舞僵尸[/color]
+	summary: |-
+	  [color=#28325a]舞王僵尸和人类(在世或者死去的)如有雷同，纯属巧合。[/color]
+	entry_type: "zombie"
+	display_name: "舞王僵尸"
+	order: 8
+	window_scene: "entities/zombies/dancing_zombie/dancing_zombie_window.tscn"
+	entity_id: "dancing_zombie"
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+	preview_offset:
+	  - 8.59632
+	  - 21.515
+  -
+	entry_id: "vanilla:backup_dancer"
+	story: |-
+	  [color=#8f431b]伴舞僵尸曾在位于僵尸纽约城的“咀利牙”表演艺术学院深造过六年的舞技，还被特邀参加过“舞林大会”。[/color]
+	traits: |-
+	  [color=#8f431b]韧性：[/color][color=#cc241d]低[/color]
+	summary: |-
+	  [color=#28325a]当舞王僵尸摇摆时，这种僵尸四个粉墨登场。[/color]
+	entry_type: "zombie"
+	display_name: "伴舞僵尸"
+	order: 9
+	window_scene: "entities/zombies/backup_dancer/backup_dancer_window.tscn"
+	entity_id: "backup_dancer"
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+	preview_offset:
+	  - 8.59632
+	  - 21.515
+  -
+	entry_id: "vanilla:ducky_tube_zombie"
+	story: |-
+	  [color=#8f431b]只有特定的僵尸才能成为救生圈僵尸，这可不是每个水货僵尸都能胜任的。有些救生圈有点漏气，但他们没能注意到，所以他们离开并摒弃了对脑子的渴求。[/color]
+	traits: |-
+	  [color=#8f431b]韧性：[/color][color=#cc241d]低
+	  [/color][color=#0ba1db]只在水池关卡出现[/color]
+	summary: |-
+	  [color=#28325a]鸭子救生圈能让僵尸能浮在水面上。[/color]
+	entry_type: "zombie"
+	display_name: "鸭子救生圈僵尸"
+	order: 10
+	window_scene: "entities/zombies/ducky_tube_zombie/ducky_tube_zombie_window.tscn"
+	preview: "entities/zombies/ducky_tube_zombie/ducky_tube_almanac.tscn"
+	preview_background: "global/ui/almanac/backgrounds/pool_day.tscn"
+  -
+	entry_id: "vanilla:snorkel_zombie"
+	story: |-
+	  [color=#8f431b]僵尸不呼吸，他们不需要空气，那么为什么潜水僵尸还需要一套噱头的潜水装置来潜水呢？
+
+	  答案：同行的压力。[/color]
+	traits: |-
+	  [color=#8f431b]韧性：[/color][color=#cc241d]低
+	  [/color][color=#8f431b]特点：[/color][color=#cc241d]潜泳以避免遭到攻击
+	  [/color][color=#0ba1db]只在水池关卡出现[/color]
+	summary: |-
+	  [color=#28325a]潜水僵尸可以在水下前行。[/color]
+	entry_type: "zombie"
+	display_name: "潜水僵尸"
+	order: 11
+	window_scene: "entities/zombies/snorkel_zombie/snorkel_zombie_window.tscn"
+	entity_id: "snorkel_zombie"
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+	preview_offset:
+	  - 13.7
+	  - 21.0331
+  -
+	entry_id: "vanilla:zomboni"
+	story: |-
+	  [color=#8f431b]经常被误以为是在驾驶着造冰车的僵尸，但事实上造冰车僵尸是种完全不同的生物形式，他与太空兽人联系更紧密而不是僵尸。[/color]
+	traits: |-
+	  [color=#8f431b]韧性：[/color][color=#cc241d]高
+	  [/color][color=#8f431b]特点：[/color][color=#cc241d]碾压植物，留下条冰道[/color]
+	summary: |-
+	  [color=#28325a]造冰车僵尸运用冰雪，碾过你的植物。[/color]
+	entry_type: "zombie"
+	display_name: "冰车僵尸"
+	order: 12
+	window_scene: "entities/zombies/zomboni/zomboni_window.tscn"
+	entity_id: "zomboni"
+	preview_background: "global/ui/almanac/backgrounds/ice.tscn"
+	preview_offset:
+	  - -24.1765
+	  - 28.7681
+  -
+	entry_id: "vanilla:bobsled_zombie"
+	story: |-
+	  [color=#8f431b]雪橇僵尸小队尽力到达他们所要去的地方。他们互相依赖、分享脑子并共同训练成为一个合作无间的僵尸小队。[/color]
+	traits: |-
+	  [color=#8f431b]韧性：[/color][color=#cc241d]低(每个僵尸)
+	  [/color][color=#8f431b]冰车韧性：[/color][color=#cc241d]低
+	  [/color][color=#8f431b]特点：[/color][color=#cc241d]只在雪地里出现[/color]
+	summary: |-
+	  [color=#28325a]这些僵尸以四人小队形式出现。[/color]
+	entry_type: "zombie"
+	display_name: "雪橇僵尸"
+	order: 13
+	window_scene: "entities/zombies/bobsled_zombie/bobsled_zombie_window.tscn"
+	entity_id: "bobsled_zombie"
+	preview_background: "global/ui/almanac/backgrounds/ice.tscn"
+	preview_offset:
+	  - 9.46616
+	  - 30.7583
+  -
+	entry_id: "vanilla:dolphin_rider_zombie"
+	story: |-
+	  [color=#8f431b]那海豚其实也是个僵尸。[/color]
+	traits: |-
+	  [color=#8f431b]韧性：[/color][color=#cc241d]中
+	  [/color][color=#8f431b]速度：[/color][color=#cc241d]快，慢(跳跃后)
+	  [/color][color=#8f431b]特点：[/color][color=#cc241d]跃过他所碰到的第一株植物
+	  [/color][color=#0ba1db]只在水池关卡出现[/color]
+	summary: |-
+	  [color=#28325a]海豚骑士僵尸善于利用你水池防御的弱点。[/color]
+	entry_type: "zombie"
+	display_name: "海豚骑士僵尸"
+	order: 14
+	window_scene: "entities/zombies/dolphin_rider_zombie/dolphin_rider_zombie_window.tscn"
+	entity_id: "dolphin_rider_zombie"
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+	preview_offset:
+	  - 6.51574
+	  - 34.3752
+  -
+	entry_id: "vanilla:jack_in_the_box_zombie"
+	story: |-
+	  [color=#8f431b]这种僵尸令人不寒而栗，不是因为他的冰冷身躯而是因为他的疯狂。[/color]
+	traits: |-
+	  [color=#8f431b]韧性：[/color][color=#cc241d]中
+	  [/color][color=#8f431b]速度：[/color][color=#cc241d]快
+	  [/color][color=#8f431b]特点：[/color][color=#cc241d]打开玩偶匣会爆炸
+	  [/color][color=#8f431b]弱点：[/color][color=#cc241d]磁力菇[/color]
+	summary: |-
+	  [color=#28325a]这种僵尸带着个会爆炸的潘多拉盒子。[/color]
+	entry_type: "zombie"
+	display_name: "玩偶匣僵尸"
+	order: 15
+	window_scene: "entities/zombies/jack_in_the_box_zombie/jack_in_the_box_zombie_window.tscn"
+	entity_id: "jack_in_the_box_zombie"
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+	preview_offset:
+	  - 17.8257
+	  - 24.3813
+  -
+	entry_id: "vanilla:balloon_zombie"
+	story: |-
+	  [color=#8f431b]气球僵尸真幸运。气球有很多功效，而其他僵尸都不曾捡到过。[/color]
+	traits: |-
+	  [color=#8f431b]韧性：[/color][color=#cc241d]低
+	  [/color][color=#8f431b]特点：[/color][color=#cc241d]飞行
+	  [/color][color=#8f431b]弱点：[/color][color=#cc241d]仙人掌和三叶草[/color]
+	summary: |-
+	  [color=#28325a]气球僵尸漂浮在空中，躲过大多数攻击。[/color]
+	entry_type: "zombie"
+	display_name: "气球僵尸"
+	order: 16
+	window_scene: "entities/zombies/balloon_zombie/balloon_zombie_window.tscn"
+	entity_id: "balloon_zombie"
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+	preview_offset:
+	  - 5.17949
+	  - 30.0622
+  -
+	entry_id: "vanilla:digger_zombie"
+	story: |-
+	  [color=#8f431b]矿工僵尸每周花费三天时间来申请他的挖掘许可证。[/color]
+	traits: |-
+	  [color=#8f431b]韧性：[/color][color=#cc241d]中
+	  [/color][color=#8f431b]速度：[/color][color=#cc241d]快，而后慢
+	  [/color][color=#8f431b]特点：[/color][color=#cc241d]穿过地下隧道并出现在草坪的左侧
+	  [/color][color=#8f431b]弱点：[/color][color=#cc241d]裂荚射手和磁力菇[/color]
+	summary: |-
+	  [color=#28325a]这种僵尸通过挖隧道来穿过你的防御。[/color]
+	entry_type: "zombie"
+	display_name: "矿工僵尸"
+	order: 17
+	window_scene: "entities/zombies/digger_zombie/digger_zombie_window.tscn"
+	entity_id: "digger_zombie"
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+	preview_offset:
+	  - 3.9696
+	  - 28.1398
+  -
+	entry_id: "vanilla:pogo_zombie"
+	story: |-
+	  [color=#8f431b]蹦！蹦！蹦！那是跳跳僵尸发出的有力且有效地声音。[/color]
+	traits: |-
+	  [color=#8f431b]韧性：[/color][color=#cc241d]中
+	  [/color][color=#8f431b]特点：[/color][color=#cc241d]跃过植物
+	  [/color][color=#8f431b]弱点：[/color][color=#cc241d]磁力菇[/color]
+	summary: |-
+	  [color=#28325a]跳跳僵尸能跳跃过你的防守。[/color]
+	entry_type: "zombie"
+	display_name: "跳跳僵尸"
+	order: 18
+	window_scene: "entities/zombies/pogo_zombie/pogo_zombie_window.tscn"
+	entity_id: "pogo_zombie"
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+	preview_offset:
+	  - 13.7
+	  - 37.0331
+  -
+	entry_id: "vanilla:zombie_yeti"
+	story: |-
+	  [color=#8f431b]关于僵尸雪人的资料很少，除了他的名字、出生日期、社保号、受教育程度、工作履历以及喜爱夹心三明治(烤牛肉及瑞士人肉口味)。[/color]
+	traits: |-
+	  [color=#8f431b]韧性：[/color][color=#cc241d]高
+	  [/color][color=#8f431b]特点：[/color][color=#cc241d]一小会儿后会逃跑[/color]
+	summary: |-
+	  [color=#28325a]一种罕见而古怪的生物。[/color]
+	entry_type: "zombie"
+	display_name: "雪人僵尸"
+	order: 19
+	window_scene: "entities/zombies/zombie_yeti/zombie_yeti_window.tscn"
+	entity_id: "zombie_yeti"
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+	preview_offset:
+	  - -7.23511
+	  - 21.7754
+  -
+	entry_id: "vanilla:bungee_zombie"
+	story: |-
+	  [color=#8f431b]蹦极僵尸最爱冒险。毕竟，如果你不再活着，那再体验次死亡又有何妨呢？[/color]
+	traits: |-
+	  [color=#8f431b]韧性：[/color][color=#cc241d]中
+	  [/color][color=#8f431b]特点：[/color][color=#cc241d]从天而降并窃取你的植物[/color]
+	summary: |-
+	  [color=#28325a]蹦极僵尸从天上攻击。[/color]
+	entry_type: "zombie"
+	display_name: "蹦极僵尸"
+	order: 20
+	window_scene: "entities/zombies/bungee_zombie/bungee_zombie_window.tscn"
+	entity_id: "bungee_zombie"
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+	preview_offset:
+	  - -4.06902
+	  - 24.6775
+  -
+	entry_id: "vanilla:ladder_zombie"
+	story: |-
+	  [color=#8f431b]这架梯子花了他$8.99。[/color]
+	traits: |-
+	  [color=#8f431b]韧性：[/color][color=#cc241d]中
+	  [/color][color=#8f431b]梯子韧性：[/color][color=#cc241d]中
+	  [/color][color=#8f431b]速度：[/color][color=#cc241d]快，而后慢(放置梯子后)
+	  [/color][color=#8f431b]弱点：[/color][color=#cc241d]大喷菇和磁力菇[/color]
+	summary: |-
+	  [color=#28325a]梯子僵尸能爬过障碍物。[/color]
+	entry_type: "zombie"
+	display_name: "扶梯僵尸"
+	order: 21
+	window_scene: "entities/zombies/ladder_zombie/ladder_zombie_window.tscn"
+	entity_id: "ladder_zombie"
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+	preview_offset:
+	  - 13.7
+	  - 21.0331
+  -
+	entry_id: "vanilla:catapult_zombie"
+	story: |-
+	  [color=#8f431b]投石车僵尸可以利用弹射器来发射任何东西，但篮球似乎是绝佳选择。[/color]
+	traits: |-
+	  [color=#8f431b]韧性：[/color][color=#cc241d]中
+	  [/color][color=#8f431b]特点：[/color][color=#cc241d]对你的植物投掷篮球[/color]
+	summary: |-
+	  [color=#28325a]投石车僵尸操作着重型机器。[/color]
+	entry_type: "zombie"
+	display_name: "投石车僵尸"
+	order: 22
+	window_scene: "entities/zombies/catapult_zombie/catapult_zombie_window.tscn"
+	entity_id: "catapult_zombie"
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+	preview_offset:
+	  - -1.76846
+	  - 14.5859
+  -
+	entry_id: "vanilla:gargantuar"
+	story: |-
+	  [color=#8f431b]当伽刚特尔走动的时候，大地在震颤。当他悲叹的时候，所有的僵尸都沉寂了。他是僵尸们梦想成为的偶像。不过呢，他到现在还没交到女朋友。[/color]
+	traits: |-
+	  [color=#8f431b]韧性：[/color][color=#cc241d]极高[/color]
+	summary: |-
+	  [color=#28325a]伽刚特尔是一种巨型僵尸[/color]
+	entry_type: "zombie"
+	display_name: "伽刚特尔"
+	order: 23
+	window_scene: "entities/zombies/gargantuar/gargantuar_window.tscn"
+	entity_id: "gargantuar"
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+  -
+	entry_id: "vanilla:imp"
+	story: |-
+	  [color=#8f431b]小淘气虽然瘦小，却很结实。但它确精通僵尸功夫，僵尸空手道和僵尸跆拳道。此外，它还会吹口琴。[/color]
+	traits: |-
+	  [color=#8f431b]韧性：[/color][color=#cc241d]低[/color]
+	summary: |-
+	  [color=#28325a]小淘气们是一群小型僵尸，他们被伽刚特尔用来投掷进你的防御体系。[/color]
+	entry_type: "zombie"
+	display_name: "小鬼僵尸"
+	order: 24
+	window_scene: "entities/zombies/imp/imp_window.tscn"
+	entity_id: "imp"
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+	preview_offset:
+	  - 11.1063
+	  - 26.1153
+  -
+	entry_id: "vanilla:zomboss"
+	story: |-
+	  [color=#8f431b]僵王·乔治·埃德加只花了两年就获得了死亡学的博士学位，很快就掌握了死亡学的技术，他制造了一只恐怖的巨型僵尸机器人，着手建立起一个独裁的地方势力。[/color]
+	traits: |-
+	  [color=#8f431b]韧性(受僵尸机器人保护)：[/color][color=#cc241d]极高[/color]
+	summary: |-
+	  [color=#28325a]僵王博士统领所有的僵尸[/color]
+	entry_type: "zombie"
+	display_name: "僵王博士"
+	order: 25
+	window_scene: "entities/zombies/zomboss/zomboss_window.tscn"
+	entity_id: "zomboss"
+	preview_background: "global/ui/almanac/backgrounds/day.tscn"
+	preview_offset:
+	  - -858
+	  - -273
+	preview_scale:
+	  - 1.0
+	  - 1.0

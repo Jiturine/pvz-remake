@@ -1,0 +1,207 @@
+[gd_scene format=3 uid="uid://cplb66gguuafa"]
+
+[ext_resource type="Script" uid="uid://74vqi8c086g5" path="res://vanilla/global/shared_content/pool_cleaner/pool_cleaner.gd" id="1_2cv8t"]
+[ext_resource type="Animation" uid="uid://kjenmug00yip" path="res://vanilla/global/shared_content/pool_cleaner/animations/PoolCleaner_land.tres" id="1_anim"]
+[ext_resource type="Animation" uid="uid://dara7ceukfnxn" path="res://vanilla/global/shared_content/pool_cleaner/animations/PoolCleaner_water.tres" id="2_anim"]
+[ext_resource type="Animation" uid="uid://ct716yf23h3vb" path="res://vanilla/global/shared_content/pool_cleaner/animations/PoolCleaner_suck.tres" id="3_anim"]
+[ext_resource type="Animation" uid="uid://balbe5oryetfv" path="res://vanilla/global/shared_content/pool_cleaner/animations/PoolCleaner_landsuck.tres" id="4_anim"]
+[ext_resource type="Script" uid="uid://cj86so22qv281" path="res://vanilla/entities/effect_layer.gd" id="5_effect"]
+[ext_resource type="Texture2D" uid="uid://bqj1881wb48i7" path="res://vanilla/global/shared_content/pool_cleaner/images/PoolCleaner_body2.png" id="10_fups7"]
+[ext_resource type="Texture2D" uid="uid://dxwldj4ko26ps" path="res://vanilla/global/shared_content/pool_cleaner/images/PoolCleaner_whitewater1.png" id="12_yw5nr"]
+[ext_resource type="Texture2D" uid="uid://c288l3rbtrcyt" path="res://vanilla/global/shared_content/pool_cleaner/images/PoolCleaner_whitewater2.png" id="13_hgpkn"]
+[ext_resource type="Texture2D" uid="uid://dbwg6yyg1ne1j" path="res://vanilla/global/shared_content/pool_cleaner/images/PoolCleaner_whitewater3.png" id="14_r4781"]
+[ext_resource type="Texture2D" uid="uid://d0qnh7thusk0n" path="res://vanilla/global/shared_content/pool_cleaner/images/PoolCleaner_bubble.png" id="16_jahpq"]
+[ext_resource type="Shader" uid="uid://bitoyqv4otqyw" path="res://vanilla/entities/effect_layer.gdshader" id="effect_shader"]
+[ext_resource type="Texture2D" uid="uid://cg3tjm75i4k8w" path="res://vanilla/global/shared_content/pool_cleaner/images/PoolCleaner_wheel.png" id="idle_0"]
+[ext_resource type="Texture2D" uid="uid://bqetprrtrf5wa" path="res://vanilla/global/shared_content/pool_cleaner/images/PoolCleaner_body1.png" id="idle_1"]
+[ext_resource type="Texture2D" uid="uid://bfeo1bpl0bys1" path="res://vanilla/global/shared_content/pool_cleaner/images/PoolCleaner_tubeend.png" id="idle_2"]
+[ext_resource type="Texture2D" uid="uid://b8sa0dmy7nn51" path="res://vanilla/global/shared_content/pool_cleaner/images/PoolCleaner_tube.png" id="idle_3"]
+[ext_resource type="Texture2D" uid="uid://di1g7o0emppja" path="res://vanilla/global/shared_content/pool_cleaner/images/PoolCleaner_funnel.png" id="idle_4"]
+[ext_resource type="Texture2D" uid="uid://bj363hu0veqbm" path="res://vanilla/global/shared_content/pool_cleaner/images/PoolCleaner_funnel_overlay.png" id="idle_5"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_g3b53"]
+_data = {
+&"Land": ExtResource("1_anim"),
+&"Landsuck": ExtResource("4_anim"),
+&"Suck": ExtResource("3_anim"),
+&"Water": ExtResource("2_anim")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNode_Land"]
+animation = &"Land"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNode_Water"]
+animation = &"Water"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNode_Landsuck"]
+animation = &"Landsuck"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNode_Suck"]
+animation = &"Suck"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Transition_finished"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="StateMachine_pool"]
+states/Land/node = SubResource("AnimationNode_Land")
+states/Land/position = Vector2(300, 80)
+states/Landsuck/node = SubResource("AnimationNode_Landsuck")
+states/Landsuck/position = Vector2(100, 80)
+states/Water/node = SubResource("AnimationNode_Water")
+states/Water/position = Vector2(300, 200)
+states/Suck/node = SubResource("AnimationNode_Suck")
+states/Suck/position = Vector2(100, 200)
+transitions = ["Landsuck", "Land", SubResource("Transition_finished"), "Suck", "Water", SubResource("Transition_finished")]
+
+[sub_resource type="AnimationNodeTimeSeek" id="TimeSeek_pool"]
+
+[sub_resource type="AnimationNodeTimeScale" id="TimeScale_pool"]
+
+[sub_resource type="AnimationNodeBlendTree" id="BlendTree_pool"]
+nodes/StateMachine/node = SubResource("StateMachine_pool")
+nodes/StateMachine/position = Vector2(-400, 100)
+nodes/TimeSeek/node = SubResource("TimeSeek_pool")
+nodes/TimeSeek/position = Vector2(-200, 100)
+nodes/TimeScale/node = SubResource("TimeScale_pool")
+nodes/TimeScale/position = Vector2(0, 100)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"TimeSeek", &"TimeSeek", 0, &"StateMachine"]
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial_1"]
+resource_local_to_scene = true
+shader = ExtResource("effect_shader")
+shader_parameter/blend_multiply = Color(1, 1, 1, 1)
+shader_parameter/blend_add = Color(0, 0, 0, 0)
+shader_parameter/blend_texture_add = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_0 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_1 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_2 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_3 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_4 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_5 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_6 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_7 = Color(0, 0, 0, 0)
+shader_parameter/washed_out_strength = 0.0
+shader_parameter/washed_out_luminosity = 1.8
+shader_parameter/washed_out_saturation = 0.2
+
+[node name="PoolCleaner" type="Node2D" unique_id=1828477956 node_paths=PackedStringArray("body", "water_clip_marker", "animation_tree")]
+script = ExtResource("1_2cv8t")
+body = NodePath("Body")
+water_clip_marker = NodePath("Body/BodyCorrect/WaterClipMarker")
+animation_tree = NodePath("AnimationTree")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1908713142]
+libraries/ = SubResource("AnimationLibrary_g3b53")
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = false
+tree_root = SubResource("BlendTree_pool")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeSeek/seek_request = -1.0
+parameters/TimeScale/scale = 2.9166666666666665
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=1522891399]
+script = ExtResource("5_effect")
+effect_material = SubResource("EffectMaterial_1")
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=2057851565]
+position = Vector2(-35.46997, -57.44594)
+
+[node name="PoolCleaner_backwheel1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=2083602744]
+visible = false
+position = Vector2(37.5, 32.9)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("idle_0")
+centered = false
+
+[node name="PoolCleaner_backwheel2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1372189905]
+visible = false
+position = Vector2(9.1, 30.4)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("idle_0")
+centered = false
+
+[node name="PoolCleaner_body" type="Sprite2D" parent="Body/BodyCorrect" unique_id=534361308]
+visible = false
+position = Vector2(11.1, 14.1)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("idle_1")
+centered = false
+
+[node name="PoolCleaner_body2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1861000519]
+position = Vector2(12.7, 56.2)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("10_fups7")
+centered = false
+
+[node name="PoolCleaner_tubeend" type="Sprite2D" parent="Body/BodyCorrect" unique_id=417175046]
+position = Vector2(30.8, 54.9)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("idle_2")
+centered = false
+
+[node name="PoolCleaner_whitewater1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1881135368]
+visible = false
+position = Vector2(10.6, 64.5)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("12_yw5nr")
+centered = false
+
+[node name="PoolCleaner_whitewater2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1296817503]
+visible = false
+position = Vector2(7.5, 64.1)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("13_hgpkn")
+centered = false
+
+[node name="PoolCleaner_whitewater3" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1525732125]
+position = Vector2(7.9, 64)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("14_r4781")
+centered = false
+
+[node name="PoolCleaner_tube" type="Sprite2D" parent="Body/BodyCorrect" unique_id=74603663]
+position = Vector2(35.5, 35.4)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("idle_3")
+centered = false
+
+[node name="PoolCleaner_bubble" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1720522581]
+visible = false
+position = Vector2(37.9, 52.8)
+rotation = 0.588
+scale = Vector2(0.444, 0.376)
+skew = -0.143
+texture = ExtResource("16_jahpq")
+centered = false
+
+[node name="PoolCleaner_funnel" type="Sprite2D" parent="Body/BodyCorrect" unique_id=369870763]
+position = Vector2(41.4, 18.4)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("idle_4")
+centered = false
+
+[node name="PoolCleaner_funnel_overlay" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1872083620]
+position = Vector2(41.6, 18.4)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("idle_5")
+centered = false
+
+[node name="PoolCleaner_frontwheel1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=589640249]
+visible = false
+position = Vector2(4.8, 51.8)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("idle_0")
+centered = false
+
+[node name="PoolCleaner_frontwheel11" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1068761486]
+visible = false
+position = Vector2(33, 50)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("idle_0")
+centered = false
+
+[node name="WaterClipMarker" type="Marker2D" parent="Body/BodyCorrect" unique_id=951394032]
+position = Vector2(35.68061, 73.47492)
+

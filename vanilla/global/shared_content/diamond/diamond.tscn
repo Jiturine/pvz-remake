@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://d3q0admdtowk6"]
+
+[ext_resource type="Script" uid="uid://jfb8fddr5n5e" path="res://vanilla/global/shared_content/diamond/diamond.gd" id="1_72e6g"]
+[ext_resource type="Animation" uid="uid://c2yg376wo4uby" path="res://vanilla/global/shared_content/diamond/animations/shine.tres" id="1_j78lj"]
+[ext_resource type="Texture2D" uid="uid://dgtc1iuv14050" path="res://vanilla/global/shared_content/diamond/images/Diamond.png" id="2_ioi8g"]
+[ext_resource type="Texture2D" uid="uid://c5w7tbolady7q" path="res://vanilla/global/shared_content/diamond/images/Diamond_shine1.png" id="3_xm81q"]
+[ext_resource type="Texture2D" uid="uid://bhu0ysxlmnuq7" path="res://vanilla/global/shared_content/diamond/images/Diamond_shine2.png" id="5_72e6g"]
+[ext_resource type="Texture2D" uid="uid://c4ox808865ta8" path="res://vanilla/global/shared_content/diamond/images/Diamond_shine3.png" id="6_peuil"]
+[ext_resource type="Texture2D" uid="uid://ii2gcuou4yt6" path="res://vanilla/global/shared_content/diamond/images/Diamond_shine4.png" id="7_87ju2"]
+[ext_resource type="Texture2D" uid="uid://br82b2bd6202c" path="res://vanilla/global/shared_content/diamond/images/Diamond_shine5.png" id="8_8p1w2"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fuck"]
+_data = {
+&"shine": ExtResource("1_j78lj")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_peuil"]
+animation = &"shine"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_87ju2"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_8p1w2"]
+graph_offset = Vector2(-618, 51)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_87ju2")
+nodes/TimeScale/position = Vector2(140, 120)
+nodes/Shine/node = SubResource("AnimationNodeAnimation_peuil")
+nodes/Shine/position = Vector2(-40, 100)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Shine"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ioi8g"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xm81q"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tiscj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4xmas"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_72e6g"]
+
+[node name="Diamond" type="Node2D" unique_id=1804331370]
+script = ExtResource("1_72e6g")
+coin_value = 1000
+animation_tree = NodePath("AnimationTree")
+collect_button = NodePath("Button")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1958308015]
+libraries/ = SubResource("AnimationLibrary_fuck")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=29590911]
+tree_root = SubResource("AnimationNodeBlendTree_8p1w2")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeScale/scale = 1.0
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=1657908243]
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=1628468983]
+position = Vector2(-34.415146, -26.405262)
+
+[node name="Diamond" type="Sprite2D" parent="Body/BodyCorrect" unique_id=485687610]
+texture = ExtResource("2_ioi8g")
+centered = false
+
+[node name="Shine1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1078689626]
+visible = false
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(0, 0.2)
+texture = ExtResource("3_xm81q")
+centered = false
+
+[node name="Shine2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=534487776]
+visible = false
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(0, 0.2)
+texture = ExtResource("5_72e6g")
+centered = false
+
+[node name="Shine3" type="Sprite2D" parent="Body/BodyCorrect" unique_id=406119680]
+visible = false
+self_modulate = Color(1, 1, 1, 0)
+texture = ExtResource("6_peuil")
+centered = false
+
+[node name="Shine4" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1329310352]
+visible = false
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(0, 0.2)
+texture = ExtResource("7_87ju2")
+centered = false
+
+[node name="Shine5" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1202902037]
+visible = false
+self_modulate = Color(1, 1, 1, 0)
+texture = ExtResource("8_8p1w2")
+centered = false
+
+[node name="Button" type="Button" parent="." unique_id=1857940382]
+offset_left = -30.0
+offset_top = -30.0
+offset_right = 30.0
+offset_bottom = 30.0
+mouse_default_cursor_shape = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ioi8g")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_xm81q")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_tiscj")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_4xmas")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_72e6g")
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

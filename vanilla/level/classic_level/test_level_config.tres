@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="LawnBattleConfig" format=3 uid="uid://chi6kglkpxrur"]
+
+[ext_resource type="Script" uid="uid://cgfm6vlbtti7j" path="res://vanilla/level/rules/lawn_battle_rule/lawn_battle_rule_config.gd" id="1_rule"]
+[ext_resource type="Script" uid="uid://cgh7qtk8xqbn1" path="res://vanilla/level/lawn_battle/lawn_battle_config.gd" id="2_yggoe"]
+[ext_resource type="Script" uid="uid://dnf0eguttyklh" path="res://vanilla/level/rules/lawn_mower_rule/lawn_mower_rule_config.gd" id="3_mowers"]
+
+[ext_resource type="Script" path="res://vanilla/level/rules/rake_rule/rake_rule_config.gd" id="RakeConfig"]
+
+[ext_resource type="Script" path="res://vanilla/level/rules/wave_rule/wave_rule_config.gd" id="WaveConfig"]
+
+[ext_resource type="Script" path="res://vanilla/level/rules/zombie_loot_rule/zombie_loot_rule_config.gd" id="LootConfig"]
+
+[sub_resource type="Resource" id="HouseEntryRule"]
+script = ExtResource("1_rule")
+rule_id = &"vanilla:house_entry"
+
+[sub_resource type="Resource" id="WaveRule"]
+script = ExtResource("WaveConfig")
+wave_num = 20
+flag_waves = Array[int]([9, 19])
+zombie_spawn_types = Array[StringName]([&"normal_zombie", &"snorkel_zombie", &"dolphin_rider_zombie"])
+zombie_spawn_rate = 4
+
+[sub_resource type="Resource" id="RakeRule"]
+script = ExtResource("RakeConfig")
+
+[sub_resource type="Resource" id="ZombieLoot"]
+script = ExtResource("LootConfig")
+plant_pool = Array[StringName]([&"lilypad", &"squash", &"threepeater", &"tangle_kelp", &"jalapeno", &"spikeweed", &"torchwood", &"tallnut"])
+rule_id = &"vanilla:zombie_loot"
+
+[sub_resource type="Resource" id="Resource_mowers"]
+script = ExtResource("3_mowers")
+
+[resource]
+script = ExtResource("2_yggoe")
+initial_sun = 1000
+max_card_slot_num = 7
+field_name = &"backyard_day"
+bgm_name = &"watery_graves"
+location_title = "{player_name}的后院"
+rules = Array[ExtResource("1_rule")]([SubResource("HouseEntryRule"), SubResource("WaveRule"), SubResource("RakeRule"), SubResource("ZombieLoot"), SubResource("Resource_mowers")])
+metadata/_custom_type_script = "uid://cgh7qtk8xqbn1"
+

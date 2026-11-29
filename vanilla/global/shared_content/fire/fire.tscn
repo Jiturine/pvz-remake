@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://dsnq1suy2007o"]
+
+[ext_resource type="Animation" uid="uid://bmfg1xjvji087" path="res://vanilla/global/shared_content/fire/animations/fire_flame.tres" id="1_anim"]
+[ext_resource type="Script" uid="uid://167s4yonv7w7" path="res://vanilla/global/shared_content/fire/fire.gd" id="1_hfmfk"]
+[ext_resource type="Animation" uid="uid://dencrblhxc70j" path="res://vanilla/global/shared_content/fire/animations/fire_done.tres" id="2_anim"]
+[ext_resource type="Texture2D" uid="uid://cv2ws6quq6nq0" path="res://vanilla/global/shared_content/fire/images/fire1.png" id="2_hfmfk"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4oc86"]
+_data = {
+&"Done": ExtResource("2_anim"),
+&"Flame": ExtResource("1_anim")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hfmfk"]
+animation = &"Done"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_mffv3"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_alqux"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_rnelm"]
+graph_offset = Vector2(-434, -4)
+nodes/Done/node = SubResource("AnimationNodeAnimation_hfmfk")
+nodes/Done/position = Vector2(-220, 100)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_alqux")
+nodes/TimeSeek/position = Vector2(-60, 100)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_mffv3")
+nodes/TimeScale/position = Vector2(100, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Done", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4oc86"]
+animation = &"Flame"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_rnelm"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_mffv3"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_4oc86"]
+graph_offset = Vector2(-544.19995, -12.399994)
+nodes/output/position = Vector2(240, 160)
+nodes/Flame/node = SubResource("AnimationNodeAnimation_4oc86")
+nodes/Flame/position = Vector2(-260, 140)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_mffv3")
+nodes/TimeSeek/position = Vector2(-100, 140)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_rnelm")
+nodes/TimeScale/position = Vector2(60, 140)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Flame", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_hfmfk"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_mffv3"]
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Done"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_4oc86"]
+states/Done/node = SubResource("AnimationNodeBlendTree_rnelm")
+states/Done/position = Vector2(475, 100)
+states/Flame/node = SubResource("AnimationNodeBlendTree_4oc86")
+states/Flame/position = Vector2(337, 100)
+transitions = ["Start", "Flame", SubResource("AnimationNodeStateMachineTransition_hfmfk"), "Flame", "Done", SubResource("AnimationNodeStateMachineTransition_mffv3")]
+graph_offset = Vector2(-79, -51)
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_hfmfk"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_hfmfk"]
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_hfmfk")
+nodes/TimeScale/position = Vector2(140, 120)
+nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_4oc86")
+nodes/StateMachine/position = Vector2(-100, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"StateMachine"]
+
+[node name="fire" type="Node2D" unique_id=367453079 node_paths=PackedStringArray("animation_tree", "animation_player")]
+z_index = 2001
+z_as_relative = false
+script = ExtResource("1_hfmfk")
+animation_tree = NodePath("AnimationTree")
+animation_player = NodePath("AnimationPlayer")
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=2012850788]
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=1919843944]
+position = Vector2(2.9676666, -95.9281)
+
+[node name="Layer 1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1358456615]
+position = Vector2(-45, 30.2)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("2_hfmfk")
+centered = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=266428028]
+libraries/ = SubResource("AnimationLibrary_4oc86")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=2059678097]
+tree_root = SubResource("AnimationNodeBlendTree_hfmfk")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeScale/scale = 2.0
+parameters/StateMachine/Done/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Done/TimeScale/scale = 1.0
+parameters/StateMachine/Flame/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Flame/TimeScale/scale = 1.0
+
+[connection signal="animation_done_finished" from="." to="." method="_on_done_cleanup"]

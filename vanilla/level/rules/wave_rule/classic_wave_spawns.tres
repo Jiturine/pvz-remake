@@ -1,0 +1,173 @@
+[gd_resource type="Resource" script_class="WaveSpawnTable" format=3 uid="uid://vf8gth3t1ska"]
+
+[ext_resource type="Script" uid="uid://m5me0d3lgjfn" path="res://vanilla/level/rules/wave_rule/wave_spawn_table.gd" id="1_table"]
+[ext_resource type="Script" uid="uid://rvv8ll8g0sbp" path="res://vanilla/level/rules/wave_rule/zombie_spawn_definition.gd" id="2_entry"]
+
+[sub_resource type="Resource" id="backup_dancer"]
+script = ExtResource("2_entry")
+cost = 8
+
+[sub_resource type="Resource" id="balloon_zombie"]
+script = ExtResource("2_entry")
+cost = 2
+weight = 2000
+first_wave = 10
+can_spawn_in_pool = true
+
+[sub_resource type="Resource" id="bobsled_zombie"]
+script = ExtResource("2_entry")
+cost = 3
+weight = 2000
+first_wave = 10
+
+[sub_resource type="Resource" id="buckethead_zombie"]
+script = ExtResource("2_entry")
+cost = 4
+weight = 3000
+can_spawn_in_pool = true
+
+[sub_resource type="Resource" id="bungee_zombie"]
+script = ExtResource("2_entry")
+cost = 3
+weight = 1000
+first_wave = 10
+
+[sub_resource type="Resource" id="catapult_zombie"]
+script = ExtResource("2_entry")
+cost = 5
+weight = 1500
+first_wave = 10
+
+[sub_resource type="Resource" id="conehead_zombie"]
+script = ExtResource("2_entry")
+cost = 2
+weight = 4000
+can_spawn_in_pool = true
+
+[sub_resource type="Resource" id="dancing_zombie"]
+script = ExtResource("2_entry")
+cost = 8
+weight = 1000
+first_wave = 5
+
+[sub_resource type="Resource" id="digger_zombie"]
+script = ExtResource("2_entry")
+cost = 4
+weight = 1000
+
+[sub_resource type="Resource" id="dolphin_rider_zombie"]
+script = ExtResource("2_entry")
+cost = 3
+weight = 1500
+first_wave = 10
+pool_only = true
+can_spawn_in_pool = true
+first_pool_wave = 0
+
+[sub_resource type="Resource" id="flag_zombie"]
+script = ExtResource("2_entry")
+cost = 1
+can_spawn_in_pool = true
+
+[sub_resource type="Resource" id="football_zombie"]
+script = ExtResource("2_entry")
+cost = 7
+weight = 2000
+first_wave = 5
+
+[sub_resource type="Resource" id="gargantuar"]
+script = ExtResource("2_entry")
+cost = 10
+weight = 1500
+first_wave = 15
+
+[sub_resource type="Resource" id="imp"]
+script = ExtResource("2_entry")
+cost = 9
+
+[sub_resource type="Resource" id="jack_in_the_box_zombie"]
+script = ExtResource("2_entry")
+cost = 3
+weight = 1000
+first_wave = 10
+
+[sub_resource type="Resource" id="ladder_zombie"]
+script = ExtResource("2_entry")
+cost = 4
+weight = 1000
+
+[sub_resource type="Resource" id="newspaper_zombie"]
+script = ExtResource("2_entry")
+cost = 2
+weight = 1000
+
+[sub_resource type="Resource" id="normal_zombie"]
+script = ExtResource("2_entry")
+cost = 1
+weight = 4000
+can_spawn_in_pool = true
+
+[sub_resource type="Resource" id="pogo_zombie"]
+script = ExtResource("2_entry")
+cost = 4
+weight = 1000
+
+[sub_resource type="Resource" id="pole_vaulting_zombie"]
+script = ExtResource("2_entry")
+cost = 2
+weight = 2000
+first_wave = 5
+
+[sub_resource type="Resource" id="screen_door_zombie"]
+script = ExtResource("2_entry")
+cost = 4
+weight = 3500
+
+[sub_resource type="Resource" id="snorkel_zombie"]
+script = ExtResource("2_entry")
+cost = 3
+weight = 2000
+first_wave = 10
+pool_only = true
+can_spawn_in_pool = true
+first_pool_wave = 0
+
+[sub_resource type="Resource" id="zombie_yeti"]
+script = ExtResource("2_entry")
+cost = 10
+weight = 50
+
+[sub_resource type="Resource" id="zomboni"]
+script = ExtResource("2_entry")
+cost = 7
+weight = 2000
+first_wave = 10
+
+[resource]
+script = ExtResource("1_table")
+definitions = Dictionary[StringName, ExtResource("2_entry")]({
+&"backup_dancer": SubResource("backup_dancer"),
+&"balloon_zombie": SubResource("balloon_zombie"),
+&"bobsled_zombie": SubResource("bobsled_zombie"),
+&"buckethead_zombie": SubResource("buckethead_zombie"),
+&"bungee_zombie": SubResource("bungee_zombie"),
+&"catapult_zombie": SubResource("catapult_zombie"),
+&"conehead_zombie": SubResource("conehead_zombie"),
+&"dancing_zombie": SubResource("dancing_zombie"),
+&"digger_zombie": SubResource("digger_zombie"),
+&"dolphin_rider_zombie": SubResource("dolphin_rider_zombie"),
+&"flag_zombie": SubResource("flag_zombie"),
+&"football_zombie": SubResource("football_zombie"),
+&"gargantuar": SubResource("gargantuar"),
+&"imp": SubResource("imp"),
+&"jack_in_the_box_zombie": SubResource("jack_in_the_box_zombie"),
+&"ladder_zombie": SubResource("ladder_zombie"),
+&"newspaper_zombie": SubResource("newspaper_zombie"),
+&"normal_zombie": SubResource("normal_zombie"),
+&"pogo_zombie": SubResource("pogo_zombie"),
+&"pole_vaulting_zombie": SubResource("pole_vaulting_zombie"),
+&"screen_door_zombie": SubResource("screen_door_zombie"),
+&"snorkel_zombie": SubResource("snorkel_zombie"),
+&"zombie_yeti": SubResource("zombie_yeti"),
+&"zomboni": SubResource("zomboni")
+})

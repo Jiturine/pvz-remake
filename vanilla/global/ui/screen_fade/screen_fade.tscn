@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b28oqmfqtsdnf"]
+
+[ext_resource type="Script" uid="uid://buuvuh05a603n" path="res://vanilla/global/ui/screen_fade/screen_fade.gd" id="1_script"]
+
+[node name="ScreenFade" type="CanvasLayer" unique_id=1399786843 node_paths=PackedStringArray("overlay")]
+layer = 200
+script = ExtResource("1_script")
+overlay = NodePath("Overlay")
+
+[node name="Overlay" type="ColorRect" parent="." unique_id=837471651]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)

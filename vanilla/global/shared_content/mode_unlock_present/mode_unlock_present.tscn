@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://cbrdm5wj23y47"]
+
+[ext_resource type="Script" uid="uid://b68nvva8lx8o5" path="res://vanilla/global/shared_content/mode_unlock_present/mode_unlock_present.gd" id="1_x2skm"]
+[ext_resource type="Texture2D" uid="uid://b6q4g1g7wus14" path="res://vanilla/global/shared_content/mode_unlock_present/Present.png" id="2_lxr6a"]
+[ext_resource type="Texture2D" uid="uid://b3uvvrf743bhn" path="res://vanilla/global/shared_content/mode_unlock_present/PresentOpen.png" id="3_open"]
+[ext_resource type="Texture2D" uid="uid://ge3wio4jnqnl" path="res://vanilla/global/shared_content/dropped_shovel/AwardPickupGlow.png" id="4_glow"]
+[ext_resource type="Texture2D" uid="uid://cvhyqjuw028i4" path="res://vanilla/global/shared_content/dropped_shovel/DownArrow.png" id="5_arrow"]
+
+[node name="ModeUnlockPresent" type="Node2D" unique_id=310172107 node_paths=PackedStringArray("sprite", "button", "pickup_glow", "pickup_arrow")]
+z_index = 90
+script = ExtResource("1_x2skm")
+sprite = NodePath("Sprite2D")
+open_texture = ExtResource("3_open")
+button = NodePath("Button")
+pickup_glow = NodePath("PickupGlow")
+pickup_arrow = NodePath("PickupArrow")
+
+[node name="PickupGlow" type="Sprite2D" parent="." unique_id=120386747]
+visible = false
+position = Vector2(0, 20)
+texture = ExtResource("4_glow")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1575375776]
+texture = ExtResource("2_lxr6a")
+
+[node name="PickupArrow" type="Sprite2D" parent="." unique_id=378263450]
+visible = false
+position = Vector2(0, -58)
+texture = ExtResource("5_arrow")
+
+[node name="Button" type="Button" parent="." unique_id=1192471608]
+offset_left = -40.0
+offset_top = -40.0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_default_cursor_shape = 2
+flat = true
+
+[connection signal="pressed" from="Button" to="." method="_on_reward_button_pressed" flags=6]

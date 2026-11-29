@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://b37ahgd3s6nhe"]
+
+[ext_resource type="Texture2D" uid="uid://bm37ojum2vic4" path="res://vanilla/entities/projectiles/corn_cob/popcorn_splash/CobCannon_popcorn.png" id="1_6kny4"]
+[ext_resource type="Script" uid="uid://bt0f2esdk1c6f" path="res://vanilla/entities/projectiles/corn_cob/popcorn_splash/popcorn_splash.gd" id="1_ffh0q"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_6kny4"]
+particles_animation = true
+particles_anim_h_frames = 5
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_6kny4"]
+_data = [Vector2(0.7966667, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_ffh0q"]
+curve = SubResource("Curve_6kny4")
+
+[sub_resource type="Curve" id="Curve_ffh0q"]
+_limits = [-360.0, 360.0, 0.0, 1.0]
+_data = [Vector2(0, 360), 0.0, 0.0, 0, 0, Vector2(1, 201.67792), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_0ka1q"]
+curve = SubResource("Curve_ffh0q")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_0ka1q"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 25.5
+angle_min = -360.0
+angle_max = 360.00003
+angle_curve = SubResource("CurveTexture_0ka1q")
+direction = Vector3(0, -1, 0)
+spread = 180.0
+initial_velocity_min = 300.0
+initial_velocity_max = 600.0
+gravity = Vector3(0, 500, 0)
+damping_min = 8.0
+damping_max = 8.0
+alpha_curve = SubResource("CurveTexture_ffh0q")
+anim_offset_max = 1.0
+
+[node name="PopcornSplash" type="Node2D" unique_id=1736276259 node_paths=PackedStringArray("splat_bits_particles")]
+z_index = 2001
+z_as_relative = false
+script = ExtResource("1_ffh0q")
+splat_bits_particles = NodePath("PopcornSplash")
+
+[node name="PopcornSplash" type="GPUParticles2D" parent="." unique_id=447846015]
+material = SubResource("CanvasItemMaterial_6kny4")
+amount = 50
+texture = ExtResource("1_6kny4")
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+use_fixed_seed = true
+seed = 343797452
+process_material = SubResource("ParticleProcessMaterial_0ka1q")

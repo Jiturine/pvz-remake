@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://b25vb501cfdud"]
+
+[ext_resource type="Script" uid="uid://cpoiw047y4d64" path="res://vanilla/global/ui/seed_bank/seed_bank.gd" id="1_cdt3s"]
+[ext_resource type="Texture2D" uid="uid://cy1msr6batb64" path="res://vanilla/global/ui/seed_bank/SeedBank.png" id="1_ppeav"]
+[ext_resource type="Texture2D" uid="uid://n6en24372o55" path="res://vanilla/global/ui/seed_bank/SeedPacketSilhouette.png" id="2_cdt3s"]
+[ext_resource type="FontFile" uid="uid://c2v6pq5tfmtye" path="res://vanilla/fonts/方正艺黑.TTF" id="4_mebih"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mebih"]
+texture = ExtResource("1_ppeav")
+texture_margin_left = 78.0
+texture_margin_top = 10.0
+texture_margin_right = 12.0
+texture_margin_bottom = 10.0
+
+[sub_resource type="Animation" id="Animation_cdt3s"]
+resource_name = "enter"
+length = 0.5
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PanelContainer:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(2, 0),
+"points": PackedFloat32Array(142.23102, 0, 0, 0.083333336, 0, 142.23102, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PanelContainer:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(2, 0),
+"points": PackedFloat32Array(-91.180984, 0, 0, 0.083333336, 15.196831, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SunBank:position:x")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(2, 0),
+"points": PackedFloat32Array(151.65698, 0, 0, 0.083333336, 0, 151.65698, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SunBank:position:y")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(2, 0),
+"points": PackedFloat32Array(-83.29612, 0, 0, 0.083333336, 15.196831, 7.884865, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_mebih"]
+_data = {
+&"enter": SubResource("Animation_cdt3s")
+}
+
+[node name="SeedBank" type="CanvasLayer" unique_id=26826465 node_paths=PackedStringArray("sun_target", "sun_bank_label", "slot_container", "original_card_slot", "animation_player")]
+process_mode = 1
+layer = 8
+script = ExtResource("1_cdt3s")
+sun_target = NodePath("SunBank/SunTarget")
+sun_bank_label = NodePath("SunBank/Label")
+slot_container = NodePath("PanelContainer/HBoxContainer")
+original_card_slot = NodePath("PanelContainer/HBoxContainer/CardSlot")
+animation_player = NodePath("AnimationPlayer")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=278416296]
+anchors_preset = -1
+anchor_left = 0.133
+anchor_right = 0.133
+offset_left = 0.4530182
+offset_top = -91.180984
+offset_right = 140.45302
+offset_bottom = -1.1809845
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxTexture_mebih")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer" unique_id=831111326]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="CardSlot" type="TextureRect" parent="PanelContainer/HBoxContainer" unique_id=1910548827]
+layout_mode = 2
+texture = ExtResource("2_cdt3s")
+
+[node name="SunBank" type="Control" parent="." unique_id=757983455]
+layout_mode = 3
+anchor_left = 0.133
+anchor_right = 0.133
+offset_left = 9.878983
+offset_top = -83.29612
+offset_right = 70.40535
+offset_bottom = -4.576027
+grow_horizontal = 2
+
+[node name="SunTarget" type="Marker2D" parent="SunBank" unique_id=665106048]
+position = Vector2(30.78949, 27.523941)
+
+[node name="Label" type="Label" parent="SunBank" unique_id=591943656]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -27.125061
+offset_top = -23.001347
+offset_right = 26.265167
+offset_bottom = -0.0013427734
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_mebih")
+text = "100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1511613729]
+libraries/ = SubResource("AnimationLibrary_mebih")

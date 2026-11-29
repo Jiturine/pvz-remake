@@ -1,0 +1,114 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://vanilla/global/shared_content/mower_cloud/mower_cloud.gd" id="1"]
+[ext_resource type="Texture2D" path="res://vanilla/entities/plants/cherry_bomb/powie/ExplosionCloud.png" id="2"]
+
+[sub_resource type="Curve" id="Alpha"]
+_data = [Vector2(0, 1), 0.0, 0.0, 1, 1, Vector2(0.7, 0), 0.0, 0.0, 1, 1, Vector2(1, 0), 0.0, 0.0, 1, 1]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="AlphaTexture"]
+curve = SubResource("Alpha")
+
+[sub_resource type="Curve" id="Scale"]
+_data = [Vector2(0, 1), 0.0, 0.0, 1, 1, Vector2(0.6, 0), 0.0, 0.0, 1, 1, Vector2(1, 0), 0.0, 0.0, 1, 1]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="ScaleTexture"]
+curve = SubResource("Scale")
+
+[sub_resource type="Curve" id="SmallVelocity"]
+_data = [Vector2(0, 1), 0.0, 0.0, 1, 1, Vector2(0.01, 0.7306161783043131), 0.0, 0.0, 1, 1, Vector2(0.02, 0.7306161783043131), 0.0, 0.0, 1, 1, Vector2(0.03, 0.5088142531415565), 0.0, 0.0, 1, 1, Vector2(0.04, 0.5088142531415565), 0.0, 0.0, 1, 1, Vector2(0.05, 0.3368032255726408), 0.0, 0.0, 1, 1, Vector2(0.06, 0.3368032255726408), 0.0, 0.0, 1, 1, Vector2(0.07, 0.21122778946966014), 0.0, 0.0, 1, 1, Vector2(0.08, 0.21122778946966014), 0.0, 0.0, 1, 1, Vector2(0.09, 0.12505940638916815), 0.0, 0.0, 1, 1, Vector2(0.1, 0.12505940638916815), 0.0, 0.0, 1, 1, Vector2(0.11, 0.06961422488496168), 0.0, 0.0, 1, 1, Vector2(0.12, 0.06961422488496168), 0.0, 0.0, 1, 1, Vector2(0.13, 0.036264180941813454), 0.0, 0.0, 1, 1, Vector2(0.14, 0.036264180941813454), 0.0, 0.0, 1, 1, Vector2(0.15, 0.017585109320669014), 0.0, 0.0, 1, 1, Vector2(0.16, 0.017585109320669014), 0.0, 0.0, 1, 1, Vector2(0.17, 0.007889143791698984), 0.0, 0.0, 1, 1, Vector2(0.18, 0.007889143791698984), 0.0, 0.0, 1, 1, Vector2(0.19, 0.0032509734606765185), 0.0, 0.0, 1, 1, Vector2(0.2, 0.0032509734606765185), 0.0, 0.0, 1, 1, Vector2(0.21, 0.0012201167279343073), 0.0, 0.0, 1, 1, Vector2(0.22, 0.0012201167279343073), 0.0, 0.0, 1, 1, Vector2(0.23, 0.00041280280952841076), 0.0, 0.0, 1, 1, Vector2(0.24, 0.00041280280952841076), 0.0, 0.0, 1, 1, Vector2(0.25, 0.0001243257495769904), 0.0, 0.0, 1, 1, Vector2(0.26, 0.0001243257495769904), 0.0, 0.0, 1, 1, Vector2(0.27, 0.000032805163447359856), 0.0, 0.0, 1, 1, Vector2(0.28, 0.000032805163447359856), 0.0, 0.0, 1, 1, Vector2(0.29, 0.000007427839973730873), 0.0, 0.0, 1, 1, Vector2(0.3, 0.000007427839973730873), 0.0, 0.0, 1, 1, Vector2(0.31, 0.000001402896359508855), 0.0, 0.0, 1, 1, Vector2(0.32, 0.000001402896359508855), 0.0, 0.0, 1, 1, Vector2(0.33, 2.1215194632717603e-7), 0.0, 0.0, 1, 1, Vector2(0.34, 2.1215194632717603e-7), 0.0, 0.0, 1, 1, Vector2(0.35, 2.4079570627234445e-8), 0.0, 0.0, 1, 1, Vector2(0.36, 2.4079570627234445e-8), 0.0, 0.0, 1, 1, Vector2(0.37, 1.823201418016156e-9), 0.0, 0.0, 1, 1, Vector2(0.38, 1.823201418016156e-9), 0.0, 0.0, 1, 1, Vector2(0.39, 6.906019379747669e-11), 0.0, 0.0, 1, 1, Vector2(0.4, 6.906019379747669e-11), 0.0, 0.0, 1, 1, Vector2(0.41, 0), 0.0, 0.0, 1, 1, Vector2(0.42, 0), 0.0, 0.0, 1, 1, Vector2(0.43, 0), 0.0, 0.0, 1, 1, Vector2(0.44, 0), 0.0, 0.0, 1, 1, Vector2(0.45, 0), 0.0, 0.0, 1, 1, Vector2(0.46, 0), 0.0, 0.0, 1, 1, Vector2(0.47, 0), 0.0, 0.0, 1, 1, Vector2(0.48, 0), 0.0, 0.0, 1, 1, Vector2(0.49, 0), 0.0, 0.0, 1, 1, Vector2(0.5, 0), 0.0, 0.0, 1, 1, Vector2(0.51, 0), 0.0, 0.0, 1, 1, Vector2(0.52, 0), 0.0, 0.0, 1, 1, Vector2(0.53, 0), 0.0, 0.0, 1, 1, Vector2(0.54, 0), 0.0, 0.0, 1, 1, Vector2(0.55, 0), 0.0, 0.0, 1, 1, Vector2(0.56, 0), 0.0, 0.0, 1, 1, Vector2(0.57, 0), 0.0, 0.0, 1, 1, Vector2(0.58, 0), 0.0, 0.0, 1, 1, Vector2(0.59, 0), 0.0, 0.0, 1, 1, Vector2(0.6, 0), 0.0, 0.0, 1, 1, Vector2(0.61, 0), 0.0, 0.0, 1, 1, Vector2(0.62, 0), 0.0, 0.0, 1, 1, Vector2(0.63, 0), 0.0, 0.0, 1, 1, Vector2(0.64, 0), 0.0, 0.0, 1, 1, Vector2(0.65, 0), 0.0, 0.0, 1, 1, Vector2(0.66, 0), 0.0, 0.0, 1, 1, Vector2(0.67, 0), 0.0, 0.0, 1, 1, Vector2(0.68, 0), 0.0, 0.0, 1, 1, Vector2(0.69, 0), 0.0, 0.0, 1, 1, Vector2(0.7, 0), 0.0, 0.0, 1, 1, Vector2(0.71, 0), 0.0, 0.0, 1, 1, Vector2(0.72, 0), 0.0, 0.0, 1, 1, Vector2(0.73, 0), 0.0, 0.0, 1, 1, Vector2(0.74, 0), 0.0, 0.0, 1, 1, Vector2(0.75, 0), 0.0, 0.0, 1, 1, Vector2(0.76, 0), 0.0, 0.0, 1, 1, Vector2(0.77, 0), 0.0, 0.0, 1, 1, Vector2(0.78, 0), 0.0, 0.0, 1, 1, Vector2(0.79, 0), 0.0, 0.0, 1, 1, Vector2(0.8, 0), 0.0, 0.0, 1, 1, Vector2(0.81, 0), 0.0, 0.0, 1, 1, Vector2(0.82, 0), 0.0, 0.0, 1, 1, Vector2(0.83, 0), 0.0, 0.0, 1, 1, Vector2(0.84, 0), 0.0, 0.0, 1, 1, Vector2(0.85, 0), 0.0, 0.0, 1, 1, Vector2(0.86, 0), 0.0, 0.0, 1, 1, Vector2(0.87, 0), 0.0, 0.0, 1, 1, Vector2(0.88, 0), 0.0, 0.0, 1, 1, Vector2(0.89, 0), 0.0, 0.0, 1, 1, Vector2(0.9, 0), 0.0, 0.0, 1, 1, Vector2(0.91, 0), 0.0, 0.0, 1, 1, Vector2(0.92, 0), 0.0, 0.0, 1, 1, Vector2(0.93, 0), 0.0, 0.0, 1, 1, Vector2(0.94, 0), 0.0, 0.0, 1, 1, Vector2(0.95, 0), 0.0, 0.0, 1, 1, Vector2(0.96, 0), 0.0, 0.0, 1, 1, Vector2(0.97, 0), 0.0, 0.0, 1, 1, Vector2(0.98, 0), 0.0, 0.0, 1, 1, Vector2(0.99, 0), 0.0, 0.0, 1, 1, Vector2(1, 0), 0.0, 0.0, 1, 1]
+point_count = 101
+
+[sub_resource type="CurveTexture" id="SmallVelocityTexture"]
+curve = SubResource("SmallVelocity")
+
+[sub_resource type="Curve" id="BigVelocity"]
+_data = [Vector2(0, 1), 0.0, 0.0, 1, 1, Vector2(0.01, 0.85146931829632), 0.0, 0.0, 1, 1, Vector2(0.02, 0.85146931829632), 0.0, 0.0, 1, 1, Vector2(0.03, 0.6934674649902474), 0.0, 0.0, 1, 1, Vector2(0.04, 0.6934674649902474), 0.0, 0.0, 1, 1, Vector2(0.05, 0.5385770486313912), 0.0, 0.0, 1, 1, Vector2(0.06, 0.5385770486313912), 0.0, 0.0, 1, 1, Vector2(0.07, 0.39747291314358496), 0.0, 0.0, 1, 1, Vector2(0.08, 0.39747291314358496), 0.0, 0.0, 1, 1, Vector2(0.09, 0.2776307129363393), 0.0, 0.0, 1, 1, Vector2(0.1, 0.2776307129363393), 0.0, 0.0, 1, 1, Vector2(0.11, 0.18271197797537472), 0.0, 0.0, 1, 1, Vector2(0.12, 0.18271197797537472), 0.0, 0.0, 1, 1, Vector2(0.13, 0.11271985737297939), 0.0, 0.0, 1, 1, Vector2(0.14, 0.11271985737297939), 0.0, 0.0, 1, 1, Vector2(0.15, 0.0648157092075025), 0.0, 0.0, 1, 1, Vector2(0.16, 0.0648157092075025), 0.0, 0.0, 1, 1, Vector2(0.17, 0.03451274209459106), 0.0, 0.0, 1, 1, Vector2(0.18, 0.03451274209459106), 0.0, 0.0, 1, 1, Vector2(0.19, 0.01689060606576162), 0.0, 0.0, 1, 1, Vector2(0.2, 0.01689060606576162), 0.0, 0.0, 1, 1, Vector2(0.21, 0.007531369205559622), 0.0, 0.0, 1, 1, Vector2(0.22, 0.007531369205559622), 0.0, 0.0, 1, 1, Vector2(0.23, 0.00302781086543009), 0.0, 0.0, 1, 1, Vector2(0.24, 0.00302781086543009), 0.0, 0.0, 1, 1, Vector2(0.25, 0.0010835997429543547), 0.0, 0.0, 1, 1, Vector2(0.26, 0.0010835997429543547), 0.0, 0.0, 1, 1, Vector2(0.27, 0.00033972950892112696), 0.0, 0.0, 1, 1, Vector2(0.28, 0.00033972950892112696), 0.0, 0.0, 1, 1, Vector2(0.29, 0.00009138324101920625), 0.0, 0.0, 1, 1, Vector2(0.3, 0.00009138324101920625), 0.0, 0.0, 1, 1, Vector2(0.31, 0.000020499915975139397), 0.0, 0.0, 1, 1, Vector2(0.32, 0.000020499915975139397), 0.0, 0.0, 1, 1, Vector2(0.33, 0.000003681241368794096), 0.0, 0.0, 1, 1, Vector2(0.34, 0.000003681241368794096), 0.0, 0.0, 1, 1, Vector2(0.35, 4.960329576295833e-7), 0.0, 0.0, 1, 1, Vector2(0.36, 4.960329576295833e-7), 0.0, 0.0, 1, 1, Vector2(0.37, 4.457639155637054e-8), 0.0, 0.0, 1, 1, Vector2(0.38, 4.457639155637054e-8), 0.0, 0.0, 1, 1, Vector2(0.39, 2.003567354063195e-9), 0.0, 0.0, 1, 1, Vector2(0.4, 2.003567354063195e-9), 0.0, 0.0, 1, 1, Vector2(0.41, 0), 0.0, 0.0, 1, 1, Vector2(0.42, 0), 0.0, 0.0, 1, 1, Vector2(0.43, 0), 0.0, 0.0, 1, 1, Vector2(0.44, 0), 0.0, 0.0, 1, 1, Vector2(0.45, 0), 0.0, 0.0, 1, 1, Vector2(0.46, 0), 0.0, 0.0, 1, 1, Vector2(0.47, 0), 0.0, 0.0, 1, 1, Vector2(0.48, 0), 0.0, 0.0, 1, 1, Vector2(0.49, 0), 0.0, 0.0, 1, 1, Vector2(0.5, 0), 0.0, 0.0, 1, 1, Vector2(0.51, 0), 0.0, 0.0, 1, 1, Vector2(0.52, 0), 0.0, 0.0, 1, 1, Vector2(0.53, 0), 0.0, 0.0, 1, 1, Vector2(0.54, 0), 0.0, 0.0, 1, 1, Vector2(0.55, 0), 0.0, 0.0, 1, 1, Vector2(0.56, 0), 0.0, 0.0, 1, 1, Vector2(0.57, 0), 0.0, 0.0, 1, 1, Vector2(0.58, 0), 0.0, 0.0, 1, 1, Vector2(0.59, 0), 0.0, 0.0, 1, 1, Vector2(0.6, 0), 0.0, 0.0, 1, 1, Vector2(0.61, 0), 0.0, 0.0, 1, 1, Vector2(0.62, 0), 0.0, 0.0, 1, 1, Vector2(0.63, 0), 0.0, 0.0, 1, 1, Vector2(0.64, 0), 0.0, 0.0, 1, 1, Vector2(0.65, 0), 0.0, 0.0, 1, 1, Vector2(0.66, 0), 0.0, 0.0, 1, 1, Vector2(0.67, 0), 0.0, 0.0, 1, 1, Vector2(0.68, 0), 0.0, 0.0, 1, 1, Vector2(0.69, 0), 0.0, 0.0, 1, 1, Vector2(0.7, 0), 0.0, 0.0, 1, 1, Vector2(0.71, 0), 0.0, 0.0, 1, 1, Vector2(0.72, 0), 0.0, 0.0, 1, 1, Vector2(0.73, 0), 0.0, 0.0, 1, 1, Vector2(0.74, 0), 0.0, 0.0, 1, 1, Vector2(0.75, 0), 0.0, 0.0, 1, 1, Vector2(0.76, 0), 0.0, 0.0, 1, 1, Vector2(0.77, 0), 0.0, 0.0, 1, 1, Vector2(0.78, 0), 0.0, 0.0, 1, 1, Vector2(0.79, 0), 0.0, 0.0, 1, 1, Vector2(0.8, 0), 0.0, 0.0, 1, 1, Vector2(0.81, 0), 0.0, 0.0, 1, 1, Vector2(0.82, 0), 0.0, 0.0, 1, 1, Vector2(0.83, 0), 0.0, 0.0, 1, 1, Vector2(0.84, 0), 0.0, 0.0, 1, 1, Vector2(0.85, 0), 0.0, 0.0, 1, 1, Vector2(0.86, 0), 0.0, 0.0, 1, 1, Vector2(0.87, 0), 0.0, 0.0, 1, 1, Vector2(0.88, 0), 0.0, 0.0, 1, 1, Vector2(0.89, 0), 0.0, 0.0, 1, 1, Vector2(0.9, 0), 0.0, 0.0, 1, 1, Vector2(0.91, 0), 0.0, 0.0, 1, 1, Vector2(0.92, 0), 0.0, 0.0, 1, 1, Vector2(0.93, 0), 0.0, 0.0, 1, 1, Vector2(0.94, 0), 0.0, 0.0, 1, 1, Vector2(0.95, 0), 0.0, 0.0, 1, 1, Vector2(0.96, 0), 0.0, 0.0, 1, 1, Vector2(0.97, 0), 0.0, 0.0, 1, 1, Vector2(0.98, 0), 0.0, 0.0, 1, 1, Vector2(0.99, 0), 0.0, 0.0, 1, 1, Vector2(1, 0), 0.0, 0.0, 1, 1]
+point_count = 101
+
+[sub_resource type="CurveTexture" id="BigVelocityTexture"]
+curve = SubResource("BigVelocity")
+
+
+[sub_resource type="ParticleProcessMaterial" id="SmallMaterial"]
+resource_local_to_scene = true
+lifetime_randomness = 0.33333334
+particle_flag_disable_z = true
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 0.0
+emission_ring_radius = 50.0
+emission_ring_inner_radius = 10.0
+emission_ring_cone_angle = 90.0
+angle_min = -180.0
+angle_max = 180.0
+angular_velocity_min = -200.0
+angular_velocity_max = 200.0
+radial_velocity_min = 2000.0
+radial_velocity_max = 2500.0
+radial_velocity_curve = SubResource("SmallVelocityTexture")
+gravity = Vector3(0, 0, 0)
+scale_min = 0.5
+scale_max = 0.5
+scale_curve = SubResource("ScaleTexture")
+color = Color(0.5, 0.55, 0.45, 1)
+alpha_curve = SubResource("AlphaTexture")
+
+[sub_resource type="ParticleProcessMaterial" id="BigMaterial"]
+resource_local_to_scene = true
+lifetime_randomness = 0.33333334
+particle_flag_disable_z = true
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 0.0
+emission_ring_radius = 50.0
+emission_ring_inner_radius = 10.0
+emission_ring_cone_angle = 90.0
+angle_min = -180.0
+angle_max = 180.0
+angular_velocity_min = -200.0
+angular_velocity_max = 200.0
+radial_velocity_min = 400.0
+radial_velocity_max = 700.0
+radial_velocity_curve = SubResource("BigVelocityTexture")
+gravity = Vector3(0, 0, 0)
+scale_min = 0.6
+scale_max = 0.8
+scale_curve = SubResource("ScaleTexture")
+color = Color(0.5, 0.55, 0.45, 1)
+alpha_curve = SubResource("AlphaTexture")
+
+[node name="MowerCloud" type="Node2D" node_paths=PackedStringArray("small_clouds", "big_clouds")]
+z_index = 2001
+z_as_relative = false
+script = ExtResource("1")
+small_clouds = NodePath("PowieSmallClouds")
+big_clouds = NodePath("PowieBigClouds")
+
+[node name="PowieSmallClouds" type="GPUParticles2D" parent="."]
+emitting = false
+amount = 3
+texture = ExtResource("2")
+lifetime = 0.6
+one_shot = true
+explosiveness = 0.9666666666666667
+fixed_fps = 100
+fract_delta = false
+use_fixed_seed = true
+visibility_rect = Rect2(-200, -200, 400, 400)
+process_material = SubResource("SmallMaterial")
+
+[node name="PowieBigClouds" type="GPUParticles2D" parent="."]
+emitting = false
+amount = 10
+texture = ExtResource("2")
+lifetime = 0.6
+one_shot = true
+explosiveness = 0.8888888888888888
+fixed_fps = 100
+fract_delta = false
+use_fixed_seed = true
+visibility_rect = Rect2(-200, -200, 400, 400)
+process_material = SubResource("BigMaterial")

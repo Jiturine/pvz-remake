@@ -1,0 +1,5 @@
+mod_id: vanilla
+name: Vanilla
+version: "1.0.0"
+description: Vanilla content
+entry: entry.gd

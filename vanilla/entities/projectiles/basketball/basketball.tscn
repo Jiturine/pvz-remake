@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://cuml1kup0etw1"]
+
+[ext_resource type="Script" path="res://vanilla/entities/projectiles/basketball/basketball.gd" id="1"]
+[ext_resource type="Texture2D" path="res://vanilla/entities/projectiles/basketball/Zombie_catapult_basketball.png" id="2"]
+[ext_resource type="Texture2D" path="res://vanilla/entities/projectiles/projectile_shadow.png" id="3"]
+
+[node name="Basketball" type="Node2D" node_paths=PackedStringArray("body", "shadow")]
+script = ExtResource("1")
+body = NodePath("Body")
+shadow = NodePath("Shadow")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+texture = ExtResource("3")
+
+[node name="Body" type="CanvasGroup" parent="."]
+scale = Vector2(1.1, 1.1)
+
+[node name="Basketball" type="Sprite2D" parent="Body"]
+texture = ExtResource("2")

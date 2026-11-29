@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cqd68nem1us1h"]
+
+[ext_resource type="Script" uid="uid://dpwjilafgj5y6" path="res://vanilla/entities/projectiles/corn_cob/blast_mark/blast_mark.gd" id="1_k4wso"]
+[ext_resource type="Texture2D" uid="uid://bw0del602spta" path="res://vanilla/entities/projectiles/corn_cob/blast_mark/BlastMark.png" id="2_ufqce"]
+
+[sub_resource type="Curve" id="Curve_ufqce"]
+_data = [Vector2(0.8, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_840yt"]
+curve = SubResource("Curve_ufqce")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_r4sao"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+gravity = Vector3(0, 0, 0)
+alpha_curve = SubResource("CurveTexture_840yt")
+
+[node name="BlastMark" type="Node2D" unique_id=855617894 node_paths=PackedStringArray("particle")]
+z_index = -1
+script = ExtResource("1_k4wso")
+particle = NodePath("GPUParticle2D")
+
+[node name="GPUParticle2D" type="GPUParticles2D" parent="." unique_id=968571329]
+emitting = false
+amount = 1
+texture = ExtResource("2_ufqce")
+one_shot = true
+draw_order = 0
+process_material = SubResource("ParticleProcessMaterial_r4sao")

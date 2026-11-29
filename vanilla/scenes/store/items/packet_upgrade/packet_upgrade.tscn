@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bqhg4drgxbsfd"]
+
+[ext_resource type="Texture2D" uid="uid://bcae71abumuy4" path="res://vanilla/scenes/store/items/images/Store_PacketUpgrade.png" id="1_icon"]
+[ext_resource type="Script" uid="uid://bim3ngqbfhy8s" path="res://vanilla/scenes/store/items/packet_upgrade/packet_upgrade_display.gd" id="2_script"]
+
+[node name="packet_upgrade" type="Node2D" unique_id=1635687092 node_paths=PackedStringArray("slot_label")]
+script = ExtResource("2_script")
+slot_label = NodePath("Slots")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1113250486]
+position = Vector2(-7, 7)
+texture = ExtResource("1_icon")
+centered = false
+
+[node name="Slots" type="Label" parent="." unique_id=1389508939]
+offset_top = 6.0
+offset_right = 55.0
+offset_bottom = 76.0
+text = "7 槽"
+horizontal_alignment = 1
+vertical_alignment = 1

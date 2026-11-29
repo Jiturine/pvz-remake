@@ -1,0 +1,16 @@
+[remap]
+
+importer="bitmap"
+type="BitMap"
+uid="uid://cwivn65g4rkhj"
+path="res://.godot/imported/zen_garden_shop_mask.png-d3b83f380b6e2f4baaadbe053b5b6d19.res"
+
+[deps]
+
+source_file="res://vanilla/global/ui/zen_garden_shop_button/zen_garden_shop_mask.png"
+dest_files=["res://.godot/imported/zen_garden_shop_mask.png-d3b83f380b6e2f4baaadbe053b5b6d19.res"]
+
+[params]
+
+create_from=1
+threshold=0.5

@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://t4nr1qh52er3"]
+
+[ext_resource type="Script" uid="uid://dh24k3xduxlj" path="res://vanilla/entities/zombies/bungee_zombie/bungee_target/bungee_target.gd" id="1_5t6c0"]
+[ext_resource type="Texture2D" uid="uid://cl6wsatjtbmo6" path="res://vanilla/entities/zombies/bungee_zombie/bungee_target/BungeeTarget.png" id="2_target"]
+
+[node name="BungeeTarget" type="Node2D" unique_id=314421344 node_paths=PackedStringArray("sprite")]
+script = ExtResource("1_5t6c0")
+sprite = NodePath("Sprite")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_target")
+centered = false
+offset = Vector2(-38, -58)

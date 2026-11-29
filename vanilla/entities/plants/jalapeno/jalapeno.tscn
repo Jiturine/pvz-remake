@@ -1,0 +1,209 @@
+[gd_scene format=3 uid="uid://br5plfctucw6s"]
+
+[ext_resource type="Script" uid="uid://bsx2yw4oeuft3" path="res://vanilla/entities/plants/jalapeno/jalapeno.gd" id="1_i8axv"]
+[ext_resource type="Animation" uid="uid://dauyxul6a0xxp" path="res://vanilla/entities/plants/jalapeno/animations/Jalapeno_blink.tres" id="1_kb8ei"]
+[ext_resource type="Animation" uid="uid://b26xtgd82k7kx" path="res://vanilla/entities/plants/jalapeno/animations/Jalapeno_explode.tres" id="2_i8axv"]
+[ext_resource type="Animation" uid="uid://cu7c2lqvxfmgr" path="res://vanilla/entities/plants/jalapeno/animations/Jalapeno_idle.tres" id="3_msvs1"]
+[ext_resource type="Texture2D" uid="uid://cmefnyb4fe8rw" path="res://vanilla/entities/plants/plantshadow.png" id="4_wv0vs"]
+[ext_resource type="Texture2D" uid="uid://cmad88pevefqr" path="res://vanilla/entities/plants/jalapeno/images/Jalapeno_stem.png" id="5_v37nc"]
+[ext_resource type="Texture2D" uid="uid://c7xbtjb2nbfn5" path="res://vanilla/entities/plants/jalapeno/images/Jalapeno_body.png" id="6_jdnjd"]
+[ext_resource type="Script" uid="uid://cj86so22qv281" path="res://vanilla/entities/effect_layer.gd" id="6_msvs1"]
+[ext_resource type="Texture2D" uid="uid://crj0r0lphbi6e" path="res://vanilla/entities/plants/jalapeno/images/Jalapeno_mouth.png" id="7_65qqc"]
+[ext_resource type="Texture2D" uid="uid://bsmugxmksesp0" path="res://vanilla/entities/plants/jalapeno/images/Jalapeno_eye1.png" id="8_3j6yc"]
+[ext_resource type="Texture2D" uid="uid://djww4lhf0x7tg" path="res://vanilla/entities/plants/jalapeno/images/Jalapeno_eye2.png" id="9_ts6yl"]
+[ext_resource type="Texture2D" uid="uid://cb72rdg6d1npc" path="res://vanilla/entities/plants/jalapeno/images/Jalapeno_cheek.png" id="10_q5hnr"]
+[ext_resource type="Texture2D" uid="uid://c5knk370uh03d" path="res://vanilla/entities/plants/jalapeno/images/Jalapeno_eyebrow1.png" id="11_chsyh"]
+[ext_resource type="Texture2D" uid="uid://cln58b2kn0yrp" path="res://vanilla/entities/plants/jalapeno/images/Jalapeno_eyebrow2.png" id="12_d7qj1"]
+
+[ext_resource type="Shader" path="res://vanilla/entities/effect_layer.gdshader" id="effect_shader"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kbron"]
+_data = {
+&"Blink": ExtResource("1_kb8ei"),
+&"Explode": ExtResource("2_i8axv"),
+&"Idle": ExtResource("3_msvs1")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_kgimp"]
+animation = &"Explode"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_30gtd"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_5i4ha"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_kbron"]
+graph_offset = Vector2(-490.42603, 78.19513)
+nodes/output/position = Vector2(440, 140)
+nodes/Explode/node = SubResource("AnimationNodeAnimation_kgimp")
+nodes/Explode/position = Vector2(-120, 100)
+nodes/ExplodeTimeSeek/node = SubResource("AnimationNodeTimeSeek_5i4ha")
+nodes/ExplodeTimeSeek/position = Vector2(40, 120)
+nodes/ExplodeTimeScale/node = SubResource("AnimationNodeTimeScale_30gtd")
+nodes/ExplodeTimeScale/position = Vector2(240, 120)
+node_connections = [&"output", 0, &"ExplodeTimeScale", &"ExplodeTimeSeek", 0, &"Explode", &"ExplodeTimeScale", 0, &"ExplodeTimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_kbron"]
+animation = &"Blink"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_k67ta"]
+sync = true
+mix_mode = 1
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_kgimp"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_30gtd"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_k67ta"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_5i4ha"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_4puqs"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_kgimp"]
+graph_offset = Vector2(-353.86194, 119.10498)
+nodes/output/position = Vector2(500, 160)
+nodes/Idle/node = SubResource("AnimationNodeAnimation_k67ta")
+nodes/Idle/position = Vector2(-200, 80)
+nodes/IdleTimeScale/node = SubResource("AnimationNodeTimeScale_5i4ha")
+nodes/IdleTimeScale/position = Vector2(120, 80)
+nodes/IdleTimeSeek/node = SubResource("AnimationNodeTimeSeek_4puqs")
+nodes/IdleTimeSeek/position = Vector2(-40, 80)
+nodes/BlinkOneShot/node = SubResource("AnimationNodeOneShot_k67ta")
+nodes/BlinkOneShot/position = Vector2(320, 120)
+nodes/Blink/node = SubResource("AnimationNodeAnimation_kbron")
+nodes/Blink/position = Vector2(-200, 260)
+nodes/BlinkTimeSeek/node = SubResource("AnimationNodeTimeSeek_30gtd")
+nodes/BlinkTimeSeek/position = Vector2(-40, 260)
+nodes/BlinkTimeScale/node = SubResource("AnimationNodeTimeScale_kgimp")
+nodes/BlinkTimeScale/position = Vector2(120, 260)
+node_connections = [&"output", 0, &"BlinkOneShot", &"IdleTimeScale", 0, &"IdleTimeSeek", &"IdleTimeSeek", 0, &"Idle", &"BlinkOneShot", 0, &"IdleTimeScale", &"BlinkOneShot", 1, &"BlinkTimeScale", &"BlinkTimeSeek", 0, &"Blink", &"BlinkTimeScale", 0, &"BlinkTimeSeek"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_30gtd"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5i4ha"]
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Explode"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_4puqs"]
+states/Explode/node = SubResource("AnimationNodeBlendTree_kbron")
+states/Explode/position = Vector2(530, 91)
+states/Idle/node = SubResource("AnimationNodeBlendTree_kgimp")
+states/Idle/position = Vector2(347, 100)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_30gtd"), "Idle", "Explode", SubResource("AnimationNodeStateMachineTransition_5i4ha")]
+graph_offset = Vector2(-226, -38)
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_rgesr"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_7xlbw"]
+graph_offset = Vector2(-551, 18)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_rgesr")
+nodes/TimeScale/position = Vector2(116, 135)
+nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_4puqs")
+nodes/StateMachine/position = Vector2(-120, 100)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"StateMachine"]
+
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial_1"]
+resource_local_to_scene = true
+shader = ExtResource("effect_shader")
+
+[node name="Jalapeno" type="Node2D" unique_id=852428295 node_paths=PackedStringArray("body", "shadow", "animation_player", "animation_tree")]
+script = ExtResource("1_i8axv")
+body = NodePath("Body")
+shadow = NodePath("Shadow")
+animation_player = NodePath("AnimationPlayer")
+animation_tree = NodePath("AnimationTree")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1843293529]
+libraries/ = SubResource("AnimationLibrary_kbron")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1888229713]
+deterministic = false
+tree_root = SubResource("AnimationNodeBlendTree_7xlbw")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeScale/scale = 1.0
+parameters/StateMachine/Explode/ExplodeTimeSeek/seek_request = -1.0
+parameters/StateMachine/Explode/ExplodeTimeScale/scale = 1.0
+parameters/StateMachine/Idle/IdleTimeScale/scale = 1.0
+parameters/StateMachine/Idle/IdleTimeSeek/seek_request = -1.0
+parameters/StateMachine/Idle/BlinkOneShot/active = false
+parameters/StateMachine/Idle/BlinkOneShot/internal_active = false
+parameters/StateMachine/Idle/BlinkOneShot/request = 0
+parameters/StateMachine/Idle/BlinkTimeSeek/seek_request = -1.0
+parameters/StateMachine/Idle/BlinkTimeScale/scale = 1.25
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1530110883]
+texture = ExtResource("4_wv0vs")
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=1980574224]
+script = ExtResource("6_msvs1")
+effect_material = SubResource("EffectMaterial_1")
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=1646329729]
+position = Vector2(-43, -71.83674)
+
+[node name="Jalapeno_stem" type="Sprite2D" parent="Body/BodyCorrect" unique_id=201388130]
+position = Vector2(34.870163, 3.1800585)
+rotation = 0.17781523
+scale = Vector2(0.75989664, 0.7914993)
+skew = -0.02580205
+texture = ExtResource("5_v37nc")
+centered = false
+
+[node name="Jalapeno_body" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1518161143]
+position = Vector2(16.759972, 11.420088)
+scale = Vector2(0.8221019, 0.77619797)
+texture = ExtResource("6_jdnjd")
+centered = false
+
+[node name="Jalapeno_mouth" type="Sprite2D" parent="Body/BodyCorrect" unique_id=237120691]
+position = Vector2(25.159824, 34.370014)
+scale = Vector2(0.91220963, 0.7217933)
+texture = ExtResource("7_65qqc")
+centered = false
+
+[node name="Jalapeno_eye1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1753975650]
+position = Vector2(21.3, 20.120087)
+scale = Vector2(0.8, 0.7210931)
+texture = ExtResource("8_3j6yc")
+centered = false
+
+[node name="Jalapeno_eye2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=904235489]
+position = Vector2(41, 25.950073)
+scale = Vector2(0.8, 0.6248849)
+texture = ExtResource("9_ts6yl")
+centered = false
+
+[node name="Jalapeno_cheek" type="Sprite2D" parent="Body/BodyCorrect" unique_id=2042955668]
+position = Vector2(41.489956, 28.689957)
+scale = Vector2(0.7449098, 0.72449344)
+texture = ExtResource("10_q5hnr")
+centered = false
+
+[node name="Jalapeno_eyebrow1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=538363788]
+position = Vector2(23.760117, 16)
+rotation = 0.14861289
+scale = Vector2(0.86360556, 0.79049927)
+skew = -0.003
+texture = ExtResource("11_chsyh")
+centered = false
+
+[node name="Jalapeno_eyebrow2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=87363183]
+position = Vector2(40.070015, 22.320087)
+scale = Vector2(0.86970603, 0.75749636)
+texture = ExtResource("12_d7qj1")
+centered = false
+
+[node name="BlinkAttachment" type="Node2D" parent="Body/BodyCorrect" unique_id=2108643226]
+position = Vector2(41.489956, 28.689957)
+scale = Vector2(0.7449098, 0.72449344)
+
+[node name="Jalapeno_blink" type="Sprite2D" parent="Body/BodyCorrect/BlinkAttachment" unique_id=1998013878]
+visible = false
+z_index = 10
+scale = Vector2(1e-05, 1e-05)
+texture = ExtResource("10_q5hnr")
+centered = false

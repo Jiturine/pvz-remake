@@ -1,0 +1,375 @@
+[gd_scene format=3 uid="uid://clh256d8so3p2"]
+
+[ext_resource type="Texture2D" uid="uid://dd427aygmmpf8" path="res://vanilla/entities/zombies/zomboni/images/Zombie_zambonidriver_lowerarm_outer.png" id="0_fuck"]
+[ext_resource type="Script" uid="uid://qobbsigxad4e" path="res://vanilla/entities/zombies/zomboni/zomboni.gd" id="1_0whqe"]
+[ext_resource type="Animation" uid="uid://b307728nwr0dy" path="res://vanilla/entities/zombies/zomboni/animations/Zombie_zamboni_drive.tres" id="1_anim"]
+[ext_resource type="Texture2D" uid="uid://xf3o8pfetm08" path="res://vanilla/entities/zombies/zomboni/images/Zombie_zamboni_4.png" id="1_fuck"]
+[ext_resource type="Animation" uid="uid://ce5hju5u73sn5" path="res://vanilla/entities/zombies/zomboni/animations/Zombie_zamboni_wheelie1.tres" id="2_anim"]
+[ext_resource type="Texture2D" uid="uid://b5jnyqbprfjpd" path="res://vanilla/entities/zombies/zomboni/images/Zombie_zamboni_3.png" id="2_fuck"]
+[ext_resource type="Texture2D" uid="uid://bhvc3dl4iajjk" path="res://vanilla/entities/zombies/zomboni/images/Zombie_zamboni_1_damage1.png" id="2_gdm3x"]
+[ext_resource type="Texture2D" uid="uid://03euc5m7sglt" path="res://vanilla/entities/zombies/zomboni/images/Zombie_zamboni_1_damage2.png" id="3_2t761"]
+[ext_resource type="Animation" uid="uid://b7pssf2bmhhgk" path="res://vanilla/entities/zombies/zomboni/animations/Zombie_zamboni_wheelie2.tres" id="3_anim"]
+[ext_resource type="Texture2D" uid="uid://xvyxujulq1xt" path="res://vanilla/entities/zombies/zomboni/images/Zombie_zamboni_2_damage1.png" id="3_damage1_2"]
+[ext_resource type="Texture2D" uid="uid://dt0ytprbvxyr2" path="res://vanilla/entities/zombies/zomboni/images/Zombie_zamboni_2_damage2.png" id="3_damage2_2"]
+[ext_resource type="Script" uid="uid://cj86so22qv281" path="res://vanilla/entities/effect_layer.gd" id="3_effect"]
+[ext_resource type="Texture2D" uid="uid://bppainkv8tjap" path="res://vanilla/entities/zombies/zomboni/images/Zombie_zamboni_seat.png" id="3_fuck"]
+[ext_resource type="Texture2D" uid="uid://cmefnyb4fe8rw" path="res://vanilla/entities/plants/plantshadow.png" id="3_shadow"]
+[ext_resource type="Texture2D" uid="uid://ou13sdbn5ymk" path="res://vanilla/entities/zombies/zomboni/images/Zombie_zambonidriver_legs.png" id="4_fuck"]
+[ext_resource type="Texture2D" uid="uid://dk2k6kmb6chrd" path="res://vanilla/entities/zombies/zomboni/images/Zombie_zambonidriver_innerarm_hand.png" id="5_fuck"]
+[ext_resource type="Texture2D" uid="uid://ck8sfcqchju5i" path="res://vanilla/entities/zombies/zomboni/images/Zombie_zambonidriver_body.png" id="6_fuck"]
+[ext_resource type="Texture2D" uid="uid://c3orqp5gsk6nu" path="res://vanilla/entities/zombies/zomboni/images/Zombie_zambonidriver_upperarm.png" id="7_fuck"]
+[ext_resource type="Texture2D" uid="uid://cac6aghsp1m3j" path="res://vanilla/entities/zombies/zomboni/images/Zombie_zambonidriver_outerarm_hand.png" id="8_fuck"]
+[ext_resource type="Texture2D" uid="uid://dbgq7fy1m2g65" path="res://vanilla/entities/zombies/zomboni/images/Zombie_zambonidriver_shoulder.png" id="9_fuck"]
+[ext_resource type="Texture2D" uid="uid://cpoindbct1l0g" path="res://vanilla/entities/zombies/zomboni/images/Zombie_head.png" id="10_fuck"]
+[ext_resource type="Texture2D" uid="uid://daxqo88kk1c7a" path="res://vanilla/entities/zombies/zomboni/images/Zombie_jaw.png" id="11_fuck"]
+[ext_resource type="Texture2D" uid="uid://2nkbw2gfjpko" path="res://vanilla/entities/zombies/zomboni/images/Zombie_zambonidriver_mullet2.png" id="12_fuck"]
+[ext_resource type="Texture2D" uid="uid://c4sfv4w8xxjxq" path="res://vanilla/entities/zombies/zomboni/images/Zombie_zambonidriver_beanie.png" id="13_fuck"]
+[ext_resource type="Texture2D" uid="uid://b2nmagdm243xb" path="res://vanilla/entities/zombies/zomboni/images/Zombie_zamboni_wires.png" id="14_fuck"]
+[ext_resource type="Texture2D" uid="uid://bw0jbdfjdv8ih" path="res://vanilla/entities/zombies/zomboni/images/Zombie_zamboni_brush.png" id="15_fuck"]
+[ext_resource type="Texture2D" uid="uid://byy24rs55535u" path="res://vanilla/entities/zombies/zomboni/images/Zombie_zamboni_wheel.png" id="16_fuck"]
+[ext_resource type="Texture2D" uid="uid://tkl0m6l3a5fb" path="res://vanilla/entities/zombies/zomboni/images/Zombie_zamboni_2.png" id="17_fuck"]
+[ext_resource type="Texture2D" uid="uid://fng6xq1br1cf" path="res://vanilla/entities/zombies/zomboni/images/Zombie_zamboni_1.png" id="18_fuck"]
+[ext_resource type="Shader" uid="uid://bitoyqv4otqyw" path="res://vanilla/entities/effect_layer.gdshader" id="effect_shader"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3u3ic"]
+_data = {
+&"Drive": ExtResource("1_anim"),
+&"Wheelie1": ExtResource("2_anim"),
+&"Wheelie2": ExtResource("3_anim")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2t761"]
+animation = &"Drive"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_043xu"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_w1akr"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_gdm3x"]
+graph_offset = Vector2(-229.33333, -2)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_w1akr")
+nodes/TimeSeek/position = Vector2(0, 120)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_043xu")
+nodes/TimeScale/position = Vector2(146.66667, 133.33333)
+nodes/Drive/node = SubResource("AnimationNodeAnimation_2t761")
+nodes/Drive/position = Vector2(-160, 133.33333)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Drive", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_ilq5k"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_043xu"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gdm3x"]
+animation = &"Wheelie1"
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_2t761"]
+graph_offset = Vector2(-254.27153, -7.9593506)
+nodes/output/position = Vector2(360, 133.33333)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_043xu")
+nodes/TimeSeek/position = Vector2(66.666664, 120)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_ilq5k")
+nodes/TimeScale/position = Vector2(213.33333, 120)
+nodes/Wheelie1/node = SubResource("AnimationNodeAnimation_gdm3x")
+nodes/Wheelie1/position = Vector2(-66.666664, 133.33333)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Wheelie1", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_gdm3x"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_2t761"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ilq5k"]
+animation = &"Wheelie2"
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_ilq5k"]
+graph_offset = Vector2(-318.66666, 9.333333)
+nodes/output/position = Vector2(346.66666, 160)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_2t761")
+nodes/TimeSeek/position = Vector2(40, 133.33333)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_gdm3x")
+nodes/TimeScale/position = Vector2(186.66667, 133.33333)
+nodes/Wheelie2/node = SubResource("AnimationNodeAnimation_ilq5k")
+nodes/Wheelie2/position = Vector2(-106.666664, 146.66667)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Wheelie2", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_w1akr"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_r4mdw"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_2t761"]
+states/Wheelie1/node = SubResource("AnimationNodeBlendTree_2t761")
+states/Wheelie1/position = Vector2(345.92593, 72)
+states/Wheelie2/node = SubResource("AnimationNodeBlendTree_ilq5k")
+states/Wheelie2/position = Vector2(346, 152.66667)
+transitions = ["Start", "Wheelie1", SubResource("AnimationNodeStateMachineTransition_w1akr"), "Start", "Wheelie2", SubResource("AnimationNodeStateMachineTransition_r4mdw")]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ilq5k"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_043xu"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Wheelie"
+
+[sub_resource type="AnimationNodeAnimation" id="EntryIdleAnimation"]
+animation = &"Drive"
+
+[sub_resource type="AnimationNodeTimeSeek" id="EntryIdleSeek"]
+
+[sub_resource type="AnimationNodeTimeScale" id="EntryIdleScale"]
+
+[sub_resource type="AnimationNodeBlendTree" id="EntryIdleTree"]
+nodes/Idle/node = SubResource("EntryIdleAnimation")
+nodes/TimeSeek/node = SubResource("EntryIdleSeek")
+nodes/TimeScale/node = SubResource("EntryIdleScale")
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"TimeSeek", &"TimeSeek", 0, &"Idle"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="EntryIdleToDrive"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Drive"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="EntryIdleToWheelie"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Wheelie"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_gdm3x"]
+states/Drive/node = SubResource("AnimationNodeBlendTree_gdm3x")
+states/Drive/position = Vector2(329.66666, 99.888885)
+states/Wheelie/node = SubResource("AnimationNodeStateMachine_2t761")
+states/Wheelie/position = Vector2(470.6667, 99.703705)
+states/Idle/node = SubResource("EntryIdleTree")
+states/Idle/position = Vector2(100, -100)
+transitions = ["Idle", "Drive", SubResource("EntryIdleToDrive"), "Idle", "Wheelie", SubResource("EntryIdleToWheelie"), "Start", "Idle", SubResource("AnimationNodeStateMachineTransition_ilq5k"), "Drive", "Wheelie", SubResource("AnimationNodeStateMachineTransition_043xu")]
+graph_offset = Vector2(44, 30)
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_2t761"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_3u3ic"]
+graph_offset = Vector2(-66.666664, 94.666664)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_2t761")
+nodes/TimeScale/position = Vector2(160, 133.33333)
+nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_gdm3x")
+nodes/StateMachine/position = Vector2(-66.666664, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"StateMachine"]
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial_1"]
+resource_local_to_scene = true
+shader = ExtResource("effect_shader")
+shader_parameter/blend_multiply = Color(1, 1, 1, 1)
+shader_parameter/blend_add = Color(0, 0, 0, 0)
+shader_parameter/blend_texture_add = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_0 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_1 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_2 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_3 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_4 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_5 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_6 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_7 = Color(0, 0, 0, 0)
+shader_parameter/washed_out_strength = 0.0
+shader_parameter/washed_out_luminosity = 1.8
+shader_parameter/washed_out_saturation = 0.2
+
+[node name="Zombie_zamboni" type="Node2D" unique_id=1558187346 node_paths=PackedStringArray("body_1_node", "body_2_node", "tire_effect_marker", "smoke_effect_marker", "explosion_effect_marker", "ice_road_marker", "body_correct", "water_clip", "body", "shadow", "animation_player", "animation_tree")]
+script = ExtResource("1_0whqe")
+almanac_animation_state = "Drive"
+almanac_casts_shadow = false
+body_1_node = NodePath("Body/BodyCorrect/Zombie_zamboni_1")
+body_2_node = NodePath("Body/BodyCorrect/Zombie_zamboni_2")
+body_1_damaged_1_texture = ExtResource("2_gdm3x")
+body_2_damaged_1_texture = ExtResource("3_damage1_2")
+body_1_damaged_2_texture = ExtResource("3_2t761")
+body_2_damaged_2_texture = ExtResource("3_damage2_2")
+tire_effect_marker = NodePath("TireEffectMarker")
+smoke_effect_marker = NodePath("Body/BodyCorrect/SmokeEffectMarker")
+explosion_effect_marker = NodePath("ExplosionEffectMarker")
+ice_road_marker = NodePath("Body/BodyCorrect/IceRoadMarker")
+body_correct = NodePath("Body/BodyCorrect")
+water_clip = NodePath("Body/BodyCorrect/WaterClip")
+body = NodePath("Body")
+shadow = NodePath("Shadow")
+animation_player = NodePath("AnimationPlayer")
+animation_tree = NodePath("AnimationTree")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=234773185]
+libraries/ = SubResource("AnimationLibrary_3u3ic")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=582084904]
+deterministic = false
+tree_root = SubResource("AnimationNodeBlendTree_3u3ic")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/StateMachine/Idle/TimeScale/scale = 0.0
+parameters/TimeScale/scale = 1.0
+parameters/StateMachine/Drive/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Drive/TimeScale/scale = 0.4
+parameters/StateMachine/Wheelie/Wheelie1/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Wheelie/Wheelie1/TimeScale/scale = 0.4
+parameters/StateMachine/Wheelie/Wheelie2/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Wheelie/Wheelie2/TimeScale/scale = 0.333333
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1809567363]
+position = Vector2(-22, -2)
+scale = Vector2(1.8, 0.8)
+texture = ExtResource("3_shadow")
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=484435024]
+script = ExtResource("3_effect")
+effect_material = SubResource("EffectMaterial_1")
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=2075321303]
+position = Vector2(20.358252, -143.3257)
+
+[node name="Zombie_zambonidriver_lowerarm_inner" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1015081113]
+visible = false
+centered = false
+
+[node name="Zombie_zamboni_4" type="Sprite2D" parent="Body/BodyCorrect" unique_id=626530729]
+position = Vector2(21.5, 116.89681)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("1_fuck")
+centered = false
+
+[node name="Zombie_zamboni_3" type="Sprite2D" parent="Body/BodyCorrect" unique_id=119575551]
+position = Vector2(30.5, 87.2)
+scale = Vector2(0.6, 0.534)
+texture = ExtResource("2_fuck")
+centered = false
+
+[node name="Zombie_zamboni_seat" type="Sprite2D" parent="Body/BodyCorrect" unique_id=241523935]
+position = Vector2(44.9, 45.71398)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("3_fuck")
+centered = false
+
+[node name="Zombie_zambonidriver_legs" type="Sprite2D" parent="Body/BodyCorrect" unique_id=802661982]
+position = Vector2(8.2, 75.25699)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("4_fuck")
+centered = false
+
+[node name="Zombie_zambonidriver_innerarm_hand" type="Sprite2D" parent="Body/BodyCorrect" unique_id=647642777]
+position = Vector2(19.5, 43.672035)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("5_fuck")
+centered = false
+
+[node name="Zombie_zambonidriver_body" type="Sprite2D" parent="Body/BodyCorrect" unique_id=970896127]
+position = Vector2(36.413982, 29.629026)
+rotation = -0.006870805
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("6_fuck")
+centered = false
+
+[node name="Zombie_zambonidriver_upperarm" type="Sprite2D" parent="Body/BodyCorrect" unique_id=665453173]
+position = Vector2(55.35699, 53.44301)
+rotation = -0.215
+scale = Vector2(0.74843013, 0.74843013)
+texture = ExtResource("7_fuck")
+centered = false
+
+[node name="Zombie_zambonidriver_lowerarm_outer" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1399469862]
+position = Vector2(41.113983, 71.60107)
+rotation = -0.48418233
+scale = Vector2(0.7474301, 0.7474301)
+texture = ExtResource("0_fuck")
+centered = false
+
+[node name="Zombie_zambonidriver_outerarm_hand" type="Sprite2D" parent="Body/BodyCorrect" unique_id=385125243]
+position = Vector2(29.556992, 57.772034)
+rotation = 0.119
+scale = Vector2(0.749, 0.749)
+texture = ExtResource("8_fuck")
+centered = false
+
+[node name="Zombie_zambonidriver_shoulder" type="Sprite2D" parent="Body/BodyCorrect" unique_id=2117830198]
+position = Vector2(50.956993, 43.743008)
+rotation = -0.024870805
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("9_fuck")
+centered = false
+
+[node name="Zombie_head" type="Sprite2D" parent="Body/BodyCorrect" unique_id=702737590]
+position = Vector2(22.35699, -0.08601789)
+rotation = 0.0058601787
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("10_fuck")
+centered = false
+
+[node name="Zombie_jaw" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1589537240]
+position = Vector2(30.013983, 33.55699)
+rotation = 0.0058601787
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("11_fuck")
+centered = false
+
+[node name="Zombie_zambonidriver_mullet2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=540803694]
+position = Vector2(54.113983, 11.9)
+rotation = 0.0058601787
+scale = Vector2(0.66, 0.66)
+texture = ExtResource("12_fuck")
+centered = false
+
+[node name="Zombie_zambonidriver_beanie" type="Sprite2D" parent="Body/BodyCorrect" unique_id=921621737]
+position = Vector2(23, -10.143009)
+rotation = 0.0058601787
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("13_fuck")
+centered = false
+
+[node name="Zombie_zamboni_wires" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1784134862]
+position = Vector2(72.1, 93.55699)
+scale = Vector2(0.63, 0.63)
+texture = ExtResource("14_fuck")
+centered = false
+
+[node name="Zombie_zamboni_brush" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1170337399]
+position = Vector2(-39.415047, 137.61398)
+scale = Vector2(0.63, 0.63)
+texture = ExtResource("15_fuck")
+centered = false
+
+[node name="Zombie_zamboni_wheel1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=531749642]
+position = Vector2(-73.95593, 127.62691)
+rotation = -0.15904419
+scale = Vector2(0.562, 0.562)
+texture = ExtResource("16_fuck")
+centered = false
+
+[node name="Zombie_zamboni_wheel2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=575961142]
+position = Vector2(-8.512919, 127.2269)
+rotation = -0.15904419
+scale = Vector2(0.562, 0.562)
+texture = ExtResource("16_fuck")
+centered = false
+
+[node name="Zombie_zamboni_2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=2065776357]
+position = Vector2(-80.1, 58.229027)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("17_fuck")
+centered = false
+
+[node name="Zombie_zamboni_1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1536744651]
+position = Vector2(-81.25699, 43.5)
+rotation = 0.0067203576
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("18_fuck")
+centered = false
+
+[node name="SmokeEffectMarker" type="Node2D" parent="Body/BodyCorrect" unique_id=1564264223]
+position = Vector2(-45, 80)
+
+[node name="WaterClip" type="Marker2D" parent="Body/BodyCorrect" unique_id=1680937736]
+position = Vector2(-20.35825, 143.3257)
+
+[node name="IceRoadMarker" type="Marker2D" parent="Body/BodyCorrect" unique_id=880614938]
+position = Vector2(43.199997, 79)
+
+[node name="TireEffectMarker" type="Node2D" parent="." unique_id=955218388]
+position = Vector2(-45, -28)
+
+[node name="ExplosionEffectMarker" type="Node2D" parent="." unique_id=344566052]
+position = Vector2(0, -75)

@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="SurvivalLevelDefinition" format=3 uid="uid://cbuxykohooi8r"]
+
+[ext_resource type="Script" uid="uid://uaw65vp4vox2" path="res://vanilla/level/survival/survival_level_definition.gd" id="1"]
+[ext_resource type="Script" uid="uid://2bijloi40106" path="res://vanilla/level/survival/survival_level.gd" id="2"]
+[ext_resource type="Texture2D" uid="uid://ciu5suw73v4p7" path="res://vanilla/level/survival/levels/survival_day_endless/endless_day.jpg" id="3_thumbnail"]
+[ext_resource type="Script" uid="uid://rvv8ll8g0sbp" path="res://vanilla/level/rules/wave_rule/zombie_spawn_definition.gd" id="3_xqy1y"]
+[ext_resource type="Resource" uid="uid://vf8gth3t1ska" path="res://vanilla/level/rules/wave_rule/classic_wave_spawns.tres" id="4_44n50"]
+[ext_resource type="Script" uid="uid://cgh7qtk8xqbn1" path="res://vanilla/level/lawn_battle/lawn_battle_config.gd" id="BattleConfig"]
+[ext_resource type="Script" uid="uid://cgfm6vlbtti7j" path="res://vanilla/level/rules/lawn_battle_rule/lawn_battle_rule_config.gd" id="ConfigLawnBattleRuleConfig"]
+[ext_resource type="Script" uid="uid://dnf0eguttyklh" path="res://vanilla/level/rules/lawn_mower_rule/lawn_mower_rule_config.gd" id="ConfigLawnMowerRuleConfig"]
+[ext_resource type="Script" uid="uid://cbvkrstfccr0m" path="res://vanilla/level/rules/rake_rule/rake_rule_config.gd" id="ConfigRakeRuleConfig"]
+[ext_resource type="Script" uid="uid://d2f8i04r6cfc7" path="res://vanilla/level/rules/sky_sun_rule/sky_sun_rule_config.gd" id="ConfigSkySunRuleConfig"]
+[ext_resource type="Script" path="res://vanilla/level/rules/wave_rule/survival_wave_rule_config.gd" id="ConfigWaveRuleConfig"]
+[ext_resource type="Script" uid="uid://dv8h6olghk6pe" path="res://vanilla/level/rules/zombie_loot_rule/zombie_loot_rule_config.gd" id="ConfigZombieLootRuleConfig"]
+
+[sub_resource type="Resource" id="Rule1"]
+script = ExtResource("ConfigLawnBattleRuleConfig")
+rule_id = &"vanilla:house_entry"
+
+[sub_resource type="Resource" id="Rule2"]
+script = ExtResource("ConfigWaveRuleConfig")
+
+[sub_resource type="Resource" id="Rule3"]
+script = ExtResource("ConfigZombieLootRuleConfig")
+plant_chance = 0.0001
+chocolate_chance = 0.0003
+plant_pool = Array[StringName]([&"peashooter", &"sunflower", &"cherry_bomb", &"wallnut", &"repeater", &"potato_mine", &"snow_pea", &"chomper", &"puff_shroom", &"sun_shroom", &"fume_shroom", &"grave_buster", &"hypno_shroom", &"scaredy_shroom", &"ice_shroom", &"doom_shroom", &"lilypad", &"squash", &"threepeater", &"tangle_kelp", &"jalapeno", &"spikeweed", &"torchwood", &"tallnut", &"sea_shroom", &"plantern", &"cactus", &"blover", &"split_pea", &"starfruit", &"pumpkin", &"magnet_shroom", &"cabbage_pult", &"kernel_pult", &"coffee_bean", &"garlic", &"umbrella_leaf", &"melon_pult"])
+
+[sub_resource type="Resource" id="Rule4"]
+script = ExtResource("ConfigLawnMowerRuleConfig")
+
+[sub_resource type="Resource" id="Rule5"]
+script = ExtResource("ConfigRakeRuleConfig")
+
+[sub_resource type="Resource" id="Rule6"]
+script = ExtResource("ConfigSkySunRuleConfig")
+
+[sub_resource type="Resource" id="Battle"]
+script = ExtResource("BattleConfig")
+initial_sun = 50
+upgrade_cost_increment = 50
+max_card_slot_num = 6
+bgm_name = &"grasswalk"
+rules = Array[ExtResource("ConfigLawnBattleRuleConfig")]([SubResource("Rule1"), SubResource("Rule2"), SubResource("Rule3"), SubResource("Rule4"), SubResource("Rule5"), SubResource("Rule6")])
+
+[resource]
+script = ExtResource("1")
+thumbnail = ExtResource("3_thumbnail")
+required_trophies = 10
+flag_goal = 0
+waves_per_round = 20
+first_round_zombies = Array[StringName]([&"normal_zombie", &"conehead_zombie", &"buckethead_zombie"])
+candidate_pool = Array[StringName]([&"normal_zombie", &"conehead_zombie", &"pole_vaulting_zombie", &"buckethead_zombie", &"newspaper_zombie", &"screen_door_zombie", &"football_zombie", &"dancing_zombie", &"zomboni", &"jack_in_the_box_zombie", &"balloon_zombie", &"digger_zombie", &"pogo_zombie", &"bungee_zombie", &"ladder_zombie", &"catapult_zombie", &"gargantuar"])
+battle_config = SubResource("Battle")
+id = &"survival_day_endless"
+display_name = "生存模式：白天（无尽）"
+level_script = ExtResource("2")

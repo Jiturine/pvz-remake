@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://camdxijfv0c38"]
+
+[ext_resource type="Texture2D" uid="uid://csbglvy5i7dh3" path="res://vanilla/entities/zombies/ladder_zombie/images/Zombie_ladder_5.png" id="1_05otj"]
+[ext_resource type="Script" uid="uid://cveebtupe0d8v" path="res://vanilla/global/shared_content/ladder/ladder.gd" id="1_xsxhp"]
+
+[node name="Ladder" type="Node2D" unique_id=318375487]
+script = ExtResource("1_xsxhp")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1320172402]
+position = Vector2(-30.8, -96.8)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_05otj")
+centered = false

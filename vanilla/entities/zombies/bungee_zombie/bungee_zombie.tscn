@@ -1,0 +1,435 @@
+[gd_scene format=3 uid="uid://d2hnso1m2oiwc"]
+
+[ext_resource type="Script" uid="uid://cdgf7cxnlscd0" path="res://vanilla/entities/zombies/bungee_zombie/bungee_zombie.gd" id="1_peaqo"]
+[ext_resource type="Animation" uid="uid://cb3btl5i3a8y2" path="res://vanilla/entities/zombies/bungee_zombie/animations/Zombie_bungi_drop.tres" id="2_omvi1"]
+[ext_resource type="Animation" uid="uid://drusryuc1k52m" path="res://vanilla/entities/zombies/bungee_zombie/animations/Zombie_bungi_grab.tres" id="3_mqspo"]
+[ext_resource type="Animation" uid="uid://dhjptafudna3o" path="res://vanilla/entities/zombies/bungee_zombie/animations/Zombie_bungi_hold.tres" id="4_vao6s"]
+[ext_resource type="Animation" uid="uid://punfk5b34pqw" path="res://vanilla/entities/zombies/bungee_zombie/animations/Zombie_bungi_idle.tres" id="5_cmlv0"]
+[ext_resource type="Animation" uid="uid://chtw8afk2gpa1" path="res://vanilla/entities/zombies/bungee_zombie/animations/Zombie_bungi_raise.tres" id="6_g5475"]
+[ext_resource type="Script" uid="uid://cj86so22qv281" path="res://vanilla/entities/effect_layer.gd" id="7_swjc3"]
+[ext_resource type="Texture2D" uid="uid://porpsc40otwf" path="res://vanilla/entities/zombies/bungee_zombie/images/Zombie_bungi_body.png" id="8_ptl3x"]
+[ext_resource type="Texture2D" uid="uid://d3v7humuqcwj0" path="res://vanilla/entities/zombies/bungee_zombie/images/Zombie_bungi_rightleg_upper.png" id="9_buq76"]
+[ext_resource type="Texture2D" uid="uid://bc3lguue3l3w8" path="res://vanilla/entities/zombies/bungee_zombie/images/Zombie_bungi_rightleg_lower.png" id="10_skqfw"]
+[ext_resource type="Texture2D" uid="uid://bclaq2p5idid7" path="res://vanilla/entities/zombies/bungee_zombie/images/Zombie_bungi_foot.png" id="11_ldexx"]
+[ext_resource type="Texture2D" uid="uid://bd0ju6pd58jhn" path="res://vanilla/entities/zombies/bungee_zombie/images/Zombie_bungi_leftleg_upper.png" id="12_kjy3s"]
+[ext_resource type="Texture2D" uid="uid://dfalc4m8iwkmh" path="res://vanilla/entities/zombies/bungee_zombie/images/Zombie_bungi_left_tatter.png" id="13_l3887"]
+[ext_resource type="Texture2D" uid="uid://bpxier1t2exke" path="res://vanilla/entities/zombies/bungee_zombie/images/Zombie_bungi_leftshirt.png" id="14_lhx6b"]
+[ext_resource type="Texture2D" uid="uid://dndyqvg2blqvh" path="res://vanilla/entities/zombies/bungee_zombie/images/Zombie_bungi_rightshirt.png" id="15_ovvqv"]
+[ext_resource type="Texture2D" uid="uid://dg1ltprh63b66" path="res://vanilla/entities/zombies/bungee_zombie/images/Zombie_bungi_leftleg_lower.png" id="16_2c1u4"]
+[ext_resource type="Texture2D" uid="uid://di6dcud48rosm" path="res://vanilla/entities/zombies/bungee_zombie/images/Zombie_bungi_leftleg_tatter.png" id="17_r1i41"]
+[ext_resource type="Texture2D" uid="uid://ddsl22584wpt1" path="res://vanilla/entities/zombies/bungee_zombie/images/Zombie_bungi_rightarm_upper.png" id="18_ntm75"]
+[ext_resource type="Texture2D" uid="uid://bgkt4btiu6rtl" path="res://vanilla/entities/zombies/bungee_zombie/images/Zombie_bungi_rightarm_lower.png" id="19_y2rn3"]
+[ext_resource type="Texture2D" uid="uid://decbdbbk66vgm" path="res://vanilla/entities/zombies/bungee_zombie/images/Zombie_bungi_rightarm_cuff.png" id="20_bhf0d"]
+[ext_resource type="Texture2D" uid="uid://csgvf57dxtm12" path="res://vanilla/entities/zombies/bungee_zombie/images/Zombie_bungi_hand.png" id="21_m63ot"]
+[ext_resource type="Texture2D" uid="uid://5dksihf4re8w" path="res://vanilla/entities/zombies/bungee_zombie/images/Zombie_bungi_leftarm_upper.png" id="22_d8ss0"]
+[ext_resource type="Texture2D" uid="uid://bkmh01r46n06v" path="res://vanilla/entities/zombies/bungee_zombie/images/Zombie_bungi_leftarm_lower.png" id="23_r83gk"]
+[ext_resource type="Texture2D" uid="uid://b5crgjtwgxjvx" path="res://vanilla/entities/zombies/bungee_zombie/images/Zombie_bungi_jaw.png" id="24_av3v7"]
+[ext_resource type="Texture2D" uid="uid://cqjnugpv0i4r1" path="res://vanilla/entities/zombies/bungee_zombie/images/Zombie_bungi_head.png" id="25_6xe5u"]
+[ext_resource type="Texture2D" uid="uid://cb3lc86qej58d" path="res://vanilla/entities/zombies/bungee_zombie/images/Zombie_bungi_hair.png" id="26_p2unl"]
+[ext_resource type="PackedScene" uid="uid://dg01xf7shydqc" path="res://vanilla/entities/zombies/bungee_zombie/bungee_cord/bungee_cord.tscn" id="bungee_cord_scene"]
+[ext_resource type="Texture2D" uid="uid://cmefnyb4fe8rw" path="res://vanilla/entities/plants/plantshadow.png" id="bungee_shadow"]
+[ext_resource type="PackedScene" uid="uid://t4nr1qh52er3" path="res://vanilla/entities/zombies/bungee_zombie/bungee_target/bungee_target.tscn" id="bungee_target_scene"]
+[ext_resource type="Shader" uid="uid://bitoyqv4otqyw" path="res://vanilla/entities/effect_layer.gdshader" id="effect_shader"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_peaqo"]
+animation = &"Drop"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_omvi1"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_mqspo"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_peaqo"]
+graph_offset = Vector2(-400, 19.333334)
+nodes/Drop/node = SubResource("AnimationNodeAnimation_peaqo")
+nodes/Drop/position = Vector2(-182.79066, 135.76201)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_mqspo")
+nodes/TimeSeek/position = Vector2(-13.333333, 133.33333)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_omvi1")
+nodes/TimeScale/position = Vector2(133.33333, 146.66667)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Drop", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_mqspo"]
+animation = &"Grab"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_vao6s"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_cmlv0"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_omvi1"]
+graph_offset = Vector2(-422.66666, 9.333333)
+nodes/Grab/node = SubResource("AnimationNodeAnimation_mqspo")
+nodes/Grab/position = Vector2(-223.60802, 145.52267)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_cmlv0")
+nodes/TimeSeek/position = Vector2(-53.333332, 146.66667)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_vao6s")
+nodes/TimeScale/position = Vector2(106.666664, 133.33333)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Grab", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vao6s"]
+animation = &"Hold"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_cmlv0"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_g5475"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_mqspo"]
+graph_offset = Vector2(-444, -13.333333)
+nodes/Hold/node = SubResource("AnimationNodeAnimation_vao6s")
+nodes/Hold/position = Vector2(-200, 80)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_g5475")
+nodes/TimeSeek/position = Vector2(-26.666666, 80)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_cmlv0")
+nodes/TimeScale/position = Vector2(133.33333, 93.333336)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Hold", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_omvi1"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_mqspo"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_vao6s"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_cmlv0"]
+graph_offset = Vector2(-229.33333, 45.333332)
+nodes/output/position = Vector2(386.66666, 160)
+nodes/Idle/node = SubResource("AnimationNodeAnimation_omvi1")
+nodes/Idle/position = Vector2(-120, 146.66667)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_vao6s")
+nodes/TimeSeek/position = Vector2(40, 146.66667)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_mqspo")
+nodes/TimeScale/position = Vector2(186.66667, 146.66667)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Idle", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_l3887"]
+animation = &"Raise"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_lhx6b"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_ovvqv"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_vao6s"]
+graph_offset = Vector2(-318.66666, 0.6666667)
+nodes/Raise/node = SubResource("AnimationNodeAnimation_l3887")
+nodes/Raise/position = Vector2(-146.66667, 93.333336)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_ovvqv")
+nodes/TimeSeek/position = Vector2(0, 106.666664)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_lhx6b")
+nodes/TimeScale/position = Vector2(146.66667, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Raise", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_g5475"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_swjc3"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Drop"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_cmlv0"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Grab"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ptl3x"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Hold"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_buq76"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Raise"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_skqfw"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Idle"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_lc1ci"]
+states/Drop/node = SubResource("AnimationNodeBlendTree_peaqo")
+states/Drop/position = Vector2(505.33334, 100.2963)
+states/Grab/node = SubResource("AnimationNodeBlendTree_omvi1")
+states/Grab/position = Vector2(671, 178)
+states/Hold/node = SubResource("AnimationNodeBlendTree_mqspo")
+states/Hold/position = Vector2(514, 242.7037)
+states/Idle/node = SubResource("AnimationNodeBlendTree_cmlv0")
+states/Idle/position = Vector2(344, 99.55556)
+states/Raise/node = SubResource("AnimationNodeBlendTree_vao6s")
+states/Raise/position = Vector2(346, 242.96297)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_g5475"), "Idle", "Drop", SubResource("AnimationNodeStateMachineTransition_swjc3"), "Drop", "Grab", SubResource("AnimationNodeStateMachineTransition_cmlv0"), "Grab", "Hold", SubResource("AnimationNodeStateMachineTransition_ptl3x"), "Hold", "Raise", SubResource("AnimationNodeStateMachineTransition_buq76"), "Raise", "Idle", SubResource("AnimationNodeStateMachineTransition_skqfw"), "Drop", "Idle", SubResource("AnimationNodeStateMachineTransition_skqfw"), "Idle", "Grab", SubResource("AnimationNodeStateMachineTransition_cmlv0"), "Drop", "Raise", SubResource("AnimationNodeStateMachineTransition_buq76"), "Grab", "Raise", SubResource("AnimationNodeStateMachineTransition_buq76")]
+graph_offset = Vector2(23, 49)
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_reukv"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_lc1ci"]
+graph_offset = Vector2(-132, 34)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_reukv")
+nodes/TimeScale/position = Vector2(133.33333, 133.33333)
+nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_lc1ci")
+nodes/StateMachine/position = Vector2(-133.33333, 133.33333)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"StateMachine"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_reukv"]
+_data = {
+&"Drop": ExtResource("2_omvi1"),
+&"Grab": ExtResource("3_mqspo"),
+&"Hold": ExtResource("4_vao6s"),
+&"Idle": ExtResource("5_cmlv0"),
+&"Raise": ExtResource("6_g5475")
+}
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial_1"]
+resource_local_to_scene = true
+shader = ExtResource("effect_shader")
+shader_parameter/blend_multiply = Color(1, 1, 1, 1)
+shader_parameter/blend_add = Color(0, 0, 0, 0)
+shader_parameter/blend_texture_add = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_0 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_1 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_2 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_3 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_4 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_5 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_6 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_7 = Color(0, 0, 0, 0)
+shader_parameter/washed_out_strength = 0.0
+shader_parameter/washed_out_luminosity = 1.8
+shader_parameter/washed_out_saturation = 0.2
+
+[node name="Zombie_bungi" type="Node2D" unique_id=1504258187 node_paths=PackedStringArray("cord_attach_marker", "carry_marker", "carry_container", "body_correct", "water_clip", "butter_marker", "body", "shadow", "animation_player", "animation_tree")]
+script = ExtResource("1_peaqo")
+almanac_animation_state = "Drop"
+almanac_casts_shadow = false
+cord_attach_marker = NodePath("Body/BodyCorrect/CordAttachMarker")
+carry_marker = NodePath("Body/BodyCorrect/CarryMarker")
+carry_container = NodePath("CarryContainer")
+cord_scene = ExtResource("bungee_cord_scene")
+target_scene = ExtResource("bungee_target_scene")
+body_correct = NodePath("Body/BodyCorrect")
+water_clip = NodePath("Body/BodyCorrect/WaterClip")
+butter_marker = NodePath("Body/BodyCorrect/Anim_head1/ButterMarker")
+body = NodePath("Body")
+shadow = NodePath("Shadow")
+animation_player = NodePath("AnimationPlayer")
+animation_tree = NodePath("AnimationTree")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1360738670]
+deterministic = false
+callback_mode_method = 1
+tree_root = SubResource("AnimationNodeBlendTree_lc1ci")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeScale/scale = 1.0
+parameters/StateMachine/Drop/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Drop/TimeScale/scale = 2.0
+parameters/StateMachine/Grab/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Grab/TimeScale/scale = 2.0
+parameters/StateMachine/Hold/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Hold/TimeScale/scale = 1.0
+parameters/StateMachine/Idle/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Idle/TimeScale/scale = 2.0
+parameters/StateMachine/Raise/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Raise/TimeScale/scale = 3.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=576579994]
+libraries/ = SubResource("AnimationLibrary_reukv")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=294815013]
+z_index = -1
+texture = ExtResource("bungee_shadow")
+
+[node name="CarryContainer" type="Node2D" parent="." unique_id=1125466039]
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=710739554]
+z_index = -2
+script = ExtResource("7_swjc3")
+effect_material = SubResource("EffectMaterial_1")
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=626633427]
+position = Vector2(-40.74922, -121.235115)
+
+[node name="CordAttachMarker" type="Marker2D" parent="Body/BodyCorrect" unique_id=1247256609]
+position = Vector2(41.13234, 23.752487)
+
+[node name="Zombie_bungi_body" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1789171282]
+position = Vector2(17.6, 17)
+scale = Vector2(0.702, 0.702)
+texture = ExtResource("8_ptl3x")
+centered = false
+
+[node name="Zombie_bungi_rightleg_upper" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1361253930]
+position = Vector2(12.5, 50.10354)
+rotation = 0.02685855
+scale = Vector2(0.702, 0.702)
+skew = -0.02685855
+texture = ExtResource("9_buq76")
+centered = false
+
+[node name="Zombie_bungi_rightleg_lower" type="Sprite2D" parent="Body/BodyCorrect" unique_id=667185760]
+position = Vector2(5.8, 51.87138)
+rotation = 0.02685855
+scale = Vector2(0.702, 0.702)
+skew = -0.02685855
+texture = ExtResource("10_skqfw")
+centered = false
+
+[node name="Zombie_bungi_rightleg_foot" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1310251872]
+position = Vector2(-12.260774, 64.62155)
+rotation = 0.047710534
+scale = Vector2(0.701, 0.701)
+texture = ExtResource("11_ldexx")
+centered = false
+
+[node name="Zombie_bungi_leftleg_upper" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1985219070]
+position = Vector2(51.332153, 47.5)
+rotation = -0.049395554
+scale = Vector2(0.703, 0.702)
+skew = 0.049395554
+texture = ExtResource("12_kjy3s")
+centered = false
+
+[node name="Zombie_bungi_left_tatter" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1378714798]
+position = Vector2(55.514473, 43.060776)
+scale = Vector2(0.70167845, 0.9383405)
+skew = -0.35486764
+texture = ExtResource("13_l3887")
+centered = false
+
+[node name="Zombie_bungi_leftshirt" type="Sprite2D" parent="Body/BodyCorrect" unique_id=405225180]
+position = Vector2(58.667847, 31.039228)
+rotation = -0.16452387
+scale = Vector2(0.71342766, 0.70167845)
+skew = 0.16452387
+texture = ExtResource("14_lhx6b")
+centered = false
+
+[node name="Zombie_bungi_rightshirt" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1548225995]
+position = Vector2(2.3, 33.61447)
+rotation = 0.12859789
+scale = Vector2(0.70839226, 0.70167845)
+skew = -0.12859789
+texture = ExtResource("15_ovvqv")
+centered = false
+
+[node name="Zombie_bungi_leftleg_lower" type="Sprite2D" parent="Body/BodyCorrect" unique_id=141247087]
+position = Vector2(57.8, 52.203537)
+scale = Vector2(0.702, 0.702)
+texture = ExtResource("16_2c1u4")
+centered = false
+
+[node name="Zombie_bungi_leftleg_tatter" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1005320956]
+position = Vector2(70.78232, 64.267845)
+scale = Vector2(0.747, 0.7852829)
+skew = -0.28501567
+texture = ExtResource("17_r1i41")
+centered = false
+
+[node name="Zombie_bungi_leftleg_foot" type="Sprite2D" parent="Body/BodyCorrect" unique_id=724114950]
+position = Vector2(94.86077, 68.68586)
+rotation = 3.091611
+scale = Vector2(0.701, 0.701)
+skew = -3.14
+texture = ExtResource("11_ldexx")
+centered = false
+
+[node name="CarryMarker" type="Marker2D" parent="Body/BodyCorrect" unique_id=1484489015]
+position = Vector2(40.85141, 87.01639)
+
+[node name="Zombie_bungi_rightarm_upper" type="Sprite2D" parent="Body/BodyCorrect" unique_id=211601765]
+position = Vector2(0.5, 7.935691)
+scale = Vector2(0.702, 0.702)
+texture = ExtResource("18_ntm75")
+centered = false
+
+[node name="Zombie_bungi_rightarm_lower" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1603741997]
+position = Vector2(-9.1, 9.035691)
+scale = Vector2(0.702, 0.702)
+texture = ExtResource("19_y2rn3")
+centered = false
+
+[node name="Zombie_bungi_rightarm_cuff" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1274390915]
+position = Vector2(-15.485855, 10.528618)
+scale = Vector2(0.70167845, 0.7060354)
+skew = 0.10509952
+texture = ExtResource("20_bhf0d")
+centered = false
+
+[node name="Zombie_bungi_rightarm_hand" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1051277878]
+position = Vector2(-31.896463, 8.660773)
+rotation = 0.030569084
+scale = Vector2(0.701, 0.701)
+texture = ExtResource("21_m63ot")
+centered = false
+
+[node name="Zombie_bungi_leftarm_upper" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1658829000]
+position = Vector2(57, 8.667846)
+scale = Vector2(0.702, 0.702)
+texture = ExtResource("22_d8ss0")
+centered = false
+
+[node name="Zombie_bungi_leftarm_lower" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1595601005]
+position = Vector2(74, 8.535691)
+scale = Vector2(0.702, 0.702)
+texture = ExtResource("23_r83gk")
+centered = false
+
+[node name="Zombie_bungi_leftarm_hand" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1540079109]
+position = Vector2(111.86077, 14.925082)
+rotation = 3.083254
+scale = Vector2(0.701, 0.701)
+skew = -3.14
+texture = ExtResource("21_m63ot")
+centered = false
+
+[node name="Zombie_bungi_body2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1742983366]
+visible = false
+centered = false
+
+[node name="Zombie_bungi_rightarm_upper2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1792220823]
+visible = false
+centered = false
+
+[node name="Zombie_bungi_leftarm_upper2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=652382343]
+visible = false
+centered = false
+
+[node name="Zombie_bungi_jaw" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1822028052]
+position = Vector2(26.3, 36.203537)
+scale = Vector2(0.702, 0.702)
+texture = ExtResource("24_av3v7")
+centered = false
+
+[node name="Anim_head1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=2079911129]
+position = Vector2(22.1, 0.42861834)
+scale = Vector2(0.702, 0.702)
+texture = ExtResource("25_6xe5u")
+centered = false
+
+[node name="ButterMarker" type="Marker2D" parent="Body/BodyCorrect/Anim_head1" unique_id=757712187]
+position = Vector2(25.194954, 16.617928)
+
+[node name="Zombie_bungi_hair" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1856420989]
+position = Vector2(21.48199, -3.7713819)
+scale = Vector2(0.70167845, 0.74731827)
+skew = 0.1148487
+texture = ExtResource("26_p2unl")
+centered = false
+
+[node name="Zombie_bungi_leftarm_hand2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=937153794]
+visible = false
+centered = false
+
+[node name="Zombie_bungi_leftarm_lower2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=508999884]
+visible = false
+centered = false
+
+[node name="Zombie_bungi_rightarm_hand2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=236232323]
+visible = false
+centered = false
+
+[node name="Zombie_bungi_rightarm_lower2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1628633174]
+visible = false
+centered = false
+
+[node name="WaterClip" type="Marker2D" parent="Body/BodyCorrect" unique_id=730137689]
+position = Vector2(40.74922, 121.2351)

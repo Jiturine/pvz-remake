@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://xx3te1mnuf25"]
+
+[ext_resource type="PackedScene" path="res://vanilla/cards/upgrade_card.tscn" id="1"]
+[ext_resource type="Texture2D" path="res://vanilla/entities/plants/gold_magnet/card_portrait.png" id="2"]
+
+[node name="Card" unique_id=688269100 instance=ExtResource("1") node_paths=PackedStringArray("portrait")]
+portrait = NodePath("Background/Entity")
+
+[node name="Entity" type="TextureRect" parent="Background" index="2" unique_id=987872594]
+layout_mode = 0
+offset_left = -5
+offset_top = -1
+offset_right = 55
+offset_bottom = 59
+mouse_filter = 2
+texture = ExtResource("2")
+expand_mode = 1

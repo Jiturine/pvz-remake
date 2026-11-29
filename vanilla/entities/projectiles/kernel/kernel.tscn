@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://pam3t78ewb5q"]
+
+[ext_resource type="Script" path="res://vanilla/entities/projectiles/kernel/kernel.gd" id="1_hthbi"]
+[ext_resource type="Texture2D" uid="uid://cqhntajnouumx" path="res://vanilla/entities/projectiles/projectile_shadow.png" id="1_wyvun"]
+[ext_resource type="Texture2D" uid="uid://do8auxyxt0bfr" path="res://vanilla/entities/projectiles/kernel/Cornpult_kernal.png" id="2_rig10"]
+
+[node name="Kernel" type="Node2D" unique_id=1150902461 node_paths=PackedStringArray("body", "shadow")]
+script = ExtResource("1_hthbi")
+body = NodePath("Body")
+shadow = NodePath("Shadow")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1769420017]
+texture = ExtResource("1_wyvun")
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=168171130]
+
+[node name="Sprite2D" type="Sprite2D" parent="Body" unique_id=1262095484]
+texture = ExtResource("2_rig10")

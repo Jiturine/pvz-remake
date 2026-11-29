@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://slxoohggnvys"]
+
+[ext_resource type="Texture2D" uid="uid://c0g0upbddvh43" path="res://vanilla/entities/plants/hypno_shroom/mind_control/MindControl.png" id="1_jxpvm"]
+[ext_resource type="Script" uid="uid://mr122h4oyil5" path="res://vanilla/entities/plants/hypno_shroom/mind_control/mind_control.gd" id="1_script"]
+[ext_resource type="Shader" uid="uid://dblgj4pgxrg2o" path="res://vanilla/entities/plants/hypno_shroom/mind_control/mind_control.gdshader" id="2_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mind_control"]
+shader = ExtResource("2_shader")
+
+[node name="MindControl" type="Node2D" unique_id=395209628 node_paths=PackedStringArray("particles")]
+script = ExtResource("1_script")
+particles = NodePath("GPUParticles2D")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=626749170]
+emitting = false
+amount = 20
+texture = ExtResource("1_jxpvm")
+lifetime = 0.4
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+use_fixed_seed = true
+seed = 1127386106
+fixed_fps = 100
+fract_delta = false
+visibility_rect = Rect2(-160, -160, 320, 320)
+process_material = SubResource("ShaderMaterial_mind_control")

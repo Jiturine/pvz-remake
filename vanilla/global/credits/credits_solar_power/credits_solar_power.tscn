@@ -1,0 +1,173 @@
+[gd_scene format=3 uid="uid://c0comqynmwqmu"]
+
+[ext_resource type="Animation" uid="uid://b8xk87k7rfe" path="res://vanilla/global/credits/credits_solar_power/animations/SolarPower.tres" id="1_1craf"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fuck"]
+_data = {
+&"SolarPower": ExtResource("1_1craf")
+}
+
+[node name="Credits_SolarPower" type="Node2D" unique_id=1438874164]
+
+[node name="Attacher__anim_sunflower" type="Sprite2D" parent="." unique_id=1203244665]
+position = Vector2(360.4, 231.5)
+centered = false
+
+[node name="Attacher__anim_sun1" type="Sprite2D" parent="." unique_id=272038183]
+visible = false
+centered = false
+
+[node name="Attacher__anim_sun2" type="Sprite2D" parent="." unique_id=822029963]
+visible = false
+centered = false
+
+[node name="Attacher__anim_sun22" type="Sprite2D" parent="." unique_id=1062633671]
+visible = false
+centered = false
+
+[node name="Attacher__anim_sun23" type="Sprite2D" parent="." unique_id=2044203555]
+visible = false
+centered = false
+
+[node name="Attacher__anim_sun24" type="Sprite2D" parent="." unique_id=143701663]
+visible = false
+centered = false
+
+[node name="Attacher__anim_sun25" type="Sprite2D" parent="." unique_id=753326084]
+visible = false
+centered = false
+
+[node name="Attacher__anim_sun26" type="Sprite2D" parent="." unique_id=612506651]
+visible = false
+centered = false
+
+[node name="Attacher__anim_sun27" type="Sprite2D" parent="." unique_id=1127767767]
+visible = false
+centered = false
+
+[node name="Attacher__anim_sun28" type="Sprite2D" parent="." unique_id=1150108783]
+visible = false
+centered = false
+
+[node name="Attacher__anim_sun29" type="Sprite2D" parent="." unique_id=471790492]
+visible = false
+centered = false
+
+[node name="Attacher__anim_sun210" type="Sprite2D" parent="." unique_id=589331582]
+visible = false
+centered = false
+
+[node name="Attacher__anim_sun3" type="Sprite2D" parent="." unique_id=612571692]
+visible = false
+centered = false
+
+[node name="Attacher__anim_sun32" type="Sprite2D" parent="." unique_id=1309715074]
+visible = false
+centered = false
+
+[node name="Attacher__anim_sun33" type="Sprite2D" parent="." unique_id=17368943]
+visible = false
+centered = false
+
+[node name="Attacher__anim_sun34" type="Sprite2D" parent="." unique_id=378001173]
+visible = false
+centered = false
+
+[node name="Attacher__anim_sun35" type="Sprite2D" parent="." unique_id=1320047336]
+visible = false
+centered = false
+
+[node name="Attacher__anim_sun36" type="Sprite2D" parent="." unique_id=755031878]
+visible = false
+centered = false
+
+[node name="Attacher__anim_sun37" type="Sprite2D" parent="." unique_id=1212257144]
+visible = false
+centered = false
+
+[node name="Attacher__anim_sun38" type="Sprite2D" parent="." unique_id=1805528190]
+visible = false
+centered = false
+
+[node name="Attacher__anim_sun39" type="Sprite2D" parent="." unique_id=943889422]
+visible = false
+centered = false
+
+[node name="Attacher__anim_sun310" type="Sprite2D" parent="." unique_id=1219284097]
+visible = false
+centered = false
+
+[node name="Lines" type="Sprite2D" parent="." unique_id=77942451]
+visible = false
+centered = false
+
+[node name="Lines2" type="Sprite2D" parent="." unique_id=279452659]
+visible = false
+centered = false
+
+[node name="Lines3" type="Sprite2D" parent="." unique_id=439033452]
+visible = false
+centered = false
+
+[node name="Lines4" type="Sprite2D" parent="." unique_id=490827428]
+visible = false
+centered = false
+
+[node name="Lines5" type="Sprite2D" parent="." unique_id=1539440093]
+visible = false
+centered = false
+
+[node name="Lines6" type="Sprite2D" parent="." unique_id=1136111592]
+visible = false
+centered = false
+
+[node name="Lines7" type="Sprite2D" parent="." unique_id=366685560]
+visible = false
+centered = false
+
+[node name="Lines8" type="Sprite2D" parent="." unique_id=622688034]
+visible = false
+centered = false
+
+[node name="Lines9" type="Sprite2D" parent="." unique_id=1756307060]
+visible = false
+centered = false
+
+[node name="Line2" type="Sprite2D" parent="." unique_id=871614297]
+visible = false
+centered = false
+
+[node name="Line22" type="Sprite2D" parent="." unique_id=941041664]
+visible = false
+centered = false
+
+[node name="Line23" type="Sprite2D" parent="." unique_id=2039116151]
+visible = false
+centered = false
+
+[node name="Line24" type="Sprite2D" parent="." unique_id=446631767]
+visible = false
+centered = false
+
+[node name="Line25" type="Sprite2D" parent="." unique_id=1193363337]
+visible = false
+centered = false
+
+[node name="Line26" type="Sprite2D" parent="." unique_id=1846540261]
+visible = false
+centered = false
+
+[node name="Line27" type="Sprite2D" parent="." unique_id=590310557]
+visible = false
+centered = false
+
+[node name="Line28" type="Sprite2D" parent="." unique_id=1454087375]
+visible = false
+centered = false
+
+[node name="Line29" type="Sprite2D" parent="." unique_id=333905942]
+visible = false
+centered = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1407268827]
+libraries/ = SubResource("AnimationLibrary_fuck")

@@ -1,0 +1,136 @@
+[gd_scene format=3 uid="uid://dwdew3mh1yeoy"]
+
+[ext_resource type="Script" path="res://vanilla/global/shared_content/rain/rain_splash/rain_splash.gd" id="effect_script"]
+
+[ext_resource type="Texture2D" uid="uid://jvasapvnc6k4" path="res://vanilla/global/shared_content/rain/rain_splash/Rain_splash1.png" id="1_1qfce"]
+[ext_resource type="Texture2D" uid="uid://dvk6cmbqta53c" path="res://vanilla/global/shared_content/rain/rain_splash/Rain_splash2.png" id="2_bka64"]
+[ext_resource type="Texture2D" uid="uid://br6exf2ucf8ef" path="res://vanilla/global/shared_content/rain/rain_splash/Rain_splash3.png" id="3_u5qsf"]
+[ext_resource type="Texture2D" uid="uid://cxsmeqfqojwes" path="res://vanilla/global/shared_content/rain/rain_splash/Rain_splash4.png" id="4_2dodd"]
+
+[sub_resource type="Animation" id="Animation_fuck"]
+length = 0.583333
+step = 0.083333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BodyCorrect/Rain:visible")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083333, 0.583333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [false, true, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BodyCorrect/Rain:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.083333, 0.166667, 0.25, 0.333333, 0.416667, 0.5, 0.583333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0.3, 0.2), Vector2(0.1, 0.3), Vector2(0.3, 0.3), Vector2(0.2, 0.1), Vector2(-2.1, -1.9), Vector2(-4.4, -3.9), Vector2(-6.8, -6)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("BodyCorrect/Rain:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.083333, 0.166667, 0.25, 0.333333, 0.416667, 0.5, 0.583333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("BodyCorrect/Rain:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.083333, 0.166667, 0.25, 0.333333, 0.416667, 0.5, 0.583333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.8, 0.8), Vector2(0.8, 0.8), Vector2(0.8, 0.8), Vector2(0.8, 0.8), Vector2(0.936, 0.936), Vector2(1.072, 1.072), Vector2(1.208, 1.208)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("BodyCorrect/Rain:skew")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.083333, 0.166667, 0.25, 0.333333, 0.416667, 0.5, 0.583333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("BodyCorrect/Rain:texture")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.083333, 0.166667, 0.25, 0.333333, 0.583333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [null, ExtResource("1_1qfce"), ExtResource("2_bka64"), ExtResource("3_u5qsf"), ExtResource("4_2dodd"), ExtResource("4_2dodd")]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("BodyCorrect/Rain:self_modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.083333, 0.166667, 0.25, 0.333333, 0.416667, 0.5, 0.583333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0.67), Color(1, 1, 1, 0.33), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fuck"]
+_data = {
+&"Splash": SubResource("Animation_fuck")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="DropNode"]
+animation = &"Splash"
+
+[sub_resource type="AnimationNodeTimeSeek" id="TimeSeekNode"]
+
+[sub_resource type="AnimationNodeBlendTree" id="EffectTree"]
+nodes/Drop/node = SubResource("DropNode")
+nodes/Drop/position = Vector2(0, 0)
+nodes/TimeSeek/node = SubResource("TimeSeekNode")
+nodes/TimeSeek/position = Vector2(200, 0)
+node_connections = PackedStringArray("output", "0", "TimeSeek", "TimeSeek", "0", "Drop")
+
+[node name="Rain_splash" type="Node2D" unique_id=1441091023 node_paths=PackedStringArray("animation_player", "animation_tree")]
+script = ExtResource("effect_script")
+animation_player = NodePath("AnimationPlayer")
+animation_tree = NodePath("AnimationTree")
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+tree_root = SubResource("EffectTree")
+anim_player = NodePath("../AnimationPlayer")
+active = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=365924413]
+libraries = { &"": SubResource("AnimationLibrary_fuck") }
+
+[node name="BodyCorrect" type="Node2D" parent="." unique_id=576277113]
+position = Vector2(-14.157942, -12.662052)
+
+[node name="Rain" type="Sprite2D" parent="BodyCorrect" unique_id=292922754]
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(-6.8, -6)
+scale = Vector2(1.208, 1.208)
+texture = ExtResource("4_2dodd")
+centered = false

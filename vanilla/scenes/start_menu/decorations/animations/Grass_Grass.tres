@@ -1,0 +1,518 @@
+[gd_resource type="Animation" format=3 uid="uid://ko7k8t42u8be"]
+
+[ext_resource type="Texture2D" uid="uid://iasrgxfb80lc" path="res://vanilla/scenes/start_menu/decorations/images/selectorscreen_leaf3.png" id="0_resource"]
+[ext_resource type="Texture2D" uid="uid://chhgth6dyu5rx" path="res://vanilla/scenes/start_menu/decorations/images/selectorscreen_leaf2.png" id="1_resource"]
+[ext_resource type="Texture2D" uid="uid://bpxol4lwry0gn" path="res://vanilla/scenes/start_menu/decorations/images/selectorscreen_leaves.png" id="2_resource"]
+[ext_resource type="Texture2D" uid="uid://cglyx8t7y2e5x" path="res://vanilla/scenes/start_menu/decorations/images/selectorscreen_leaf4.png" id="3_resource"]
+[ext_resource type="Texture2D" uid="uid://0vdmsyqcqcje" path="res://vanilla/scenes/start_menu/decorations/images/selectorscreen_leaf5.png" id="4_resource"]
+[ext_resource type="Texture2D" uid="uid://dpha8b0knwmk1" path="res://vanilla/scenes/start_menu/decorations/images/selectorscreen_leaf1.png" id="5_resource"]
+
+[resource]
+resource_name = "Grass_Grass"
+length = 1.2
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Leaf3:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(255.4, 553.5), Vector2(255.4, 553.5), Vector2(255.4, 553.5), Vector2(255.4, 553.5), Vector2(255.4, 553.5), Vector2(257, 553.5), Vector2(258.6, 553.4), Vector2(260.3, 553.5), Vector2(258.7, 553.5), Vector2(257.1, 553.5), Vector2(255.4, 553.5), Vector2(255, 553.4), Vector2(254.4, 553.5), Vector2(253.8, 553.5), Vector2(254.5, 553.5), Vector2(255, 553.5), Vector2(255.4, 553.5), Vector2(255.4, 553.5), Vector2(255.4, 553.5), Vector2(255.4, 553.5), Vector2(255.4, 553.5), Vector2(255.4, 553.5), Vector2(255.4, 553.5), Vector2(255.4, 553.5), Vector2(255.4, 553.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Leaf3:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Leaf3:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.929, 0.929), Vector2(0.929, 0.929), Vector2(0.929, 0.929), Vector2(0.929, 0.929), Vector2(0.929, 0.929), Vector2(0.929, 0.93), Vector2(0.929, 0.931), Vector2(0.929, 0.932), Vector2(0.929, 0.931), Vector2(0.929, 0.93), Vector2(0.929, 0.929), Vector2(0.929, 0.929), Vector2(0.929, 0.929), Vector2(0.929, 0.929), Vector2(0.929, 0.929), Vector2(0.929, 0.929), Vector2(0.929, 0.929), Vector2(0.929, 0.929), Vector2(0.929, 0.929), Vector2(0.929, 0.929), Vector2(0.929, 0.929), Vector2(0.929, 0.929), Vector2(0.929, 0.929), Vector2(0.929, 0.929), Vector2(0.929, 0.929)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Leaf3:skew")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.0, 0.0, 0.0, 0.026, 0.052, 0.079, 0.052, 0.026, 0.0, -0.003, -0.012, -0.024, -0.012, -0.003, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Leaf3:texture")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [ExtResource("0_resource"), ExtResource("0_resource"), ExtResource("0_resource"), ExtResource("0_resource"), ExtResource("0_resource"), ExtResource("0_resource"), ExtResource("0_resource"), ExtResource("0_resource"), ExtResource("0_resource"), ExtResource("0_resource"), ExtResource("0_resource"), ExtResource("0_resource"), ExtResource("0_resource"), ExtResource("0_resource"), ExtResource("0_resource"), ExtResource("0_resource"), ExtResource("0_resource"), ExtResource("0_resource"), ExtResource("0_resource"), ExtResource("0_resource"), ExtResource("0_resource"), ExtResource("0_resource"), ExtResource("0_resource"), ExtResource("0_resource"), ExtResource("0_resource"), ExtResource("0_resource")]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Leaf3:self_modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Leaf2:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(23.7, 557.8), Vector2(24.5, 557.8), Vector2(25.4, 557.8), Vector2(24.6, 557.8), Vector2(23.7, 557.8), Vector2(24.5, 557.8), Vector2(25.4, 557.8), Vector2(24.6, 557.8), Vector2(23.7, 557.8), Vector2(24.5, 557.8), Vector2(25.4, 557.8), Vector2(24.6, 557.8), Vector2(23.7, 557.8), Vector2(24.5, 557.8), Vector2(25.4, 557.8), Vector2(24.6, 557.8), Vector2(23.7, 557.8), Vector2(24.5, 557.8), Vector2(25.4, 557.8), Vector2(24.6, 557.8), Vector2(23.7, 557.8), Vector2(24.5, 557.8), Vector2(25.4, 557.8), Vector2(24.6, 557.8), Vector2(23.7, 557.8)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Leaf2:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Leaf2:scale")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1.017, 1.017), Vector2(1.017, 1.018), Vector2(1.017, 1.018), Vector2(1.017, 1.018), Vector2(1.017, 1.017), Vector2(1.017, 1.018), Vector2(1.017, 1.018), Vector2(1.017, 1.018), Vector2(1.017, 1.017), Vector2(1.017, 1.018), Vector2(1.017, 1.018), Vector2(1.017, 1.018), Vector2(1.017, 1.017), Vector2(1.017, 1.018), Vector2(1.017, 1.018), Vector2(1.017, 1.018), Vector2(1.017, 1.017), Vector2(1.017, 1.018), Vector2(1.017, 1.018), Vector2(1.017, 1.018), Vector2(1.017, 1.017), Vector2(1.017, 1.018), Vector2(1.017, 1.018), Vector2(1.017, 1.018), Vector2(1.017, 1.017)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Leaf2:skew")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.023, 0.052, 0.023, 0.0, 0.023, 0.052, 0.023, 0.0, 0.023, 0.052, 0.023, 0.0, 0.023, 0.052, 0.023, 0.0, 0.023, 0.052, 0.023, 0.0, 0.023, 0.052, 0.023, 0.0]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Leaf2:texture")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource")]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Leaf2:self_modulate")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Leaf22:position")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(98.9, 545.5), Vector2(100, 545.5), Vector2(101.3, 545.5), Vector2(100.1, 545.5), Vector2(98.9, 545.5), Vector2(100, 545.5), Vector2(101.3, 545.5), Vector2(100.1, 545.5), Vector2(98.9, 545.5), Vector2(100, 545.5), Vector2(101.3, 545.5), Vector2(100.1, 545.5), Vector2(98.9, 545.5), Vector2(100, 545.5), Vector2(101.3, 545.5), Vector2(100.1, 545.5), Vector2(98.9, 545.5), Vector2(100, 545.5), Vector2(101.3, 545.5), Vector2(100.1, 545.5), Vector2(98.9, 545.5), Vector2(100, 545.5), Vector2(101.3, 545.5), Vector2(100.1, 545.5), Vector2(98.9, 545.5)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Leaf22:rotation")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Leaf22:scale")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1.017, 1.017), Vector2(1.017, 1.018), Vector2(1.017, 1.018), Vector2(1.017, 1.018), Vector2(1.017, 1.017), Vector2(1.017, 1.018), Vector2(1.017, 1.018), Vector2(1.017, 1.018), Vector2(1.017, 1.017), Vector2(1.017, 1.018), Vector2(1.017, 1.018), Vector2(1.017, 1.018), Vector2(1.017, 1.017), Vector2(1.017, 1.018), Vector2(1.017, 1.018), Vector2(1.017, 1.018), Vector2(1.017, 1.017), Vector2(1.017, 1.018), Vector2(1.017, 1.018), Vector2(1.017, 1.018), Vector2(1.017, 1.017), Vector2(1.017, 1.018), Vector2(1.017, 1.018), Vector2(1.017, 1.018), Vector2(1.017, 1.017)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Leaf22:skew")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.023, 0.052, 0.023, 0.0, 0.023, 0.052, 0.023, 0.0, 0.023, 0.052, 0.023, 0.0, 0.023, 0.052, 0.023, 0.0, 0.023, 0.052, 0.023, 0.0, 0.023, 0.052, 0.023, 0.0]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Leaf22:texture")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource"), ExtResource("1_resource")]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Leaf22:self_modulate")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Leaf_SelectorScreen_Leaves:position")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-2.8, 537.3), Vector2(-1.8, 537.3), Vector2(-0.7, 537.3), Vector2(0.3, 537.3), Vector2(-0.8, 537.3), Vector2(-1.8, 537.3), Vector2(-2.8, 537.3), Vector2(-3.3, 537.3), Vector2(-4, 537.3), Vector2(-4.7, 537.3), Vector2(-4, 537.3), Vector2(-3.4, 537.3), Vector2(-2.8, 537.3), Vector2(-1.8, 537.3), Vector2(-0.7, 537.3), Vector2(0.3, 537.3), Vector2(-0.8, 537.3), Vector2(-1.8, 537.3), Vector2(-2.8, 537.3), Vector2(-3.3, 537.3), Vector2(-4, 537.3), Vector2(-4.7, 537.3), Vector2(-4, 537.3), Vector2(-3.4, 537.3), Vector2(-2.8, 537.3)]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Leaf_SelectorScreen_Leaves:rotation")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("Leaf_SelectorScreen_Leaves:scale")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1.017, 1.017), Vector2(1.017, 1.017), Vector2(1.017, 1.018), Vector2(1.017, 1.018), Vector2(1.017, 1.018), Vector2(1.017, 1.017), Vector2(1.017, 1.017), Vector2(1.017, 1.017), Vector2(1.017, 1.017), Vector2(1.017, 1.017), Vector2(1.017, 1.017), Vector2(1.017, 1.017), Vector2(1.017, 1.017), Vector2(1.017, 1.017), Vector2(1.017, 1.018), Vector2(1.017, 1.018), Vector2(1.017, 1.018), Vector2(1.017, 1.017), Vector2(1.017, 1.017), Vector2(1.017, 1.017), Vector2(1.017, 1.017), Vector2(1.017, 1.017), Vector2(1.017, 1.017), Vector2(1.017, 1.017), Vector2(1.017, 1.017)]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("Leaf_SelectorScreen_Leaves:skew")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.014, 0.031, 0.051, 0.031, 0.014, 0.0, -0.007, -0.017, -0.03, -0.017, -0.007, 0.0, 0.014, 0.031, 0.051, 0.031, 0.014, 0.0, -0.007, -0.017, -0.03, -0.017, -0.007, 0.0]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("Leaf_SelectorScreen_Leaves:texture")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [ExtResource("2_resource"), ExtResource("2_resource"), ExtResource("2_resource"), ExtResource("2_resource"), ExtResource("2_resource"), ExtResource("2_resource"), ExtResource("2_resource"), ExtResource("2_resource"), ExtResource("2_resource"), ExtResource("2_resource"), ExtResource("2_resource"), ExtResource("2_resource"), ExtResource("2_resource"), ExtResource("2_resource"), ExtResource("2_resource"), ExtResource("2_resource"), ExtResource("2_resource"), ExtResource("2_resource"), ExtResource("2_resource"), ExtResource("2_resource"), ExtResource("2_resource"), ExtResource("2_resource"), ExtResource("2_resource"), ExtResource("2_resource"), ExtResource("2_resource"), ExtResource("2_resource")]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("Leaf_SelectorScreen_Leaves:self_modulate")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("Leaf4:position")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(222.9, 558.7), Vector2(222.9, 558.7), Vector2(222.9, 558.7), Vector2(222.9, 558.7), Vector2(222.9, 558.7), Vector2(222.9, 558.7), Vector2(222.9, 558.7), Vector2(222.9, 558.7), Vector2(224.1, 558.7), Vector2(225.4, 558.7), Vector2(224.2, 558.7), Vector2(222.9, 558.7), Vector2(222.9, 558.7), Vector2(222.9, 558.7), Vector2(222.9, 558.7), Vector2(222.9, 558.7), Vector2(222.9, 558.7), Vector2(222.9, 558.7), Vector2(224.1, 558.7), Vector2(225.4, 558.7), Vector2(224.2, 558.7), Vector2(222.9, 558.7), Vector2(222.9, 558.7), Vector2(222.9, 558.7), Vector2(222.9, 558.7)]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("Leaf4:rotation")
+tracks/25/interp = 1
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("Leaf4:scale")
+tracks/26/interp = 1
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1.017, 1.017), Vector2(1.017, 1.017), Vector2(1.017, 1.017), Vector2(1.017, 1.017), Vector2(1.017, 1.017), Vector2(1.017, 1.017), Vector2(1.017, 1.017), Vector2(1.017, 1.017), Vector2(1.017, 1.018), Vector2(1.017, 1.018), Vector2(1.017, 1.018), Vector2(1.017, 1.017), Vector2(1.017, 1.017), Vector2(1.017, 1.017), Vector2(1.017, 1.017), Vector2(1.017, 1.017), Vector2(1.017, 1.017), Vector2(1.017, 1.017), Vector2(1.017, 1.018), Vector2(1.017, 1.018), Vector2(1.017, 1.018), Vector2(1.017, 1.017), Vector2(1.017, 1.017), Vector2(1.017, 1.017), Vector2(1.017, 1.017)]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("Leaf4:skew")
+tracks/27/interp = 1
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.026, 0.054, 0.026, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.026, 0.054, 0.026, 0.0, 0.0, 0.0, 0.0]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("Leaf4:texture")
+tracks/28/interp = 1
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [ExtResource("3_resource"), ExtResource("3_resource"), ExtResource("3_resource"), ExtResource("3_resource"), ExtResource("3_resource"), ExtResource("3_resource"), ExtResource("3_resource"), ExtResource("3_resource"), ExtResource("3_resource"), ExtResource("3_resource"), ExtResource("3_resource"), ExtResource("3_resource"), ExtResource("3_resource"), ExtResource("3_resource"), ExtResource("3_resource"), ExtResource("3_resource"), ExtResource("3_resource"), ExtResource("3_resource"), ExtResource("3_resource"), ExtResource("3_resource"), ExtResource("3_resource"), ExtResource("3_resource"), ExtResource("3_resource"), ExtResource("3_resource"), ExtResource("3_resource"), ExtResource("3_resource")]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("Leaf4:self_modulate")
+tracks/29/interp = 1
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+}
+tracks/30/type = "value"
+tracks/30/imported = false
+tracks/30/enabled = true
+tracks/30/path = NodePath("Leaf5:position")
+tracks/30/interp = 1
+tracks/30/loop_wrap = true
+tracks/30/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(250.3, 573), Vector2(250.3, 573), Vector2(250.3, 573), Vector2(251.8, 573), Vector2(253.5, 573), Vector2(251.9, 573), Vector2(250.3, 573), Vector2(248.3, 573), Vector2(246.3, 573), Vector2(248.3, 573), Vector2(250.3, 573), Vector2(250.3, 573), Vector2(253.5, 573), Vector2(251.9, 573), Vector2(250.3, 573), Vector2(248.3, 573), Vector2(246.3, 573), Vector2(248.3, 573), Vector2(250.3, 573), Vector2(250.3, 573), Vector2(250.3, 573), Vector2(250.3, 573), Vector2(250.3, 573), Vector2(250.3, 573), Vector2(250.3, 573)]
+}
+tracks/31/type = "value"
+tracks/31/imported = false
+tracks/31/enabled = true
+tracks/31/path = NodePath("Leaf5:rotation")
+tracks/31/interp = 1
+tracks/31/loop_wrap = true
+tracks/31/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+}
+tracks/32/type = "value"
+tracks/32/imported = false
+tracks/32/enabled = true
+tracks/32/path = NodePath("Leaf5:scale")
+tracks/32/interp = 1
+tracks/32/loop_wrap = true
+tracks/32/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.86, 0.86), Vector2(0.86, 0.86), Vector2(0.86, 0.86), Vector2(0.86, 0.862), Vector2(0.86, 0.864), Vector2(0.86, 0.862), Vector2(0.86, 0.86), Vector2(0.86, 0.863), Vector2(0.86, 0.867), Vector2(0.86, 0.863), Vector2(0.86, 0.86), Vector2(0.86, 0.86), Vector2(0.86, 0.864), Vector2(0.86, 0.862), Vector2(0.86, 0.86), Vector2(0.86, 0.863), Vector2(0.86, 0.867), Vector2(0.86, 0.863), Vector2(0.86, 0.86), Vector2(0.86, 0.86), Vector2(0.86, 0.86), Vector2(0.86, 0.86), Vector2(0.86, 0.86), Vector2(0.86, 0.86), Vector2(0.86, 0.86)]
+}
+tracks/33/type = "value"
+tracks/33/imported = false
+tracks/33/enabled = true
+tracks/33/path = NodePath("Leaf5:skew")
+tracks/33/interp = 1
+tracks/33/loop_wrap = true
+tracks/33/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.0, 0.049, 0.099, 0.049, 0.0, -0.059, -0.124, -0.059, 0.0, 0.0, 0.099, 0.049, 0.0, -0.059, -0.124, -0.059, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+}
+tracks/34/type = "value"
+tracks/34/imported = false
+tracks/34/enabled = true
+tracks/34/path = NodePath("Leaf5:texture")
+tracks/34/interp = 1
+tracks/34/loop_wrap = true
+tracks/34/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [ExtResource("4_resource"), ExtResource("4_resource"), ExtResource("4_resource"), ExtResource("4_resource"), ExtResource("4_resource"), ExtResource("4_resource"), ExtResource("4_resource"), ExtResource("4_resource"), ExtResource("4_resource"), ExtResource("4_resource"), ExtResource("4_resource"), ExtResource("4_resource"), ExtResource("4_resource"), ExtResource("4_resource"), ExtResource("4_resource"), ExtResource("4_resource"), ExtResource("4_resource"), ExtResource("4_resource"), ExtResource("4_resource"), ExtResource("4_resource"), ExtResource("4_resource"), ExtResource("4_resource"), ExtResource("4_resource"), ExtResource("4_resource"), ExtResource("4_resource"), ExtResource("4_resource")]
+}
+tracks/35/type = "value"
+tracks/35/imported = false
+tracks/35/enabled = true
+tracks/35/path = NodePath("Leaf5:self_modulate")
+tracks/35/interp = 1
+tracks/35/loop_wrap = true
+tracks/35/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+}
+tracks/36/type = "value"
+tracks/36/imported = false
+tracks/36/enabled = true
+tracks/36/path = NodePath("Leaf1:position")
+tracks/36/interp = 1
+tracks/36/loop_wrap = true
+tracks/36/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(285.8, 565.4), Vector2(286.6, 565.4), Vector2(287.5, 565.3), Vector2(288.3, 565.4), Vector2(289.1, 565.4), Vector2(288.2, 565.4), Vector2(287.5, 565.3), Vector2(286.6, 565.4), Vector2(285.8, 565.4), Vector2(285.2, 565.4), Vector2(284.7, 565.3), Vector2(284.1, 565.3), Vector2(283.4, 565.4), Vector2(284.1, 565.3), Vector2(284.7, 565.3), Vector2(285.3, 565.4), Vector2(285.8, 565.4), Vector2(285.8, 565.4), Vector2(285.8, 565.4), Vector2(285.8, 565.4), Vector2(285.8, 565.4), Vector2(285.8, 565.4), Vector2(285.8, 565.4), Vector2(285.8, 565.4), Vector2(285.8, 565.4)]
+}
+tracks/37/type = "value"
+tracks/37/imported = false
+tracks/37/enabled = true
+tracks/37/path = NodePath("Leaf1:rotation")
+tracks/37/interp = 1
+tracks/37/loop_wrap = true
+tracks/37/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+}
+tracks/38/type = "value"
+tracks/38/imported = false
+tracks/38/enabled = true
+tracks/38/path = NodePath("Leaf1:scale")
+tracks/38/interp = 1
+tracks/38/loop_wrap = true
+tracks/38/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1.017, 1.017), Vector2(1.017, 1.018), Vector2(1.017, 1.018), Vector2(1.017, 1.019), Vector2(1.017, 1.02), Vector2(1.017, 1.019), Vector2(1.017, 1.018), Vector2(1.017, 1.018), Vector2(1.017, 1.017), Vector2(1.017, 1.017), Vector2(1.017, 1.018), Vector2(1.017, 1.018), Vector2(1.017, 1.019), Vector2(1.017, 1.018), Vector2(1.017, 1.018), Vector2(1.017, 1.017), Vector2(1.017, 1.017), Vector2(1.017, 1.017), Vector2(1.017, 1.017), Vector2(1.017, 1.017), Vector2(1.017, 1.017), Vector2(1.017, 1.017), Vector2(1.017, 1.017), Vector2(1.017, 1.017), Vector2(1.017, 1.017)]
+}
+tracks/39/type = "value"
+tracks/39/imported = false
+tracks/39/enabled = true
+tracks/39/path = NodePath("Leaf1:skew")
+tracks/39/interp = 1
+tracks/39/loop_wrap = true
+tracks/39/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.017, 0.04, 0.058, 0.079, 0.058, 0.04, 0.017, 0.0, -0.012, -0.024, -0.038, -0.056, -0.038, -0.024, -0.012, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+}
+tracks/40/type = "value"
+tracks/40/imported = false
+tracks/40/enabled = true
+tracks/40/path = NodePath("Leaf1:texture")
+tracks/40/interp = 1
+tracks/40/loop_wrap = true
+tracks/40/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [ExtResource("5_resource"), ExtResource("5_resource"), ExtResource("5_resource"), ExtResource("5_resource"), ExtResource("5_resource"), ExtResource("5_resource"), ExtResource("5_resource"), ExtResource("5_resource"), ExtResource("5_resource"), ExtResource("5_resource"), ExtResource("5_resource"), ExtResource("5_resource"), ExtResource("5_resource"), ExtResource("5_resource"), ExtResource("5_resource"), ExtResource("5_resource"), ExtResource("5_resource"), ExtResource("5_resource"), ExtResource("5_resource"), ExtResource("5_resource"), ExtResource("5_resource"), ExtResource("5_resource"), ExtResource("5_resource"), ExtResource("5_resource"), ExtResource("5_resource"), ExtResource("5_resource")]
+}
+tracks/41/type = "value"
+tracks/41/imported = false
+tracks/41/enabled = true
+tracks/41/path = NodePath("Leaf1:self_modulate")
+tracks/41/interp = 1
+tracks/41/loop_wrap = true
+tracks/41/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+}

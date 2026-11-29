@@ -1,0 +1,128 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://vanilla/entities/zombies/zomboss/particles/boss_fireball_trail/boss_fireball_trail.gd" id="script"]
+
+[ext_resource type="Texture2D" path="res://vanilla/entities/zombies/zomboss/particles/boss_fireball_trail/Zombie_boss_fireball_groundparticles.png" id="tex0"]
+
+[ext_resource type="Texture2D" path="res://vanilla/entities/zombies/zomboss/particles/boss_fireball_trail/Zombie_boss_fireball_additiveparticle.png" id="tex1"]
+
+[sub_resource type="Gradient" id="alpha0"]
+offsets = PackedFloat32Array(0, 0.05, 0.95, 1)
+colors = PackedColorArray(1, 1, 1, 0.0, 1, 1, 1, 1.0, 1, 1, 1, 1.0, 1, 1, 1, 0.0)
+
+[sub_resource type="GradientTexture1D" id="ramp0"]
+gradient = SubResource("alpha0")
+
+[sub_resource type="Curve" id="scale0"]
+max_value = 1
+_data = [Vector2(0, 0.1), 0.0, 0.0, 1, 1, Vector2(0.2, 0.8), 0.0, 0.0, 1, 1]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="scale_tex0"]
+curve = SubResource("scale0")
+
+[sub_resource type="Curve" id="system_alpha0"]
+_data = [Vector2(0, 1), 0.0, 0.0, 1, 1, Vector2(1, 1), 0.0, 0.0, 1, 1]
+point_count = 2
+
+[sub_resource type="ParticleProcessMaterial" id="mat0"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(0.0, 0.0, 0)
+direction = Vector3(0.0, 1.0, 0)
+spread = 180
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0
+initial_velocity_max = 0
+angular_velocity_min = 0
+angular_velocity_max = 0
+scale_curve = SubResource("scale_tex0")
+color_ramp = SubResource("ramp0")
+anim_offset_min = 0.0
+anim_offset_max = 1.0
+
+lifetime_randomness = 0.16666667
+
+[sub_resource type="CanvasItemMaterial" id="atlas0"]
+blend_mode = 0
+particles_animation = true
+particles_anim_h_frames = 4
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="alpha1"]
+offsets = PackedFloat32Array(0.8, 1)
+colors = PackedColorArray(1, 1, 1, 1.0, 1, 1, 1, 0.0)
+
+[sub_resource type="GradientTexture1D" id="ramp1"]
+gradient = SubResource("alpha1")
+
+[sub_resource type="Curve" id="scale1"]
+max_value = 1
+_data = [Vector2(0, 0.44999999999999996), 0.0, 0.0, 1, 1, Vector2(1, 0.44999999999999996), 0.0, 0.0, 1, 1]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="scale_tex1"]
+curve = SubResource("scale1")
+
+[sub_resource type="Curve" id="system_alpha1"]
+_data = [Vector2(0.8, 1.0), 0.0, 0.0, 1, 1, Vector2(1, 0.0), 0.0, 0.0, 1, 1]
+point_count = 2
+
+[sub_resource type="ParticleProcessMaterial" id="mat1"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 30.0
+direction = Vector3(1.2246467991473532e-16, -1.0, 0)
+spread = 60.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 10.0
+initial_velocity_max = 60.0
+angular_velocity_min = 0
+angular_velocity_max = 0
+scale_min = 0.2
+scale_max = 0.7
+lifetime_randomness = 0.75
+color_ramp = SubResource("ramp1")
+anim_offset_min = 0.0
+anim_offset_max = 1.0
+
+[sub_resource type="CanvasItemMaterial" id="atlas1"]
+blend_mode = 1
+particles_animation = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[node name="BossFireballTrail" type="Node2D" node_paths=PackedStringArray("emitters")]
+z_as_relative = false
+script = ExtResource("script")
+emitters = [NodePath("Emitter0"), NodePath("Emitter1")]
+emission_times = Array[float]([0, 4.0])
+system_durations = Array[float]([6.0, 4.0])
+system_alpha_curves = Array[Curve]([SubResource("system_alpha0"), SubResource("system_alpha1")])
+duration = 6.0
+
+[node name="Emitter0" type="GPUParticles2D" parent="."]
+emitting = false
+material = SubResource("atlas0")
+amount = 1
+lifetime = 6.0
+one_shot = true
+explosiveness = 1.0
+local_coords = false
+process_material = SubResource("mat0")
+texture = ExtResource("tex0")
+
+[node name="Emitter1" type="GPUParticles2D" parent="."]
+emitting = false
+material = SubResource("atlas1")
+amount = 6
+lifetime = 0.4
+one_shot = false
+explosiveness = 0.0
+local_coords = false
+process_material = SubResource("mat1")
+texture = ExtResource("tex1")

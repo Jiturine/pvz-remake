@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://dkdl01r3ld04a"]
+
+[ext_resource type="Script" uid="uid://bcb3qfjvjgtrh" path="res://vanilla/entities/projectiles/star/star_splat/star_splat.gd" id="1_6mgim"]
+[ext_resource type="Texture2D" uid="uid://d3owe6dsd3j6s" path="res://vanilla/entities/projectiles/kernel/kernel_splat/Star_splats.png" id="2_axckc"]
+[ext_resource type="Texture2D" uid="uid://bq4w8hls2tcx4" path="res://vanilla/entities/projectiles/kernel/kernel_splat/Star_particles.png" id="3_axckc"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_1chne"]
+particles_animation = true
+particles_anim_h_frames = 4
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_vp1gu"]
+_data = [Vector2(0.7033334, 0.90324765), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_xsb8q"]
+curve = SubResource("Curve_vp1gu")
+
+[sub_resource type="Curve" id="Curve_vbacb"]
+_data = [Vector2(0, 0.4986468), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_ay8kd"]
+curve = SubResource("Curve_vbacb")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_b8l6w"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(1, 1, 0)
+emission_shape = 1
+emission_sphere_radius = 10.0
+angle_min = -179.99998
+angle_max = 180.00002
+gravity = Vector3(0, 0, 0)
+scale_min = 0.79999995
+scale_max = 1.1999999
+scale_curve = SubResource("CurveTexture_ay8kd")
+alpha_curve = SubResource("CurveTexture_xsb8q")
+anim_offset_max = 1.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_vp1gu"]
+particles_animation = true
+particles_anim_h_frames = 3
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_1chne"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.8, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_vp1gu"]
+curve = SubResource("Curve_1chne")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_xsb8q"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 10.0
+angle_min = -199.99998
+angle_max = 200.00002
+direction = Vector3(0, -1, 0)
+spread = 180.0
+initial_velocity_min = 150.0
+initial_velocity_max = 150.0
+gravity = Vector3(0, 600, 0)
+damping_min = 20.0
+damping_max = 20.0
+scale_min = 0.79999995
+scale_max = 1.1999999
+alpha_curve = SubResource("CurveTexture_vp1gu")
+anim_offset_max = 1.0
+
+[node name="StarSplat" type="Node2D" unique_id=391466167 node_paths=PackedStringArray("splat_particle", "splat_bits_particles")]
+z_index = 2000
+z_as_relative = false
+script = ExtResource("1_6mgim")
+splat_particle = NodePath("StarSplat")
+splat_bits_particles = NodePath("StarSplatBits")
+
+[node name="StarSplat" type="GPUParticles2D" parent="." unique_id=1147624173]
+material = SubResource("CanvasItemMaterial_1chne")
+emitting = false
+amount = 1
+texture = ExtResource("2_axckc")
+lifetime = 0.2
+one_shot = true
+use_fixed_seed = true
+seed = 3342684021
+process_material = SubResource("ParticleProcessMaterial_b8l6w")
+
+[node name="StarSplatBits" type="GPUParticles2D" parent="." unique_id=478672473]
+material = SubResource("CanvasItemMaterial_vp1gu")
+emitting = false
+amount = 10
+texture = ExtResource("3_axckc")
+lifetime = 0.2
+one_shot = true
+explosiveness = 1.0
+use_fixed_seed = true
+seed = 989257586
+draw_order = 0
+process_material = SubResource("ParticleProcessMaterial_xsb8q")

@@ -1,0 +1,254 @@
+[gd_scene format=3 uid="uid://coo60iihw5ynu"]
+
+[ext_resource type="Script" uid="uid://ds8evdwymvdph" path="res://vanilla/entities/plants/cherry_bomb/cherry_bomb.gd" id="1_cv1gq"]
+[ext_resource type="Texture2D" uid="uid://drwgx7wt1e17s" path="res://vanilla/entities/plants/cherry_bomb/images/CherryBomb_leaf3.png" id="1_ou82a"]
+[ext_resource type="Texture2D" uid="uid://lf01h6em72ax" path="res://vanilla/entities/plants/cherry_bomb/images/CherryBomb_leaf2tip.png" id="2_5g2bj"]
+[ext_resource type="Texture2D" uid="uid://dj66k1bgvvs5s" path="res://vanilla/entities/plants/cherry_bomb/images/CherryBomb_leaf2.png" id="3_u5q5u"]
+[ext_resource type="Texture2D" uid="uid://cmefnyb4fe8rw" path="res://vanilla/entities/plants/plantshadow.png" id="4_5g2bj"]
+[ext_resource type="Script" uid="uid://cj86so22qv281" path="res://vanilla/entities/effect_layer.gd" id="4_ou82a"]
+[ext_resource type="Texture2D" uid="uid://c4tuqp17atk0i" path="res://vanilla/entities/plants/cherry_bomb/images/CherryBomb_leaf1.png" id="4_vjk5m"]
+[ext_resource type="Texture2D" uid="uid://cqphih8qr66sn" path="res://vanilla/entities/plants/cherry_bomb/images/CherryBomb_leaf1tip.png" id="5_l0n6m"]
+[ext_resource type="Texture2D" uid="uid://diyd8jqp6hpom" path="res://vanilla/entities/plants/cherry_bomb/images/CherryBomb_leftstem.png" id="6_655b4"]
+[ext_resource type="Texture2D" uid="uid://b4lljwpe087o2" path="res://vanilla/entities/plants/cherry_bomb/images/CherryBomb_left1.png" id="7_eptsb"]
+[ext_resource type="Texture2D" uid="uid://ne7keffjgw2b" path="res://vanilla/entities/plants/cherry_bomb/images/CherryBomb_left3.png" id="8_vjk5m"]
+[ext_resource type="Texture2D" uid="uid://csyhjcij4uati" path="res://vanilla/entities/plants/cherry_bomb/images/CherryBomb_lefteye11.png" id="9_jqew7"]
+[ext_resource type="Texture2D" uid="uid://dqdsybgc68wix" path="res://vanilla/entities/plants/cherry_bomb/images/CherryBomb_lefteye21.png" id="10_rguum"]
+[ext_resource type="Texture2D" uid="uid://cktjhp7ckecbp" path="res://vanilla/entities/plants/cherry_bomb/images/CherryBomb_leftmouth1.png" id="11_c3nij"]
+[ext_resource type="Texture2D" uid="uid://bod6uqs3h3xvb" path="res://vanilla/entities/plants/cherry_bomb/images/CherryBomb_rightstem.png" id="12_fg45o"]
+[ext_resource type="Texture2D" uid="uid://taubwevv3vp8" path="res://vanilla/entities/plants/cherry_bomb/images/CherryBomb_right1.png" id="13_jkjnv"]
+[ext_resource type="Texture2D" uid="uid://dagupmiqa7c52" path="res://vanilla/entities/plants/cherry_bomb/images/CherryBomb_right3.png" id="14_l0n6m"]
+[ext_resource type="Texture2D" uid="uid://41ke75po6pmn" path="res://vanilla/entities/plants/cherry_bomb/images/CherryBomb_righteye11.png" id="15_cj6xf"]
+[ext_resource type="Texture2D" uid="uid://chkin0eggekq7" path="res://vanilla/entities/plants/cherry_bomb/images/CherryBomb_righteye21.png" id="16_y52fb"]
+[ext_resource type="Texture2D" uid="uid://cmjhdtalxca44" path="res://vanilla/entities/plants/cherry_bomb/images/CherryBomb_rightmouth1.png" id="17_ac7yx"]
+[ext_resource type="Animation" uid="uid://dqliy8xyt2nom" path="res://vanilla/entities/plants/cherry_bomb/animations/CherryBomb_explode.tres" id="18_tdgnb"]
+[ext_resource type="Animation" uid="uid://cvh2t8ett5vjh" path="res://vanilla/entities/plants/cherry_bomb/animations/CherryBomb_idle.tres" id="19_4md48"]
+
+[ext_resource type="Shader" path="res://vanilla/entities/effect_layer.gdshader" id="effect_shader"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_k3ii6"]
+_data = {
+&"CherryBomb_explode": ExtResource("18_tdgnb"),
+&"CherryBomb_idle": ExtResource("19_4md48")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_explode"]
+animation = &"CherryBomb_explode"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_explode"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_explode"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_explode"]
+graph_offset = Vector2(-135.31618, -33.23196)
+nodes/output/position = Vector2(520, 133.33333)
+nodes/Explode/node = SubResource("AnimationNodeAnimation_explode")
+nodes/Explode/position = Vector2(-80, 100)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_explode")
+nodes/TimeSeek/position = Vector2(173.33333, 106.666664)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_explode")
+nodes/TimeScale/position = Vector2(340, 100)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Explode", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_idle"]
+animation = &"CherryBomb_idle"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_655b4"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_idle"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_idle"]
+graph_offset = Vector2(-203.95415, 14.62856)
+nodes/output/position = Vector2(546.6667, 93.333336)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_idle")
+nodes/Animation/position = Vector2(-80, 100)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_idle")
+nodes/TimeSeek/position = Vector2(140, 100)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_655b4")
+nodes/TimeScale/position = Vector2(360, 93.333336)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Animation", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_start"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_explode"]
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Explode"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_cherry"]
+states/Explode/node = SubResource("AnimationNodeBlendTree_explode")
+states/Explode/position = Vector2(520.6667, 100)
+states/Idle/node = SubResource("AnimationNodeBlendTree_idle")
+states/Idle/position = Vector2(356.66666, 101.03703)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_start"), "Idle", "Explode", SubResource("AnimationNodeStateMachineTransition_explode")]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_root"]
+nodes/output/position = Vector2(340, 100)
+nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_cherry")
+nodes/StateMachine/position = Vector2(80, 100)
+node_connections = [&"output", 0, &"StateMachine"]
+
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial_1"]
+resource_local_to_scene = true
+shader = ExtResource("effect_shader")
+
+[node name="CherryBomb" type="Node2D" unique_id=8903502 node_paths=PackedStringArray("powie_marker", "body", "shadow", "animation_player", "animation_tree")]
+script = ExtResource("1_cv1gq")
+powie_marker = NodePath("Body/BodyCorrect/PowieMarker")
+body = NodePath("Body")
+shadow = NodePath("Shadow")
+animation_player = NodePath("AnimationPlayer")
+animation_tree = NodePath("AnimationTree")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=85900556]
+libraries/ = SubResource("AnimationLibrary_k3ii6")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1036631993]
+deterministic = false
+tree_root = SubResource("AnimationNodeBlendTree_root")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/StateMachine/Explode/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Explode/TimeScale/scale = 1.0
+parameters/StateMachine/Idle/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Idle/TimeScale/scale = 1.0
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1047228748]
+texture = ExtResource("4_5g2bj")
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=653103564]
+script = ExtResource("4_ou82a")
+effect_material = SubResource("EffectMaterial_1")
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=519555981]
+position = Vector2(-42.696533, -60.858482)
+
+[node name="Anim_explode" type="Sprite2D" parent="Body/BodyCorrect" unique_id=851276460]
+visible = false
+centered = false
+
+[node name="Anim_idle" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1640702570]
+centered = false
+
+[node name="CherryBomb_leftstem" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1029281955]
+position = Vector2(30.818977, 16.918978)
+rotation = 0.494
+scale = Vector2(0.598, 0.598)
+texture = ExtResource("6_655b4")
+centered = false
+
+[node name="CherryBomb_left1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1244053567]
+position = Vector2(2.8328524, 29.732853)
+rotation = 0.012291899
+scale = Vector2(0.84263486, 0.84263486)
+texture = ExtResource("7_eptsb")
+centered = false
+
+[node name="CherryBomb_left3" type="Sprite2D" parent="Body/BodyCorrect" unique_id=615998167]
+visible = false
+position = Vector2(-12.4, 5.3)
+rotation = 0.171
+scale = Vector2(1.037, 1.003)
+texture = ExtResource("8_vjk5m")
+centered = false
+
+[node name="CherryBomb_lefteye11" type="Sprite2D" parent="Body/BodyCorrect" unique_id=234148942]
+position = Vector2(7.2328525, 40.694893)
+scale = Vector2(0.83701444, 0.83701444)
+texture = ExtResource("9_jqew7")
+centered = false
+
+[node name="CherryBomb_lefteye21" type="Sprite2D" parent="Body/BodyCorrect" unique_id=177692364]
+position = Vector2(20.756937, 43.475918)
+scale = Vector2(0.83701444, 0.83701444)
+texture = ExtResource("10_rguum")
+centered = false
+
+[node name="CherryBomb_leftmouth1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=2089753492]
+position = Vector2(7.751831, 52.9)
+scale = Vector2(0.8496859, 0.83701444)
+texture = ExtResource("11_c3nij")
+centered = false
+
+[node name="CherryBomb_rightstem" type="Sprite2D" parent="Body/BodyCorrect" unique_id=645748132]
+position = Vector2(34.462044, 21.356936)
+rotation = -0.025277467
+scale = Vector2(0.5, 0.5)
+skew = -0.023722531
+texture = ExtResource("12_fg45o")
+centered = false
+
+[node name="CherryBomb_right1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1766582601]
+position = Vector2(43.937958, 30.494894)
+scale = Vector2(0.8480655, 0.8480655)
+texture = ExtResource("13_jkjnv")
+centered = false
+
+[node name="CherryBomb_right3" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1961198773]
+visible = false
+position = Vector2(26.2, 23.3)
+rotation = -0.271
+scale = Vector2(1.116, 1.116)
+texture = ExtResource("14_l0n6m")
+centered = false
+
+[node name="CherryBomb_righteye11" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1224588386]
+position = Vector2(67.6051, 41.437958)
+scale = Vector2(0.83701444, 0.83701444)
+texture = ExtResource("15_cj6xf")
+centered = false
+
+[node name="CherryBomb_righteye21" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1533981232]
+position = Vector2(51.037956, 45.5)
+scale = Vector2(0.8424451, 0.8424451)
+texture = ExtResource("16_y52fb")
+centered = false
+
+[node name="CherryBomb_rightmouth1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1352297194]
+position = Vector2(63.462044, 50.843063)
+scale = Vector2(0.91142285, 0.83701444)
+texture = ExtResource("17_ac7yx")
+centered = false
+
+[node name="CherryBomb_leaf3" type="Sprite2D" parent="Body/BodyCorrect" unique_id=929490945]
+position = Vector2(37.16715, 10.232853)
+rotation = 0.24537848
+scale = Vector2(0.80362046, 0.799)
+skew = -0.07478802
+texture = ExtResource("1_ou82a")
+centered = false
+
+[node name="CherryBomb_leaf2tip" type="Sprite2D" parent="Body/BodyCorrect" unique_id=559633943]
+position = Vector2(24.594894, 9.42919)
+rotation = -0.23513764
+scale = Vector2(0.78008765, 0.8189123)
+skew = -0.03601443
+texture = ExtResource("2_5g2bj")
+centered = false
+
+[node name="CherryBomb_leaf2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=304120241]
+position = Vector2(25.65183, 6.5481687)
+rotation = -0.12090456
+scale = Vector2(0.78913873, 0.8116715)
+skew = -0.05511654
+texture = ExtResource("3_u5q5u")
+centered = false
+
+[node name="CherryBomb_leaf1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=67614967]
+position = Vector2(23.743063, 13.375916)
+rotation = -0.026583798
+scale = Vector2(0.8, 0.801)
+skew = 0.04611654
+texture = ExtResource("4_vjk5m")
+centered = false
+
+[node name="CherryBomb_leaf1tip" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1997426421]
+position = Vector2(17.818977, 15.162042)
+rotation = -0.10137182
+scale = Vector2(0.80543065, 0.84384686)
+skew = 0.047065485
+texture = ExtResource("5_l0n6m")
+centered = false
+
+[node name="PowieMarker" type="Marker2D" parent="Body/BodyCorrect" unique_id=433023354]
+position = Vector2(42.696533, 40.858482)

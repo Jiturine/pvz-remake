@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://6nf0dv3isyo3"]
+
+[ext_resource type="Script" uid="uid://djsng777sy81g" path="res://vanilla/global/shared_content/garden_water_pot/garden_water_pot.gd" id="1_u3klp"]
+[ext_resource type="Animation" uid="uid://rl5hnreqvsde" path="res://vanilla/global/shared_content/garden_water_pot/animations/Pot_waterplants.tres" id="2_kl3ow"]
+[ext_resource type="Texture2D" uid="uid://clkems8i7ksdi" path="res://vanilla/entities/plants/flower_pot/images/Pot_shadow.png" id="3_26705"]
+[ext_resource type="Script" uid="uid://cj86so22qv281" path="res://vanilla/entities/effect_layer.gd" id="4_i21r4"]
+[ext_resource type="Texture2D" uid="uid://7wako6qdcv1h" path="res://vanilla/global/shared_content/garden_water_pot/images/Pot_water_base.png" id="5_h5rjr"]
+[ext_resource type="Texture2D" uid="uid://cw35m4ogxxo1r" path="res://vanilla/global/shared_content/garden_water_pot/images/Pot_water_top.png" id="6_exi3w"]
+[ext_resource type="Shader" uid="uid://bitoyqv4otqyw" path="res://vanilla/entities/effect_layer.gdshader" id="effect_shader"]
+[ext_resource type="Texture2D" uid="uid://db7umlw271v5" path="res://vanilla/global/shared_content/garden_water_pot/images/Pot_water_top_glow.png" id="happy_glow"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_Pot_waterplants"]
+_data = {
+&"Idle": ExtResource("2_kl3ow")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_yhlwq"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_swh4x"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_kq7g1"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_e8vfv"]
+graph_offset = Vector2(-446.42422, 73.15151)
+nodes/Idle/node = SubResource("AnimationNodeAnimation_yhlwq")
+nodes/Idle/position = Vector2(-200, 120)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_swh4x")
+nodes/TimeScale/position = Vector2(133.33333, 120)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_kq7g1")
+nodes/TimeSeek/position = Vector2(-40, 106.666664)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"TimeSeek", &"TimeSeek", 0, &"Idle"]
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial_1"]
+resource_local_to_scene = true
+shader = ExtResource("effect_shader")
+shader_parameter/blend_multiply = Color(1, 1, 1, 1)
+shader_parameter/blend_add = Color(0, 0, 0, 0)
+shader_parameter/blend_texture_add = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_0 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_1 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_2 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_3 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_4 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_5 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_6 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_7 = Color(0, 0, 0, 0)
+shader_parameter/washed_out_strength = 0.0
+shader_parameter/washed_out_luminosity = 1.8
+shader_parameter/washed_out_saturation = 0.2
+
+[sub_resource type="CanvasItemMaterial" id="HappyAdditive"]
+blend_mode = 1
+
+[node name="Pot" type="Node2D" unique_id=499917738 node_paths=PackedStringArray("plant_marker", "happy_glow")]
+script = ExtResource("1_u3klp")
+plant_marker = NodePath("Body/BodyCorrect/PlantMarker")
+happy_glow = NodePath("HappyGlow")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=60246283]
+libraries/ = SubResource("AnimationLibrary_Pot_waterplants")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=2004117053]
+deterministic = false
+tree_root = SubResource("AnimationNodeBlendTree_e8vfv")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeScale/scale = 0.0
+parameters/TimeSeek/seek_request = -1.0
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=319636304]
+texture = ExtResource("3_26705")
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=301421981]
+script = ExtResource("4_i21r4")
+effect_material = SubResource("EffectMaterial_1")
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=830747172]
+position = Vector2(-39.889496, -59.83423)
+
+[node name="Pot_bottom" type="Sprite2D" parent="Body/BodyCorrect" unique_id=185945647]
+position = Vector2(-2.567268, 46.06005)
+scale = Vector2(0.8, 0.8262345)
+texture = ExtResource("5_h5rjr")
+centered = false
+
+[node name="Pot_top" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1495157055]
+position = Vector2(-5.6, 3.9636598)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("6_exi3w")
+centered = false
+
+[node name="PlantMarker" type="Marker2D" parent="Body/BodyCorrect" unique_id=274609090]
+position = Vector2(39.93506, 38.660538)
+
+[node name="HappyGlow" type="Sprite2D" parent="." unique_id=1915717446]
+visible = false
+material = SubResource("HappyAdditive")
+position = Vector2(0, 2)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("happy_glow")

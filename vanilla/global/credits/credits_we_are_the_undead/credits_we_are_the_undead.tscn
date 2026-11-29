@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://do3jge2cln5if"]
+
+[ext_resource type="Texture2D" uid="uid://6qomx0lgimjh" path="res://vanilla/global/credits/credits_we_are_the_undead/images/Store_SpeechBubble2.png" id="1_5l46w"]
+[ext_resource type="Texture2D" uid="uid://b2ngmt3lv5nqe" path="res://vanilla/global/credits/credits_we_are_the_undead/images/Store_SpeechBubble.png" id="2_jal5s"]
+[ext_resource type="Texture2D" uid="uid://fk05cc27tjkf" path="res://vanilla/global/credits/credits_we_are_the_undead/images/Credits_wearetheundead.png" id="3_on1ky"]
+[ext_resource type="Animation" uid="uid://cs3htfa50xf3g" path="res://vanilla/global/credits/credits_we_are_the_undead/animations/SoUndead.tres" id="4_5l46w"]
+[ext_resource type="Animation" uid="uid://gsn6pbportnt" path="res://vanilla/global/credits/credits_we_are_the_undead/animations/Undead.tres" id="5_cdg3c"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fuck"]
+_data = {
+&"SoUndead": ExtResource("4_5l46w"),
+&"Undead": ExtResource("5_cdg3c")
+}
+
+[node name="Credits_WeAreTheUndead" type="Node2D" unique_id=1947886205]
+
+[node name="Attacher__Zombie1" type="Sprite2D" parent="." unique_id=515559925]
+position = Vector2(68.4, 399.4)
+centered = false
+
+[node name="Attacher__Zombie2" type="Sprite2D" parent="." unique_id=1967483605]
+position = Vector2(330.3, 44.4)
+rotation = 3.142
+skew = -3.142
+centered = false
+
+[node name="Attacher__Zombie3" type="Sprite2D" parent="." unique_id=72711301]
+position = Vector2(305.4, 371.4)
+centered = false
+
+[node name="Attacher__Zombie4" type="Sprite2D" parent="." unique_id=1926641613]
+position = Vector2(488.3, 173.4)
+rotation = 3.142
+skew = -3.142
+centered = false
+
+[node name="Attacher__Zombie5" type="Sprite2D" parent="." unique_id=926148105]
+position = Vector2(689.4, 15.4)
+centered = false
+
+[node name="Attacher__Zombie6" type="Sprite2D" parent="." unique_id=1532076491]
+position = Vector2(671.4, 428.4)
+centered = false
+
+[node name="Attacher__Zombie62" type="Sprite2D" parent="." unique_id=792386192]
+position = Vector2(123.3, 25.4)
+rotation = 3.142
+skew = -3.142
+centered = false
+
+[node name="Attacher__Zombie7" type="Sprite2D" parent="." unique_id=1012929782]
+position = Vector2(751.6, 185.8)
+rotation = 3.142
+skew = -3.142
+centered = false
+
+[node name="Attacher__Zombie72" type="Sprite2D" parent="." unique_id=379584415]
+position = Vector2(292.7, 404.8)
+rotation = 3.142
+skew = -3.142
+centered = false
+
+[node name="Attacher__Zombie8" type="Sprite2D" parent="." unique_id=600845123]
+position = Vector2(411.4, 6.4)
+centered = false
+
+[node name="Attacher__Zombie9" type="Sprite2D" parent="." unique_id=2095370366]
+position = Vector2(651.3, 177.4)
+rotation = 3.142
+skew = -3.142
+centered = false
+
+[node name="Attacher__Zombie92" type="Sprite2D" parent="." unique_id=731334002]
+position = Vector2(422.3, 225.4)
+rotation = 3.142
+skew = -3.142
+centered = false
+
+[node name="Bubble1" type="Sprite2D" parent="." unique_id=1564292869]
+position = Vector2(523.5, 47.3)
+rotation = 3.142
+scale = Vector2(0.922, 0.499)
+skew = -3.142
+texture = ExtResource("1_5l46w")
+centered = false
+
+[node name="Bubbletext1" type="Sprite2D" parent="." unique_id=1312603205]
+position = Vector2(397.9, 66.7)
+scale = Vector2(0.8, 0.8)
+centered = false
+
+[node name="Bubble2" type="Sprite2D" parent="." unique_id=1389694084]
+position = Vector2(236.3, 210.6)
+scale = Vector2(0.915, 0.499)
+texture = ExtResource("1_5l46w")
+centered = false
+
+[node name="Bubbletext2" type="Sprite2D" parent="." unique_id=1986365581]
+position = Vector2(368, 231.1)
+scale = Vector2(0.8, 0.8)
+centered = false
+
+[node name="Bubble3" type="Sprite2D" parent="." unique_id=1116982727]
+position = Vector2(492.3, 302.4)
+scale = Vector2(1.079, 0.422)
+texture = ExtResource("2_jal5s")
+centered = false
+
+[node name="Bubbletext3" type="Sprite2D" parent="." unique_id=345641015]
+position = Vector2(647.1, 318)
+scale = Vector2(0.8, 0.8)
+centered = false
+
+[node name="ShakyText" type="Sprite2D" parent="." unique_id=888036988]
+position = Vector2(32.5, 463)
+texture = ExtResource("3_on1ky")
+centered = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=320860542]
+libraries/ = SubResource("AnimationLibrary_fuck")

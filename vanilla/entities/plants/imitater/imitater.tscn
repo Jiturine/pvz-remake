@@ -1,0 +1,219 @@
+[gd_scene format=3 uid="uid://bdbodclvahrsx"]
+
+[ext_resource type="Script" uid="uid://cjghmbt6ynwo3" path="res://vanilla/entities/plants/imitater/imitater.gd" id="1_aqf6g"]
+[ext_resource type="Animation" uid="uid://cstpwnqkbds5u" path="res://vanilla/entities/plants/imitater/animations/Imitater_blink.tres" id="1_t8e0w"]
+[ext_resource type="Animation" uid="uid://cr0gaqasn4pdt" path="res://vanilla/entities/plants/imitater/animations/Imitater_explode.tres" id="2_aqf6g"]
+[ext_resource type="Animation" uid="uid://cr3h02gjb6ith" path="res://vanilla/entities/plants/imitater/animations/Imitater_idle.tres" id="3_g2pp7"]
+[ext_resource type="Texture2D" uid="uid://cmefnyb4fe8rw" path="res://vanilla/entities/plants/plantshadow.png" id="4_cu18a"]
+[ext_resource type="Script" uid="uid://cj86so22qv281" path="res://vanilla/entities/effect_layer.gd" id="5_sb84f"]
+[ext_resource type="Texture2D" uid="uid://lcd2sgxhslkl" path="res://vanilla/entities/plants/imitater/images/Imitater_root2.png" id="6_blga6"]
+[ext_resource type="Texture2D" uid="uid://cac2nsd4g72v2" path="res://vanilla/entities/plants/imitater/images/Imitater_root3.png" id="7_tbko4"]
+[ext_resource type="Texture2D" uid="uid://d21sxvbkinw5x" path="res://vanilla/entities/plants/imitater/images/Imitater_body.png" id="8_exr1v"]
+[ext_resource type="Texture2D" uid="uid://c8v7pr4010nhr" path="res://vanilla/entities/plants/imitater/images/Imitater_blink1.png" id="9_rvwg1"]
+[ext_resource type="Texture2D" uid="uid://b11e001vudruo" path="res://vanilla/entities/plants/imitater/images/Imitater_root1.png" id="10_22x5i"]
+[ext_resource type="Texture2D" uid="uid://dr37j7y6jomjl" path="res://vanilla/entities/plants/imitater/images/Imitater_hat.png" id="11_751fc"]
+
+[ext_resource type="Shader" path="res://vanilla/entities/effect_layer.gdshader" id="effect_shader"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0w71l"]
+_data = {
+&"Blink": ExtResource("1_t8e0w"),
+&"Explode": ExtResource("2_aqf6g"),
+&"Idle": ExtResource("3_g2pp7")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0w71l"]
+animation = &"Explode"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_rsn5j"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_myj5l"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_0w71l"]
+graph_offset = Vector2(-573, -27)
+nodes/Explode/node = SubResource("AnimationNodeAnimation_0w71l")
+nodes/Explode/position = Vector2(-240, 120)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_myj5l")
+nodes/TimeSeek/position = Vector2(-80, 120)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_rsn5j")
+nodes/TimeScale/position = Vector2(100, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Explode", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0vh6l"]
+animation = &"Blink"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_0w71l"]
+sync = true
+mix_mode = 1
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_u7lab"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_rsn5j"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_myj5l"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_58nqt"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_qvv37"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_yd7j0"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_u7lab"]
+graph_offset = Vector2(-447.98508, -100.35799)
+nodes/output/position = Vector2(620, 160)
+nodes/Idle/node = SubResource("AnimationNodeAnimation_myj5l")
+nodes/Idle/position = Vector2(-200, 20)
+nodes/IdleTimeSeek/node = SubResource("AnimationNodeTimeSeek_qvv37")
+nodes/IdleTimeSeek/position = Vector2(-40, 20)
+nodes/IdleTimeScale/node = SubResource("AnimationNodeTimeScale_58nqt")
+nodes/IdleTimeScale/position = Vector2(120, 20)
+nodes/BlinkOneShot/node = SubResource("AnimationNodeOneShot_0w71l")
+nodes/BlinkOneShot/position = Vector2(280, 80)
+nodes/Blink/node = SubResource("AnimationNodeAnimation_0vh6l")
+nodes/Blink/position = Vector2(-200, 220)
+nodes/BlinkTimeSeek/node = SubResource("AnimationNodeTimeSeek_rsn5j")
+nodes/BlinkTimeSeek/position = Vector2(-60, 220)
+nodes/BlinkTimeScale/node = SubResource("AnimationNodeTimeScale_u7lab")
+nodes/BlinkTimeScale/position = Vector2(100, 220)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_yd7j0")
+nodes/TimeScale/position = Vector2(460, 140)
+node_connections = [&"output", 0, &"TimeScale", &"IdleTimeSeek", 0, &"Idle", &"IdleTimeScale", 0, &"IdleTimeSeek", &"BlinkOneShot", 0, &"IdleTimeScale", &"BlinkOneShot", 1, &"BlinkTimeScale", &"BlinkTimeSeek", 0, &"Blink", &"BlinkTimeScale", 0, &"BlinkTimeSeek", &"TimeScale", 0, &"BlinkOneShot"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_rsn5j"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_0vh6l"]
+advance_mode = 2
+advance_expression = "animation_state == AnimationState.Explode"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_58nqt"]
+states/Explode/node = SubResource("AnimationNodeBlendTree_0w71l")
+states/Explode/position = Vector2(335, 149)
+states/Idle/node = SubResource("AnimationNodeBlendTree_u7lab")
+states/Idle/position = Vector2(325, 66)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_rsn5j"), "Idle", "Explode", SubResource("AnimationNodeStateMachineTransition_0vh6l")]
+graph_offset = Vector2(-125, -176)
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_qvv37"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_0vh6l"]
+graph_offset = Vector2(-428.49533, 53.567566)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_qvv37")
+nodes/TimeScale/position = Vector2(108.66386, 160.63097)
+nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_58nqt")
+nodes/StateMachine/position = Vector2(-140, 180)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"StateMachine"]
+
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial_1"]
+resource_local_to_scene = true
+shader = ExtResource("effect_shader")
+
+[node name="Imitater" type="Node2D" unique_id=1717357320 node_paths=PackedStringArray("morph_effect_marker", "body", "shadow", "animation_player", "animation_tree")]
+script = ExtResource("1_aqf6g")
+morph_effect_marker = NodePath("Body/BodyCorrect/morph_effect_marker")
+body = NodePath("Body")
+shadow = NodePath("Shadow")
+animation_player = NodePath("AnimationPlayer")
+animation_tree = NodePath("AnimationTree")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=244488357]
+libraries/ = SubResource("AnimationLibrary_0w71l")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1339123016]
+deterministic = false
+tree_root = SubResource("AnimationNodeBlendTree_0vh6l")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeScale/scale = 1.0
+parameters/StateMachine/Explode/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Explode/TimeScale/scale = 1.0
+parameters/StateMachine/Idle/IdleTimeSeek/seek_request = -1.0
+parameters/StateMachine/Idle/IdleTimeScale/scale = 1.0
+parameters/StateMachine/Idle/BlinkOneShot/active = false
+parameters/StateMachine/Idle/BlinkOneShot/internal_active = false
+parameters/StateMachine/Idle/BlinkOneShot/request = 0
+parameters/StateMachine/Idle/BlinkTimeSeek/seek_request = -1.0
+parameters/StateMachine/Idle/BlinkTimeScale/scale = 1.25
+parameters/StateMachine/Idle/TimeScale/scale = 1.0
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=2022890819]
+texture = ExtResource("4_cu18a")
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=348203646]
+script = ExtResource("5_sb84f")
+effect_material = SubResource("EffectMaterial_1")
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=1503848173]
+position = Vector2(-41.225727, -68.32663)
+
+[node name="Imitater_root4" type="Sprite2D" parent="Body/BodyCorrect" unique_id=431606873]
+position = Vector2(64.51535, 51.230698)
+rotation = 2.5420096
+scale = Vector2(0.81715345, 0.8051535)
+skew = -3.1613069
+texture = ExtResource("6_blga6")
+centered = false
+
+[node name="Imitater_root3" type="Sprite2D" parent="Body/BodyCorrect" unique_id=899952555]
+position = Vector2(59.415348, 31.4)
+rotation = 0.27108863
+scale = Vector2(0.818307, 0.8058465)
+skew = 0.017306961
+texture = ExtResource("7_tbko4")
+centered = false
+
+[node name="Imitater_root2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=179097181]
+position = Vector2(17.830696, 46.753956)
+rotation = 0.03990187
+scale = Vector2(0.8191535, 0.8058465)
+skew = 0.012
+texture = ExtResource("6_blga6")
+centered = false
+
+[node name="Anim_face" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1487829709]
+position = Vector2(22.346043, 3.284652)
+rotation = 0.075767405
+scale = Vector2(0.822307, 0.8058465)
+skew = 0.009
+texture = ExtResource("8_exr1v")
+centered = false
+
+[node name="Anim_face_correct" type="Node2D" parent="Body/BodyCorrect/Anim_face" unique_id=1543388372]
+position = Vector2(-21.624998, -4.5177)
+scale = Vector2(1.25, 1.2210013)
+
+[node name="Imitater_blink" type="Sprite2D" parent="Body/BodyCorrect/Anim_face/Anim_face_correct" unique_id=2144799953]
+visible = false
+position = Vector2(26.9, 13.4)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("9_rvwg1")
+centered = false
+
+[node name="Imitater_root1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1150242883]
+position = Vector2(16.761393, 28.82326)
+rotation = -0.031563323
+scale = Vector2(0.83515346, 0.8048465)
+skew = -0.07791613
+texture = ExtResource("10_22x5i")
+centered = false
+
+[node name="Imitater_hat" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1524275616]
+position = Vector2(20.776741, -0.14604416)
+rotation = 0.075767405
+scale = Vector2(0.8443861, 0.7732279)
+skew = 0.009
+texture = ExtResource("11_751fc")
+centered = false
+
+[node name="Imitater_spin" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1237652668]
+visible = false
+centered = false
+
+[node name="Imitater_explode" type="Sprite2D" parent="Body/BodyCorrect" unique_id=180461730]
+visible = false
+centered = false
+
+[node name="morph_effect_marker" type="Marker2D" parent="Body/BodyCorrect" unique_id=1657345101]
+position = Vector2(40.98922, 38.823708)

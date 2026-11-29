@@ -1,0 +1,73 @@
+[gd_resource type="Resource" script_class="SurvivalLevelDefinition" format=3]
+
+[ext_resource type="Script" path="res://vanilla/level/survival/survival_level_definition.gd" id="1"]
+[ext_resource type="Script" path="res://vanilla/level/survival/survival_level.gd" id="2"]
+
+[ext_resource type="Texture2D" path="res://vanilla/level/survival/Survival_Thumbnails.jpg" id="3_thumbnail"]
+
+[ext_resource type="Script" path="res://vanilla/level/rules/lawn_battle_rule/lawn_battle_rule_config.gd" id="ConfigLawnBattleRuleConfig"]
+[ext_resource type="Script" path="res://vanilla/level/rules/wave_rule/survival_wave_rule_config.gd" id="ConfigWaveRuleConfig"]
+[ext_resource type="Script" path="res://vanilla/level/rules/zombie_loot_rule/zombie_loot_rule_config.gd" id="ConfigZombieLootRuleConfig"]
+[ext_resource type="Script" path="res://vanilla/level/rules/lawn_mower_rule/lawn_mower_rule_config.gd" id="ConfigLawnMowerRuleConfig"]
+[ext_resource type="Script" path="res://vanilla/level/rules/rake_rule/rake_rule_config.gd" id="ConfigRakeRuleConfig"]
+[ext_resource type="Script" path="res://vanilla/level/rules/sky_sun_rule/sky_sun_rule_config.gd" id="ConfigSkySunRuleConfig"]
+[ext_resource type="Script" path="res://vanilla/level/rules/pool_ambush_rule/pool_ambush_rule_config.gd" id="ConfigPoolAmbushRuleConfig"]
+[ext_resource type="Script" path="res://vanilla/level/lawn_battle/lawn_battle_config.gd" id="BattleConfig"]
+
+[sub_resource type="Resource" id="Rule1"]
+script = ExtResource("ConfigLawnBattleRuleConfig")
+rule_id = &"vanilla:house_entry"
+
+[sub_resource type="Resource" id="Rule2"]
+script = ExtResource("ConfigWaveRuleConfig")
+
+[sub_resource type="Resource" id="Rule3"]
+script = ExtResource("ConfigZombieLootRuleConfig")
+plant_pool = Array[StringName]([&"peashooter", &"sunflower", &"cherry_bomb", &"wallnut", &"repeater", &"potato_mine", &"snow_pea", &"chomper", &"puff_shroom", &"sun_shroom", &"fume_shroom", &"grave_buster", &"hypno_shroom", &"scaredy_shroom", &"ice_shroom", &"doom_shroom", &"lilypad", &"squash", &"threepeater", &"tangle_kelp", &"jalapeno", &"spikeweed", &"torchwood", &"tallnut", &"sea_shroom", &"plantern", &"cactus", &"blover", &"split_pea", &"starfruit", &"pumpkin", &"magnet_shroom", &"cabbage_pult", &"kernel_pult", &"coffee_bean", &"garlic", &"umbrella_leaf", &"melon_pult"])
+plant_chance = 0.0001
+chocolate_chance = 0.0003
+
+
+[sub_resource type="Resource" id="Rule4"]
+script = ExtResource("ConfigLawnMowerRuleConfig")
+
+
+[sub_resource type="Resource" id="Rule5"]
+script = ExtResource("ConfigRakeRuleConfig")
+
+active_rows = Array[int]([0, 1, 4])
+
+[sub_resource type="Resource" id="Rule6"]
+script = ExtResource("ConfigSkySunRuleConfig")
+
+
+[sub_resource type="Resource" id="Rule7"]
+script = ExtResource("ConfigPoolAmbushRuleConfig")
+
+
+[sub_resource type="Resource" id="Battle"]
+script = ExtResource("BattleConfig")
+initial_sun = 50
+max_card_slot_num = 6
+field_name = &"backyard_day"
+location_title = "{player_name}的后院"
+bgm_name = &"watery_graves"
+mushrooms_sleep = true
+upgrade_cost_increment = 50
+rules = Array[ExtResource("ConfigLawnBattleRuleConfig")]([SubResource("Rule1"), SubResource("Rule2"), SubResource("Rule3"), SubResource("Rule4"), SubResource("Rule5"), SubResource("Rule6"), SubResource("Rule7")])
+[sub_resource type="AtlasTexture" id="Thumbnail"]
+atlas = ExtResource("3_thumbnail")
+region = Rect2(800, 0, 80, 65)
+
+[resource]
+script = ExtResource("1")
+id = &"survival_pool_endless"
+required_trophies = 10
+display_name = "生存模式：泳池（无尽）"
+level_script = ExtResource("2")
+battle_config = SubResource("Battle")
+thumbnail = SubResource("Thumbnail")
+flag_goal = 0
+waves_per_round = 20
+first_round_zombies = Array[StringName]([&"normal_zombie", &"conehead_zombie", &"buckethead_zombie"])
+candidate_pool = Array[StringName]([&"normal_zombie", &"conehead_zombie", &"pole_vaulting_zombie", &"buckethead_zombie", &"newspaper_zombie", &"screen_door_zombie", &"football_zombie", &"dancing_zombie", &"snorkel_zombie", &"zomboni", &"dolphin_rider_zombie", &"jack_in_the_box_zombie", &"balloon_zombie", &"digger_zombie", &"pogo_zombie", &"bungee_zombie", &"ladder_zombie", &"catapult_zombie", &"gargantuar"])

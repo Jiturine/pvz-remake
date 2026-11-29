@@ -1,0 +1,124 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://vanilla/entities/zombies/zomboss/particles/boss_spit_fire/boss_spit_fire.gd" id="script"]
+
+[ext_resource type="Texture2D" path="res://vanilla/entities/zombies/zomboss/particles/boss_spit_fire/Zombie_boss_fireball_particles.png" id="tex0"]
+
+[ext_resource type="Texture2D" path="res://vanilla/entities/zombies/zomboss/particles/boss_spit_fire/Zombie_boss_fireball_particles.png" id="tex1"]
+
+[sub_resource type="Gradient" id="alpha0"]
+offsets = PackedFloat32Array(0.8, 1)
+colors = PackedColorArray(1, 1, 1, 1.0, 1, 1, 1, 0.0)
+
+[sub_resource type="GradientTexture1D" id="ramp0"]
+gradient = SubResource("alpha0")
+
+[sub_resource type="Curve" id="scale0"]
+max_value = 1
+_data = [Vector2(0, 0.1), 0.0, 0.0, 1, 1, Vector2(0.5, 1.0), 0.0, 0.0, 1, 1]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="scale_tex0"]
+curve = SubResource("scale0")
+
+[sub_resource type="Curve" id="system_alpha0"]
+_data = [Vector2(0, 1), 0.0, 0.0, 1, 1, Vector2(1, 1), 0.0, 0.0, 1, 1]
+point_count = 2
+
+[sub_resource type="ParticleProcessMaterial" id="mat0"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(40.0, 25.0, 0)
+direction = Vector3(-0.9931506043228762, 0.11684124756739714, 0)
+spread = 0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 285.2873794770615
+initial_velocity_max = 285.2873794770615
+angular_velocity_min = -50.0
+angular_velocity_max = 50.0
+scale_curve = SubResource("scale_tex0")
+color_ramp = SubResource("ramp0")
+anim_offset_min = 0.0
+anim_offset_max = 1.0
+
+[sub_resource type="CanvasItemMaterial" id="atlas0"]
+blend_mode = 0
+particles_animation = true
+particles_anim_h_frames = 2
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="alpha1"]
+offsets = PackedFloat32Array(0.8, 1)
+colors = PackedColorArray(1, 1, 1, 1.0, 1, 1, 1, 0.0)
+
+[sub_resource type="GradientTexture1D" id="ramp1"]
+gradient = SubResource("alpha1")
+
+[sub_resource type="Curve" id="scale1"]
+max_value = 1
+_data = [Vector2(0, 0.1), 0.0, 0.0, 1, 1, Vector2(0.5, 1.0), 0.0, 0.0, 1, 1]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="scale_tex1"]
+curve = SubResource("scale1")
+
+[sub_resource type="Curve" id="system_alpha1"]
+_data = [Vector2(0, 1), 0.0, 0.0, 1, 1, Vector2(1, 1), 0.0, 0.0, 1, 1]
+point_count = 2
+
+[sub_resource type="ParticleProcessMaterial" id="mat1"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(40.0, 25.0, 0)
+direction = Vector3(-0.9931506043228762, 0.11684124756739714, 0)
+spread = 0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 342.3448553724738
+initial_velocity_max = 342.3448553724738
+angular_velocity_min = -30.0
+angular_velocity_max = 30.0
+scale_curve = SubResource("scale_tex1")
+color_ramp = SubResource("ramp1")
+anim_offset_min = 0.0
+anim_offset_max = 1.0
+
+[sub_resource type="CanvasItemMaterial" id="atlas1"]
+blend_mode = 0
+particles_animation = true
+particles_anim_h_frames = 2
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[node name="BossSpitFire" type="Node2D" node_paths=PackedStringArray("emitters")]
+z_index = 2001
+script = ExtResource("script")
+emitters = [NodePath("Emitter0"), NodePath("Emitter1")]
+emission_times = Array[float]([1.0, 1.0])
+system_durations = Array[float]([2.5, 2.5])
+system_alpha_curves = Array[Curve]([SubResource("system_alpha0"), SubResource("system_alpha1")])
+duration = 1.3
+
+[node name="Emitter0" type="GPUParticles2D" parent="."]
+emitting = false
+material = SubResource("atlas0")
+amount = 12
+lifetime = 0.3
+one_shot = false
+explosiveness = 0.0
+local_coords = false
+process_material = SubResource("mat0")
+texture = ExtResource("tex0")
+
+[node name="Emitter1" type="GPUParticles2D" parent="."]
+emitting = false
+material = SubResource("atlas1")
+amount = 10
+lifetime = 0.25
+one_shot = false
+explosiveness = 0.0
+local_coords = false
+process_material = SubResource("mat1")
+texture = ExtResource("tex1")

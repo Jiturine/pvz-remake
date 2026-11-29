@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cd7xfqqi05850"]
+
+[ext_resource type="PackedScene" path="res://vanilla/cards/normal_card.tscn" id="1_cpfno"]
+[ext_resource type="Texture2D" uid="uid://bpqx6v7rxj2o4" path="res://vanilla/entities/plants/jalapeno/card_portrait.png" id="2_nqj4n"]
+
+[node name="Card" unique_id=54760021 instance=ExtResource("1_cpfno") node_paths=PackedStringArray("portrait")]
+portrait = NodePath("Background/Entity")
+
+[node name="Entity" type="TextureRect" parent="Background" index="2" unique_id=1799348037]
+layout_mode = 0
+offset_left = -5.0
+offset_top = -1.0
+offset_right = 55.0
+offset_bottom = 59.0
+mouse_filter = 2
+texture = ExtResource("2_nqj4n")
+expand_mode = 1

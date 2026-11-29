@@ -1,0 +1,702 @@
+[gd_scene format=3 uid="uid://mr6xmfg0tnxo"]
+
+[ext_resource type="Script" uid="uid://bcpgeabjnoah" path="res://vanilla/scenes/start_menu/start_menu.gd" id="1_fmw2q"]
+[ext_resource type="Texture2D" uid="uid://dyq1by7qea34f" path="res://vanilla/scenes/start_menu/images/background_color.png" id="2_drukd"]
+[ext_resource type="Texture2D" uid="uid://ct12qo66o11co" path="res://vanilla/scenes/start_menu/images/background_center.png" id="2_ei0w5"]
+[ext_resource type="Texture2D" uid="uid://65bus11maq2x" path="res://vanilla/scenes/start_menu/images/background_left.png" id="3_tj3dw"]
+[ext_resource type="Texture2D" uid="uid://dtd47hl3ejctr" path="res://vanilla/scenes/start_menu/images/background_right.png" id="4_rudpn"]
+[ext_resource type="Texture2D" uid="uid://csyjafym7v55d" path="res://vanilla/scenes/start_menu/images/start_adventure_button.png" id="5_uihle"]
+[ext_resource type="Texture2D" uid="uid://bbhw2tvtxbe67" path="res://vanilla/scenes/start_menu/images/adventure_button_highlight.png" id="6_oyfgn"]
+[ext_resource type="Texture2D" uid="uid://bqj1a6qyv22ta" path="res://vanilla/scenes/start_menu/images/mini_games_button.png" id="7_ckvkj"]
+[ext_resource type="Texture2D" uid="uid://b02083m3uc5sl" path="res://vanilla/scenes/start_menu/images/mini_games_button_highlight.png" id="8_8d507"]
+[ext_resource type="Script" uid="uid://c0qtofykr6mus" path="res://vanilla/global/ui/animated_button.gd" id="9_02kdv"]
+[ext_resource type="Texture2D" uid="uid://bmkogjfa1osjt" path="res://vanilla/scenes/start_menu/images/puzzle_button.png" id="9_syk6b"]
+[ext_resource type="Texture2D" uid="uid://bnbhjj4eklere" path="res://vanilla/scenes/start_menu/images/puzzle_button_highlight.png" id="10_pitmo"]
+[ext_resource type="BitMap" uid="uid://0bwkvc7dcbhf" path="res://vanilla/scenes/start_menu/images/mini_games_button_mask.png" id="11_02kdv"]
+[ext_resource type="Texture2D" uid="uid://2drab45ws5y1" path="res://vanilla/scenes/start_menu/images/survival_button.png" id="11_dpcfp"]
+[ext_resource type="Texture2D" uid="uid://bcwk7upedbywb" path="res://vanilla/scenes/start_menu/images/achievements_pedestal.png" id="12_0s8t1"]
+[ext_resource type="Texture2D" uid="uid://bm5xlujq4od15" path="res://vanilla/scenes/start_menu/images/survival_button_highlight.png" id="12_dqcgt"]
+[ext_resource type="Texture2D" uid="uid://d3ofwue62j742" path="res://vanilla/scenes/start_menu/images/help_text.png" id="13_7ckm6"]
+[ext_resource type="Texture2D" uid="uid://cngtkg480f2hg" path="res://vanilla/scenes/start_menu/images/achievements_pedestal_highlight.png" id="13_m4v5s"]
+[ext_resource type="Texture2D" uid="uid://crcic33nyuhgi" path="res://vanilla/scenes/start_menu/images/help_text_highlight.png" id="13_uihle"]
+[ext_resource type="BitMap" uid="uid://b16b6ls5onm06" path="res://vanilla/scenes/start_menu/images/puzzle_button_mask.png" id="14_iflrs"]
+[ext_resource type="BitMap" uid="uid://4y1w7xo3oi77" path="res://vanilla/scenes/start_menu/images/achievements_pedestal_mask.png" id="14_rv6bj"]
+[ext_resource type="Texture2D" uid="uid://cse4if4yu6k3r" path="res://vanilla/scenes/start_menu/images/options_text.png" id="15_fmw2q"]
+[ext_resource type="Texture2D" uid="uid://dsh57mo8ojegh" path="res://vanilla/scenes/start_menu/images/options_text_highlight.png" id="16_r2qv6"]
+[ext_resource type="BitMap" uid="uid://dh5ns312h71b8" path="res://vanilla/scenes/start_menu/images/survival_button_maski.png" id="17_i5rfc"]
+[ext_resource type="Texture2D" uid="uid://1yjsuyrtl5io" path="res://vanilla/scenes/start_menu/images/quit_text.png" id="17_lcm1l"]
+[ext_resource type="BitMap" uid="uid://bihdy5icsd6nt" path="res://vanilla/scenes/start_menu/images/adventure_button_mask.png" id="17_pfhww"]
+[ext_resource type="Texture2D" uid="uid://clpvkcm1jlm4b" path="res://vanilla/scenes/start_menu/images/quit_text_highlight.png" id="18_hom13"]
+[ext_resource type="Texture2D" uid="uid://b6dwx11j25n6e" path="res://vanilla/scenes/start_menu/images/wood_board_1.png" id="19_g5v8r"]
+[ext_resource type="Texture2D" uid="uid://cre75f783trgr" path="res://vanilla/scenes/start_menu/images/wood_board_2.png" id="20_02kdv"]
+[ext_resource type="Texture2D" uid="uid://cd607bjtvwc5a" path="res://vanilla/scenes/start_menu/images/wood_board_2_highlight.png" id="21_iflrs"]
+[ext_resource type="Texture2D" uid="uid://kcn2kmh6uunr" path="res://vanilla/scenes/start_menu/images/wood_board_3.png" id="22_i5rfc"]
+[ext_resource type="Texture2D" uid="uid://nx0t52cqqbl8" path="res://vanilla/scenes/start_menu/images/start_adventure_button_highlight.png" id="23_3akvm"]
+[ext_resource type="BitMap" uid="uid://d2idlwdsn2lbd" path="res://vanilla/scenes/start_menu/images/start_adventure_button_mask.png" id="24_0h6q2"]
+[ext_resource type="Texture2D" uid="uid://byatngrgq06ip" path="res://vanilla/scenes/start_menu/images/almanac.png" id="25_eqdu0"]
+[ext_resource type="Texture2D" uid="uid://b0bgfwsg5sdb3" path="res://vanilla/scenes/start_menu/images/almanac_highlight.png" id="26_8brm5"]
+[ext_resource type="BitMap" uid="uid://c7me853rijoi8" path="res://vanilla/scenes/start_menu/images/almanac_mask.png" id="27_8brm5"]
+[ext_resource type="Texture2D" uid="uid://cyn2dhmd0b11c" path="res://vanilla/scenes/start_menu/images/store.png" id="28_f33wv"]
+[ext_resource type="Texture2D" uid="uid://btjhtihsxr4n" path="res://vanilla/scenes/start_menu/images/store_highlight.png" id="29_vj0eu"]
+[ext_resource type="BitMap" uid="uid://b2cb2dn6vp52j" path="res://vanilla/scenes/start_menu/images/store_mask.png" id="30_65s8t"]
+[ext_resource type="Texture2D" uid="uid://dnrnu3gqng61j" path="res://vanilla/scenes/start_menu/images/zen_garden.png" id="31_65s8t"]
+[ext_resource type="Texture2D" uid="uid://d4sul5kb4ahi" path="res://vanilla/scenes/start_menu/images/zen_garden_highlight.png" id="32_58jok"]
+[ext_resource type="BitMap" uid="uid://dnvbgm2s1fa4o" path="res://vanilla/scenes/start_menu/images/zen_garden_mask.png" id="33_58jok"]
+[ext_resource type="BitMap" uid="uid://cug4p0tc8dj6q" path="res://vanilla/scenes/start_menu/images/wood_board_2_mask.png" id="37_drukd"]
+[ext_resource type="PackedScene" uid="uid://bi433wv0x2l86" path="res://vanilla/global/shared_content/sunflower_trophy/sunflower_trophy.tscn" id="38_trophy"]
+[ext_resource type="PackedScene" uid="uid://78uqdtkx4bid" path="res://vanilla/scenes/start_menu/zombie_hand/zombie_hand.tscn" id="39_hand"]
+[ext_resource type="Script" uid="uid://bu6xil0i5lic4" path="res://vanilla/scenes/start_menu/adventure_button.gd" id="40_button"]
+[ext_resource type="Texture2D" uid="uid://c2vglxtuc4ugr" path="res://vanilla/scenes/start_menu/images/adventure_button.png" id="43_continue"]
+[ext_resource type="Texture2D" uid="uid://b15yy2qi13q68" path="res://vanilla/scenes/start_menu/images/level_numbers.png" id="45_numbers"]
+[ext_resource type="Animation" uid="uid://blh6lcmiv6ed4" path="res://vanilla/scenes/start_menu/animations/adventure_start.tres" id="46_intro"]
+[ext_resource type="PackedScene" uid="uid://cruryqpa2xhj7" path="res://vanilla/scenes/start_menu/decorations/grass.tscn" id="50_deco"]
+[ext_resource type="PackedScene" uid="uid://dx7ndpr2cslb1" path="res://vanilla/scenes/start_menu/decorations/flower1.tscn" id="51_deco"]
+[ext_resource type="PackedScene" uid="uid://b8ceht35j8x2s" path="res://vanilla/scenes/start_menu/decorations/flower2.tscn" id="52_deco"]
+[ext_resource type="PackedScene" uid="uid://b1dj88vgd34j5" path="res://vanilla/scenes/start_menu/decorations/flower3.tscn" id="53_deco"]
+[ext_resource type="PackedScene" uid="uid://c44tbhrnjy8u5" path="res://vanilla/scenes/start_menu/decorations/cloud1.tscn" id="54_deco"]
+[ext_resource type="PackedScene" uid="uid://t3kaovxqkbo" path="res://vanilla/scenes/start_menu/decorations/cloud2.tscn" id="55_deco"]
+[ext_resource type="PackedScene" uid="uid://qxxbp1fuyao8" path="res://vanilla/scenes/start_menu/decorations/cloud4.tscn" id="56_deco"]
+[ext_resource type="PackedScene" uid="uid://bds3hekrhusdq" path="res://vanilla/scenes/start_menu/decorations/cloud5.tscn" id="57_deco"]
+[ext_resource type="FontFile" uid="uid://blfi3fw45scas" path="res://vanilla/fonts/方正卡通.TTF" id="57_vpnpy"]
+[ext_resource type="PackedScene" uid="uid://d4bk8uoxylaxq" path="res://vanilla/scenes/start_menu/decorations/cloud6.tscn" id="58_deco"]
+[ext_resource type="PackedScene" uid="uid://qps0h4b5lgv7" path="res://vanilla/scenes/start_menu/decorations/cloud7.tscn" id="59_deco"]
+[ext_resource type="PackedScene" uid="uid://cuejf2c21wbkt" path="res://vanilla/scenes/start_menu/achievement_scene/achievement_scene.tscn" id="60_achievements"]
+[ext_resource type="Texture2D" uid="uid://vttm5ae3n6qr" path="res://vanilla/components/garden_component/plantspeechbubble.png" id="GardenBubble"]
+[ext_resource type="Texture2D" uid="uid://uil65sukg10m" path="res://vanilla/components/garden_component/waterdrop.png" id="GardenWaterDrop"]
+
+[sub_resource type="AtlasTexture" id="AtlasNumber_one"]
+atlas = ExtResource("45_numbers")
+region = Rect2(12, 0, 12, 17)
+
+[sub_resource type="Animation" id="Animation_reset"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BackgroundRight/Menu/StartAdventureButton:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BackgroundRight/Menu/AdventureButton:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_urprb"]
+resource_name = "start_menu_load"
+length = 1.1333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BackgroundLeft:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -41)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BackgroundRight:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(336.76245, 503.04126), Vector2(337.42725, 42.471924)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("BackgroundCenter:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(113.39398, 451.261), Vector2(113.39404, 276.3161)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("WoodSign:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(88, -249.26001), Vector2(88, -249.26), Vector2(88, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("WoodSign/WoodBoard1:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(1, 1.07, 1.1333333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -8.094985), Vector2(0, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("WoodSign/WoodBoard2:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(1, 1.07, 1.1333333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 139.31285), Vector2(0, 127.21512), Vector2(0, 139.313)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("WoodSign/WoodBoard3:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(1, 1.07, 1.1333333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 197.92038), Vector2(0, 182.68576), Vector2(0, 197.92)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1vw4y"]
+_data = {
+&"RESET": SubResource("Animation_reset"),
+&"adventure_start": ExtResource("46_intro"),
+&"start_menu_load": SubResource("Animation_urprb")
+}
+
+[node name="StartMenu" type="Control" unique_id=1284531210 node_paths=PackedStringArray("animation_player", "adventure_button", "start_adventure_button", "hand", "hand_animation_player", "achievement_scene", "almanac_button", "store_button", "garden_button", "garden_water_bubble", "minigames_button", "puzzle_button", "survival_button", "trophy", "username_label")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fmw2q")
+animation_player = NodePath("AnimationPlayer")
+adventure_button = NodePath("BackgroundRight/Menu/AdventureButton")
+start_adventure_button = NodePath("BackgroundRight/Menu/StartAdventureButton")
+hand = NodePath("BackgroundRight/ZombieHand")
+hand_animation_player = NodePath("BackgroundRight/ZombieHand/AnimationPlayer")
+achievement_scene = NodePath("AchievementScene")
+almanac_button = NodePath("BackgroundRight/Almanac/AlmanacButton")
+store_button = NodePath("BackgroundRight/Store/StoreButton")
+garden_button = NodePath("BackgroundRight/ZenGarden/GardenButton")
+garden_water_bubble = NodePath("BackgroundRight/ZenGarden/GardenButton/WaterBubble")
+minigames_button = NodePath("BackgroundRight/Menu/MiniGamesButton")
+puzzle_button = NodePath("BackgroundRight/Menu/PuzzleButton")
+survival_button = NodePath("BackgroundRight/Menu/SurvivalButton")
+trophy = NodePath("BackgroundLeft/SunflowerTrophy")
+username_label = NodePath("WoodSign/WoodBoard1/UserNamePanel/Label")
+
+[node name="BackgroundColor" type="TextureRect" parent="." unique_id=1798165981]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_drukd")
+
+[node name="Cloud1" parent="BackgroundColor" unique_id=81099769 instance=ExtResource("54_deco")]
+position = Vector2(0.5, 0.5)
+
+[node name="Cloud2" parent="BackgroundColor" unique_id=1708098251 instance=ExtResource("55_deco")]
+position = Vector2(0.5, 0.5)
+
+[node name="Cloud4" parent="BackgroundColor" unique_id=1089024056 instance=ExtResource("56_deco")]
+position = Vector2(0.5, 0.5)
+
+[node name="Cloud5" parent="BackgroundColor" unique_id=689000153 instance=ExtResource("57_deco")]
+position = Vector2(0.5, 0.5)
+
+[node name="Cloud6" parent="BackgroundColor" unique_id=1271595896 instance=ExtResource("58_deco")]
+position = Vector2(0.5, 0.5)
+
+[node name="Cloud7" parent="BackgroundColor" unique_id=963929438 instance=ExtResource("59_deco")]
+position = Vector2(0.5, 0.5)
+
+[node name="BackgroundCenter" type="TextureRect" parent="." unique_id=1350715801]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -419.60596
+offset_top = -323.6839
+offset_right = 300.39404
+offset_bottom = 26.316284
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("2_ei0w5")
+
+[node name="BackgroundLeft" type="TextureRect" parent="." unique_id=1617780935]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -341.0
+offset_right = 476.0
+offset_bottom = 339.0
+grow_vertical = 2
+texture = ExtResource("3_tj3dw")
+
+[node name="Achievement" type="TextureButton" parent="BackgroundLeft" unique_id=1751642675]
+layout_mode = 0
+offset_left = 20.090912
+offset_top = 479.90906
+offset_right = 159.09091
+offset_bottom = 644.90906
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("12_0s8t1")
+texture_pressed = ExtResource("13_m4v5s")
+texture_hover = ExtResource("13_m4v5s")
+texture_click_mask = ExtResource("14_rv6bj")
+script = ExtResource("9_02kdv")
+
+[node name="SunflowerTrophy" parent="BackgroundLeft" unique_id=2048315872 instance=ExtResource("38_trophy")]
+position = Vector2(90, 559)
+
+[node name="BackgroundRight" type="TextureRect" parent="." unique_id=1891447983]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -728.57275
+offset_top = -557.5281
+offset_right = 1.435791
+offset_bottom = 2.4730225
+grow_horizontal = 0
+grow_vertical = 0
+texture = ExtResource("4_rudpn")
+
+[node name="Menu" type="Control" parent="BackgroundRight" unique_id=2011490142]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="AdventureButton" type="TextureButton" parent="BackgroundRight/Menu" unique_id=1678649883 node_paths=PackedStringArray("area_number", "sub_level_number")]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -389.90082
+offset_top = -246.9311
+offset_right = -59.900818
+offset_bottom = -126.93111
+grow_horizontal = 0
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("43_continue")
+texture_pressed = ExtResource("6_oyfgn")
+texture_hover = ExtResource("6_oyfgn")
+texture_click_mask = ExtResource("17_pfhww")
+script = ExtResource("40_button")
+number_texture = ExtResource("45_numbers")
+area_number = NodePath("AreaNumber")
+sub_level_number = NodePath("SubLevelNumber")
+
+[node name="AreaNumber" type="TextureRect" parent="BackgroundRight/Menu/AdventureButton" unique_id=2022238395]
+layout_mode = 0
+offset_left = 151.17914
+offset_top = 87.26268
+offset_right = 163.17914
+offset_bottom = 104.26268
+mouse_filter = 2
+texture = SubResource("AtlasNumber_one")
+
+[node name="SubLevelNumber" type="TextureRect" parent="BackgroundRight/Menu/AdventureButton" unique_id=999721521]
+layout_mode = 0
+offset_left = 171.85358
+offset_top = 89.66211
+offset_right = 183.85358
+offset_bottom = 106.66211
+mouse_filter = 2
+texture = SubResource("AtlasNumber_one")
+
+[node name="StartAdventureButton" type="TextureButton" parent="BackgroundRight/Menu" unique_id=1343212669]
+visible = false
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -393.154
+offset_top = -263.49927
+offset_right = -62.15399
+offset_bottom = -117.49927
+grow_horizontal = 0
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("5_uihle")
+texture_pressed = ExtResource("23_3akvm")
+texture_hover = ExtResource("23_3akvm")
+texture_click_mask = ExtResource("24_0h6q2")
+script = ExtResource("9_02kdv")
+
+[node name="MiniGamesButton" type="TextureButton" parent="BackgroundRight/Menu" unique_id=2085892898]
+self_modulate = Color(0.5, 0.5, 0.5, 1)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -391.62903
+offset_top = -157.80333
+offset_right = -78.62903
+offset_bottom = -24.803314
+grow_horizontal = 0
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("7_ckvkj")
+texture_pressed = ExtResource("8_8d507")
+texture_hover = ExtResource("8_8d507")
+texture_click_mask = ExtResource("11_02kdv")
+stretch_mode = 0
+script = ExtResource("9_02kdv")
+
+[node name="PuzzleButton" type="TextureButton" parent="BackgroundRight/Menu" unique_id=641504115]
+self_modulate = Color(0.5, 0.5, 0.5, 1)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -386.32104
+offset_top = -71.42557
+offset_right = -100.321045
+offset_bottom = 50.574432
+grow_horizontal = 0
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("9_syk6b")
+texture_pressed = ExtResource("10_pitmo")
+texture_hover = ExtResource("10_pitmo")
+texture_click_mask = ExtResource("14_iflrs")
+stretch_mode = 0
+script = ExtResource("9_02kdv")
+
+[node name="SurvivalButton" type="TextureButton" parent="BackgroundRight/Menu" unique_id=367741209]
+self_modulate = Color(0.5, 0.5, 0.5, 1)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -389.0
+offset_top = -0.91833496
+offset_right = -123.0
+offset_bottom = 122.081665
+grow_horizontal = 0
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("11_dpcfp")
+texture_pressed = ExtResource("12_dqcgt")
+texture_hover = ExtResource("12_dqcgt")
+texture_click_mask = ExtResource("17_i5rfc")
+stretch_mode = 0
+script = ExtResource("9_02kdv")
+
+[node name="FlowerButtons" type="Control" parent="BackgroundRight" unique_id=240297733]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HelpButton" type="TextureButton" parent="BackgroundRight/FlowerButtons" unique_id=1551677781]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -154.0
+offset_top = -77.0
+offset_right = -106.0
+offset_bottom = -55.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("13_7ckm6")
+texture_pressed = ExtResource("13_uihle")
+texture_hover = ExtResource("13_uihle")
+stretch_mode = 0
+script = ExtResource("9_02kdv")
+
+[node name="OptionsButton" type="TextureButton" parent="BackgroundRight/FlowerButtons" unique_id=1234567134]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -237.0
+offset_top = -109.0
+offset_right = -156.0
+offset_bottom = -78.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("15_fmw2q")
+texture_pressed = ExtResource("16_r2qv6")
+texture_hover = ExtResource("16_r2qv6")
+stretch_mode = 0
+script = ExtResource("9_02kdv")
+
+[node name="QuitButton" type="TextureButton" parent="BackgroundRight/FlowerButtons" unique_id=476817493]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -81.0
+offset_top = -95.0
+offset_right = -34.0
+offset_bottom = -68.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("17_lcm1l")
+texture_pressed = ExtResource("18_hom13")
+texture_hover = ExtResource("18_hom13")
+stretch_mode = 0
+script = ExtResource("9_02kdv")
+
+[node name="Almanac" type="Control" parent="BackgroundRight" unique_id=1412266059]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="AlmanacButton" type="TextureButton" parent="BackgroundRight/Almanac" unique_id=1892101934]
+layout_mode = 0
+offset_left = 221.09998
+offset_top = 378.40002
+offset_right = 320.09998
+offset_bottom = 477.40002
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("25_eqdu0")
+texture_pressed = ExtResource("26_8brm5")
+texture_hover = ExtResource("26_8brm5")
+texture_click_mask = ExtResource("27_8brm5")
+script = ExtResource("9_02kdv")
+
+[node name="Store" type="Control" parent="BackgroundRight" unique_id=2092419367]
+anchors_preset = 0
+offset_left = 333.9599
+offset_top = 438.01996
+offset_right = 373.9599
+offset_bottom = 478.01996
+
+[node name="StoreButton" type="TextureButton" parent="BackgroundRight/Store" unique_id=38524812]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("28_f33wv")
+texture_pressed = ExtResource("29_vj0eu")
+texture_hover = ExtResource("29_vj0eu")
+texture_click_mask = ExtResource("30_65s8t")
+script = ExtResource("9_02kdv")
+
+[node name="ZenGarden" type="Control" parent="BackgroundRight" unique_id=1838221279]
+anchors_preset = 0
+offset_left = 72.04346
+offset_top = 364.9416
+offset_right = 112.04346
+offset_bottom = 404.9416
+
+[node name="GardenButton" type="TextureButton" parent="BackgroundRight/ZenGarden" unique_id=660865739]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("31_65s8t")
+texture_pressed = ExtResource("32_58jok")
+texture_hover = ExtResource("32_58jok")
+texture_click_mask = ExtResource("33_58jok")
+script = ExtResource("9_02kdv")
+
+[node name="WaterBubble" type="TextureRect" parent="BackgroundRight/ZenGarden/GardenButton" unique_id=511974374]
+visible = false
+layout_mode = 0
+offset_left = 106.0
+offset_top = 36.0
+offset_right = 106.0
+offset_bottom = 36.0
+mouse_filter = 2
+texture = ExtResource("GardenBubble")
+
+[node name="WaterDrop" type="TextureRect" parent="BackgroundRight/ZenGarden/GardenButton/WaterBubble" unique_id=38022904]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 9.0
+offset_right = 17.0
+offset_bottom = 9.0
+mouse_filter = 2
+texture = ExtResource("GardenWaterDrop")
+
+[node name="Grass" parent="BackgroundRight" unique_id=1840184738 instance=ExtResource("50_deco")]
+position = Vector2(-71, -41)
+
+[node name="Flower1" parent="BackgroundRight" unique_id=258996150 instance=ExtResource("51_deco")]
+position = Vector2(-71, -41)
+
+[node name="Flower2" parent="BackgroundRight" unique_id=499968320 instance=ExtResource("52_deco")]
+position = Vector2(-71, -41)
+
+[node name="Flower3" parent="BackgroundRight" unique_id=296266593 instance=ExtResource("53_deco")]
+position = Vector2(-71, -41)
+
+[node name="ZombieHand" parent="BackgroundRight" unique_id=990183611 instance=ExtResource("39_hand")]
+position = Vector2(-120, -41)
+
+[node name="WoodSign" type="Control" parent="." unique_id=635903506]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 88.0
+offset_right = 88.0
+
+[node name="WoodBoard1" type="TextureRect" parent="WoodSign" unique_id=1077585614]
+layout_mode = 0
+offset_right = 293.0
+offset_bottom = 150.0
+texture = ExtResource("19_g5v8r")
+
+[node name="UserNamePanel" type="Panel" parent="WoodSign/WoodBoard1" unique_id=1407809654]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -113.35631
+offset_top = 91.89633
+offset_right = 122.84888
+offset_bottom = 116.50159
+grow_horizontal = 2
+
+[node name="Label" type="Label" parent="WoodSign/WoodBoard1/UserNamePanel" unique_id=893876124]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("57_vpnpy")
+text = "Player"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WoodBoard2" type="TextureButton" parent="WoodSign" unique_id=865722009]
+layout_mode = 0
+offset_top = 139.313
+offset_right = 291.0
+offset_bottom = 210.3131
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("20_02kdv")
+texture_pressed = ExtResource("21_iflrs")
+texture_hover = ExtResource("21_iflrs")
+texture_click_mask = ExtResource("37_drukd")
+stretch_mode = 0
+
+[node name="WoodBoard3" type="TextureRect" parent="WoodSign" unique_id=971180234]
+layout_mode = 0
+offset_top = 197.92
+offset_right = 92.0
+offset_bottom = 237.92009
+texture = ExtResource("22_i5rfc")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1229397259]
+libraries/ = SubResource("AnimationLibrary_1vw4y")
+
+[node name="AchievementScene" parent="." unique_id=1150908357 instance=ExtResource("60_achievements")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_top = 600.0
+offset_right = 1066.0
+offset_bottom = 1200.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[connection signal="button_down" from="BackgroundLeft/Achievement" to="BackgroundLeft/Achievement" method="_on_button_down"]
+[connection signal="button_up" from="BackgroundLeft/Achievement" to="BackgroundLeft/Achievement" method="_on_button_up"]
+[connection signal="pressed" from="BackgroundLeft/Achievement" to="." method="_on_achievement_pressed"]
+[connection signal="button_down" from="BackgroundRight/Menu/AdventureButton" to="BackgroundRight/Menu/AdventureButton" method="_on_button_down"]
+[connection signal="button_up" from="BackgroundRight/Menu/AdventureButton" to="BackgroundRight/Menu/AdventureButton" method="_on_button_up"]
+[connection signal="pressed" from="BackgroundRight/Menu/AdventureButton" to="." method="_on_adventure_button_pressed"]
+[connection signal="button_down" from="BackgroundRight/Menu/StartAdventureButton" to="BackgroundRight/Menu/StartAdventureButton" method="_on_button_down"]
+[connection signal="button_up" from="BackgroundRight/Menu/StartAdventureButton" to="BackgroundRight/Menu/StartAdventureButton" method="_on_button_up"]
+[connection signal="pressed" from="BackgroundRight/Menu/StartAdventureButton" to="." method="_on_adventure_button_pressed"]
+[connection signal="button_down" from="BackgroundRight/Menu/MiniGamesButton" to="BackgroundRight/Menu/MiniGamesButton" method="_on_button_down"]
+[connection signal="button_up" from="BackgroundRight/Menu/MiniGamesButton" to="BackgroundRight/Menu/MiniGamesButton" method="_on_button_up"]
+[connection signal="pressed" from="BackgroundRight/Menu/MiniGamesButton" to="." method="_on_minigames_button_pressed"]
+[connection signal="button_down" from="BackgroundRight/Menu/PuzzleButton" to="BackgroundRight/Menu/PuzzleButton" method="_on_button_down"]
+[connection signal="button_up" from="BackgroundRight/Menu/PuzzleButton" to="BackgroundRight/Menu/PuzzleButton" method="_on_button_up"]
+[connection signal="pressed" from="BackgroundRight/Menu/PuzzleButton" to="." method="_on_puzzle_button_pressed"]
+[connection signal="button_down" from="BackgroundRight/Menu/SurvivalButton" to="BackgroundRight/Menu/SurvivalButton" method="_on_button_down"]
+[connection signal="button_up" from="BackgroundRight/Menu/SurvivalButton" to="BackgroundRight/Menu/SurvivalButton" method="_on_button_up"]
+[connection signal="pressed" from="BackgroundRight/Menu/SurvivalButton" to="." method="_on_survival_button_pressed"]
+[connection signal="button_down" from="BackgroundRight/FlowerButtons/HelpButton" to="BackgroundRight/FlowerButtons/HelpButton" method="_on_button_down"]
+[connection signal="button_up" from="BackgroundRight/FlowerButtons/HelpButton" to="BackgroundRight/FlowerButtons/HelpButton" method="_on_button_up"]
+[connection signal="pressed" from="BackgroundRight/FlowerButtons/HelpButton" to="." method="_on_help_button_pressed"]
+[connection signal="button_down" from="BackgroundRight/FlowerButtons/OptionsButton" to="BackgroundRight/FlowerButtons/OptionsButton" method="_on_button_down"]
+[connection signal="button_up" from="BackgroundRight/FlowerButtons/OptionsButton" to="BackgroundRight/FlowerButtons/OptionsButton" method="_on_button_up"]
+[connection signal="pressed" from="BackgroundRight/FlowerButtons/OptionsButton" to="." method="_on_options_button_pressed"]
+[connection signal="button_down" from="BackgroundRight/FlowerButtons/QuitButton" to="BackgroundRight/FlowerButtons/QuitButton" method="_on_button_down"]
+[connection signal="button_up" from="BackgroundRight/FlowerButtons/QuitButton" to="BackgroundRight/FlowerButtons/QuitButton" method="_on_button_up"]
+[connection signal="pressed" from="BackgroundRight/FlowerButtons/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="button_down" from="BackgroundRight/Almanac/AlmanacButton" to="BackgroundRight/Almanac/AlmanacButton" method="_on_button_down"]
+[connection signal="button_up" from="BackgroundRight/Almanac/AlmanacButton" to="BackgroundRight/Almanac/AlmanacButton" method="_on_button_up"]
+[connection signal="pressed" from="BackgroundRight/Almanac/AlmanacButton" to="." method="_on_almanac_button_pressed"]
+[connection signal="button_down" from="BackgroundRight/Store/StoreButton" to="BackgroundRight/Store/StoreButton" method="_on_button_down"]
+[connection signal="button_up" from="BackgroundRight/Store/StoreButton" to="BackgroundRight/Store/StoreButton" method="_on_button_up"]
+[connection signal="pressed" from="BackgroundRight/Store/StoreButton" to="." method="_on_store_button_pressed"]
+[connection signal="button_down" from="BackgroundRight/ZenGarden/GardenButton" to="BackgroundRight/ZenGarden/GardenButton" method="_on_button_down"]
+[connection signal="button_up" from="BackgroundRight/ZenGarden/GardenButton" to="BackgroundRight/ZenGarden/GardenButton" method="_on_button_up"]
+[connection signal="pressed" from="BackgroundRight/ZenGarden/GardenButton" to="." method="_on_garden_button_pressed"]
+[connection signal="pressed" from="WoodSign/WoodBoard2" to="." method="on_wood_board_2_button_pressed"]
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_menu_animation_finished"]
+[connection signal="back_requested" from="AchievementScene" to="." method="_on_achievement_back_requested"]

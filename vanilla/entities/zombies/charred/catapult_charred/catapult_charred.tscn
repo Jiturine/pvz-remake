@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://j4d1skj5y4gn"]
+
+[ext_resource type="AnimationLibrary" uid="uid://2srwhi2eg112" path="res://vanilla/entities/zombies/charred/catapult_charred/animations/charred.tres" id="1_ilil1"]
+[ext_resource type="Script" uid="uid://cj86so22qv281" path="res://vanilla/entities/effect_layer.gd" id="2_a3q53"]
+[ext_resource type="Texture2D" uid="uid://b7jhqdskhoiq4" path="res://vanilla/entities/zombies/charred/catapult_charred/images/Zombie_charred_catapult1.png" id="3_rwjf8"]
+[ext_resource type="Shader" uid="uid://bitoyqv4otqyw" path="res://vanilla/entities/effect_layer.gdshader" id="EffectShader"]
+[ext_resource type="Script" uid="uid://bw6mcv7lkp45v" path="res://vanilla/entities/zombies/charred/catapult_charred/catapult_charred.gd" id="Script"]
+
+[sub_resource type="AnimationNodeAnimation" id="Charred"]
+animation = &"Charred"
+
+[sub_resource type="AnimationNodeTimeScale" id="TimeScale"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="TimeSeek"]
+
+[sub_resource type="AnimationNodeBlendTree" id="Tree"]
+resource_local_to_scene = true
+nodes/TimeSeek/node = SubResource("TimeSeek")
+nodes/TimeSeek/position = Vector2(-20, 140)
+nodes/TimeScale/node = SubResource("TimeScale")
+nodes/TimeScale/position = Vector2(140, 140)
+nodes/Charred/node = SubResource("Charred")
+nodes/Charred/position = Vector2(-180, 140)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Charred", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial"]
+resource_local_to_scene = true
+shader = ExtResource("EffectShader")
+shader_parameter/blend_multiply = Color(1, 1, 1, 1)
+shader_parameter/blend_add = Color(0, 0, 0, 0)
+shader_parameter/blend_texture_add = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_0 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_1 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_2 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_3 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_4 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_5 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_6 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_7 = Color(0, 0, 0, 0)
+shader_parameter/washed_out_strength = 0.0
+shader_parameter/washed_out_luminosity = 1.8
+shader_parameter/washed_out_saturation = 0.2
+
+[node name="Zombie_charred_catapult" type="Node2D" unique_id=346898808 node_paths=PackedStringArray("animation_tree")]
+script = ExtResource("Script")
+animation_tree = NodePath("AnimationTree")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=915604622]
+libraries/ = ExtResource("1_ilil1")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=175835488]
+tree_root = SubResource("Tree")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeSeek/seek_request = -1.0
+parameters/TimeScale/scale = 1.0
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=494454315]
+script = ExtResource("2_a3q53")
+effect_material = SubResource("EffectMaterial")
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=87753116]
+position = Vector2(-73.8421, -131.63158)
+
+[node name="Charred" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1718704688]
+position = Vector2(-14.5, -2.9)
+texture = ExtResource("3_rwjf8")
+centered = false
+
+[node name="Pile1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1730843248]
+visible = false
+centered = false
+
+[node name="Pile2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=808938668]
+visible = false
+centered = false
+
+[node name="Pile1_1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=817182839]
+visible = false
+centered = false
+
+[node name="Pile1_2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1729131024]
+visible = false
+centered = false
+
+[node name="Tail1" type="Sprite2D" parent="Body/BodyCorrect" unique_id=603388375]
+visible = false
+centered = false
+
+[node name="Tail2" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1552724460]
+visible = false
+centered = false
+
+[node name="Layer 13" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1442417291]
+visible = false
+centered = false
+
+[node name="Pile1_3" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1772331434]
+visible = false
+centered = false
+
+[node name="Pile2_3" type="Sprite2D" parent="Body/BodyCorrect" unique_id=176267338]
+visible = false
+centered = false
+
+[node name="Tail3" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1662629614]
+visible = false
+centered = false
+
+[node name="Blink" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1986396764]
+visible = false
+centered = false

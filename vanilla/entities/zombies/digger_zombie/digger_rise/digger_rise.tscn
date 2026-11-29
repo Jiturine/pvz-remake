@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://rln8cbp0e5ej"]
+
+[ext_resource type="Script" uid="uid://cylwmeoiak5l8" path="res://vanilla/entities/zombies/digger_zombie/digger_rise/digger_rise.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://vanilla/entities/zombies/digger_zombie/digger_rise/dirtsmall.png" id="2_small"]
+[ext_resource type="PackedScene" uid="uid://d7twuhra0ggt" path="res://vanilla/entities/zombies/digger_zombie/digger_rise/digger_rising_dirt/digger_rising_dirt.tscn" id="3_3nu14"]
+
+[sub_resource type="CanvasItemMaterial" id="Atlas"]
+particles_animation = true
+particles_anim_h_frames = 8
+particles_anim_v_frames = 2
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Fade"]
+offsets = PackedFloat32Array(0, 0.7, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="FadeTexture"]
+gradient = SubResource("Fade")
+
+[sub_resource type="ParticleProcessMaterial" id="Motion"]
+resource_local_to_scene = true
+lifetime_randomness = 0.25
+particle_flag_disable_z = true
+emission_shape_offset = Vector3(0, -14, 0)
+emission_shape = 3
+emission_box_extents = Vector3(35, 0, 0)
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, -1, 0)
+spread = 40.0
+initial_velocity_min = 50.0
+initial_velocity_max = 400.0
+angular_velocity_min = -720.0
+angular_velocity_max = 720.0
+gravity = Vector3(0, 500, 0)
+damping_min = 150.0
+damping_max = 150.0
+scale_min = 0.7
+scale_max = 0.9
+color_ramp = SubResource("FadeTexture")
+anim_offset_max = 0.499999
+
+[node name="DiggerRise" type="Node2D" unique_id=679318509 node_paths=PackedStringArray("dirt_splash", "dirt_animation")]
+z_as_relative = false
+script = ExtResource("1_script")
+dirt_splash = NodePath("DirtSplash")
+dirt_animation = NodePath("Digger_rising_dirt/AnimationPlayer")
+
+[node name="DirtSplash" type="GPUParticles2D" parent="." unique_id=1802236227]
+material = SubResource("Atlas")
+emitting = false
+amount = 20
+texture = ExtResource("2_small")
+lifetime = 0.4
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 100
+visibility_rect = Rect2(-220, -220, 440, 440)
+process_material = SubResource("Motion")
+
+[node name="Digger_rising_dirt" parent="." unique_id=1338919815 instance=ExtResource("3_3nu14")]
+position = Vector2(-45.33052, -20.094978)

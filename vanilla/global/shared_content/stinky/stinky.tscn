@@ -1,0 +1,334 @@
+[gd_scene format=3 uid="uid://c1wxuhp7yn21c"]
+
+[ext_resource type="PackedScene" path="res://vanilla/global/shared_content/sleeping_zzz/sleeping_zzz.tscn" id="SleepingEffect"]
+[ext_resource type="Script" path="res://vanilla/global/shared_content/stinky/stinky_motion_trail.gd" id="MotionTrailScript"]
+
+[ext_resource type="Texture2D" uid="uid://c78lqpiid1k30" path="res://vanilla/global/shared_content/stinky/images/Stinky_tail.png" id="1_ewccg"]
+[ext_resource type="Script" uid="uid://sqqwfrc47faw" path="res://vanilla/global/shared_content/stinky/stinky.gd" id="1_t5vh6"]
+[ext_resource type="Texture2D" uid="uid://ddq8t2kljjl1e" path="res://vanilla/global/shared_content/stinky/images/Stinky_body.png" id="2_sbuhh"]
+[ext_resource type="Texture2D" uid="uid://b1a3yc1ylshio" path="res://vanilla/global/shared_content/stinky/images/Stinky_antenna.png" id="3_t5vh6"]
+[ext_resource type="Texture2D" uid="uid://ekcde0gb2pg6" path="res://vanilla/global/shared_content/stinky/images/Stinky_shell.png" id="4_daiji"]
+[ext_resource type="Animation" uid="uid://jt08x8yqkdlf" path="res://vanilla/global/shared_content/stinky/animations/Stinky_crawl.tres" id="5_lrmo6"]
+[ext_resource type="Animation" uid="uid://3580nxg1v1wc" path="res://vanilla/global/shared_content/stinky/animations/Stinky_idle.tres" id="6_0soqf"]
+[ext_resource type="Script" uid="uid://cj86so22qv281" path="res://vanilla/entities/effect_layer.gd" id="7_daiji"]
+[ext_resource type="Animation" uid="uid://dx6dqfwif2d6e" path="res://vanilla/global/shared_content/stinky/animations/Stinky_in.tres" id="7_dmdnm"]
+[ext_resource type="Animation" uid="uid://b5r0ghkb478vl" path="res://vanilla/global/shared_content/stinky/animations/Stinky_out.tres" id="8_03nf5"]
+[ext_resource type="Animation" uid="uid://bgkycxr80rkuv" path="res://vanilla/global/shared_content/stinky/animations/Stinky_turn.tres" id="9_16x7u"]
+[ext_resource type="Shader" uid="uid://bitoyqv4otqyw" path="res://vanilla/entities/effect_layer.gdshader" id="effect_shader"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8ti2x"]
+_data = {
+&"Crawl": ExtResource("5_lrmo6"),
+&"Idle": ExtResource("6_0soqf"),
+&"In": ExtResource("7_dmdnm"),
+&"Out": ExtResource("8_03nf5"),
+&"Turn": ExtResource("9_16x7u")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_daiji"]
+animation = &"Crawl"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_lrmo6"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_0soqf"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_dmdnm"]
+graph_offset = Vector2(-499.36215, 33.967487)
+nodes/output/position = Vector2(440, 146.66667)
+nodes/Crawl/node = SubResource("AnimationNodeAnimation_daiji")
+nodes/Crawl/position = Vector2(-40, 120)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_0soqf")
+nodes/TimeSeek/position = Vector2(120, 120)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_lrmo6")
+nodes/TimeScale/position = Vector2(266.66666, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Crawl", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_03nf5"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_16x7u"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_8ti2x"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_jksab"]
+graph_offset = Vector2(-120.66574, 85.204704)
+nodes/output/position = Vector2(480, 133.33333)
+nodes/Idle/node = SubResource("AnimationNodeAnimation_03nf5")
+nodes/Idle/position = Vector2(0, 120)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_8ti2x")
+nodes/TimeSeek/position = Vector2(160, 120)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_16x7u")
+nodes/TimeScale/position = Vector2(306.66666, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Idle", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lrmo6"]
+animation = &"In"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_0soqf"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_dmdnm"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_03nf5"]
+graph_offset = Vector2(-472.66666, 14.666667)
+nodes/In/node = SubResource("AnimationNodeAnimation_lrmo6")
+nodes/In/position = Vector2(-226.66667, 133.33333)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_dmdnm")
+nodes/TimeSeek/position = Vector2(-53.333332, 120)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_0soqf")
+nodes/TimeScale/position = Vector2(133.33333, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"In", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_16x7u"]
+animation = &"Out"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_8ti2x"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_mng8k"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_p345c"]
+graph_offset = Vector2(-480.66666, 2.6666667)
+nodes/Out/node = SubResource("AnimationNodeAnimation_16x7u")
+nodes/Out/position = Vector2(-200, 93.333336)
+nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_mng8k")
+nodes/TimeSeek/position = Vector2(-40, 93.333336)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_8ti2x")
+nodes/TimeScale/position = Vector2(120, 93.333336)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Out", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="TurnAnimation"]
+animation = &"Turn"
+
+[sub_resource type="AnimationNodeTimeSeek" id="TurnSeek"]
+
+[sub_resource type="AnimationNodeTimeScale" id="TurnSpeed"]
+
+[sub_resource type="AnimationNodeBlendTree" id="TurnTree"]
+nodes/Turn/node = SubResource("TurnAnimation")
+nodes/Turn/position = Vector2(-200, 100)
+nodes/TimeSeek/node = SubResource("TurnSeek")
+nodes/TimeSeek/position = Vector2(-20, 100)
+nodes/TimeScale/node = SubResource("TurnSpeed")
+nodes/TimeScale/position = Vector2(160, 100)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Turn", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeAnimation" id="SleepAnimation"]
+animation = &"Out"
+
+[sub_resource type="AnimationNodeTimeSeek" id="SleepSeek"]
+
+[sub_resource type="AnimationNodeTimeScale" id="SleepSpeed"]
+
+[sub_resource type="AnimationNodeBlendTree" id="SleepTree"]
+nodes/Sleep/node = SubResource("SleepAnimation")
+nodes/Sleep/position = Vector2(-200, 100)
+nodes/TimeSeek/node = SubResource("SleepSeek")
+nodes/TimeSeek/position = Vector2(-20, 100)
+nodes/TimeScale/node = SubResource("SleepSpeed")
+nodes/TimeScale/position = Vector2(160, 100)
+node_connections = [&"output", 0, &"TimeScale", &"TimeSeek", 0, &"Sleep", &"TimeScale", 0, &"TimeSeek"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="StinkyTransition0"]
+advance_mode = 2
+xfade_time = 0.0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="StinkyTransition1"]
+advance_mode = 2
+xfade_time = 0.1
+
+advance_expression = "animation_state == AnimationState.Crawl"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="StinkyTransition2"]
+advance_mode = 2
+xfade_time = 0.1
+
+advance_expression = "animation_state == AnimationState.Idle"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="StinkyTransition3"]
+advance_mode = 2
+xfade_time = 0.1
+
+advance_expression = "animation_state == AnimationState.Turn"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="StinkyTransition4"]
+advance_mode = 2
+xfade_time = 0.1
+
+advance_expression = "animation_state == AnimationState.Turn"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="StinkyTransition5"]
+advance_mode = 2
+xfade_time = 0.1
+switch_mode = 2
+advance_expression = "animation_state != AnimationState.Turn"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="StinkyTransition6"]
+advance_mode = 2
+xfade_time = 0.2
+
+advance_expression = "animation_state == AnimationState.In or animation_state == AnimationState.Sleep"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="StinkyTransition7"]
+advance_mode = 2
+xfade_time = 0.2
+
+advance_expression = "animation_state == AnimationState.In or animation_state == AnimationState.Sleep"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="StinkyTransition8"]
+advance_mode = 2
+xfade_time = 0.2
+switch_mode = 2
+advance_expression = "animation_state != AnimationState.In"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="StinkyTransition9"]
+advance_mode = 2
+xfade_time = 0.2
+
+advance_expression = "animation_state != AnimationState.Sleep and animation_state != AnimationState.In"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="StinkyTransition10"]
+advance_mode = 2
+xfade_time = 0.1
+switch_mode = 2
+advance_expression = "animation_state != AnimationState.Out"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_jsg14"]
+states/Start/position = Vector2(40, 100)
+
+states/Idle/node = SubResource("AnimationNodeBlendTree_jksab")
+states/Idle/position = Vector2(200, 100)
+
+states/Crawl/node = SubResource("AnimationNodeBlendTree_dmdnm")
+states/Crawl/position = Vector2(450, 100)
+
+states/Turn/node = SubResource("TurnTree")
+states/Turn/position = Vector2(700, 100)
+
+states/In/node = SubResource("AnimationNodeBlendTree_03nf5")
+states/In/position = Vector2(200, 300)
+
+states/Sleep/node = SubResource("SleepTree")
+states/Sleep/position = Vector2(450, 300)
+
+states/Out/node = SubResource("AnimationNodeBlendTree_p345c")
+states/Out/position = Vector2(700, 300)
+
+transitions = ["Start", "Idle", SubResource("StinkyTransition0"), "Idle", "Crawl", SubResource("StinkyTransition1"), "Crawl", "Idle", SubResource("StinkyTransition2"), "Idle", "Turn", SubResource("StinkyTransition3"), "Crawl", "Turn", SubResource("StinkyTransition4"), "Turn", "Crawl", SubResource("StinkyTransition5"), "Idle", "In", SubResource("StinkyTransition6"), "Crawl", "In", SubResource("StinkyTransition7"), "In", "Sleep", SubResource("StinkyTransition8"), "Sleep", "Out", SubResource("StinkyTransition9"), "Out", "Crawl", SubResource("StinkyTransition10")]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_8oyg1"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_mng8k"]
+graph_offset = Vector2(-166.12834, 117.94283)
+nodes/output/position = Vector2(373.33334, 146.66667)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_8oyg1")
+nodes/TimeScale/position = Vector2(186.66667, 146.66667)
+nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_jsg14")
+nodes/StateMachine/position = Vector2(-53.333332, 146.66667)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"StateMachine"]
+
+[sub_resource type="ShaderMaterial" id="EffectMaterial_1"]
+resource_local_to_scene = true
+shader = ExtResource("effect_shader")
+shader_parameter/blend_multiply = Color(1, 1, 1, 1)
+shader_parameter/blend_add = Color(0, 0, 0, 0)
+shader_parameter/blend_texture_add = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_0 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_1 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_2 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_3 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_4 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_5 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_6 = Color(0, 0, 0, 0)
+shader_parameter/blend_mix_7 = Color(0, 0, 0, 0)
+shader_parameter/washed_out_strength = 0.0
+shader_parameter/washed_out_luminosity = 1.8
+shader_parameter/washed_out_saturation = 0.2
+
+[node name="Stinky" type="Node2D" unique_id=1154509882 node_paths=PackedStringArray("animation_tree", "body", "ground_marker", "sleeping_zzz", "motion_trail", "button")]
+script = ExtResource("1_t5vh6")
+animation_tree = NodePath("AnimationTree")
+body = NodePath("Body")
+ground_marker = NodePath("Body/BodyCorrect/_ground")
+sleeping_zzz = NodePath("SleepingZzz")
+motion_trail = NodePath("MotionTrail")
+button = NodePath("Button")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1803121383]
+libraries/ = SubResource("AnimationLibrary_8ti2x")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=979592040]
+deterministic = false
+callback_mode_method = 1
+tree_root = SubResource("AnimationNodeBlendTree_mng8k")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeScale/scale = 1.0
+parameters/StateMachine/Crawl/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Crawl/TimeScale/scale = 0.5
+parameters/StateMachine/Idle/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Idle/TimeScale/scale = 0.5
+parameters/StateMachine/In/TimeSeek/seek_request = -1.0
+parameters/StateMachine/In/TimeScale/scale = 0.5
+parameters/StateMachine/Out/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Out/TimeScale/scale = 0.5
+parameters/StateMachine/Turn/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Turn/TimeScale/scale = 0.5
+parameters/StateMachine/Sleep/TimeSeek/seek_request = -1.0
+parameters/StateMachine/Sleep/TimeScale/scale = 0.0
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=1218110958]
+scale = Vector2(0.8, 0.8)
+script = ExtResource("7_daiji")
+effect_material = SubResource("EffectMaterial_1")
+
+[node name="BodyCorrect" type="Node2D" parent="Body" unique_id=1890523408]
+position = Vector2(-37.8, -50.23179)
+
+[node name="_ground" type="Sprite2D" parent="Body/BodyCorrect" unique_id=519474867]
+visible = false
+position = Vector2(-18.9, -6.3)
+centered = false
+
+[node name="Turn" type="Sprite2D" parent="Body/BodyCorrect" unique_id=2028806668]
+visible = false
+centered = false
+
+[node name="Tail" type="Sprite2D" parent="Body/BodyCorrect" unique_id=992536746]
+position = Vector2(58.1, 40.9)
+texture = ExtResource("1_ewccg")
+centered = false
+
+[node name="Body" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1135129994]
+position = Vector2(1.2, 12.9)
+texture = ExtResource("2_sbuhh")
+centered = false
+
+[node name="Antenna" type="Sprite2D" parent="Body/BodyCorrect" unique_id=19797464]
+position = Vector2(3.3, 2.8)
+texture = ExtResource("3_t5vh6")
+centered = false
+
+[node name="Shell" type="Sprite2D" parent="Body/BodyCorrect" unique_id=1495977797]
+position = Vector2(24.1, 7.8)
+texture = ExtResource("4_daiji")
+centered = false
+
+[node name="SleepingZzz" parent="." instance=ExtResource("SleepingEffect")]
+visible = false
+position = Vector2(8, -12)
+
+[node name="MotionTrail" type="Node2D" parent="." node_paths=PackedStringArray("source_root")]
+z_index = -1
+top_level = true
+script = ExtResource("MotionTrailScript")
+source_root = NodePath("../Body")
+
+[node name="Button" type="Button" parent="."]
+offset_left = -38.0
+offset_top = -48.0
+offset_right = 38.0
+offset_bottom = 8.0
+flat = true
+focus_mode = 0
+mouse_default_cursor_shape = 2
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

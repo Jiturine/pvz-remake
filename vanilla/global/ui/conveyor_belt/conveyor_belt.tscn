@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://calfvbpb1p0ko"]
+
+[ext_resource type="Texture2D" uid="uid://lk0q4peuc5sm" path="res://vanilla/global/ui/conveyor_belt/ConveyorBelt_backdrop.png" id="1_2efs6"]
+[ext_resource type="Script" uid="uid://nxkpjow6y86q" path="res://vanilla/global/ui/conveyor_belt/conveyor_belt.gd" id="1_4i8h7"]
+[ext_resource type="Texture2D" uid="uid://bn085406s45qb" path="res://vanilla/global/ui/conveyor_belt/ConveyorBelt.png" id="2_4i8h7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_belt"]
+atlas = ExtResource("2_4i8h7")
+region = Rect2(0, 0, 502, 16)
+
+[node name="ConveyorBelt" type="CanvasLayer" unique_id=1601727905 node_paths=PackedStringArray("belt_texture", "card_container", "tooltip_container")]
+process_mode = 1
+layer = 8
+script = ExtResource("1_4i8h7")
+belt_texture = NodePath("Background/Belt")
+card_container = NodePath("CardClip/Cards")
+tooltip_container = NodePath("Tooltips")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1216707980]
+offset_left = 83.0
+offset_right = 599.0
+offset_bottom = 86.0
+texture = ExtResource("1_2efs6")
+
+[node name="Belt" type="TextureRect" parent="Background" unique_id=559607628]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 63.0
+offset_right = 509.0
+offset_bottom = 79.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_belt")
+
+[node name="CardClip" type="Control" parent="." unique_id=514781787]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = 90.0
+offset_right = 591.0
+offset_bottom = 86.0
+mouse_filter = 2
+
+[node name="Cards" type="Control" parent="CardClip" unique_id=128098200]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="Tooltips" type="Control" parent="."]
+offset_left = 90.0
+offset_right = 591.0
+offset_bottom = 86.0
+mouse_filter = 2

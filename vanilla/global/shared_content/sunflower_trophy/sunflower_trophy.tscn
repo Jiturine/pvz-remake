@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bi433wv0x2l86"]
+
+[ext_resource type="Script" uid="uid://p8rkc2c5ngr8" path="res://vanilla/global/shared_content/sunflower_trophy/sunflower_trophy.gd" id="1_mslii"]
+[ext_resource type="Texture2D" uid="uid://77itgjl04lhc" path="res://vanilla/global/shared_content/sunflower_trophy/Sunflower_trophy.png" id="1_w52n5"]
+[ext_resource type="PackedScene" uid="uid://djp875w0yrimn" path="res://vanilla/global/shared_content/sunflower_trophy/trophy_sparkle/trophy_sparkle.tscn" id="3_sparkle"]
+[ext_resource type="PackedScene" path="res://vanilla/global/ui/hover_tooltip/hover_tooltip.tscn" id="4_tooltip"]
+
+[node name="SunflowerTrophy" type="Node2D" unique_id=309965222 node_paths=PackedStringArray("trophy_sprite", "sparkle", "hover_target", "hover_tooltip")]
+script = ExtResource("1_mslii")
+trophy_sprite = NodePath("BodyCorrect/Trophy")
+sparkle = NodePath("TrophySparkle")
+hover_target = NodePath("HoverTarget")
+hover_tooltip = NodePath("TooltipAnchor/Tooltip")
+
+[node name="BodyCorrect" type="Node2D" parent="." unique_id=1196077581]
+position = Vector2(0, -79.64612)
+
+[node name="Trophy" type="Sprite2D" parent="BodyCorrect" unique_id=1097133947]
+texture = ExtResource("1_w52n5")
+hframes = 2
+
+[node name="TrophySparkle" parent="." unique_id=665493985 instance=ExtResource("3_sparkle")]
+position = Vector2(0, -188)
+
+[node name="HoverTarget" type="Control" parent="." unique_id=266223372]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -78.5
+offset_top = -214.14612
+offset_right = 78.5
+offset_bottom = -80.0
+mouse_filter = 0
+
+[node name="TooltipAnchor" type="Control" parent="."]
+offset_left = 210.0
+offset_top = -64.0
+offset_right = 210.0
+offset_bottom = -64.0
+mouse_filter = 2
+
+[node name="Tooltip" parent="TooltipAnchor" instance=ExtResource("4_tooltip")]
+visible = false

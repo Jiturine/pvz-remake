@@ -1,0 +1,152 @@
+[gd_scene format=3 uid="uid://c5e6qygnhwfwe"]
+
+[ext_resource type="Script" uid="uid://buurugaooq7bh" path="res://vanilla/global/ui/shared/level_window/level_window.gd" id="1_5sofx"]
+[ext_resource type="Texture2D" uid="uid://vee1blt8gq8u" path="res://vanilla/global/ui/shared/level_window/Challenge_Window.png" id="1_q1olu"]
+[ext_resource type="Texture2D" uid="uid://c5wwe8fkhbr1p" path="res://vanilla/global/ui/shared/level_window/Challenge_Window_Highlight.png" id="2_5sofx"]
+[ext_resource type="Texture2D" uid="uid://c6ni8k6f1bq1g" path="res://vanilla/global/ui/shared/level_window/MiniGame_trophy.png" id="3_trophy"]
+[ext_resource type="Texture2D" uid="uid://dx1m702883l15" path="res://vanilla/global/ui/shared/level_window/lock.png" id="4_lock"]
+[ext_resource type="Texture2D" uid="uid://dklohlcw8fscv" path="res://vanilla/global/ui/shared/level_window/lock_open.png" id="5_open"]
+[ext_resource type="FontFile" uid="uid://c2v6pq5tfmtye" path="res://vanilla/fonts/方正艺黑.TTF" id="6_tmsqt"]
+
+[sub_resource type="Animation" id="UnlockAnimation"]
+resource_name = "unlock"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Lock/LockIcon:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("4_lock"), ExtResource("5_open")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Lock/LockIcon:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.25, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.0, 1.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Thumbnail:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1, 1.25),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0.360784, 0.360784, 0.360784, 1), Color(0.360784, 0.360784, 0.360784, 1), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_reveal_title"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary"]
+_data = {
+&"unlock": SubResource("UnlockAnimation")
+}
+
+[node name="LevelWindow" type="Control" unique_id=1230164436 node_paths=PackedStringArray("thumbnail", "button", "title", "status", "trophy", "lock_icon", "animation_player")]
+custom_minimum_size = Vector2(118, 145)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 118.0
+offset_bottom = 145.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_5sofx")
+thumbnail = NodePath("Thumbnail")
+button = NodePath("TextureButton")
+title = NodePath("Title")
+status = NodePath("Status")
+trophy = NodePath("Trophy")
+lock_icon = NodePath("Lock/LockIcon")
+lock_texture = ExtResource("4_lock")
+animation_player = NodePath("AnimationPlayer")
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=1320078542]
+layout_mode = 0
+offset_right = 118.0
+offset_bottom = 120.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("1_q1olu")
+texture_pressed = ExtResource("2_5sofx")
+texture_hover = ExtResource("2_5sofx")
+
+[node name="Thumbnail" type="TextureRect" parent="." unique_id=1836760872]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 6.0
+offset_right = 98.0
+offset_bottom = 71.0
+mouse_filter = 2
+
+[node name="Trophy" type="TextureRect" parent="." unique_id=486469147]
+visible = false
+layout_mode = 0
+offset_right = 72.0
+offset_bottom = 71.0
+mouse_filter = 2
+texture = ExtResource("3_trophy")
+
+[node name="Title" type="Label" parent="." unique_id=1652882305]
+layout_mode = 0
+offset_left = 8.951939
+offset_top = 75.51043
+offset_right = 107.503174
+offset_bottom = 110.820496
+theme_override_colors/font_color = Color(0.15, 0.12, 0.06, 1)
+theme_override_constants/line_spacing = 0
+theme_override_fonts/font = ExtResource("6_tmsqt")
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Status" type="Label" parent="." unique_id=1649075644]
+layout_mode = 0
+offset_left = -24.0
+offset_top = 121.0
+offset_right = 142.0
+offset_bottom = 145.0
+theme_override_colors/font_color = Color(0.22, 0.12, 0.04, 1)
+theme_override_colors/font_shadow_color = Color(1, 0.9, 0.7, 0.5)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+
+[node name="Lock" type="Node2D" parent="." unique_id=1409813431]
+position = Vector2(58, 38.5)
+
+[node name="LockIcon" type="Sprite2D" parent="Lock" unique_id=1098891094]
+modulate = Color(1, 1, 1, 0)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("5_open")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1951875466]
+libraries/ = SubResource("AnimationLibrary")
+
+[connection signal="pressed" from="TextureButton" to="." method="_on_button_pressed"]

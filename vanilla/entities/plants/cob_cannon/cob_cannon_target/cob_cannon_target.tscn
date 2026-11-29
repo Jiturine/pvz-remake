@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bxwdcex88qxf1"]
+
+[ext_resource type="Texture2D" uid="uid://bubo60k6okir1" path="res://vanilla/entities/plants/cob_cannon/cob_cannon_target/CobCannon_target.png" id="2_tlqve"]
+
+[node name="CobCannonTarget" type="Node2D" unique_id=2028643430]
+
+[node name="Target" type="Sprite2D" parent="." unique_id=712738320]
+position = Vector2(-0.72488403, 1.1794128)
+texture = ExtResource("2_tlqve")

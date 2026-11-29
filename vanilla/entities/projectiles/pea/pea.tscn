@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cewy0eleua2qv"]
+
+[ext_resource type="Texture2D" uid="uid://cqhntajnouumx" path="res://vanilla/entities/projectiles/projectile_shadow.png" id="1_hskjn"]
+[ext_resource type="Script" uid="uid://wd6rccoxn4vy" path="res://vanilla/entities/projectiles/pea/pea.gd" id="1_t80w2"]
+[ext_resource type="Texture2D" uid="uid://dsplpirjemf5r" path="res://vanilla/entities/projectiles/pea/pea.png" id="2_t80w2"]
+
+[node name="Pea" type="Node2D" unique_id=1636560227]
+script = ExtResource("1_t80w2")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=2041142114]
+position = Vector2(0, 60.73829)
+texture = ExtResource("1_hskjn")
+
+[node name="Body" type="CanvasGroup" parent="." unique_id=1558452328]
+
+[node name="Sprite2D" type="Sprite2D" parent="Body" unique_id=966356226]
+texture = ExtResource("2_t80w2")
